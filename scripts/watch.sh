@@ -10,7 +10,8 @@ export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.js
 echo -n "waiting for the run's Gazebo server "
 until pgrep -f "gz sim -v1 -s" > /dev/null; do echo -n "."; sleep 1; done; echo " OK"
 
-pkill -f "python3 .*mjpeg_server" 2>/dev/null
+pkill -9 -f "python3 .*mjpeg_server" 2>/dev/null
+for i in $(seq 10); do ss -ltn | grep -q ":8081 " || break; sleep 0.5; done
 python3 ~/rescueswarm_sim/scripts/mjpeg_server.py > /tmp/mjpeg.log 2>&1 &
 VID=$!
 echo "video:   http://localhost:8081/stream"

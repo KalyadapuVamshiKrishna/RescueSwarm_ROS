@@ -46,6 +46,9 @@ class H(BaseHTTPRequestHandler):
             pass
 
 rclpy.init(); node = Sub()
-threading.Thread(target=rclpy.spin, args=(node,), daemon=True).start()
-print(f'Streaming {TOPIC} -> http://localhost:{PORT}/stream  (single frame: /snapshot)')
-ThreadingHTTPServer(('0.0.0.0', PORT), H).serve_forever()
+srv = ThreadingHTTPServer(('0.0.0.0', PORT), H); srv.daemon_threads = True
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+print(f'Streaming {TOPIC} -> http://localhost:{PORT}/stream  (single frame: /snapshot)', flush=True)
+try: rclpy.spin(node)                      # returns when ROS shuts down (Ctrl+C / SIGTERM)
+except (KeyboardInterrupt, Exception): pass
+srv.shutdown()                             # ...and the web server goes with it

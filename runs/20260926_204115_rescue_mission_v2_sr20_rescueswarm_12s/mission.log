@@ -1,1 +1,4 @@
 [INFO] [1790435515.415726299] [rescue_mission]: waiting for FCU connection + local pose...
+[INFO] [1790435558.586925199] [rescue_mission]: survey lane 1/12  y=-170 m
+[INFO] [1790435637.863114277] [rescue_mission]: survey lane 2/12  y=-140 m
+[INFO] [1790435691.013249863] [rescue_mission]: survey lane 3/12  y=-110 m
