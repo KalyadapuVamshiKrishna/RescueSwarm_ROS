@@ -1562,3 +1562,362 @@
 [ai_node-7] [WARN] [1790426745.422086817] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
 [mavros_node-1] [WARN] [1790426745.682598673] [mavros.param]: PR: request param #13 timeout, retries left 1, and 1196 params still missing
 [mavros_node-1] [WARN] [1790426746.683092381] [mavros.param]: PR: request param #13 timeout, retries left 0, and 1196 params still missing
+[ai_node-7] [WARN] [1790426747.421818823] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426747.683681632] [mavros.param]: PR: request param #13 completely missing.
+[mavros_node-1] [WARN] [1790426747.683754879] [mavros.param]: PR: 1195 params still missing, trying to request next: #14
+[mavros_node-1] [WARN] [1790426748.684213020] [mavros.param]: PR: request param #14 timeout, retries left 2, and 1195 params still missing
+[ai_node-7] [WARN] [1790426749.421947962] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426749.422180859] [ai_node]: stats pose=88 frames=7053 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426749.684704909] [mavros.param]: PR: request param #14 timeout, retries left 1, and 1195 params still missing
+[mavros_node-1] [WARN] [1790426750.685180502] [mavros.param]: PR: request param #14 timeout, retries left 0, and 1195 params still missing
+[ai_node-7] [WARN] [1790426751.421821372] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426751.685675125] [mavros.param]: PR: request param #14 completely missing.
+[mavros_node-1] [WARN] [1790426751.685750396] [mavros.param]: PR: 1194 params still missing, trying to request next: #15
+[mavros_node-1] [WARN] [1790426752.686349990] [mavros.param]: PR: request param #15 timeout, retries left 2, and 1194 params still missing
+[ai_node-7] [WARN] [1790426753.421728623] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426753.686834253] [mavros.param]: PR: request param #15 timeout, retries left 1, and 1194 params still missing
+[mavros_node-1] [WARN] [1790426754.687670360] [mavros.param]: PR: request param #15 timeout, retries left 0, and 1194 params still missing
+[ai_node-7] [WARN] [1790426755.421783100] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426755.688079632] [mavros.param]: PR: request param #15 completely missing.
+[mavros_node-1] [WARN] [1790426755.688158440] [mavros.param]: PR: 1193 params still missing, trying to request next: #16
+[mavros_node-1] [WARN] [1790426756.688315364] [mavros.param]: PR: request param #16 timeout, retries left 2, and 1193 params still missing
+[ai_node-7] [WARN] [1790426757.421835461] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426757.688943145] [mavros.param]: PR: request param #16 timeout, retries left 1, and 1193 params still missing
+[mavros_node-1] [WARN] [1790426758.689504075] [mavros.param]: PR: request param #16 timeout, retries left 0, and 1193 params still missing
+[ai_node-7] [WARN] [1790426759.421748740] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426759.421935129] [ai_node]: stats pose=88 frames=7179 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426759.690020226] [mavros.param]: PR: request param #16 completely missing.
+[mavros_node-1] [WARN] [1790426759.690075540] [mavros.param]: PR: 1192 params still missing, trying to request next: #17
+[mavros_node-1] [WARN] [1790426760.690606624] [mavros.param]: PR: request param #17 timeout, retries left 2, and 1192 params still missing
+[ai_node-7] [WARN] [1790426761.422118502] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426761.691186513] [mavros.param]: PR: request param #17 timeout, retries left 1, and 1192 params still missing
+[mavros_node-1] [WARN] [1790426762.691771647] [mavros.param]: PR: request param #17 timeout, retries left 0, and 1192 params still missing
+[ai_node-7] [WARN] [1790426763.421921572] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426763.692931182] [mavros.param]: PR: request param #17 completely missing.
+[mavros_node-1] [WARN] [1790426763.693033874] [mavros.param]: PR: 1191 params still missing, trying to request next: #18
+[mavros_node-1] [WARN] [1790426764.693584032] [mavros.param]: PR: request param #18 timeout, retries left 2, and 1191 params still missing
+[ai_node-7] [WARN] [1790426765.421813086] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426765.694170763] [mavros.param]: PR: request param #18 timeout, retries left 1, and 1191 params still missing
+[mavros_node-1] [WARN] [1790426766.695066999] [mavros.param]: PR: request param #18 timeout, retries left 0, and 1191 params still missing
+[ai_node-7] [WARN] [1790426767.421869788] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426767.695576985] [mavros.param]: PR: request param #18 completely missing.
+[mavros_node-1] [WARN] [1790426767.695639152] [mavros.param]: PR: 1190 params still missing, trying to request next: #19
+[mavros_node-1] [WARN] [1790426768.696674557] [mavros.param]: PR: request param #19 timeout, retries left 2, and 1190 params still missing
+[ai_node-7] [WARN] [1790426769.421748755] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426769.421987963] [ai_node]: stats pose=88 frames=7305 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426769.697316800] [mavros.param]: PR: request param #19 timeout, retries left 1, and 1190 params still missing
+[mavros_node-1] [WARN] [1790426770.697657804] [mavros.param]: PR: request param #19 timeout, retries left 0, and 1190 params still missing
+[ai_node-7] [WARN] [1790426771.422124631] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426771.697984325] [mavros.param]: PR: request param #19 completely missing.
+[mavros_node-1] [WARN] [1790426771.698046020] [mavros.param]: PR: 1189 params still missing, trying to request next: #20
+[mavros_node-1] [WARN] [1790426772.698118070] [mavros.param]: PR: request param #20 timeout, retries left 2, and 1189 params still missing
+[ai_node-7] [WARN] [1790426773.421937611] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426773.698599029] [mavros.param]: PR: request param #20 timeout, retries left 1, and 1189 params still missing
+[mavros_node-1] [WARN] [1790426774.699089280] [mavros.param]: PR: request param #20 timeout, retries left 0, and 1189 params still missing
+[ai_node-7] [WARN] [1790426775.421823336] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426775.699553077] [mavros.param]: PR: request param #20 completely missing.
+[mavros_node-1] [WARN] [1790426775.699613630] [mavros.param]: PR: 1188 params still missing, trying to request next: #21
+[mavros_node-1] [WARN] [1790426776.700141862] [mavros.param]: PR: request param #21 timeout, retries left 2, and 1188 params still missing
+[ai_node-7] [WARN] [1790426777.421897341] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426777.700697469] [mavros.param]: PR: request param #21 timeout, retries left 1, and 1188 params still missing
+[mavros_node-1] [WARN] [1790426778.701245387] [mavros.param]: PR: request param #21 timeout, retries left 0, and 1188 params still missing
+[ai_node-7] [WARN] [1790426779.421755720] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426779.421962487] [ai_node]: stats pose=88 frames=7431 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426779.701721183] [mavros.param]: PR: request param #21 completely missing.
+[mavros_node-1] [WARN] [1790426779.701774313] [mavros.param]: PR: 1187 params still missing, trying to request next: #22
+[mavros_node-1] [WARN] [1790426780.702444779] [mavros.param]: PR: request param #22 timeout, retries left 2, and 1187 params still missing
+[ai_node-7] [WARN] [1790426781.422066785] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426781.702939460] [mavros.param]: PR: request param #22 timeout, retries left 1, and 1187 params still missing
+[mavros_node-1] [WARN] [1790426782.703485432] [mavros.param]: PR: request param #22 timeout, retries left 0, and 1187 params still missing
+[ai_node-7] [WARN] [1790426783.421790818] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426783.703982807] [mavros.param]: PR: request param #22 completely missing.
+[mavros_node-1] [WARN] [1790426783.704041256] [mavros.param]: PR: 1186 params still missing, trying to request next: #23
+[mavros_node-1] [WARN] [1790426784.704558674] [mavros.param]: PR: request param #23 timeout, retries left 2, and 1186 params still missing
+[ai_node-7] [WARN] [1790426785.421788171] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426785.705057220] [mavros.param]: PR: request param #23 timeout, retries left 1, and 1186 params still missing
+[mavros_node-1] [WARN] [1790426786.705587229] [mavros.param]: PR: request param #23 timeout, retries left 0, and 1186 params still missing
+[ai_node-7] [WARN] [1790426787.422022866] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426787.706267895] [mavros.param]: PR: request param #23 completely missing.
+[mavros_node-1] [WARN] [1790426787.706377300] [mavros.param]: PR: 1185 params still missing, trying to request next: #24
+[mavros_node-1] [WARN] [1790426788.706894845] [mavros.param]: PR: request param #24 timeout, retries left 2, and 1185 params still missing
+[ai_node-7] [WARN] [1790426789.421816493] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426789.422045362] [ai_node]: stats pose=88 frames=7558 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426789.707523503] [mavros.param]: PR: request param #24 timeout, retries left 1, and 1185 params still missing
+[mavros_node-1] [WARN] [1790426790.708099756] [mavros.param]: PR: request param #24 timeout, retries left 0, and 1185 params still missing
+[ai_node-7] [WARN] [1790426791.422004656] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426791.708582209] [mavros.param]: PR: request param #24 completely missing.
+[mavros_node-1] [WARN] [1790426791.708642201] [mavros.param]: PR: 1184 params still missing, trying to request next: #25
+[mavros_node-1] [WARN] [1790426792.709197585] [mavros.param]: PR: request param #25 timeout, retries left 2, and 1184 params still missing
+[ai_node-7] [WARN] [1790426793.421767220] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426793.709669616] [mavros.param]: PR: request param #25 timeout, retries left 1, and 1184 params still missing
+[mavros_node-1] [WARN] [1790426794.710159626] [mavros.param]: PR: request param #25 timeout, retries left 0, and 1184 params still missing
+[ai_node-7] [WARN] [1790426795.421876941] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426795.710726674] [mavros.param]: PR: request param #25 completely missing.
+[mavros_node-1] [WARN] [1790426795.710784934] [mavros.param]: PR: 1183 params still missing, trying to request next: #26
+[mavros_node-1] [WARN] [1790426796.711276044] [mavros.param]: PR: request param #26 timeout, retries left 2, and 1183 params still missing
+[ai_node-7] [WARN] [1790426797.422038356] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426797.711843802] [mavros.param]: PR: request param #26 timeout, retries left 1, and 1183 params still missing
+[mavros_node-1] [WARN] [1790426798.712338749] [mavros.param]: PR: request param #26 timeout, retries left 0, and 1183 params still missing
+[ai_node-7] [WARN] [1790426799.421718498] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426799.421895088] [ai_node]: stats pose=88 frames=7685 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426799.712824031] [mavros.param]: PR: request param #26 completely missing.
+[mavros_node-1] [WARN] [1790426799.712882982] [mavros.param]: PR: 1182 params still missing, trying to request next: #27
+[mavros_node-1] [WARN] [1790426800.713402362] [mavros.param]: PR: request param #27 timeout, retries left 2, and 1182 params still missing
+[ai_node-7] [WARN] [1790426801.421742390] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426801.713905016] [mavros.param]: PR: request param #27 timeout, retries left 1, and 1182 params still missing
+[mavros_node-1] [WARN] [1790426802.714488676] [mavros.param]: PR: request param #27 timeout, retries left 0, and 1182 params still missing
+[ai_node-7] [WARN] [1790426803.421820611] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426803.715105452] [mavros.param]: PR: request param #27 completely missing.
+[mavros_node-1] [WARN] [1790426803.715170654] [mavros.param]: PR: 1181 params still missing, trying to request next: #28
+[mavros_node-1] [WARN] [1790426804.715690002] [mavros.param]: PR: request param #28 timeout, retries left 2, and 1181 params still missing
+[ai_node-7] [WARN] [1790426805.421901875] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426805.716457168] [mavros.param]: PR: request param #28 timeout, retries left 1, and 1181 params still missing
+[mavros_node-1] [WARN] [1790426806.717212817] [mavros.param]: PR: request param #28 timeout, retries left 0, and 1181 params still missing
+[ai_node-7] [WARN] [1790426807.421957518] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426807.717704185] [mavros.param]: PR: request param #28 completely missing.
+[mavros_node-1] [WARN] [1790426807.717761232] [mavros.param]: PR: 1180 params still missing, trying to request next: #29
+[mavros_node-1] [WARN] [1790426808.718251081] [mavros.param]: PR: request param #29 timeout, retries left 2, and 1180 params still missing
+[ai_node-7] [WARN] [1790426809.421936214] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426809.422111382] [ai_node]: stats pose=88 frames=7810 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426809.718730405] [mavros.param]: PR: request param #29 timeout, retries left 1, and 1180 params still missing
+[mavros_node-1] [WARN] [1790426810.719205245] [mavros.param]: PR: request param #29 timeout, retries left 0, and 1180 params still missing
+[ai_node-7] [WARN] [1790426811.421986060] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426811.719673407] [mavros.param]: PR: request param #29 completely missing.
+[mavros_node-1] [WARN] [1790426811.719732407] [mavros.param]: PR: 1179 params still missing, trying to request next: #30
+[mavros_node-1] [WARN] [1790426812.720166790] [mavros.param]: PR: request param #30 timeout, retries left 2, and 1179 params still missing
+[ai_node-7] [WARN] [1790426813.421864171] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426813.720702857] [mavros.param]: PR: request param #30 timeout, retries left 1, and 1179 params still missing
+[mavros_node-1] [WARN] [1790426814.721180078] [mavros.param]: PR: request param #30 timeout, retries left 0, and 1179 params still missing
+[ai_node-7] [WARN] [1790426815.421778486] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426815.721734027] [mavros.param]: PR: request param #30 completely missing.
+[mavros_node-1] [WARN] [1790426815.721805220] [mavros.param]: PR: 1178 params still missing, trying to request next: #31
+[mavros_node-1] [WARN] [1790426816.722288321] [mavros.param]: PR: request param #31 timeout, retries left 2, and 1178 params still missing
+[ai_node-7] [WARN] [1790426817.421847037] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426817.722842037] [mavros.param]: PR: request param #31 timeout, retries left 1, and 1178 params still missing
+[mavros_node-1] [WARN] [1790426818.723360022] [mavros.param]: PR: request param #31 timeout, retries left 0, and 1178 params still missing
+[ai_node-7] [WARN] [1790426819.421990576] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426819.422187675] [ai_node]: stats pose=88 frames=7936 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426819.723963931] [mavros.param]: PR: request param #31 completely missing.
+[mavros_node-1] [WARN] [1790426819.724023062] [mavros.param]: PR: 1177 params still missing, trying to request next: #32
+[mavros_node-1] [WARN] [1790426820.724600576] [mavros.param]: PR: request param #32 timeout, retries left 2, and 1177 params still missing
+[ai_node-7] [WARN] [1790426821.421966998] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426821.725069410] [mavros.param]: PR: request param #32 timeout, retries left 1, and 1177 params still missing
+[mavros_node-1] [WARN] [1790426822.725635100] [mavros.param]: PR: request param #32 timeout, retries left 0, and 1177 params still missing
+[ai_node-7] [WARN] [1790426823.422721814] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426823.726176909] [mavros.param]: PR: request param #32 completely missing.
+[mavros_node-1] [WARN] [1790426823.726240539] [mavros.param]: PR: 1176 params still missing, trying to request next: #33
+[mavros_node-1] [WARN] [1790426824.726752486] [mavros.param]: PR: request param #33 timeout, retries left 2, and 1176 params still missing
+[ai_node-7] [WARN] [1790426825.421872241] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426825.727291298] [mavros.param]: PR: request param #33 timeout, retries left 1, and 1176 params still missing
+[mavros_node-1] [WARN] [1790426826.727618428] [mavros.param]: PR: request param #33 timeout, retries left 0, and 1176 params still missing
+[ai_node-7] [WARN] [1790426827.421929614] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426827.728025140] [mavros.param]: PR: request param #33 completely missing.
+[mavros_node-1] [WARN] [1790426827.728095993] [mavros.param]: PR: 1175 params still missing, trying to request next: #34
+[mavros_node-1] [WARN] [1790426828.728447076] [mavros.param]: PR: request param #34 timeout, retries left 2, and 1175 params still missing
+[ai_node-7] [WARN] [1790426829.421929054] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426829.422117036] [ai_node]: stats pose=88 frames=8062 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426829.728938976] [mavros.param]: PR: request param #34 timeout, retries left 1, and 1175 params still missing
+[mavros_node-1] [WARN] [1790426830.729479251] [mavros.param]: PR: request param #34 timeout, retries left 0, and 1175 params still missing
+[ai_node-7] [WARN] [1790426831.421900398] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426831.729959107] [mavros.param]: PR: request param #34 completely missing.
+[mavros_node-1] [WARN] [1790426831.730015142] [mavros.param]: PR: 1174 params still missing, trying to request next: #35
+[mavros_node-1] [WARN] [1790426832.730514479] [mavros.param]: PR: request param #35 timeout, retries left 2, and 1174 params still missing
+[ai_node-7] [WARN] [1790426833.421803020] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426833.731054105] [mavros.param]: PR: request param #35 timeout, retries left 1, and 1174 params still missing
+[mavros_node-1] [WARN] [1790426834.731519706] [mavros.param]: PR: request param #35 timeout, retries left 0, and 1174 params still missing
+[ai_node-7] [WARN] [1790426835.421891025] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426835.732017181] [mavros.param]: PR: request param #35 completely missing.
+[mavros_node-1] [WARN] [1790426835.732079037] [mavros.param]: PR: 1173 params still missing, trying to request next: #36
+[mavros_node-1] [WARN] [1790426836.732609077] [mavros.param]: PR: request param #36 timeout, retries left 2, and 1173 params still missing
+[ai_node-7] [WARN] [1790426837.421928010] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426837.733103335] [mavros.param]: PR: request param #36 timeout, retries left 1, and 1173 params still missing
+[mavros_node-1] [WARN] [1790426838.733620418] [mavros.param]: PR: request param #36 timeout, retries left 0, and 1173 params still missing
+[ai_node-7] [WARN] [1790426839.421995959] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426839.422190153] [ai_node]: stats pose=88 frames=8188 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426839.735549922] [mavros.param]: PR: request param #36 completely missing.
+[mavros_node-1] [WARN] [1790426839.736671052] [mavros.param]: PR: 1172 params still missing, trying to request next: #37
+[mavros_node-1] [WARN] [1790426840.737241955] [mavros.param]: PR: request param #37 timeout, retries left 2, and 1172 params still missing
+[ai_node-7] [WARN] [1790426841.421875362] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426841.737596516] [mavros.param]: PR: request param #37 timeout, retries left 1, and 1172 params still missing
+[mavros_node-1] [WARN] [1790426842.737954177] [mavros.param]: PR: request param #37 timeout, retries left 0, and 1172 params still missing
+[ai_node-7] [WARN] [1790426843.421953772] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426843.738154838] [mavros.param]: PR: request param #37 completely missing.
+[mavros_node-1] [WARN] [1790426843.738218277] [mavros.param]: PR: 1171 params still missing, trying to request next: #38
+[mavros_node-1] [WARN] [1790426844.738709677] [mavros.param]: PR: request param #38 timeout, retries left 2, and 1171 params still missing
+[ai_node-7] [WARN] [1790426845.421926591] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426845.739274668] [mavros.param]: PR: request param #38 timeout, retries left 1, and 1171 params still missing
+[mavros_node-1] [WARN] [1790426846.739921016] [mavros.param]: PR: request param #38 timeout, retries left 0, and 1171 params still missing
+[ai_node-7] [WARN] [1790426847.422044878] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426847.740449156] [mavros.param]: PR: request param #38 completely missing.
+[mavros_node-1] [WARN] [1790426847.740515761] [mavros.param]: PR: 1170 params still missing, trying to request next: #39
+[mavros_node-1] [WARN] [1790426848.741033906] [mavros.param]: PR: request param #39 timeout, retries left 2, and 1170 params still missing
+[ai_node-7] [WARN] [1790426849.421930244] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426849.422114419] [ai_node]: stats pose=88 frames=8314 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426849.741613090] [mavros.param]: PR: request param #39 timeout, retries left 1, and 1170 params still missing
+[mavros_node-1] [WARN] [1790426850.742160297] [mavros.param]: PR: request param #39 timeout, retries left 0, and 1170 params still missing
+[ai_node-7] [WARN] [1790426851.421762066] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426851.742819308] [mavros.param]: PR: request param #39 completely missing.
+[mavros_node-1] [WARN] [1790426851.742889450] [mavros.param]: PR: 1169 params still missing, trying to request next: #40
+[mavros_node-1] [WARN] [1790426852.743409514] [mavros.param]: PR: request param #40 timeout, retries left 2, and 1169 params still missing
+[ai_node-7] [WARN] [1790426853.421966821] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426853.744020403] [mavros.param]: PR: request param #40 timeout, retries left 1, and 1169 params still missing
+[mavros_node-1] [WARN] [1790426854.744657996] [mavros.param]: PR: request param #40 timeout, retries left 0, and 1169 params still missing
+[ai_node-7] [WARN] [1790426855.421939828] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426855.745207437] [mavros.param]: PR: request param #40 completely missing.
+[mavros_node-1] [WARN] [1790426855.745266257] [mavros.param]: PR: 1168 params still missing, trying to request next: #41
+[mavros_node-1] [WARN] [1790426856.745915759] [mavros.param]: PR: request param #41 timeout, retries left 2, and 1168 params still missing
+[ai_node-7] [WARN] [1790426857.421928039] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426857.746542193] [mavros.param]: PR: request param #41 timeout, retries left 1, and 1168 params still missing
+[mavros_node-1] [WARN] [1790426858.747072189] [mavros.param]: PR: request param #41 timeout, retries left 0, and 1168 params still missing
+[ai_node-7] [WARN] [1790426859.421994402] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426859.422195208] [ai_node]: stats pose=88 frames=8440 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426859.747461726] [mavros.param]: PR: request param #41 completely missing.
+[mavros_node-1] [WARN] [1790426859.747523111] [mavros.param]: PR: 1167 params still missing, trying to request next: #42
+[mavros_node-1] [WARN] [1790426860.747983324] [mavros.param]: PR: request param #42 timeout, retries left 2, and 1167 params still missing
+[ai_node-7] [WARN] [1790426861.422165436] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426861.748520876] [mavros.param]: PR: request param #42 timeout, retries left 1, and 1167 params still missing
+[mavros_node-1] [WARN] [1790426862.749008429] [mavros.param]: PR: request param #42 timeout, retries left 0, and 1167 params still missing
+[ai_node-7] [WARN] [1790426863.421956764] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426863.749500463] [mavros.param]: PR: request param #42 completely missing.
+[mavros_node-1] [WARN] [1790426863.749569182] [mavros.param]: PR: 1166 params still missing, trying to request next: #43
+[mavros_node-1] [WARN] [1790426864.750067442] [mavros.param]: PR: request param #43 timeout, retries left 2, and 1166 params still missing
+[ai_node-7] [WARN] [1790426865.421949695] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426865.750555656] [mavros.param]: PR: request param #43 timeout, retries left 1, and 1166 params still missing
+[mavros_node-1] [WARN] [1790426866.751202973] [mavros.param]: PR: request param #43 timeout, retries left 0, and 1166 params still missing
+[ai_node-7] [WARN] [1790426867.422114273] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426867.751778709] [mavros.param]: PR: request param #43 completely missing.
+[mavros_node-1] [WARN] [1790426867.751839603] [mavros.param]: PR: 1165 params still missing, trying to request next: #44
+[mavros_node-1] [WARN] [1790426868.752297182] [mavros.param]: PR: request param #44 timeout, retries left 2, and 1165 params still missing
+[ai_node-7] [WARN] [1790426869.422247046] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426869.422460205] [ai_node]: stats pose=88 frames=8565 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426869.752828473] [mavros.param]: PR: request param #44 timeout, retries left 1, and 1165 params still missing
+[mavros_node-1] [WARN] [1790426870.753370477] [mavros.param]: PR: request param #44 timeout, retries left 0, and 1165 params still missing
+[ai_node-7] [WARN] [1790426871.421973102] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426871.754042098] [mavros.param]: PR: request param #44 completely missing.
+[mavros_node-1] [WARN] [1790426871.754111979] [mavros.param]: PR: 1164 params still missing, trying to request next: #45
+[mavros_node-1] [WARN] [1790426872.754640405] [mavros.param]: PR: request param #45 timeout, retries left 2, and 1164 params still missing
+[ai_node-7] [WARN] [1790426873.421779233] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426873.755234208] [mavros.param]: PR: request param #45 timeout, retries left 1, and 1164 params still missing
+[mavros_node-1] [WARN] [1790426874.756114661] [mavros.param]: PR: request param #45 timeout, retries left 0, and 1164 params still missing
+[ai_node-7] [WARN] [1790426875.421874541] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426875.756644762] [mavros.param]: PR: request param #45 completely missing.
+[mavros_node-1] [WARN] [1790426875.756725113] [mavros.param]: PR: 1163 params still missing, trying to request next: #46
+[mavros_node-1] [WARN] [1790426876.757223428] [mavros.param]: PR: request param #46 timeout, retries left 2, and 1163 params still missing
+[ai_node-7] [WARN] [1790426877.421883311] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426877.757451600] [mavros.param]: PR: request param #46 timeout, retries left 1, and 1163 params still missing
+[mavros_node-1] [WARN] [1790426878.757920778] [mavros.param]: PR: request param #46 timeout, retries left 0, and 1163 params still missing
+[ai_node-7] [WARN] [1790426879.421976384] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426879.422159257] [ai_node]: stats pose=88 frames=8691 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426879.758409857] [mavros.param]: PR: request param #46 completely missing.
+[mavros_node-1] [WARN] [1790426879.758466623] [mavros.param]: PR: 1162 params still missing, trying to request next: #47
+[mavros_node-1] [WARN] [1790426880.758973268] [mavros.param]: PR: request param #47 timeout, retries left 2, and 1162 params still missing
+[ai_node-7] [WARN] [1790426881.421916676] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426881.759539258] [mavros.param]: PR: request param #47 timeout, retries left 1, and 1162 params still missing
+[mavros_node-1] [WARN] [1790426882.760031775] [mavros.param]: PR: request param #47 timeout, retries left 0, and 1162 params still missing
+[ai_node-7] [WARN] [1790426883.421921984] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426883.760519906] [mavros.param]: PR: request param #47 completely missing.
+[mavros_node-1] [WARN] [1790426883.760577604] [mavros.param]: PR: 1161 params still missing, trying to request next: #48
+[mavros_node-1] [WARN] [1790426884.761011839] [mavros.param]: PR: request param #48 timeout, retries left 2, and 1161 params still missing
+[ai_node-7] [WARN] [1790426885.421894726] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426885.761789821] [mavros.param]: PR: request param #48 timeout, retries left 1, and 1161 params still missing
+[mavros_node-1] [WARN] [1790426886.762556114] [mavros.param]: PR: request param #48 timeout, retries left 0, and 1161 params still missing
+[ai_node-7] [WARN] [1790426887.421810275] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426887.763208348] [mavros.param]: PR: request param #48 completely missing.
+[mavros_node-1] [WARN] [1790426887.763288007] [mavros.param]: PR: 1160 params still missing, trying to request next: #49
+[mavros_node-1] [WARN] [1790426888.763821021] [mavros.param]: PR: request param #49 timeout, retries left 2, and 1160 params still missing
+[ai_node-7] [WARN] [1790426889.421964606] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426889.422138171] [ai_node]: stats pose=88 frames=8817 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426889.764463373] [mavros.param]: PR: request param #49 timeout, retries left 1, and 1160 params still missing
+[mavros_node-1] [WARN] [1790426890.765124044] [mavros.param]: PR: request param #49 timeout, retries left 0, and 1160 params still missing
+[ai_node-7] [WARN] [1790426891.421854165] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426891.765667939] [mavros.param]: PR: request param #49 completely missing.
+[mavros_node-1] [WARN] [1790426891.765725216] [mavros.param]: PR: 1159 params still missing, trying to request next: #50
+[mavros_node-1] [WARN] [1790426892.766177032] [mavros.param]: PR: request param #50 timeout, retries left 2, and 1159 params still missing
+[ai_node-7] [WARN] [1790426893.421773655] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426893.766925999] [mavros.param]: PR: request param #50 timeout, retries left 1, and 1159 params still missing
+[mavros_node-1] [WARN] [1790426894.767524427] [mavros.param]: PR: request param #50 timeout, retries left 0, and 1159 params still missing
+[ai_node-7] [WARN] [1790426895.421871223] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426895.767874794] [mavros.param]: PR: request param #50 completely missing.
+[mavros_node-1] [WARN] [1790426895.767936589] [mavros.param]: PR: 1158 params still missing, trying to request next: #51
+[mavros_node-1] [WARN] [1790426896.768051018] [mavros.param]: PR: request param #51 timeout, retries left 2, and 1158 params still missing
+[ai_node-7] [WARN] [1790426897.421847949] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426897.768600224] [mavros.param]: PR: request param #51 timeout, retries left 1, and 1158 params still missing
+[mavros_node-1] [WARN] [1790426898.769075205] [mavros.param]: PR: request param #51 timeout, retries left 0, and 1158 params still missing
+[ai_node-7] [WARN] [1790426899.421943231] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426899.422129339] [ai_node]: stats pose=88 frames=8943 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426899.769579485] [mavros.param]: PR: request param #51 completely missing.
+[mavros_node-1] [WARN] [1790426899.769641361] [mavros.param]: PR: 1157 params still missing, trying to request next: #52
+[mavros_node-1] [WARN] [1790426900.770138520] [mavros.param]: PR: request param #52 timeout, retries left 2, and 1157 params still missing
+[ai_node-7] [WARN] [1790426901.421922249] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426901.770633009] [mavros.param]: PR: request param #52 timeout, retries left 1, and 1157 params still missing
+[mavros_node-1] [WARN] [1790426902.771174218] [mavros.param]: PR: request param #52 timeout, retries left 0, and 1157 params still missing
+[ai_node-7] [WARN] [1790426903.422087390] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426903.771684563] [mavros.param]: PR: request param #52 completely missing.
+[mavros_node-1] [WARN] [1790426903.771762859] [mavros.param]: PR: 1156 params still missing, trying to request next: #53
+[mavros_node-1] [WARN] [1790426904.772288276] [mavros.param]: PR: request param #53 timeout, retries left 2, and 1156 params still missing
+[ai_node-7] [WARN] [1790426905.421745014] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426905.772983805] [mavros.param]: PR: request param #53 timeout, retries left 1, and 1156 params still missing
+[mavros_node-1] [WARN] [1790426906.773552860] [mavros.param]: PR: request param #53 timeout, retries left 0, and 1156 params still missing
+[ai_node-7] [WARN] [1790426907.421796080] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426907.774106711] [mavros.param]: PR: request param #53 completely missing.
+[mavros_node-1] [WARN] [1790426907.774180799] [mavros.param]: PR: 1155 params still missing, trying to request next: #54
+[mavros_node-1] [WARN] [1790426908.774674601] [mavros.param]: PR: request param #54 timeout, retries left 2, and 1155 params still missing
+[ai_node-7] [WARN] [1790426909.421904436] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426909.422120541] [ai_node]: stats pose=88 frames=9069 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426909.775218590] [mavros.param]: PR: request param #54 timeout, retries left 1, and 1155 params still missing
+[mavros_node-1] [WARN] [1790426910.775774895] [mavros.param]: PR: request param #54 timeout, retries left 0, and 1155 params still missing
+[ai_node-7] [WARN] [1790426911.421954938] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426911.776387239] [mavros.param]: PR: request param #54 completely missing.
+[mavros_node-1] [WARN] [1790426911.776445669] [mavros.param]: PR: 1154 params still missing, trying to request next: #55
+[mavros_node-1] [WARN] [1790426912.777042267] [mavros.param]: PR: request param #55 timeout, retries left 2, and 1154 params still missing
+[ai_node-7] [WARN] [1790426913.421865763] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426913.777459522] [mavros.param]: PR: request param #55 timeout, retries left 1, and 1154 params still missing
+[mavros_node-1] [WARN] [1790426914.777829282] [mavros.param]: PR: request param #55 timeout, retries left 0, and 1154 params still missing
+[ai_node-7] [WARN] [1790426915.421876488] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426915.778465965] [mavros.param]: PR: request param #55 completely missing.
+[mavros_node-1] [WARN] [1790426915.778539753] [mavros.param]: PR: 1153 params still missing, trying to request next: #56
+[mavros_node-1] [WARN] [1790426916.779045665] [mavros.param]: PR: request param #56 timeout, retries left 2, and 1153 params still missing
+[ai_node-7] [WARN] [1790426917.421937160] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426917.779610891] [mavros.param]: PR: request param #56 timeout, retries left 1, and 1153 params still missing
+[mavros_node-1] [WARN] [1790426918.780098616] [mavros.param]: PR: request param #56 timeout, retries left 0, and 1153 params still missing
+[ai_node-7] [WARN] [1790426919.421938796] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426919.422292258] [ai_node]: stats pose=88 frames=9195 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426919.780587746] [mavros.param]: PR: request param #56 completely missing.
+[mavros_node-1] [WARN] [1790426919.780646557] [mavros.param]: PR: 1152 params still missing, trying to request next: #57
+[mavros_node-1] [WARN] [1790426920.781118769] [mavros.param]: PR: request param #57 timeout, retries left 2, and 1152 params still missing
+[ai_node-7] [WARN] [1790426921.421968097] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426921.781613507] [mavros.param]: PR: request param #57 timeout, retries left 1, and 1152 params still missing
+[mavros_node-1] [WARN] [1790426922.782220839] [mavros.param]: PR: request param #57 timeout, retries left 0, and 1152 params still missing
+[ai_node-7] [WARN] [1790426923.421836520] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426923.782719591] [mavros.param]: PR: request param #57 completely missing.
+[mavros_node-1] [WARN] [1790426923.782781217] [mavros.param]: PR: 1151 params still missing, trying to request next: #58
+[mavros_node-1] [WARN] [1790426924.783242983] [mavros.param]: PR: request param #58 timeout, retries left 2, and 1151 params still missing
+[ai_node-7] [WARN] [1790426925.421879594] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426925.783742133] [mavros.param]: PR: request param #58 timeout, retries left 1, and 1151 params still missing
+[mavros_node-1] [WARN] [1790426926.784232169] [mavros.param]: PR: request param #58 timeout, retries left 0, and 1151 params still missing
+[ai_node-7] [WARN] [1790426927.421923834] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426927.785069839] [mavros.param]: PR: request param #58 completely missing.
+[mavros_node-1] [WARN] [1790426927.785144229] [mavros.param]: PR: 1150 params still missing, trying to request next: #59
+[mavros_node-1] [WARN] [1790426928.785691178] [mavros.param]: PR: request param #59 timeout, retries left 2, and 1150 params still missing
+[ai_node-7] [WARN] [1790426929.421837071] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426929.422028540] [ai_node]: stats pose=88 frames=9321 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426929.786237640] [mavros.param]: PR: request param #59 timeout, retries left 1, and 1150 params still missing
+[mavros_node-1] [WARN] [1790426930.786777993] [mavros.param]: PR: request param #59 timeout, retries left 0, and 1150 params still missing
+[ai_node-7] [WARN] [1790426931.422065172] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426931.787288705] [mavros.param]: PR: request param #59 completely missing.
+[mavros_node-1] [WARN] [1790426931.787356091] [mavros.param]: PR: 1149 params still missing, trying to request next: #60
+[mavros_node-1] [WARN] [1790426932.787441459] [mavros.param]: PR: request param #60 timeout, retries left 2, and 1149 params still missing
+[ai_node-7] [WARN] [1790426933.421988966] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426933.787893837] [mavros.param]: PR: request param #60 timeout, retries left 1, and 1149 params still missing
+[mavros_node-1] [WARN] [1790426934.788447229] [mavros.param]: PR: request param #60 timeout, retries left 0, and 1149 params still missing
+[ai_node-7] [WARN] [1790426935.421845196] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426935.789023336] [mavros.param]: PR: request param #60 completely missing.
+[mavros_node-1] [WARN] [1790426935.789090612] [mavros.param]: PR: 1148 params still missing, trying to request next: #61
+[mavros_node-1] [WARN] [1790426936.789597282] [mavros.param]: PR: request param #61 timeout, retries left 2, and 1148 params still missing
+[ai_node-7] [WARN] [1790426937.421824551] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426937.790113694] [mavros.param]: PR: request param #61 timeout, retries left 1, and 1148 params still missing
+[mavros_node-1] [WARN] [1790426938.790699249] [mavros.param]: PR: request param #61 timeout, retries left 0, and 1148 params still missing
+[ai_node-7] [WARN] [1790426939.422201022] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426939.422558071] [ai_node]: stats pose=88 frames=9447 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426939.791214395] [mavros.param]: PR: request param #61 completely missing.
+[mavros_node-1] [WARN] [1790426939.791279698] [mavros.param]: PR: 1147 params still missing, trying to request next: #62
