@@ -8,6 +8,7 @@ MISSION=${1:-rescue_mission_v1.py}; SR=${2:-20}; LAUNCH_PID=""
 S=~/rescueswarm_sim
 RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_${MISSION%.py}_sr$SR
 mkdir -p "$RUN"; echo "== run folder: $RUN"
+rm -f $S/detections.csv $S/deliveries.csv
 
 for i in 1 2 3; do conda deactivate 2>/dev/null; done
 unset PYTHONNOUSERSITE
@@ -21,9 +22,10 @@ MAVPY=/usr/bin/python3; $MAVPY -c "import MAVProxy" 2>/dev/null || MAVPY=~/minif
 cleanup() {
   echo; echo "== stopping and archiving to $RUN"
   [ -n "$LAUNCH_PID" ] && kill -INT $LAUNCH_PID 2>/dev/null && sleep 3   # ai_node writes its final CSV
-  cp $S/detections.csv $S/deliveries.csv "$RUN/" 2>/dev/null
+  if [ -z "$LAUNCH_PID" ]; then echo "== aborted before launch - nothing scored"; SCORE=0; else SCORE=1; fi
+  [ $SCORE = 1 ] && cp $S/detections.csv $S/deliveries.csv "$RUN/" 2>/dev/null
   python3 $S/scripts/ground_truth.py > /dev/null 2>&1 && cp $S/ground_truth.csv "$RUN/"
-  { python3 $S/scripts/compare.py
+  [ $SCORE = 1 ] && { python3 $S/scripts/compare.py
     [ -f $S/deliveries.csv ] && { echo; python3 $S/scripts/compare_drops.py; }
   } > "$RUN/score.txt" 2>&1
   git -C $S rev-parse --short HEAD > "$RUN/git_commit.txt"
@@ -36,7 +38,7 @@ cleanup() {
 trap cleanup EXIT
 
 echo "== clearing leftovers"
-pkill -f pose_monitor.py; pkill -f rescue_mission; pkill -f deliver_only; pkill -f "ros2 launch"
+pkill -f "python3 .*pose_monitor"; pkill -f "python3 .*rescue_mission"; pkill -f "python3 .*deliver_only"; pkill -f "ros2 launch"
 pkill -f mavros_node; pkill -f parameter_bridge; pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
 sleep 2
 rm -f $S/detections.csv $S/deliveries.csv
