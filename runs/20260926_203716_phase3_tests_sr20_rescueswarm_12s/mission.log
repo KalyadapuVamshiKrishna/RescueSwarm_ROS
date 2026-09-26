@@ -1,0 +1,23 @@
+[INFO] [1790435277.413882034] [phase3_tests]: Gazebo real-time factor 0.80; timings reported in sim seconds
+[INFO] [1790435308.173097153] [phase3_tests]: PASS  T1 sits still on ground: 1.8 cm drift in 6 s
+[INFO] [1790435309.294614462] [phase3_tests]: takeoff command accepted: True
+[INFO] [1790435317.274457195] [phase3_tests]: PASS  T0 takeoff to 5 m: reached 4.5 m in 6.4 s
+[INFO] [1790435337.291749027] [phase3_tests]: PASS  T2 hover altitude hold (5 m): std 0.004 m
+[INFO] [1790435337.975592723] [phase3_tests]: PASS  T2 thrust-to-weight: 2.89 vs BOM 2.91 (hover 254 rad/s)
+[INFO] [1790435358.460068227] [phase3_tests]: PASS  T3 climb 5 -> 25 m: 9.2 s, overshoot 0.01 m
+[INFO] [1790435374.501529569] [phase3_tests]: PASS  T4 5 m step (wobble / settle): overshoot 0.22 m, settle 4.0 s, residual rate 0.3 deg/s, max tilt 26 deg
+[INFO] [1790435384.518571218] [phase3_tests]: PASS  T5 yaw 90 deg: 2.2 s, final heading 90 deg
+[INFO] [1790435418.350568330] [phase3_tests]: PASS  T6 200 m cruise leg: 22.5 s (8.9 m/s avg), cross-track 0.06 m
+[INFO] [1790435453.390236517] [phase3_tests]: PASS  T7 hold in 6 m/s wind (30 s): max deviation 0.07 m
+
+================ PHASE 3 RESULTS (Rev 11 airframe) ================
+PASS   T1 sits still on ground          1.8 cm drift in 6 s
+PASS   T0 takeoff to 5 m                reached 4.5 m in 6.4 s
+PASS   T2 hover altitude hold (5 m)     std 0.004 m
+PASS   T2 thrust-to-weight              2.89 vs BOM 2.91 (hover 254 rad/s)
+PASS   T3 climb 5 -> 25 m               9.2 s, overshoot 0.01 m
+PASS   T4 5 m step (wobble / settle)    overshoot 0.22 m, settle 4.0 s, residual rate 0.3 deg/s, max tilt 26 deg
+PASS   T5 yaw 90 deg                    2.2 s, final heading 90 deg
+PASS   T6 200 m cruise leg              22.5 s (8.9 m/s avg), cross-track 0.06 m
+PASS   T7 hold in 6 m/s wind (30 s)     max deviation 0.07 m
+9/9 passed

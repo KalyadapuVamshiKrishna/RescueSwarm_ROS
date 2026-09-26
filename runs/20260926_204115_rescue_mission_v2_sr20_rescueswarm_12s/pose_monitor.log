@@ -1,0 +1,3 @@
+[INFO] [1790435513.397071436] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=4219 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790435523.390725481] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=8498 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790435533.390809415] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=13005 Dropped packets=0 Buffer overruns=0 Parse errors=0

@@ -1,0 +1,14 @@
+survivor     det   err m     dx     dy  hits
+human_1     MISS
+human_2     MISS
+human_3     MISS
+human_4     MISS
+human_5     MISS
+human_6     MISS
+human_7        0    0.46   0.43   0.15   507
+human_8     MISS
+human_9     MISS
+human_10    MISS
+
+found 1/10 | mean err 0.46 m | max 0.46 m | within 1 m: 1/1
+mean bias: dx +0.43 m (east), dy +0.15 m (north)

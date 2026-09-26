@@ -1,0 +1,44 @@
+Connect tcp:127.0.0.1:5770 source_system=255
+Log Directory: /home/niat/rescueswarm_sim/runs/20260926_204115_rescue_mission_v2_sr20_rescueswarm_12s
+Telemetry log: /home/niat/rescueswarm_sim/runs/20260926_204115_rescue_mission_v2_sr20_rescueswarm_12s/flight.tlog
+Waiting for heartbeat from tcp:127.0.0.1:5770
+Detected vehicle 2:1 on link 0
+online system 2
+STABILIZE> Mode STABILIZE
+AP: RCInput: decoding UDP (Pulses)
+AP: Calibrating barometer
+AP: Initialising ArduPilot
+AP: ArduCopter V4.8.0-dev (9165d224)
+AP: f6e18bdfd0584fe8866b9c274d29953a
+AP: Frame: QUAD/X
+Received 1406 parameters (ftp)
+Saved 1406 parameters to /home/niat/rescueswarm_sim/runs/20260926_204115_rescue_mission_v2_sr20_rescueswarm_12s/mav_2_1.parm
+Saved 1406 defaults to /home/niat/rescueswarm_sim/runs/20260926_204115_rescue_mission_v2_sr20_rescueswarm_12s/defaults.parm
+AP: Barometer 1 calibration complete
+AP: Barometer 2 calibration complete
+fence present
+AP: ArduPilot Ready
+Flight battery warning
+AP: RC7: SaveWaypoint LOW
+Detected vehicle 1:191 on link 0
+AP: EKF3 IMU0 initialised
+AP: EKF3 IMU1 initialised
+AP: AHRS: EKF3 active
+AP: EKF3 IMU1 tilt alignment complete
+AP: EKF3 IMU0 tilt alignment complete
+AP: EKF3 IMU1 MAG0 initial yaw alignment complete
+AP: EKF3 IMU0 MAG0 initial yaw alignment complete
+Got COMMAND_ACK: REQUEST_MESSAGE: ACCEPTED
+Got COMMAND_ACK: REQUEST_AUTOPILOT_CAPABILITIES: FAILED
+AP: GPS 1: probing for u-blox at 230400 baud
+AP: GPS 1: detected u-blox
+Got COMMAND_ACK: REQUEST_MESSAGE: ACCEPTED
+Got COMMAND_ACK: SET_MESSAGE_INTERVAL: ACCEPTED
+Got COMMAND_ACK: REQUEST_MESSAGE: ACCEPTED
+Got COMMAND_ACK: REQUEST_MESSAGE: ACCEPTED
+Got COMMAND_ACK: REQUEST_MESSAGE: ACCEPTED
+AP: EKF3 IMU0 origin set
+AP: Field Elevation Set: 584m
+AP: EKF3 IMU1 origin set
+Got COMMAND_ACK: REQUEST_MESSAGE: ACCEPTED
+Got COMMAND_ACK: REQUEST_AUTOPILOT_CAPABILITIES: FAILED
