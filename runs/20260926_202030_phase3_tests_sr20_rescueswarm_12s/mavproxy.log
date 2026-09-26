@@ -1,0 +1,30 @@
+Connect tcp:127.0.0.1:5770 source_system=255
+Log Directory: /home/niat/rescueswarm_sim/runs/20260926_202030_phase3_tests_sr20_rescueswarm_12s
+Telemetry log: /home/niat/rescueswarm_sim/runs/20260926_202030_phase3_tests_sr20_rescueswarm_12s/flight.tlog
+Waiting for heartbeat from tcp:127.0.0.1:5770
+link 1 down
+Connection reset or closed by peer on TCP socket
+Attempting reconnect
+[Errno 111] Connection refused sleeping
+Unloading module link
+Unloading module signing
+Unloading module log
+Unloading module wp
+Unloading module rally
+Unloading module fence
+Unloading module ftp
+Unloading module param
+Unloading module relay
+Unloading module tuneopt
+Unloading module arm
+Unloading module mode
+Unloading module calibration
+Unloading module rc
+Unloading module auxopt
+Unloading module misc
+Unloading module cmdlong
+Unloading module battery
+Unloading module terrain
+Unloading module output
+Unloading module adsb
+Unloading module layout

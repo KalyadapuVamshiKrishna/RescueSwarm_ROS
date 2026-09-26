@@ -1,0 +1,9 @@
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_0 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_1 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_2 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_3 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_0 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_1 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_2 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m19[0m[1;31m: [0m[1;31mMsg: [0m[1;31mA link named rotor_3 has invalid inertia.[0m[1;31m[0m
+[1;31m[Err] [Server.cc:86] [0m[1;31mError Code [0m[1;31m9[0m[1;31m: [0m[1;31mMsg: [0m[1;31mFailed to load a world.[0m[1;31m[0m

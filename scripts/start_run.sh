@@ -57,6 +57,9 @@ fi
 echo "== starting Gazebo, SITL, MAVProxy (streamrate $SR), ROS launch"
 gz sim -v1 -s -r --headless-rendering ~/ardupilot_gazebo/worlds/iris_runway.sdf > "$RUN/gz.log" 2>&1 &
 sleep 8
+if grep -q "Failed to load a world" "$RUN/gz.log"; then
+  echo "== ERROR: Gazebo could not load the world:"; grep "\[Err\]" "$RUN/gz.log" | sort -u | head; exit 1
+fi
 ( cd ~/ardupilot/build/sitl/bin && exec ./arducopter --model JSON --speedup 1 -I1 --sysid 2 \
     --defaults $DEFAULTS ) > "$RUN/sitl.log" 2>&1 &
 sleep 5

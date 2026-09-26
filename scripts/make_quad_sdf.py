@@ -35,7 +35,11 @@ arm_i = ARM_KG * (r2**3 - r1**3) / (3 * (r2 - r1))
 W, D, Hh = BODY_BOX
 ixx = central * (D*D + Hh*Hh) / 12 + 4 * motor_kg * XY*XY + 2 * arm_i
 izz = central * (W*W + D*D) / 12 + 4 * motor_kg * L*L + 4 * arm_i
-p_izz = PROP_KG * PROP_D_M**2 / 12; p_ixx = p_izz / 2
+p_izz = PROP_KG * PROP_D_M**2 / 12
+p_ixx = 0.55 * p_izz   # thin disc = izz/2 exactly; +10% for hub thickness keeps ixx+iyy > izz (Gazebo rejects equality)
+for nm, a, c in (('prop', p_ixx, p_izz), ('base_link', ixx, izz)):
+    if not (a > 0 and c > 0 and 2*a > c*1.001 and a + c > a):
+        raise SystemExit(f'invalid inertia for {nm}: ixx=iyy={a}, izz={c}')
 SPAWN_Z = -GEAR_Z + 0.018 + 0.02
 sgn = lambda v: -1.0 if float(v) < 0 else 1.0
 
