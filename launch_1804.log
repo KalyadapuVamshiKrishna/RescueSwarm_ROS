@@ -1,0 +1,422 @@
+[INFO] [launch]: All log files can be found below /home/niat/.ros/log/2026-09-26-18-04-25-359192-lab-30333
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mavros_node-1]: process started with pid [30336]
+[INFO] [parameter_bridge-2]: process started with pid [30338]
+[INFO] [navigation_node-3]: process started with pid [30340]
+[INFO] [camera_node-4]: process started with pid [30342]
+[INFO] [lidar_node-5]: process started with pid [30344]
+[INFO] [mission_manager-6]: process started with pid [30346]
+[INFO] [ai_node-7]: process started with pid [30348]
+[INFO] [communication_node-8]: process started with pid [30350]
+[INFO] [system_monitor-9]: process started with pid [30352]
+[mavros_node-1] [INFO] [1790426065.403793967] [mavros]: Starting mavros_node container
+[mavros_node-1] [INFO] [1790426065.403884527] [mavros]: FCU URL: udp://:14552@
+[mavros_node-1] [INFO] [1790426065.403888584] [mavros]: GCS URL: 
+[mavros_node-1] [INFO] [1790426065.403890989] [mavros]: UAS Prefix: /uas1
+[mavros_node-1] [INFO] [1790426065.403893303] [mavros]: Starting mavros router node
+[mavros_node-1] [WARN] [1790426065.403967302] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-1] [INFO] [1790426065.407937031] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-1] [INFO] [1790426065.407967297] [mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-1] [INFO] [1790426065.407976465] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-1] [INFO] [1790426065.407980282] [mavros]: MAVROS Router started
+[mavros_node-1] [INFO] [1790426065.408094616] [mavros]: Starting mavros uas node
+[mavros_node-1] [WARN] [1790426065.408154839] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-1] [INFO] [1790426065.423296651] [mavros]: Requested to add endpoint: type: 0, url: udp://:14552@
+[mavros_node-1] [INFO] [1790426065.423666004] [mavros]: Endpoint link[1000] created
+[mavros_node-1] [INFO] [1790426065.424775085] [mavros]: link[1000] opened successfully
+[mavros_node-1] [INFO] [1790426065.424865525] [mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-1] [INFO] [1790426065.424982494] [mavros]: Endpoint link[1001] created
+[mavros_node-1] [INFO] [1790426065.426962479] [mavros]: link[1001] opened successfully
+[mavros_node-1] [INFO] [1790426065.433155360] [mavros]: UAS Executor started, threads: 4
+[mavros_node-1] [INFO] [1790426065.450936073] [mavros]: Plugin actuator_control created
+[mavros_node-1] [INFO] [1790426065.451232479] [mavros]: Plugin actuator_control initialized
+[mavros_node-1] [INFO] [1790426065.475111024] [mavros]: Plugin adsb created
+[mavros_node-1] [INFO] [1790426065.475338972] [mavros]: Plugin adsb initialized
+[mavros_node-1] [INFO] [1790426065.479808198] [mavros]: Plugin altitude created
+[mavros_node-1] [INFO] [1790426065.479956436] [mavros]: Plugin altitude initialized
+[mavros_node-1] [INFO] [1790426065.487847342] [mavros]: Plugin cam_imu_sync created
+[mavros_node-1] [INFO] [1790426065.490788651] [mavros]: Plugin cam_imu_sync initialized
+[mavros_node-1] [INFO] [1790426065.496937679] [mavros]: link[1000] detected remote address 2.1
+[mavros_node-1] [INFO] [1790426065.502666378] [mavros]: Plugin camera created
+[mavros_node-1] [INFO] [1790426065.502849743] [mavros]: Plugin camera initialized
+[mavros_node-1] [INFO] [1790426065.517028187] [mavros]: Plugin cellular_status created
+[mavros_node-1] [INFO] [1790426065.517081527] [mavros]: Plugin cellular_status initialized
+[mavros_node-1] [INFO] [1790426065.532139110] [mavros]: Plugin command created
+[mavros_node-1] [INFO] [1790426065.532291567] [mavros]: Plugin command initialized
+[mavros_node-1] [INFO] [1790426065.537963890] [mavros]: Plugin companion_process_status created
+[mavros_node-1] [INFO] [1790426065.538016278] [mavros]: Plugin companion_process_status initialized
+[mavros_node-1] [INFO] [1790426065.549317073] [mavros]: Plugin debug_value created
+[mavros_node-1] [INFO] [1790426065.549743282] [mavros]: Plugin debug_value initialized
+[mission_manager-6] [INFO] [1790426065.556722709] [mission_manager]: Mission manager started
+[mavros_node-1] [INFO] [1790426065.560136604] [mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-1] [INFO] [1790426065.560415638] [mavros]: Plugin distance_sensor created
+[mavros_node-1] [INFO] [1790426065.560604913] [mavros]: Plugin distance_sensor initialized
+[lidar_node-5] [INFO] [1790426065.602629457] [lidar_node]: LiDAR node started (relaying Gazebo scan)
+[system_monitor-9] [INFO] [1790426065.602941162] [system_monitor]: System monitor started
+[communication_node-8] [INFO] [1790426065.603536990] [communication_node]: Communication node started
+[camera_node-4] [INFO] [1790426065.621246560] [camera_node]: Camera node started (relaying Gazebo feed)
+[navigation_node-3] [INFO] [1790426065.633366581] [navigation_node]: Navigation node started
+[ai_node-7] [INFO] [1790426065.674380138] [ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[mavros_node-1] [INFO] [1790426065.678411633] [mavros]: Plugin esc_status created
+[mavros_node-1] [INFO] [1790426065.678643237] [mavros]: Plugin esc_status initialized
+[mavros_node-1] [INFO] [1790426065.684520936] [mavros]: Plugin esc_telemetry created
+[mavros_node-1] [INFO] [1790426065.684768621] [mavros]: Plugin esc_telemetry initialized
+[mavros_node-1] [INFO] [1790426065.693494354] [mavros]: Plugin fake_gps created
+[mavros_node-1] [INFO] [1790426065.693521605] [mavros]: Plugin fake_gps initialized
+[mavros_node-1] [INFO] [1790426065.754553864] [mavros]: Plugin ftp created
+[mavros_node-1] [INFO] [1790426065.754756424] [mavros]: Plugin ftp initialized
+[mavros_node-1] [INFO] [1790426065.764135623] [mavros]: Plugin geofence created
+[mavros_node-1] [INFO] [1790426065.764485189] [mavros]: Plugin geofence initialized
+[mavros_node-1] [INFO] [1790426065.808011110] [mavros]: Plugin gimbal_control created
+[mavros_node-1] [INFO] [1790426065.808287108] [mavros]: Plugin gimbal_control initialized
+[mavros_node-1] [INFO] [1790426065.830143779] [mavros]: Plugin global_position created
+[mavros_node-1] [INFO] [1790426065.830401924] [mavros]: Plugin global_position initialized
+[mavros_node-1] [INFO] [1790426065.836999223] [mavros]: Plugin gps_input created
+[mavros_node-1] [INFO] [1790426065.837038467] [mavros]: Plugin gps_input initialized
+[mavros_node-1] [INFO] [1790426065.850857556] [mavros]: Plugin gps_rtk created
+[mavros_node-1] [INFO] [1790426065.851014832] [mavros]: Plugin gps_rtk initialized
+[mavros_node-1] [INFO] [1790426065.867771563] [mavros]: Plugin gps_status created
+[mavros_node-1] [INFO] [1790426065.868087176] [mavros]: Plugin gps_status initialized
+[mavros_node-1] [INFO] [1790426065.876313922] [mavros]: Plugin guided_target created
+[mavros_node-1] [INFO] [1790426065.876441251] [mavros]: Plugin guided_target initialized
+[mavros_node-1] [INFO] [1790426065.900662970] [mavros]: Plugin hil created
+[mavros_node-1] [INFO] [1790426065.900829012] [mavros]: Plugin hil initialized
+[mavros_node-1] [INFO] [1790426065.908616644] [mavros]: Plugin home_position created
+[mavros_node-1] [INFO] [1790426065.908760194] [mavros]: Plugin home_position initialized
+[mavros_node-1] [INFO] [1790426065.925404314] [mavros]: Plugin imu created
+[mavros_node-1] [INFO] [1790426065.925799596] [mavros]: Plugin imu initialized
+[mavros_node-1] [INFO] [1790426065.936813983] [mavros]: Plugin landing_target created
+[mavros_node-1] [INFO] [1790426065.937001946] [mavros]: Plugin landing_target initialized
+[mavros_node-1] [INFO] [1790426065.961913239] [mavros]: Plugin local_position created
+[mavros_node-1] [INFO] [1790426065.962141697] [mavros]: Plugin local_position initialized
+[mavros_node-1] [INFO] [1790426065.988179494] [mavros]: Plugin log_transfer created
+[mavros_node-1] [INFO] [1790426065.988411720] [mavros]: Plugin log_transfer initialized
+[mavros_node-1] [INFO] [1790426066.002886761] [mavros]: Plugin mag_calibration_status created
+[mavros_node-1] [INFO] [1790426066.003086365] [mavros]: Plugin mag_calibration_status initialized
+[mavros_node-1] [INFO] [1790426066.011754480] [mavros]: Plugin manual_control created
+[mavros_node-1] [INFO] [1790426066.011887429] [mavros]: Plugin manual_control initialized
+[mavros_node-1] [INFO] [1790426066.053194497] [mavros]: Plugin mocap_pose_estimate created
+[mavros_node-1] [INFO] [1790426066.053235113] [mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-1] [INFO] [1790426066.064785446] [mavros]: Plugin mount_control created
+[mavros_node-1] [INFO] [1790426066.065065110] [mavros]: Plugin mount_control initialized
+[mavros_node-1] [INFO] [1790426066.071168773] [mavros]: Plugin nav_controller_output created
+[mavros_node-1] [INFO] [1790426066.071400929] [mavros]: Plugin nav_controller_output initialized
+[mavros_node-1] [INFO] [1790426066.079333784] [mavros]: Plugin obstacle_distance created
+[mavros_node-1] [INFO] [1790426066.079383778] [mavros]: Plugin obstacle_distance initialized
+[mavros_node-1] [INFO] [1790426066.102475446] [mavros]: Plugin obstacle_distance_3d created
+[mavros_node-1] [INFO] [1790426066.102515602] [mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-1] [INFO] [1790426066.112031527] [mavros]: Plugin odometry created
+[mavros_node-1] [INFO] [1790426066.112203950] [mavros]: Plugin odometry initialized
+[mavros_node-1] [INFO] [1790426066.119607452] [mavros]: Plugin onboard_computer_status created
+[mavros_node-1] [INFO] [1790426066.119646566] [mavros]: Plugin onboard_computer_status initialized
+[mavros_node-1] [INFO] [1790426066.132761985] [mavros]: Plugin open_drone_id created
+[mavros_node-1] [INFO] [1790426066.132800898] [mavros]: Plugin open_drone_id initialized
+[mavros_node-1] [INFO] [1790426066.143087820] [mavros]: Plugin optical_flow created
+[mavros_node-1] [INFO] [1790426066.143217353] [mavros]: Plugin optical_flow initialized
+[mavros_node-1] [INFO] [1790426066.153151514] [mavros]: Plugin param created
+[mavros_node-1] [INFO] [1790426066.153275156] [mavros]: Plugin param initialized
+[mavros_node-1] [INFO] [1790426066.162074166] [mavros]: Plugin play_tune created
+[mavros_node-1] [INFO] [1790426066.162110133] [mavros]: Plugin play_tune initialized
+[mavros_node-1] [INFO] [1790426066.171542241] [mavros]: Plugin px4flow created
+[mavros_node-1] [INFO] [1790426066.171699496] [mavros]: Plugin px4flow initialized
+[mavros_node-1] [INFO] [1790426066.181651851] [mavros]: Plugin rallypoint created
+[mavros_node-1] [INFO] [1790426066.181784550] [mavros]: Plugin rallypoint initialized
+[mavros_node-1] [INFO] [1790426066.188778082] [mavros]: Plugin rangefinder created
+[mavros_node-1] [INFO] [1790426066.188971295] [mavros]: Plugin rangefinder initialized
+[mavros_node-1] [INFO] [1790426066.200380343] [mavros]: Plugin rc_io created
+[mavros_node-1] [INFO] [1790426066.200588293] [mavros]: Plugin rc_io initialized
+[mavros_node-1] [INFO] [1790426066.209352808] [mavros]: Plugin setpoint_accel created
+[mavros_node-1] [INFO] [1790426066.209396029] [mavros]: Plugin setpoint_accel initialized
+[mavros_node-1] [INFO] [1790426066.259488692] [mavros]: Plugin setpoint_attitude created
+[mavros_node-1] [INFO] [1790426066.259535480] [mavros]: Plugin setpoint_attitude initialized
+[mavros_node-1] [INFO] [1790426066.285991211] [mavros]: Plugin setpoint_position created
+[mavros_node-1] [INFO] [1790426066.286040784] [mavros]: Plugin setpoint_position initialized
+[mavros_node-1] [INFO] [1790426066.304523103] [mavros]: Plugin setpoint_raw created
+[mavros_node-1] [INFO] [1790426066.304765138] [mavros]: Plugin setpoint_raw initialized
+[mavros_node-1] [INFO] [1790426066.317721969] [mavros]: Plugin setpoint_trajectory created
+[mavros_node-1] [INFO] [1790426066.317768787] [mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-1] [INFO] [1790426066.327319177] [mavros]: Plugin setpoint_velocity created
+[mavros_node-1] [INFO] [1790426066.327358221] [mavros]: Plugin setpoint_velocity initialized
+[mavros_node-1] [INFO] [1790426066.336636029] [mavros]: Plugin sim_state created
+[mavros_node-1] [INFO] [1790426066.336793234] [mavros]: Plugin sim_state initialized
+[mavros_node-1] [INFO] [1790426066.359585591] [mavros]: Plugin sys_status created
+[mavros_node-1] [INFO] [1790426066.360043480] [mavros]: Plugin sys_status initialized
+[mavros_node-1] [INFO] [1790426066.367510511] [mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-1] [INFO] [1790426066.371580548] [mavros]: Plugin sys_time created
+[mavros_node-1] [INFO] [1790426066.371858289] [mavros]: Plugin sys_time initialized
+[mavros_node-1] [INFO] [1790426066.382354154] [mavros]: Plugin tdr_radio created
+[mavros_node-1] [INFO] [1790426066.382543920] [mavros]: Plugin tdr_radio initialized
+[mavros_node-1] [INFO] [1790426066.397904612] [mavros]: Plugin terrain created
+[mavros_node-1] [INFO] [1790426066.398132520] [mavros]: Plugin terrain initialized
+[mavros_node-1] [INFO] [1790426066.411037124] [mavros]: Plugin trajectory created
+[mavros_node-1] [INFO] [1790426066.411197404] [mavros]: Plugin trajectory initialized
+[parameter_bridge-2] [INFO] [1790426066.420578978] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/camera/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1790426066.422648992] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/lidar/scan (gz.msgs.LaserScan) -> /lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[mavros_node-1] [INFO] [1790426066.500807216] [mavros]: link[1001] detected remote address 1.191
+[mavros_node-1] [INFO] [1790426066.503142748] [mavros]: Plugin tunnel created
+[mavros_node-1] [INFO] [1790426066.503292590] [mavros]: Plugin tunnel initialized
+[mavros_node-1] [INFO] [1790426066.517002735] [mavros]: Plugin vfr_hud created
+[mavros_node-1] [INFO] [1790426066.517154550] [mavros]: Plugin vfr_hud initialized
+[mission_manager-6] [INFO] [1790426066.549569422] [mission_manager]: State change: IDLE -> TAKEOFF
+[mission_manager-6] [INFO] [1790426066.549820974] [mission_manager]: Command issued: TAKEOFF
+[mavros_node-1] [INFO] [1790426066.596979802] [mavros]: Plugin vibration created
+[mavros_node-1] [INFO] [1790426066.597124093] [mavros]: Plugin vibration initialized
+[mavros_node-1] [INFO] [1790426066.612053215] [mavros]: Plugin vision_pose created
+[mavros_node-1] [INFO] [1790426066.612090135] [mavros]: Plugin vision_pose initialized
+[mavros_node-1] [INFO] [1790426066.627257985] [mavros]: Plugin vision_speed created
+[mavros_node-1] [INFO] [1790426066.627297509] [mavros]: Plugin vision_speed initialized
+[mavros_node-1] [INFO] [1790426066.648415645] [mavros]: Plugin waypoint created
+[mavros_node-1] [INFO] [1790426066.648661897] [mavros]: Plugin waypoint initialized
+[mavros_node-1] [INFO] [1790426066.662813481] [mavros]: Plugin wheel_odometry created
+[mavros_node-1] [INFO] [1790426066.663019437] [mavros]: Plugin wheel_odometry initialized
+[mavros_node-1] [INFO] [1790426066.675094905] [mavros]: Plugin wind_estimation created
+[mavros_node-1] [INFO] [1790426066.675400799] [mavros]: Plugin wind_estimation initialized
+[mavros_node-1] [INFO] [1790426066.677602550] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-1] [INFO] [1790426066.677657754] [mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-1] [INFO] [1790426066.677662683] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-1] [INFO] [1790426066.677666791] [mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 2.1
+[mavros_node-1] [INFO] [1790426067.082036751] [mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-1] [INFO] [1790426067.082822695] [mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-1] [WARN] [1790426067.082987755] [mavros.imu]: IMU: linear acceleration on RAW_IMU known on APM only.
+[mavros_node-1] [WARN] [1790426067.083022150] [mavros.imu]: IMU: ~imu/data_raw stores unscaled raw acceleration report.
+[mavros_node-1] [INFO] [1790426067.087525469] [mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-1] [INFO] [1790426067.087699015] [mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-1] [INFO] [1790426067.088448551] [mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-1] [INFO] [1790426067.088536627] [mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-1] [WARN] [1790426067.936529619] [mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-1] [INFO] [1790426067.936810355] [mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790426067.936822578] [mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790426067.936833970] [mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790426067.936848166] [mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-1] [INFO] [1790426067.936859458] [mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-1] [INFO] [1790426067.936863064] [mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-1] [INFO] [1790426067.936865799] [mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-1] [INFO] [1790426067.936869727] [mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-1] [INFO] [1790426067.936874666] [mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-1] [INFO] [1790426067.936877351] [mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mission_manager-6] [INFO] [1790426069.549553391] [mission_manager]: State change: TAKEOFF -> SEARCH
+[mission_manager-6] [INFO] [1790426069.549790035] [mission_manager]: Command issued: BEGIN_SEARCH_PATTERN
+[ai_node-7] [INFO] [1790426075.665597016] [ai_node]: stats pose=146 frames=114 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426076.920707805] [mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-1] [INFO] [1790426076.929899482] [mavros.sys]: FCU: f6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-1] [INFO] [1790426076.930146155] [mavros.sys]: FCU: Frame: QUAD/PLUS
+[mavros_node-1] [INFO] [1790426076.930213461] [mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-1] [INFO] [1790426076.930636946] [mavros.sys]: FCU: f6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-1] [INFO] [1790426076.930737685] [mavros.sys]: FCU: Frame: QUAD/PLUS
+[mavros_node-1] [INFO] [1790426077.088046843] [mavros.home_position]: HP: requesting home position
+[mavros_node-1] [INFO] [1790426077.253462162] [mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-1] [INFO] [1790426077.253985103] [mavros.sys]: FCU: f6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-1] [INFO] [1790426077.254326474] [mavros.sys]: FCU: Frame: QUAD/PLUS
+[mavros_node-1] [INFO] [1790426077.254726093] [mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-1] [INFO] [1790426077.255137014] [mavros.sys]: FCU: f6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-1] [INFO] [1790426077.255670716] [mavros.sys]: FCU: Frame: QUAD/PLUS
+[mission_manager-6] [INFO] [1790426077.549442657] [mission_manager]: State change: SEARCH -> VICTIM_DETECTED
+[mission_manager-6] [INFO] [1790426077.549652431] [mission_manager]: Command issued: MARK_TARGET
+[mission_manager-6] [INFO] [1790426080.549402279] [mission_manager]: State change: VICTIM_DETECTED -> RTL
+[mission_manager-6] [INFO] [1790426080.549584621] [mission_manager]: Command issued: RETURN_TO_LAUNCH
+[ai_node-7] [WARN] [1790426081.665547441] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426083.088897565] [mavros.mission]: WP: timeout, retries left 2
+[mavros_node-1] [INFO] [1790426083.379811381] [mavros.mission]: WP: item #0  F:0 C: 16 p: 0 0 0 0 x: -35.36326 y: 149.1653 z: 584.21
+[mavros_node-1] [INFO] [1790426083.379997550] [mavros.mission]: WP: item #1  F:3 C: 22 p: 0 0 0 0 x: 0 y: 0 z: 20
+[mavros_node-1] [INFO] [1790426083.380153983] [mavros.mission]: WP: item #2  F:0 C:178 p: 1 8 -1 0 x: 0 y: 0 z: 0
+[mavros_node-1] [INFO] [1790426083.380343128] [mavros.mission]: WP: item #3  F:0 C:115 p: 90 0 0 0 x: 0 y: 0 z: 0
+[mavros_node-1] [INFO] [1790426083.380530330] [mavros.mission]: WP: item #4  F:3 C: 16 p: 0 0 0 0 x: -35.36421 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.380680682] [mavros.mission]: WP: item #5  F:3 C: 16 p: 0 0 0 0 x: -35.36421 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.380819602] [mavros.mission]: WP: item #6  F:3 C: 16 p: 0 0 0 0 x: -35.36394 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.380967780] [mavros.mission]: WP: item #7  F:3 C: 16 p: 0 0 0 0 x: -35.36394 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.381094348] [mavros.mission]: WP: item #8  F:3 C: 16 p: 0 0 0 0 x: -35.36367 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.381233770] [mavros.mission]: WP: item #9  F:3 C: 16 p: 0 0 0 0 x: -35.36367 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.381353424] [mavros.mission]: WP: item #10  F:3 C: 16 p: 0 0 0 0 x: -35.3634 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.381491774] [mavros.mission]: WP: item #11  F:3 C: 16 p: 0 0 0 0 x: -35.3634 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.381627699] [mavros.mission]: WP: item #12  F:3 C: 16 p: 0 0 0 0 x: -35.36313 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.381764716] [mavros.mission]: WP: item #13  F:3 C: 16 p: 0 0 0 0 x: -35.36313 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.381962226] [mavros.mission]: WP: item #14  F:3 C: 16 p: 0 0 0 0 x: -35.36286 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.382147093] [mavros.mission]: WP: item #15  F:3 C: 16 p: 0 0 0 0 x: -35.36286 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.382332231] [mavros.mission]: WP: item #16  F:3 C: 16 p: 0 0 0 0 x: -35.36259 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.382476902] [mavros.mission]: WP: item #17  F:3 C: 16 p: 0 0 0 0 x: -35.36259 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.382627204] [mavros.mission]: WP: item #18  F:3 C: 16 p: 0 0 0 0 x: -35.36232 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426083.382948397] [mavros.mission]: WP: item #19  F:3 C: 16 p: 0 0 0 0 x: -35.36232 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426083.383262777] [mavros.mission]: WP: item #20  F:0 C: 20 p: 0 0 0 0 x: 0 y: 0 z: 0
+[mavros_node-1] [INFO] [1790426083.383448505] [mavros.mission]: WP: mission received
+[mavros_node-1] [WARN] [1790426083.974516565] [mavros.param]: PR: request param #1025 timeout, retries left 2, and 322 params still missing
+[mavros_node-1] [WARN] [1790426083.980289046] [mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-1] [INFO] [1790426083.981382598] [mavros.mission]: WP: seems GCS requesting mission
+[mavros_node-1] [INFO] [1790426083.981399490] [mavros.mission]: WP: scheduling pull after GCS is done
+[mavros_node-1] [INFO] [1790426084.990075056] [mavros.mission]: WP: item #0  F:0 C: 16 p: 0 0 0 0 x: -35.36326 y: 149.1653 z: 584.21
+[mavros_node-1] [INFO] [1790426084.993683677] [mavros.mission]: WP: item #1  F:3 C: 22 p: 0 0 0 0 x: 0 y: 0 z: 20
+[mavros_node-1] [INFO] [1790426084.996011815] [mavros.mission]: WP: item #2  F:0 C:178 p: 1 8 -1 0 x: 0 y: 0 z: 0
+[mavros_node-1] [INFO] [1790426084.999541388] [mavros.mission]: WP: item #3  F:0 C:115 p: 90 0 0 0 x: 0 y: 0 z: 0
+[mavros_node-1] [INFO] [1790426085.060718227] [mavros.mission]: WP: item #4  F:3 C: 16 p: 0 0 0 0 x: -35.36421 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.073023486] [mavros.mission]: WP: item #5  F:3 C: 16 p: 0 0 0 0 x: -35.36421 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.075654362] [mavros.mission]: WP: item #6  F:3 C: 16 p: 0 0 0 0 x: -35.36394 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.078857002] [mavros.mission]: WP: item #7  F:3 C: 16 p: 0 0 0 0 x: -35.36394 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.081274297] [mavros.mission]: WP: item #8  F:3 C: 16 p: 0 0 0 0 x: -35.36367 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.084812817] [mavros.mission]: WP: item #9  F:3 C: 16 p: 0 0 0 0 x: -35.36367 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.109228178] [mavros.mission]: WP: item #10  F:3 C: 16 p: 0 0 0 0 x: -35.3634 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.111483129] [mavros.mission]: WP: item #11  F:3 C: 16 p: 0 0 0 0 x: -35.3634 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.115127478] [mavros.mission]: WP: item #12  F:3 C: 16 p: 0 0 0 0 x: -35.36313 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.117321144] [mavros.mission]: WP: item #13  F:3 C: 16 p: 0 0 0 0 x: -35.36313 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.120907944] [mavros.mission]: WP: item #14  F:3 C: 16 p: 0 0 0 0 x: -35.36286 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.123400340] [mavros.mission]: WP: item #15  F:3 C: 16 p: 0 0 0 0 x: -35.36286 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.230164196] [mavros.mission]: WP: item #16  F:3 C: 16 p: 0 0 0 0 x: -35.36259 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.348770593] [mavros.mission]: WP: item #17  F:3 C: 16 p: 0 0 0 0 x: -35.36259 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.391280546] [mavros.mission]: WP: item #18  F:3 C: 16 p: 0 0 0 0 x: -35.36232 y: 149.1665 z: 20
+[mavros_node-1] [INFO] [1790426085.408721962] [mavros.mission]: WP: item #19  F:3 C: 16 p: 0 0 0 0 x: -35.36232 y: 149.164 z: 20
+[mavros_node-1] [INFO] [1790426085.411500546] [mavros.mission]: WP: item #20  F:0 C: 20 p: 0 0 0 0 x: 0 y: 0 z: 0
+[mavros_node-1] [INFO] [1790426085.411699189] [mavros.mission]: WP: mission received
+[ai_node-7] [INFO] [1790426085.665669595] [ai_node]: stats pose=227 frames=237 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426087.350279764] [mavros.rallypoint]: RP: mission received
+[mavros_node-1] [INFO] [1790426092.090453860] [mavros.geofence]: GF: mission received
+[ai_node-7] [INFO] [1790426095.665800182] [ai_node]: stats pose=279 frames=362 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426097.228652057] [mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426097.420456525] [mavros.param]: PR: got an unsolicited param value idx=1093, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426098.298045720] [mavros.param]: PR: got an unsolicited param value idx=1094, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426099.353335918] [mavros.param]: PR: got an unsolicited param value idx=1095, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426099.513871986] [mavros.param]: PR: got an unsolicited param value idx=1096, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426099.873332581] [mavros.param]: PR: got an unsolicited param value idx=1097, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426099.952055200] [mavros.param]: PR: got an unsolicited param value idx=1098, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.069732631] [mavros.param]: PR: got an unsolicited param value idx=1099, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.190868892] [mavros.param]: PR: got an unsolicited param value idx=1100, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.310996100] [mavros.param]: PR: got an unsolicited param value idx=1101, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.432684947] [mavros.param]: PR: got an unsolicited param value idx=1102, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.553252301] [mavros.param]: PR: got an unsolicited param value idx=1103, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.674567617] [mavros.param]: PR: got an unsolicited param value idx=1104, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.795310130] [mavros.param]: PR: got an unsolicited param value idx=1105, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426100.915841155] [mavros.param]: PR: got an unsolicited param value idx=1106, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.036906943] [mavros.param]: PR: got an unsolicited param value idx=1107, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.158301739] [mavros.param]: PR: got an unsolicited param value idx=1108, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.279411490] [mavros.param]: PR: got an unsolicited param value idx=1111, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.401007874] [mavros.param]: PR: got an unsolicited param value idx=1112, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.522179721] [mavros.param]: PR: got an unsolicited param value idx=1113, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.643402104] [mavros.param]: PR: got an unsolicited param value idx=1114, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.763099995] [mavros.param]: PR: got an unsolicited param value idx=1115, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426101.885189194] [mavros.param]: PR: got an unsolicited param value idx=1116, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.005765815] [mavros.param]: PR: got an unsolicited param value idx=1117, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.127244447] [mavros.param]: PR: got an unsolicited param value idx=1118, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.247657050] [mavros.param]: PR: got an unsolicited param value idx=1119, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.368800795] [mavros.param]: PR: got an unsolicited param value idx=1120, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.489646420] [mavros.param]: PR: got an unsolicited param value idx=1121, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.611955571] [mavros.param]: PR: got an unsolicited param value idx=1122, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.731950780] [mavros.param]: PR: got an unsolicited param value idx=1123, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.853087382] [mavros.param]: PR: got an unsolicited param value idx=1124, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426102.974521962] [mavros.param]: PR: got an unsolicited param value idx=1125, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.094279986] [mavros.param]: PR: got an unsolicited param value idx=1126, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.213421744] [mavros.param]: PR: got an unsolicited param value idx=1127, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.333370486] [mavros.param]: PR: got an unsolicited param value idx=1128, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.452756362] [mavros.param]: PR: got an unsolicited param value idx=1129, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.572310364] [mavros.param]: PR: got an unsolicited param value idx=1130, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.692440135] [mavros.param]: PR: got an unsolicited param value idx=1131, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.813431875] [mavros.param]: PR: got an unsolicited param value idx=1132, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426103.932364901] [mavros.param]: PR: got an unsolicited param value idx=1133, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.051221564] [mavros.param]: PR: got an unsolicited param value idx=1134, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.171566209] [mavros.param]: PR: got an unsolicited param value idx=1136, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.291574182] [mavros.param]: PR: got an unsolicited param value idx=1137, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.412433763] [mavros.param]: PR: got an unsolicited param value idx=1138, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.531786396] [mavros.param]: PR: got an unsolicited param value idx=1139, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.651113402] [mavros.param]: PR: got an unsolicited param value idx=1140, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.771189372] [mavros.param]: PR: got an unsolicited param value idx=1141, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426104.890514234] [mavros.param]: PR: got an unsolicited param value idx=1142, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.012578825] [mavros.param]: PR: got an unsolicited param value idx=1143, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.133981906] [mavros.param]: PR: got an unsolicited param value idx=1144, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.252724505] [mavros.param]: PR: got an unsolicited param value idx=1145, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.372027395] [mavros.param]: PR: got an unsolicited param value idx=1146, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.491002329] [mavros.param]: PR: got an unsolicited param value idx=1147, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.610282647] [mavros.param]: PR: got an unsolicited param value idx=1148, not resetting retries count 3
+[ai_node-7] [INFO] [1790426105.665493830] [ai_node]: stats pose=364 frames=488 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426105.730201653] [mavros.param]: PR: got an unsolicited param value idx=1149, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.849423020] [mavros.param]: PR: got an unsolicited param value idx=1151, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426105.969033787] [mavros.param]: PR: got an unsolicited param value idx=1152, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426106.088555518] [mavros.param]: PR: got an unsolicited param value idx=1153, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426106.207413623] [mavros.param]: PR: got an unsolicited param value idx=1154, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426106.327875968] [mavros.param]: PR: got an unsolicited param value idx=1155, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426107.328661757] [mavros.param]: PR: request param #1157 timeout, retries left 2, and 202 params still missing
+[ai_node-7] [WARN] [1790426107.665559162] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426108.329143253] [mavros.param]: PR: request param #1157 timeout, retries left 1, and 202 params still missing
+[mavros_node-1] [WARN] [1790426109.329706191] [mavros.param]: PR: request param #1157 timeout, retries left 0, and 202 params still missing
+[ai_node-7] [WARN] [1790426109.665590554] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426110.330229012] [mavros.param]: PR: request param #1157 completely missing.
+[mavros_node-1] [WARN] [1790426110.330303792] [mavros.param]: PR: 201 params still missing, trying to request next: #1158
+[mavros_node-1] [WARN] [1790426111.330780365] [mavros.param]: PR: request param #1158 timeout, retries left 2, and 201 params still missing
+[ai_node-7] [WARN] [1790426111.665509129] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426112.331287534] [mavros.param]: PR: request param #1158 timeout, retries left 1, and 201 params still missing
+[mavros_node-1] [WARN] [1790426113.331789171] [mavros.param]: PR: request param #1158 timeout, retries left 0, and 201 params still missing
+[ai_node-7] [WARN] [1790426113.665733482] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426114.332317586] [mavros.param]: PR: request param #1158 completely missing.
+[mavros_node-1] [WARN] [1790426114.332378651] [mavros.param]: PR: 200 params still missing, trying to request next: #1163
+[mavros_node-1] [WARN] [1790426115.332832565] [mavros.param]: PR: request param #1163 timeout, retries left 2, and 200 params still missing
+[ai_node-7] [WARN] [1790426115.665531669] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426115.665698512] [ai_node]: stats pose=369 frames=614 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426115.849233329] [mavros]: CON: Lost connection, HEARTBEAT timed out.
+[mavros_node-1] [WARN] [1790426116.333343656] [mavros.param]: PR: request param #1163 timeout, retries left 1, and 200 params still missing
+[mavros_node-1] [WARN] [1790426117.333840918] [mavros.param]: PR: request param #1163 timeout, retries left 0, and 200 params still missing
+[ai_node-7] [WARN] [1790426117.665585951] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426118.334332720] [mavros.param]: PR: request param #1163 completely missing.
+[mavros_node-1] [WARN] [1790426118.334403913] [mavros.param]: PR: 199 params still missing, trying to request next: #1164
+[mavros_node-1] [WARN] [1790426119.334850739] [mavros.param]: PR: request param #1164 timeout, retries left 2, and 199 params still missing
+[ai_node-7] [WARN] [1790426119.665538657] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426120.335341816] [mavros.param]: PR: request param #1164 timeout, retries left 1, and 199 params still missing
+[mavros_node-1] [WARN] [1790426121.335978174] [mavros.param]: PR: request param #1164 timeout, retries left 0, and 199 params still missing
+[ai_node-7] [WARN] [1790426121.665538045] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426122.336659916] [mavros.param]: PR: request param #1164 completely missing.
+[mavros_node-1] [WARN] [1790426122.336738684] [mavros.param]: PR: 198 params still missing, trying to request next: #1165
+[mavros_node-1] [WARN] [1790426123.337534368] [mavros.param]: PR: request param #1165 timeout, retries left 2, and 198 params still missing
+[ai_node-7] [WARN] [1790426123.665520085] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426124.338094670] [mavros.param]: PR: request param #1165 timeout, retries left 1, and 198 params still missing
+[mavros_node-1] [WARN] [1790426125.338216737] [mavros.param]: PR: request param #1165 timeout, retries left 0, and 198 params still missing
+[ai_node-7] [WARN] [1790426125.665575557] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426125.665743462] [ai_node]: stats pose=369 frames=740 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426126.338848961] [mavros.param]: PR: request param #1165 completely missing.
+[mavros_node-1] [WARN] [1790426126.338915375] [mavros.param]: PR: 197 params still missing, trying to request next: #1166
+[mavros_node-1] [WARN] [1790426127.339577644] [mavros.param]: PR: request param #1166 timeout, retries left 2, and 197 params still missing
+[ai_node-7] [WARN] [1790426127.665806853] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426128.340138811] [mavros.param]: PR: request param #1166 timeout, retries left 1, and 197 params still missing
+[mavros_node-1] [WARN] [1790426129.340693355] [mavros.param]: PR: request param #1166 timeout, retries left 0, and 197 params still missing
+[ai_node-7] [WARN] [1790426129.665699538] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426130.341231766] [mavros.param]: PR: request param #1166 completely missing.
+[mavros_node-1] [WARN] [1790426130.341291539] [mavros.param]: PR: 196 params still missing, trying to request next: #1167
+[mavros_node-1] [WARN] [1790426131.341925037] [mavros.param]: PR: request param #1167 timeout, retries left 2, and 196 params still missing
+[ai_node-7] [WARN] [1790426131.665484716] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426132.342442738] [mavros.param]: PR: request param #1167 timeout, retries left 1, and 196 params still missing
+[mavros_node-1] [WARN] [1790426133.342953724] [mavros.param]: PR: request param #1167 timeout, retries left 0, and 196 params still missing
+[ai_node-7] [WARN] [1790426133.665563589] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426134.343502690] [mavros.param]: PR: request param #1167 completely missing.
+[mavros_node-1] [WARN] [1790426134.343569185] [mavros.param]: PR: 195 params still missing, trying to request next: #1168
+[mavros_node-1] [WARN] [1790426135.344093523] [mavros.param]: PR: request param #1168 timeout, retries left 2, and 195 params still missing
+[ai_node-7] [WARN] [1790426135.665510610] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426135.665719031] [ai_node]: stats pose=369 frames=866 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426136.344724551] [mavros.param]: PR: request param #1168 timeout, retries left 1, and 195 params still missing
+[mavros_node-1] [WARN] [1790426137.345227847] [mavros.param]: PR: request param #1168 timeout, retries left 0, and 195 params still missing
+[ai_node-7] [WARN] [1790426137.665549838] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426138.345768482] [mavros.param]: PR: request param #1168 completely missing.
+[mavros_node-1] [WARN] [1790426138.345838413] [mavros.param]: PR: 194 params still missing, trying to request next: #1169
+[mavros_node-1] [WARN] [1790426139.346515022] [mavros.param]: PR: request param #1169 timeout, retries left 2, and 194 params still missing
+[ai_node-7] [WARN] [1790426139.665553093] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426140.347034434] [mavros.param]: PR: request param #1169 timeout, retries left 1, and 194 params still missing
+[mavros_node-1] [WARN] [1790426141.347673279] [mavros.param]: PR: request param #1169 timeout, retries left 0, and 194 params still missing
+[ai_node-7] [WARN] [1790426141.665505868] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426142.348198580] [mavros.param]: PR: request param #1169 completely missing.
+[mavros_node-1] [WARN] [1790426142.348258022] [mavros.param]: PR: 193 params still missing, trying to request next: #1170
+[mavros_node-1] [WARN] [1790426143.348698021] [mavros.param]: PR: request param #1170 timeout, retries left 2, and 193 params still missing
+[ai_node-7] [WARN] [1790426143.665488673] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426144.350113870] [mavros.param]: PR: request param #1170 timeout, retries left 1, and 193 params still missing
+[mavros_node-1] [WARN] [1790426145.350615001] [mavros.param]: PR: request param #1170 timeout, retries left 0, and 193 params still missing
+[ai_node-7] [WARN] [1790426145.665498765] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426145.665664015] [ai_node]: stats pose=369 frames=992 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426146.351187265] [mavros.param]: PR: request param #1170 completely missing.
+[mavros_node-1] [WARN] [1790426146.351248860] [mavros.param]: PR: 192 params still missing, trying to request next: #1171
+[mavros_node-1] [WARN] [1790426147.351682883] [mavros.param]: PR: request param #1171 timeout, retries left 2, and 192 params still missing
+[ai_node-7] [WARN] [1790426147.665559987] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426148.352303935] [mavros.param]: PR: request param #1171 timeout, retries left 1, and 192 params still missing
+[mavros_node-1] [WARN] [1790426149.352811744] [mavros.param]: PR: request param #1171 timeout, retries left 0, and 192 params still missing
+[ai_node-7] [WARN] [1790426149.665529001] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426150.353359897] [mavros.param]: PR: request param #1171 completely missing.
+[mavros_node-1] [WARN] [1790426150.353432473] [mavros.param]: PR: 191 params still missing, trying to request next: #1172
+[mavros_node-1] [WARN] [1790426151.354316164] [mavros.param]: PR: request param #1172 timeout, retries left 2, and 191 params still missing
+[ai_node-7] [WARN] [1790426151.665864908] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426152.355023723] [mavros.param]: PR: request param #1172 timeout, retries left 1, and 191 params still missing
+[mavros_node-1] [WARN] [1790426153.355546404] [mavros.param]: PR: request param #1172 timeout, retries left 0, and 191 params still missing
+[ai_node-7] [WARN] [1790426153.665595344] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426154.356130690] [mavros.param]: PR: request param #1172 completely missing.
+[mavros_node-1] [WARN] [1790426154.356193989] [mavros.param]: PR: 190 params still missing, trying to request next: #1173
+[system_monitor-9] [WARN] [1790426154.594407666] [system_monitor]: ALERT: CAMERA_NODE_DOWN — no data for 3.3s
+[system_monitor-9] [WARN] [1790426154.594562387] [system_monitor]: ALERT: AI_NODE_DOWN — no data for 3.3s

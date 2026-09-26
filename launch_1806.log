@@ -1,0 +1,1564 @@
+[INFO] [launch]: All log files can be found below /home/niat/.ros/log/2026-09-26-18-06-29-151612-lab-30912
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mavros_node-1]: process started with pid [30915]
+[INFO] [parameter_bridge-2]: process started with pid [30917]
+[INFO] [navigation_node-3]: process started with pid [30919]
+[INFO] [camera_node-4]: process started with pid [30921]
+[INFO] [lidar_node-5]: process started with pid [30923]
+[INFO] [mission_manager-6]: process started with pid [30925]
+[INFO] [ai_node-7]: process started with pid [30927]
+[INFO] [communication_node-8]: process started with pid [30929]
+[INFO] [system_monitor-9]: process started with pid [30931]
+[mavros_node-1] [INFO] [1790426189.188123415] [mavros]: Starting mavros_node container
+[mavros_node-1] [INFO] [1790426189.188178899] [mavros]: FCU URL: udp://:14552@
+[mavros_node-1] [INFO] [1790426189.188182626] [mavros]: GCS URL: 
+[mavros_node-1] [INFO] [1790426189.188185712] [mavros]: UAS Prefix: /uas1
+[mavros_node-1] [INFO] [1790426189.188187986] [mavros]: Starting mavros router node
+[mavros_node-1] [WARN] [1790426189.188208014] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-1] [INFO] [1790426189.190289078] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-1] [INFO] [1790426189.190302183] [mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-1] [INFO] [1790426189.190311540] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-1] [INFO] [1790426189.190315097] [mavros]: MAVROS Router started
+[mavros_node-1] [INFO] [1790426189.190375520] [mavros]: Starting mavros uas node
+[mavros_node-1] [WARN] [1790426189.190404675] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-1] [INFO] [1790426189.205813836] [mavros]: Requested to add endpoint: type: 0, url: udp://:14552@
+[mavros_node-1] [INFO] [1790426189.206036694] [mavros]: Endpoint link[1000] created
+[mavros_node-1] [INFO] [1790426189.206799716] [mavros]: link[1000] opened successfully
+[mavros_node-1] [INFO] [1790426189.206832657] [mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-1] [INFO] [1790426189.206896096] [mavros]: Endpoint link[1001] created
+[mavros_node-1] [INFO] [1790426189.208519282] [mavros]: link[1001] opened successfully
+[mavros_node-1] [INFO] [1790426189.215798790] [mavros]: UAS Executor started, threads: 4
+[mavros_node-1] [INFO] [1790426189.218677310] [mavros]: link[1000] detected remote address 2.1
+[mavros_node-1] [INFO] [1790426189.230019050] [mavros]: Plugin actuator_control created
+[mavros_node-1] [INFO] [1790426189.230285159] [mavros]: Plugin actuator_control initialized
+[mavros_node-1] [INFO] [1790426189.250097972] [mavros]: Plugin adsb created
+[mavros_node-1] [INFO] [1790426189.250316131] [mavros]: Plugin adsb initialized
+[mavros_node-1] [INFO] [1790426189.255660438] [mavros]: Plugin altitude created
+[mavros_node-1] [INFO] [1790426189.255821581] [mavros]: Plugin altitude initialized
+[mavros_node-1] [INFO] [1790426189.259133985] [mavros]: Plugin cam_imu_sync created
+[mavros_node-1] [INFO] [1790426189.259272395] [mavros]: Plugin cam_imu_sync initialized
+[mavros_node-1] [INFO] [1790426189.262527131] [mavros]: Plugin camera created
+[mavros_node-1] [INFO] [1790426189.262689696] [mavros]: Plugin camera initialized
+[mavros_node-1] [INFO] [1790426189.267963391] [mavros]: Plugin cellular_status created
+[mavros_node-1] [INFO] [1790426189.268008386] [mavros]: Plugin cellular_status initialized
+[mavros_node-1] [INFO] [1790426189.277481479] [mavros]: Plugin command created
+[mavros_node-1] [INFO] [1790426189.277625118] [mavros]: Plugin command initialized
+[mavros_node-1] [INFO] [1790426189.281762842] [mavros]: Plugin companion_process_status created
+[mavros_node-1] [INFO] [1790426189.281784823] [mavros]: Plugin companion_process_status initialized
+[mavros_node-1] [INFO] [1790426189.286443684] [mavros]: Plugin debug_value created
+[mavros_node-1] [INFO] [1790426189.286726564] [mavros]: Plugin debug_value initialized
+[mavros_node-1] [INFO] [1790426189.289877386] [mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-1] [INFO] [1790426189.289994065] [mavros]: Plugin distance_sensor created
+[mavros_node-1] [INFO] [1790426189.290085917] [mavros]: Plugin distance_sensor initialized
+[mavros_node-1] [INFO] [1790426189.293834641] [mavros]: Plugin esc_status created
+[mavros_node-1] [INFO] [1790426189.293979993] [mavros]: Plugin esc_status initialized
+[mavros_node-1] [INFO] [1790426189.297497713] [mavros]: Plugin esc_telemetry created
+[mavros_node-1] [INFO] [1790426189.297672441] [mavros]: Plugin esc_telemetry initialized
+[mavros_node-1] [INFO] [1790426189.303712163] [mavros]: Plugin fake_gps created
+[mavros_node-1] [INFO] [1790426189.303733022] [mavros]: Plugin fake_gps initialized
+[mavros_node-1] [INFO] [1790426189.314074755] [mavros]: Plugin ftp created
+[mavros_node-1] [INFO] [1790426189.314172058] [mavros]: Plugin ftp initialized
+[mavros_node-1] [INFO] [1790426189.319371263] [mavros]: Plugin geofence created
+[mavros_node-1] [INFO] [1790426189.319635859] [mavros]: Plugin geofence initialized
+[mission_manager-6] [INFO] [1790426189.339453771] [mission_manager]: Mission manager started
+[system_monitor-9] [INFO] [1790426189.354644322] [system_monitor]: System monitor started
+[lidar_node-5] [INFO] [1790426189.356355412] [lidar_node]: LiDAR node started (relaying Gazebo scan)
+[communication_node-8] [INFO] [1790426189.358783518] [communication_node]: Communication node started
+[camera_node-4] [INFO] [1790426189.360369403] [camera_node]: Camera node started (relaying Gazebo feed)
+[navigation_node-3] [INFO] [1790426189.370169110] [navigation_node]: Navigation node started
+[mavros_node-1] [INFO] [1790426189.413965370] [mavros]: Plugin gimbal_control created
+[mavros_node-1] [INFO] [1790426189.414284609] [mavros]: Plugin gimbal_control initialized
+[ai_node-7] [INFO] [1790426189.428918976] [ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[mavros_node-1] [INFO] [1790426189.429696465] [mavros]: Plugin global_position created
+[mavros_node-1] [INFO] [1790426189.429923922] [mavros]: Plugin global_position initialized
+[mavros_node-1] [INFO] [1790426189.434091100] [mavros]: Plugin gps_input created
+[mavros_node-1] [INFO] [1790426189.434111909] [mavros]: Plugin gps_input initialized
+[mavros_node-1] [INFO] [1790426189.438473382] [mavros]: Plugin gps_rtk created
+[mavros_node-1] [INFO] [1790426189.438567229] [mavros]: Plugin gps_rtk initialized
+[mavros_node-1] [INFO] [1790426189.442407343] [mavros]: Plugin gps_status created
+[mavros_node-1] [INFO] [1790426189.442627046] [mavros]: Plugin gps_status initialized
+[mavros_node-1] [INFO] [1790426189.446446261] [mavros]: Plugin guided_target created
+[mavros_node-1] [INFO] [1790426189.446527454] [mavros]: Plugin guided_target initialized
+[mavros_node-1] [INFO] [1790426189.455299161] [mavros]: Plugin hil created
+[mavros_node-1] [INFO] [1790426189.455411923] [mavros]: Plugin hil initialized
+[mavros_node-1] [INFO] [1790426189.460212810] [mavros]: Plugin home_position created
+[mavros_node-1] [INFO] [1790426189.460303560] [mavros]: Plugin home_position initialized
+[mavros_node-1] [INFO] [1790426189.467452924] [mavros]: Plugin imu created
+[mavros_node-1] [INFO] [1790426189.467718202] [mavros]: Plugin imu initialized
+[mavros_node-1] [INFO] [1790426189.474045874] [mavros]: Plugin landing_target created
+[mavros_node-1] [INFO] [1790426189.474138207] [mavros]: Plugin landing_target initialized
+[mavros_node-1] [INFO] [1790426189.479838422] [mavros]: Plugin local_position created
+[mavros_node-1] [INFO] [1790426189.479972633] [mavros]: Plugin local_position initialized
+[mavros_node-1] [INFO] [1790426189.486892496] [mavros]: Plugin log_transfer created
+[mavros_node-1] [INFO] [1790426189.487013994] [mavros]: Plugin log_transfer initialized
+[mavros_node-1] [INFO] [1790426189.491700467] [mavros]: Plugin mag_calibration_status created
+[mavros_node-1] [INFO] [1790426189.491825973] [mavros]: Plugin mag_calibration_status initialized
+[mavros_node-1] [INFO] [1790426189.496993648] [mavros]: Plugin manual_control created
+[mavros_node-1] [INFO] [1790426189.497104877] [mavros]: Plugin manual_control initialized
+[mavros_node-1] [INFO] [1790426189.501566738] [mavros]: Plugin mocap_pose_estimate created
+[mavros_node-1] [INFO] [1790426189.501677967] [mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-1] [INFO] [1790426189.508603841] [mavros]: Plugin mount_control created
+[mavros_node-1] [INFO] [1790426189.508724798] [mavros]: Plugin mount_control initialized
+[mavros_node-1] [INFO] [1790426189.512981355] [mavros]: Plugin nav_controller_output created
+[mavros_node-1] [INFO] [1790426189.513082815] [mavros]: Plugin nav_controller_output initialized
+[mavros_node-1] [INFO] [1790426189.518107142] [mavros]: Plugin obstacle_distance created
+[mavros_node-1] [INFO] [1790426189.518137699] [mavros]: Plugin obstacle_distance initialized
+[mavros_node-1] [INFO] [1790426189.523290166] [mavros]: Plugin obstacle_distance_3d created
+[mavros_node-1] [INFO] [1790426189.523338577] [mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-1] [INFO] [1790426189.530892570] [mavros]: Plugin odometry created
+[mavros_node-1] [INFO] [1790426189.531013837] [mavros]: Plugin odometry initialized
+[mavros_node-1] [INFO] [1790426189.537116677] [mavros]: Plugin onboard_computer_status created
+[mavros_node-1] [INFO] [1790426189.537138739] [mavros]: Plugin onboard_computer_status initialized
+[mavros_node-1] [INFO] [1790426189.547113573] [mavros]: Plugin open_drone_id created
+[mavros_node-1] [INFO] [1790426189.547138310] [mavros]: Plugin open_drone_id initialized
+[mavros_node-1] [INFO] [1790426189.553914073] [mavros]: Plugin optical_flow created
+[mavros_node-1] [INFO] [1790426189.554023638] [mavros]: Plugin optical_flow initialized
+[mavros_node-1] [INFO] [1790426189.564436765] [mavros]: Plugin param created
+[mavros_node-1] [INFO] [1790426189.564540821] [mavros]: Plugin param initialized
+[mavros_node-1] [INFO] [1790426189.570222751] [mavros]: Plugin play_tune created
+[mavros_node-1] [INFO] [1790426189.570271943] [mavros]: Plugin play_tune initialized
+[mavros_node-1] [INFO] [1790426189.577044059] [mavros]: Plugin px4flow created
+[mavros_node-1] [INFO] [1790426189.577190674] [mavros]: Plugin px4flow initialized
+[mavros_node-1] [INFO] [1790426189.583806327] [mavros]: Plugin rallypoint created
+[mavros_node-1] [INFO] [1790426189.583899742] [mavros]: Plugin rallypoint initialized
+[mavros_node-1] [INFO] [1790426189.588730676] [mavros]: Plugin rangefinder created
+[mavros_node-1] [INFO] [1790426189.588867753] [mavros]: Plugin rangefinder initialized
+[mavros_node-1] [INFO] [1790426189.596042895] [mavros]: Plugin rc_io created
+[mavros_node-1] [INFO] [1790426189.596228453] [mavros]: Plugin rc_io initialized
+[mavros_node-1] [INFO] [1790426189.602096052] [mavros]: Plugin setpoint_accel created
+[mavros_node-1] [INFO] [1790426189.602115338] [mavros]: Plugin setpoint_accel initialized
+[mavros_node-1] [INFO] [1790426189.610519716] [mavros]: Plugin setpoint_attitude created
+[mavros_node-1] [INFO] [1790426189.610539924] [mavros]: Plugin setpoint_attitude initialized
+[mavros_node-1] [INFO] [1790426189.619255376] [mavros]: Plugin setpoint_position created
+[mavros_node-1] [INFO] [1790426189.619276025] [mavros]: Plugin setpoint_position initialized
+[mavros_node-1] [INFO] [1790426189.629048400] [mavros]: Plugin setpoint_raw created
+[mavros_node-1] [INFO] [1790426189.629211356] [mavros]: Plugin setpoint_raw initialized
+[mavros_node-1] [INFO] [1790426189.636914939] [mavros]: Plugin setpoint_trajectory created
+[mavros_node-1] [INFO] [1790426189.636937552] [mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-1] [INFO] [1790426189.643601034] [mavros]: Plugin setpoint_velocity created
+[mavros_node-1] [INFO] [1790426189.643656968] [mavros]: Plugin setpoint_velocity initialized
+[mavros_node-1] [INFO] [1790426189.650584676] [mavros]: Plugin sim_state created
+[mavros_node-1] [INFO] [1790426189.650710042] [mavros]: Plugin sim_state initialized
+[mavros_node-1] [INFO] [1790426189.664399195] [mavros]: Plugin sys_status created
+[mavros_node-1] [INFO] [1790426189.664801941] [mavros]: Plugin sys_status initialized
+[mavros_node-1] [INFO] [1790426189.670328400] [mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-1] [INFO] [1790426189.672649494] [mavros]: Plugin sys_time created
+[mavros_node-1] [INFO] [1790426189.672778677] [mavros]: Plugin sys_time initialized
+[mavros_node-1] [INFO] [1790426189.678793983] [mavros]: Plugin tdr_radio created
+[mavros_node-1] [INFO] [1790426189.678943333] [mavros]: Plugin tdr_radio initialized
+[mavros_node-1] [INFO] [1790426189.686960274] [mavros]: Plugin terrain created
+[mavros_node-1] [INFO] [1790426189.687136204] [mavros]: Plugin terrain initialized
+[mavros_node-1] [INFO] [1790426189.695859832] [mavros]: Plugin trajectory created
+[mavros_node-1] [INFO] [1790426189.695964789] [mavros]: Plugin trajectory initialized
+[mavros_node-1] [INFO] [1790426189.702998055] [mavros]: Plugin tunnel created
+[mavros_node-1] [INFO] [1790426189.703088564] [mavros]: Plugin tunnel initialized
+[mavros_node-1] [INFO] [1790426189.709062142] [mavros]: Plugin vfr_hud created
+[mavros_node-1] [INFO] [1790426189.709151359] [mavros]: Plugin vfr_hud initialized
+[mavros_node-1] [INFO] [1790426189.715240714] [mavros]: Plugin vibration created
+[mavros_node-1] [INFO] [1790426189.715330192] [mavros]: Plugin vibration initialized
+[mavros_node-1] [INFO] [1790426189.723453774] [mavros]: Plugin vision_pose created
+[mavros_node-1] [INFO] [1790426189.723493859] [mavros]: Plugin vision_pose initialized
+[mavros_node-1] [INFO] [1790426189.732788367] [mavros]: Plugin vision_speed created
+[mavros_node-1] [INFO] [1790426189.732824124] [mavros]: Plugin vision_speed initialized
+[mavros_node-1] [INFO] [1790426189.743402802] [mavros]: Plugin waypoint created
+[mavros_node-1] [INFO] [1790426189.743679892] [mavros]: Plugin waypoint initialized
+[mavros_node-1] [INFO] [1790426189.752745270] [mavros]: Plugin wheel_odometry created
+[mavros_node-1] [INFO] [1790426189.752925949] [mavros]: Plugin wheel_odometry initialized
+[mavros_node-1] [INFO] [1790426189.760397688] [mavros]: Plugin wind_estimation created
+[mavros_node-1] [INFO] [1790426189.760570162] [mavros]: Plugin wind_estimation initialized
+[mavros_node-1] [INFO] [1790426189.761821058] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-1] [INFO] [1790426189.761835405] [mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-1] [INFO] [1790426189.761838311] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-1] [INFO] [1790426189.761841407] [mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 2.1
+[mavros_node-1] [INFO] [1790426189.998188672] [mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-1] [INFO] [1790426189.998368710] [mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-1] [WARN] [1790426189.998468517] [mavros.imu]: IMU: linear acceleration on RAW_IMU known on APM only.
+[mavros_node-1] [WARN] [1790426189.998474258] [mavros.imu]: IMU: ~imu/data_raw stores unscaled raw acceleration report.
+[parameter_bridge-2] [INFO] [1790426190.205609766] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/camera/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1790426190.207095394] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/lidar/scan (gz.msgs.LaserScan) -> /lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[mavros_node-1] [INFO] [1790426190.375794587] [mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-1] [INFO] [1790426190.375999502] [mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-1] [INFO] [1790426190.402644653] [mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-1] [INFO] [1790426190.402724864] [mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-1] [INFO] [1790426190.657146580] [mavros]: link[1001] detected remote address 1.191
+[mission_manager-6] [INFO] [1790426191.332960884] [mission_manager]: State change: IDLE -> TAKEOFF
+[mission_manager-6] [INFO] [1790426191.333138067] [mission_manager]: Command issued: TAKEOFF
+[mavros_node-1] [WARN] [1790426191.383022871] [mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-1] [INFO] [1790426191.383180166] [mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790426191.383199612] [mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790426191.383206906] [mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790426191.383216955] [mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-1] [INFO] [1790426191.383226022] [mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-1] [INFO] [1790426191.383229378] [mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-1] [INFO] [1790426191.383231853] [mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-1] [INFO] [1790426191.383236241] [mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-1] [INFO] [1790426191.383240990] [mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-1] [INFO] [1790426191.383244677] [mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mission_manager-6] [INFO] [1790426194.332958748] [mission_manager]: State change: TAKEOFF -> SEARCH
+[mission_manager-6] [INFO] [1790426194.333134608] [mission_manager]: Command issued: BEGIN_SEARCH_PATTERN
+[mavros_node-1] [INFO] [1790426197.927174168] [mavros.sys]: FCU: EKF3 IMU0 origin set
+[ai_node-7] [INFO] [1790426199.421702982] [ai_node]: stats pose=79 frames=118 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426200.376407609] [mavros.home_position]: HP: requesting home position
+[mavros_node-1] [INFO] [1790426200.381644795] [mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-1] [INFO] [1790426200.381732851] [mavros.sys]: FCU: f6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-1] [INFO] [1790426200.381787674] [mavros.sys]: FCU: Frame: QUAD/PLUS
+[ai_node-7] [WARN] [1790426201.421756302] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mission_manager-6] [INFO] [1790426202.332958970] [mission_manager]: State change: SEARCH -> VICTIM_DETECTED
+[mission_manager-6] [INFO] [1790426202.333132205] [mission_manager]: Command issued: MARK_TARGET
+[ai_node-7] [WARN] [1790426203.421749815] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mission_manager-6] [INFO] [1790426205.332957224] [mission_manager]: State change: VICTIM_DETECTED -> RTL
+[mission_manager-6] [INFO] [1790426205.333138224] [mission_manager]: Command issued: RETURN_TO_LAUNCH
+[ai_node-7] [WARN] [1790426205.422007860] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426206.377141716] [mavros.mission]: WP: timeout, retries left 2
+[mavros_node-1] [WARN] [1790426207.377339419] [mavros.mission]: WP: timeout, retries left 1
+[ai_node-7] [WARN] [1790426207.421711329] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426208.377748728] [mavros.mission]: WP: timeout, retries left 0
+[mavros_node-1] [ERROR] [1790426209.378382798] [mavros.mission]: WP: timed out.
+[ai_node-7] [WARN] [1790426209.421729023] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426209.421891458] [ai_node]: stats pose=87 frames=245 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426209.918335867] [mavros]: CON: Lost connection, HEARTBEAT timed out.
+[ai_node-7] [WARN] [1790426211.421983767] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426213.421912224] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426215.421827973] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426217.421793210] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426219.421762119] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426219.421944351] [ai_node]: stats pose=87 frames=374 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[ai_node-7] [WARN] [1790426221.421738437] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426222.658222675] [mavros.param]: PR: request param #251 timeout, retries left 2, and 1079 params still missing
+[mavros_node-1] [INFO] [1790426222.658552844] [mavros.param]: PR: got an unsolicited param value idx=463, not resetting retries count 2
+[ai_node-7] [WARN] [1790426223.421783590] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426223.658013666] [mavros.param]: PR: got an unsolicited param value idx=464, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426224.190383609] [mavros.param]: PR: got an unsolicited param value idx=465, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426224.190882865] [mavros.param]: PR: got an unsolicited param value idx=466, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426224.191219387] [mavros.param]: PR: got an unsolicited param value idx=467, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426224.658089089] [mavros.param]: PR: got an unsolicited param value idx=468, not resetting retries count 2
+[ai_node-7] [WARN] [1790426225.421760710] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426225.657966971] [mavros.param]: PR: got an unsolicited param value idx=469, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426226.658228261] [mavros.param]: PR: got an unsolicited param value idx=470, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426226.658281381] [mavros.param]: PR: request param #251 timeout, retries left 1, and 1071 params still missing
+[mavros_node-1] [INFO] [1790426226.658592515] [mavros.param]: PR: got an unsolicited param value idx=471, not resetting retries count 1
+[ai_node-7] [WARN] [1790426227.421798991] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426227.657975856] [mavros.param]: PR: got an unsolicited param value idx=472, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426228.657963871] [mavros.param]: PR: got an unsolicited param value idx=473, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426228.658361647] [mavros.param]: PR: got an unsolicited param value idx=474, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426229.190588288] [mavros.param]: PR: got an unsolicited param value idx=475, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426229.191164549] [mavros.param]: PR: got an unsolicited param value idx=476, not resetting retries count 1
+[ai_node-7] [WARN] [1790426229.421786782] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426229.421973743] [ai_node]: stats pose=87 frames=501 blobs=0 stale=0 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426229.657974137] [mavros.param]: PR: got an unsolicited param value idx=477, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426230.658076885] [mavros.param]: PR: got an unsolicited param value idx=478, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426230.658140123] [mavros.param]: PR: request param #251 timeout, retries left 0, and 1063 params still missing
+[mavros_node-1] [INFO] [1790426230.658469141] [mavros.param]: PR: got an unsolicited param value idx=479, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426230.658699603] [mavros.param]: PR: got an unsolicited param value idx=480, not resetting retries count 0
+[ai_node-7] [WARN] [1790426231.421797893] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426231.658043817] [mavros.param]: PR: got an unsolicited param value idx=481, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426231.658326667] [mavros.param]: PR: got an unsolicited param value idx=482, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426232.658013152] [mavros.param]: PR: got an unsolicited param value idx=483, not resetting retries count 0
+[ai_node-7] [WARN] [1790426233.421800693] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426233.658071944] [mavros.param]: PR: got an unsolicited param value idx=484, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426234.190405442] [mavros.param]: PR: got an unsolicited param value idx=485, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426234.190899689] [mavros.param]: PR: got an unsolicited param value idx=486, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426234.658634981] [mavros.param]: PR: got an unsolicited param value idx=487, not resetting retries count 0
+[ai_node-7] [WARN] [1790426235.421728689] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426235.658002113] [mavros.param]: PR: got an unsolicited param value idx=488, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426236.658175937] [mavros.param]: PR: got an unsolicited param value idx=489, not resetting retries count 0
+[ai_node-7] [WARN] [1790426237.421802994] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426237.658021054] [mavros.param]: PR: got an unsolicited param value idx=490, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426238.658121879] [mavros.param]: PR: got an unsolicited param value idx=491, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426239.190389981] [mavros.param]: PR: got an unsolicited param value idx=492, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426239.190802305] [mavros.param]: PR: got an unsolicited param value idx=493, not resetting retries count 0
+[ai_node-7] [WARN] [1790426239.421794820] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426239.421969508] [ai_node]: stats pose=87 frames=629 blobs=39 stale=39 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426239.658283076] [mavros.param]: PR: got an unsolicited param value idx=494, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426240.658173966] [mavros.param]: PR: got an unsolicited param value idx=495, not resetting retries count 0
+[ai_node-7] [WARN] [1790426241.421768298] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426241.658356140] [mavros.param]: PR: got an unsolicited param value idx=496, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426242.657954077] [mavros.param]: PR: got an unsolicited param value idx=497, not resetting retries count 0
+[ai_node-7] [WARN] [1790426243.421795020] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426243.658148372] [mavros.param]: PR: got an unsolicited param value idx=498, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426243.658446962] [mavros.param]: PR: got an unsolicited param value idx=499, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426244.190401193] [mavros.param]: PR: got an unsolicited param value idx=500, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426244.190826200] [mavros.param]: PR: got an unsolicited param value idx=501, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426244.658404602] [mavros.param]: PR: got an unsolicited param value idx=502, not resetting retries count 0
+[ai_node-7] [WARN] [1790426245.421899374] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426245.658139343] [mavros.param]: PR: got an unsolicited param value idx=503, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426246.658304620] [mavros.param]: PR: got an unsolicited param value idx=504, not resetting retries count 0
+[ai_node-7] [WARN] [1790426247.421851638] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426247.658038777] [mavros.param]: PR: got an unsolicited param value idx=505, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426248.658046707] [mavros.param]: PR: got an unsolicited param value idx=506, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426249.190435069] [mavros.param]: PR: got an unsolicited param value idx=507, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426249.190879713] [mavros.param]: PR: got an unsolicited param value idx=508, not resetting retries count 0
+[ai_node-7] [WARN] [1790426249.421820148] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426249.421997772] [ai_node]: stats pose=87 frames=757 blobs=162 stale=162 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426249.658024639] [mavros.param]: PR: got an unsolicited param value idx=509, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426250.658074616] [mavros.param]: PR: got an unsolicited param value idx=510, not resetting retries count 0
+[ai_node-7] [WARN] [1790426251.421705378] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426251.658060481] [mavros.param]: PR: got an unsolicited param value idx=511, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426252.658112660] [mavros.param]: PR: got an unsolicited param value idx=512, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426252.658835295] [mavros.param]: PR: got an unsolicited param value idx=513, not resetting retries count 0
+[ai_node-7] [WARN] [1790426253.421858465] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426253.658056293] [mavros.param]: PR: got an unsolicited param value idx=514, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426254.190442288] [mavros.param]: PR: got an unsolicited param value idx=515, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426254.190934692] [mavros.param]: PR: got an unsolicited param value idx=516, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426254.658077030] [mavros.param]: PR: got an unsolicited param value idx=517, not resetting retries count 0
+[ai_node-7] [WARN] [1790426255.421746441] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426255.658052021] [mavros.param]: PR: got an unsolicited param value idx=518, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426256.657960455] [mavros.param]: PR: got an unsolicited param value idx=519, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426256.658230802] [mavros.param]: PR: got an unsolicited param value idx=520, not resetting retries count 0
+[ai_node-7] [WARN] [1790426257.421767182] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426257.658094492] [mavros.param]: PR: got an unsolicited param value idx=521, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426258.658301434] [mavros.param]: PR: got an unsolicited param value idx=522, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426258.658369762] [mavros.param]: PR: request param #251 completely missing.
+[mavros_node-1] [WARN] [1790426258.658407533] [mavros.param]: PR: 1018 params still missing, trying to request next: #252
+[mavros_node-1] [INFO] [1790426258.658641061] [mavros.param]: PR: got an unsolicited param value idx=523, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426258.658816300] [mavros.param]: PR: got an unsolicited param value idx=524, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426259.190449379] [mavros.param]: PR: got an unsolicited param value idx=525, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426259.190954276] [mavros.param]: PR: got an unsolicited param value idx=526, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426259.191313560] [mavros.param]: PR: got an unsolicited param value idx=527, not resetting retries count 3
+[ai_node-7] [WARN] [1790426259.421815540] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426259.421997412] [ai_node]: stats pose=87 frames=885 blobs=243 stale=243 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426259.658145484] [mavros.param]: PR: got an unsolicited param value idx=528, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426260.658688485] [mavros.param]: PR: got an unsolicited param value idx=529, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426260.658751122] [mavros.param]: PR: request param #252 timeout, retries left 2, and 1011 params still missing
+[mavros_node-1] [INFO] [1790426260.659047699] [mavros.param]: PR: got an unsolicited param value idx=530, not resetting retries count 2
+[ai_node-7] [WARN] [1790426261.421896305] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426261.658179441] [mavros.param]: PR: got an unsolicited param value idx=531, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426261.658466780] [mavros.param]: PR: got an unsolicited param value idx=532, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426262.658132122] [mavros.param]: PR: got an unsolicited param value idx=533, not resetting retries count 2
+[ai_node-7] [WARN] [1790426263.421918215] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426263.658120198] [mavros.param]: PR: got an unsolicited param value idx=534, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426264.190513721] [mavros.param]: PR: got an unsolicited param value idx=535, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426264.190930122] [mavros.param]: PR: got an unsolicited param value idx=536, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426264.191236687] [mavros.param]: PR: got an unsolicited param value idx=537, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426264.191446240] [mavros.param]: PR: got an unsolicited param value idx=538, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426264.191643711] [mavros.param]: PR: got an unsolicited param value idx=539, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426264.658057768] [mavros.param]: PR: got an unsolicited param value idx=540, not resetting retries count 2
+[ai_node-7] [WARN] [1790426265.421899795] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426265.658004415] [mavros.param]: PR: got an unsolicited param value idx=541, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426266.658397698] [mavros.param]: PR: got an unsolicited param value idx=542, not resetting retries count 2
+[ai_node-7] [WARN] [1790426267.421896810] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426267.658024122] [mavros.param]: PR: got an unsolicited param value idx=543, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426268.658133270] [mavros.param]: PR: got an unsolicited param value idx=544, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426269.190745640] [mavros.param]: PR: got an unsolicited param value idx=545, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426269.191162753] [mavros.param]: PR: got an unsolicited param value idx=546, not resetting retries count 2
+[ai_node-7] [WARN] [1790426269.421848555] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426269.422189505] [ai_node]: stats pose=87 frames=1007 blobs=243 stale=243 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426269.658512253] [mavros.param]: PR: got an unsolicited param value idx=547, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426270.658116882] [mavros.param]: PR: got an unsolicited param value idx=548, not resetting retries count 2
+[ai_node-7] [WARN] [1790426271.421820354] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426271.658746995] [mavros.param]: PR: got an unsolicited param value idx=549, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426271.658801908] [mavros.param]: PR: request param #252 timeout, retries left 1, and 991 params still missing
+[mavros_node-1] [INFO] [1790426271.659037329] [mavros.param]: PR: got an unsolicited param value idx=550, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426271.659202509] [mavros.param]: PR: got an unsolicited param value idx=551, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426272.658133192] [mavros.param]: PR: got an unsolicited param value idx=552, not resetting retries count 1
+[ai_node-7] [WARN] [1790426273.421955596] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426273.658243157] [mavros.param]: PR: got an unsolicited param value idx=553, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426273.658862388] [mavros.param]: PR: got an unsolicited param value idx=554, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426274.190429405] [mavros.param]: PR: got an unsolicited param value idx=555, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426274.190889899] [mavros.param]: PR: got an unsolicited param value idx=556, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426274.658054239] [mavros.param]: PR: got an unsolicited param value idx=557, not resetting retries count 1
+[ai_node-7] [WARN] [1790426275.421801650] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426275.658112014] [mavros.param]: PR: got an unsolicited param value idx=558, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426276.658059339] [mavros.param]: PR: got an unsolicited param value idx=559, not resetting retries count 1
+[ai_node-7] [WARN] [1790426277.421908721] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426277.658070174] [mavros.param]: PR: got an unsolicited param value idx=560, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426278.658644604] [mavros.param]: PR: got an unsolicited param value idx=561, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426278.659219623] [mavros.param]: PR: got an unsolicited param value idx=562, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426278.659470514] [mavros.param]: PR: got an unsolicited param value idx=563, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426278.659677933] [mavros.param]: PR: got an unsolicited param value idx=564, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426278.659862289] [mavros.param]: PR: got an unsolicited param value idx=565, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426279.190569640] [mavros.param]: PR: got an unsolicited param value idx=566, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426279.191000578] [mavros.param]: PR: got an unsolicited param value idx=567, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426279.191360383] [mavros.param]: PR: got an unsolicited param value idx=568, not resetting retries count 1
+[ai_node-7] [WARN] [1790426279.421883418] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426279.422113229] [ai_node]: stats pose=87 frames=1132 blobs=307 stale=307 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426279.658174945] [mavros.param]: PR: got an unsolicited param value idx=569, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426280.658406390] [mavros.param]: PR: got an unsolicited param value idx=570, not resetting retries count 1
+[ai_node-7] [WARN] [1790426281.421910420] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426281.658125322] [mavros.param]: PR: got an unsolicited param value idx=571, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426282.658284500] [mavros.param]: PR: got an unsolicited param value idx=572, not resetting retries count 1
+[ai_node-7] [WARN] [1790426283.422109550] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426283.658527543] [mavros.param]: PR: got an unsolicited param value idx=573, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426283.658605840] [mavros.param]: PR: request param #252 timeout, retries left 0, and 967 params still missing
+[mavros_node-1] [INFO] [1790426283.659035887] [mavros.param]: PR: got an unsolicited param value idx=574, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426284.190563294] [mavros.param]: PR: got an unsolicited param value idx=575, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426284.191187565] [mavros.param]: PR: got an unsolicited param value idx=576, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426284.191497206] [mavros.param]: PR: got an unsolicited param value idx=577, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426284.658057869] [mavros.param]: PR: got an unsolicited param value idx=578, not resetting retries count 0
+[ai_node-7] [WARN] [1790426285.421921921] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426285.658134137] [mavros.param]: PR: got an unsolicited param value idx=579, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426285.658204650] [mavros.param]: PR: request param #252 completely missing.
+[mavros_node-1] [WARN] [1790426285.658246047] [mavros.param]: PR: 960 params still missing, trying to request next: #253
+[mavros_node-1] [INFO] [1790426285.658620630] [mavros.param]: PR: got an unsolicited param value idx=580, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426286.658069561] [mavros.param]: PR: got an unsolicited param value idx=581, not resetting retries count 3
+[ai_node-7] [WARN] [1790426287.422161329] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426287.658280510] [mavros.param]: PR: got an unsolicited param value idx=582, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426287.658343488] [mavros.param]: PR: request param #253 timeout, retries left 2, and 957 params still missing
+[mavros_node-1] [INFO] [1790426287.658739231] [mavros.param]: PR: got an unsolicited param value idx=583, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426288.658156079] [mavros.param]: PR: got an unsolicited param value idx=584, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426289.190571820] [mavros.param]: PR: got an unsolicited param value idx=585, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426289.191099029] [mavros.param]: PR: got an unsolicited param value idx=586, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426289.191450569] [mavros.param]: PR: got an unsolicited param value idx=587, not resetting retries count 2
+[ai_node-7] [WARN] [1790426289.421897107] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426289.422109536] [ai_node]: stats pose=87 frames=1258 blobs=315 stale=315 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426289.658228356] [mavros.param]: PR: got an unsolicited param value idx=588, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426290.658116617] [mavros.param]: PR: got an unsolicited param value idx=589, not resetting retries count 2
+[ai_node-7] [WARN] [1790426291.421956179] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426291.658096589] [mavros.param]: PR: got an unsolicited param value idx=590, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426292.658562622] [mavros.param]: PR: got an unsolicited param value idx=591, not resetting retries count 2
+[ai_node-7] [WARN] [1790426293.421900841] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426293.658282273] [mavros.param]: PR: got an unsolicited param value idx=592, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426294.190704093] [mavros.param]: PR: got an unsolicited param value idx=593, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426294.191017932] [mavros.param]: PR: got an unsolicited param value idx=594, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426294.658090871] [mavros.param]: PR: got an unsolicited param value idx=595, not resetting retries count 2
+[ai_node-7] [WARN] [1790426295.422012814] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426295.658919571] [mavros.param]: PR: got an unsolicited param value idx=596, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426295.658997848] [mavros.param]: PR: request param #253 timeout, retries left 1, and 943 params still missing
+[mavros_node-1] [INFO] [1790426295.659292981] [mavros.param]: PR: got an unsolicited param value idx=597, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426295.659493047] [mavros.param]: PR: got an unsolicited param value idx=598, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426296.658119745] [mavros.param]: PR: got an unsolicited param value idx=599, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426296.658687610] [mavros.param]: PR: got an unsolicited param value idx=600, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426296.658961524] [mavros.param]: PR: got an unsolicited param value idx=601, not resetting retries count 1
+[ai_node-7] [WARN] [1790426297.422014956] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426297.658522043] [mavros.param]: PR: got an unsolicited param value idx=602, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426298.658255455] [mavros.param]: PR: got an unsolicited param value idx=603, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426299.190703481] [mavros.param]: PR: got an unsolicited param value idx=604, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426299.191057285] [mavros.param]: PR: got an unsolicited param value idx=605, not resetting retries count 1
+[ai_node-7] [WARN] [1790426299.421896258] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426299.422121941] [ai_node]: stats pose=87 frames=1384 blobs=315 stale=315 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426299.658115153] [mavros.param]: PR: got an unsolicited param value idx=606, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426300.658238565] [mavros.param]: PR: got an unsolicited param value idx=607, not resetting retries count 1
+[ai_node-7] [WARN] [1790426301.421856333] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426301.658104654] [mavros.param]: PR: got an unsolicited param value idx=608, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426302.658466892] [mavros.param]: PR: got an unsolicited param value idx=609, not resetting retries count 1
+[ai_node-7] [WARN] [1790426303.421979751] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426303.658287122] [mavros.param]: PR: got an unsolicited param value idx=610, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426303.658919148] [mavros.param]: PR: got an unsolicited param value idx=611, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426304.190443849] [mavros.param]: PR: got an unsolicited param value idx=612, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426304.190991376] [mavros.param]: PR: got an unsolicited param value idx=613, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426304.658136937] [mavros.param]: PR: got an unsolicited param value idx=614, not resetting retries count 1
+[ai_node-7] [WARN] [1790426305.421837717] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426305.658644174] [mavros.param]: PR: got an unsolicited param value idx=615, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426305.658703765] [mavros.param]: PR: request param #253 timeout, retries left 0, and 924 params still missing
+[mavros_node-1] [INFO] [1790426305.659099568] [mavros.param]: PR: got an unsolicited param value idx=616, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426306.658156002] [mavros.param]: PR: got an unsolicited param value idx=617, not resetting retries count 0
+[ai_node-7] [WARN] [1790426307.421899732] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426307.658174911] [mavros.param]: PR: got an unsolicited param value idx=618, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426308.658130942] [mavros.param]: PR: got an unsolicited param value idx=619, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426309.190441845] [mavros]: link[1000] removed stale remote address 2.0
+[mavros_node-1] [INFO] [1790426309.190477482] [mavros]: link[1000] removed stale remote address 2.1
+[mavros_node-1] [INFO] [1790426309.190507498] [mavros.param]: PR: got an unsolicited param value idx=620, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426309.190790349] [mavros.param]: PR: got an unsolicited param value idx=621, not resetting retries count 0
+[ai_node-7] [WARN] [1790426309.421865202] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426309.422064766] [ai_node]: stats pose=87 frames=1510 blobs=368 stale=368 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426309.658135983] [mavros.param]: PR: got an unsolicited param value idx=622, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426310.658438541] [mavros.param]: PR: got an unsolicited param value idx=623, not resetting retries count 0
+[ai_node-7] [WARN] [1790426311.421951865] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426311.658121345] [mavros.param]: PR: got an unsolicited param value idx=624, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426312.658249374] [mavros.param]: PR: got an unsolicited param value idx=625, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426312.658308174] [mavros.param]: PR: request param #253 completely missing.
+[mavros_node-1] [WARN] [1790426312.658343050] [mavros.param]: PR: 913 params still missing, trying to request next: #254
+[mavros_node-1] [INFO] [1790426312.658663351] [mavros.param]: PR: got an unsolicited param value idx=626, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426312.658890958] [mavros.param]: PR: got an unsolicited param value idx=627, not resetting retries count 3
+[ai_node-7] [WARN] [1790426313.421789247] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426313.658294677] [mavros.param]: PR: got an unsolicited param value idx=628, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426314.190497405] [mavros.param]: PR: got an unsolicited param value idx=629, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426314.190912494] [mavros.param]: PR: got an unsolicited param value idx=630, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426314.658130275] [mavros.param]: PR: got an unsolicited param value idx=631, not resetting retries count 3
+[ai_node-7] [WARN] [1790426315.421769352] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426315.658105244] [mavros.param]: PR: got an unsolicited param value idx=632, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426316.658186701] [mavros.param]: PR: got an unsolicited param value idx=633, not resetting retries count 3
+[ai_node-7] [WARN] [1790426317.421823292] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426317.658150638] [mavros.param]: PR: got an unsolicited param value idx=634, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426318.658625000] [mavros.param]: PR: got an unsolicited param value idx=635, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426318.659394554] [mavros.param]: PR: got an unsolicited param value idx=636, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426318.659431834] [mavros.param]: PR: request param #254 timeout, retries left 2, and 902 params still missing
+[mavros_node-1] [INFO] [1790426318.659887078] [mavros.param]: PR: got an unsolicited param value idx=637, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426318.660188083] [mavros.param]: PR: got an unsolicited param value idx=638, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426319.190606701] [mavros.param]: PR: got an unsolicited param value idx=639, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426319.190995671] [mavros.param]: PR: got an unsolicited param value idx=640, not resetting retries count 2
+[ai_node-7] [WARN] [1790426319.421901023] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426319.422087764] [ai_node]: stats pose=87 frames=1636 blobs=398 stale=398 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426319.658185307] [mavros.param]: PR: got an unsolicited param value idx=641, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426320.658520026] [mavros.param]: PR: got an unsolicited param value idx=642, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426320.658580690] [mavros.param]: PR: request param #254 timeout, retries left 1, and 896 params still missing
+[mavros_node-1] [INFO] [1790426320.658951506] [mavros.param]: PR: got an unsolicited param value idx=643, not resetting retries count 1
+[ai_node-7] [WARN] [1790426321.421851021] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426321.658089619] [mavros.param]: PR: got an unsolicited param value idx=644, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426322.658106660] [mavros.param]: PR: got an unsolicited param value idx=645, not resetting retries count 1
+[ai_node-7] [WARN] [1790426323.421886154] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426323.658246109] [mavros.param]: PR: got an unsolicited param value idx=646, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426324.190527530] [mavros.param]: PR: got an unsolicited param value idx=647, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426324.191012920] [mavros.param]: PR: got an unsolicited param value idx=648, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426324.658139226] [mavros.param]: PR: got an unsolicited param value idx=649, not resetting retries count 1
+[ai_node-7] [WARN] [1790426325.422106862] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426325.658176742] [mavros.param]: PR: got an unsolicited param value idx=650, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426326.658255435] [mavros.param]: PR: got an unsolicited param value idx=651, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426326.658661597] [mavros.param]: PR: got an unsolicited param value idx=652, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426326.658698276] [mavros.param]: PR: request param #254 timeout, retries left 0, and 886 params still missing
+[mavros_node-1] [INFO] [1790426326.658972841] [mavros.param]: PR: got an unsolicited param value idx=653, not resetting retries count 0
+[ai_node-7] [WARN] [1790426327.421946060] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426327.658290575] [mavros.param]: PR: got an unsolicited param value idx=654, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426328.658146989] [mavros.param]: PR: got an unsolicited param value idx=655, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426329.190618304] [mavros.param]: PR: got an unsolicited param value idx=656, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426329.191024315] [mavros.param]: PR: got an unsolicited param value idx=657, not resetting retries count 0
+[ai_node-7] [WARN] [1790426329.421892767] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426329.422091329] [ai_node]: stats pose=87 frames=1762 blobs=411 stale=411 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426329.658079064] [mavros.param]: PR: got an unsolicited param value idx=658, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426330.658278921] [mavros.param]: PR: got an unsolicited param value idx=659, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426330.658770753] [mavros.param]: PR: got an unsolicited param value idx=660, not resetting retries count 0
+[ai_node-7] [WARN] [1790426331.421866530] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426331.658198561] [mavros.param]: PR: got an unsolicited param value idx=661, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426332.658226412] [mavros.param]: PR: got an unsolicited param value idx=662, not resetting retries count 0
+[ai_node-7] [WARN] [1790426333.422255438] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426333.658580325] [mavros.param]: PR: got an unsolicited param value idx=663, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426333.658637893] [mavros.param]: PR: request param #254 completely missing.
+[mavros_node-1] [WARN] [1790426333.658671586] [mavros.param]: PR: 874 params still missing, trying to request next: #256
+[mavros_node-1] [INFO] [1790426333.658983131] [mavros.param]: PR: got an unsolicited param value idx=664, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426334.190696160] [mavros.param]: PR: got an unsolicited param value idx=665, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426334.191181190] [mavros.param]: PR: got an unsolicited param value idx=666, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426334.191416621] [mavros.param]: PR: got an unsolicited param value idx=667, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426334.658251476] [mavros.param]: PR: got an unsolicited param value idx=668, not resetting retries count 3
+[ai_node-7] [WARN] [1790426335.421790781] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426335.658884971] [mavros.param]: PR: got an unsolicited param value idx=669, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426335.658956816] [mavros.param]: PR: request param #256 timeout, retries left 2, and 868 params still missing
+[mavros_node-1] [INFO] [1790426335.659372606] [mavros.param]: PR: got an unsolicited param value idx=670, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426336.658153244] [mavros.param]: PR: got an unsolicited param value idx=671, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426336.658535221] [mavros.param]: PR: got an unsolicited param value idx=672, not resetting retries count 2
+[ai_node-7] [WARN] [1790426337.422027897] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426337.658090371] [mavros.param]: PR: got an unsolicited param value idx=673, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426338.658367405] [mavros.param]: PR: got an unsolicited param value idx=674, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426339.190621877] [mavros.param]: PR: got an unsolicited param value idx=675, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426339.191174344] [mavros.param]: PR: got an unsolicited param value idx=676, not resetting retries count 2
+[ai_node-7] [WARN] [1790426339.422034357] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426339.422225926] [ai_node]: stats pose=87 frames=1888 blobs=452 stale=452 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426339.658096279] [mavros.param]: PR: got an unsolicited param value idx=677, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426340.658101702] [mavros.param]: PR: got an unsolicited param value idx=678, not resetting retries count 2
+[ai_node-7] [WARN] [1790426341.421806694] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426341.658519997] [mavros.param]: PR: got an unsolicited param value idx=679, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426342.658130968] [mavros.param]: PR: got an unsolicited param value idx=680, not resetting retries count 2
+[ai_node-7] [WARN] [1790426343.421824216] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426343.658138291] [mavros.param]: PR: got an unsolicited param value idx=681, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426344.190518216] [mavros.param]: PR: got an unsolicited param value idx=682, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426344.191069951] [mavros.param]: PR: got an unsolicited param value idx=683, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426344.191295955] [mavros.param]: PR: got an unsolicited param value idx=684, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426344.191470423] [mavros.param]: PR: got an unsolicited param value idx=685, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426344.658414438] [mavros.param]: PR: got an unsolicited param value idx=686, not resetting retries count 2
+[ai_node-7] [WARN] [1790426345.421844571] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426345.658191887] [mavros.param]: PR: got an unsolicited param value idx=687, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426346.658207043] [mavros.param]: PR: got an unsolicited param value idx=688, not resetting retries count 2
+[ai_node-7] [WARN] [1790426347.421961784] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426347.658198823] [mavros.param]: PR: got an unsolicited param value idx=689, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426348.658067020] [mavros.param]: PR: got an unsolicited param value idx=690, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426349.190439630] [mavros.param]: PR: got an unsolicited param value idx=691, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426349.190911635] [mavros.param]: PR: got an unsolicited param value idx=692, not resetting retries count 2
+[ai_node-7] [WARN] [1790426349.421841277] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426349.422061210] [ai_node]: stats pose=87 frames=2015 blobs=452 stale=452 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426349.658206196] [mavros.param]: PR: got an unsolicited param value idx=693, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426350.658339899] [mavros.param]: PR: got an unsolicited param value idx=694, not resetting retries count 2
+[ai_node-7] [WARN] [1790426351.422053290] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426351.658237379] [mavros.param]: PR: got an unsolicited param value idx=695, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426352.658353378] [mavros.param]: PR: got an unsolicited param value idx=696, not resetting retries count 2
+[ai_node-7] [WARN] [1790426353.421861973] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426353.658136572] [mavros.param]: PR: got an unsolicited param value idx=697, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426354.190616540] [mavros.param]: PR: got an unsolicited param value idx=698, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426354.191095859] [mavros.param]: PR: got an unsolicited param value idx=699, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426354.191336280] [mavros.param]: PR: got an unsolicited param value idx=700, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426354.191546284] [mavros.param]: PR: got an unsolicited param value idx=701, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426354.658622062] [mavros.param]: PR: got an unsolicited param value idx=702, not resetting retries count 2
+[ai_node-7] [WARN] [1790426355.421866831] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426355.658299565] [mavros.param]: PR: got an unsolicited param value idx=703, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426356.658138200] [mavros.param]: PR: got an unsolicited param value idx=704, not resetting retries count 2
+[ai_node-7] [WARN] [1790426357.421758983] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426357.658484016] [mavros.param]: PR: got an unsolicited param value idx=705, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426358.658221279] [mavros.param]: PR: got an unsolicited param value idx=706, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426359.190461595] [mavros.param]: PR: got an unsolicited param value idx=707, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426359.191024020] [mavros.param]: PR: got an unsolicited param value idx=708, not resetting retries count 2
+[ai_node-7] [WARN] [1790426359.422057865] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426359.422253172] [ai_node]: stats pose=87 frames=2140 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426359.658338193] [mavros.param]: PR: got an unsolicited param value idx=709, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426360.658114618] [mavros.param]: PR: got an unsolicited param value idx=710, not resetting retries count 2
+[ai_node-7] [WARN] [1790426361.421796282] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426361.658191605] [mavros.param]: PR: got an unsolicited param value idx=711, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426362.658279793] [mavros.param]: PR: got an unsolicited param value idx=712, not resetting retries count 2
+[ai_node-7] [WARN] [1790426363.421849567] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426363.658112541] [mavros.param]: PR: got an unsolicited param value idx=713, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426364.190570233] [mavros.param]: PR: got an unsolicited param value idx=714, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426364.191072134] [mavros.param]: PR: got an unsolicited param value idx=715, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426364.191326652] [mavros.param]: PR: got an unsolicited param value idx=716, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426364.658341781] [mavros.param]: PR: got an unsolicited param value idx=717, not resetting retries count 2
+[ai_node-7] [WARN] [1790426365.421883631] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426365.658154720] [mavros.param]: PR: got an unsolicited param value idx=718, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426366.658130163] [mavros.param]: PR: got an unsolicited param value idx=719, not resetting retries count 2
+[ai_node-7] [WARN] [1790426367.421970802] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426367.658208909] [mavros.param]: PR: got an unsolicited param value idx=720, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426368.658125459] [mavros.param]: PR: got an unsolicited param value idx=721, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426369.190674680] [mavros.param]: PR: got an unsolicited param value idx=722, not resetting retries count 2
+[ai_node-7] [WARN] [1790426369.421801207] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426369.421988428] [ai_node]: stats pose=87 frames=2267 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426369.658568316] [mavros.param]: PR: got an unsolicited param value idx=723, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426370.658107216] [mavros.param]: PR: got an unsolicited param value idx=724, not resetting retries count 2
+[ai_node-7] [WARN] [1790426371.421885566] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426371.658292288] [mavros.param]: PR: got an unsolicited param value idx=725, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426372.658490243] [mavros.param]: PR: got an unsolicited param value idx=726, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426372.658548302] [mavros.param]: PR: request param #256 timeout, retries left 1, and 811 params still missing
+[mavros_node-1] [INFO] [1790426372.659604974] [mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-1] [INFO] [1790426372.659676258] [mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-1] [INFO] [1790426372.660765371] [mavros.param]: PR: got an unsolicited param value idx=727, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426372.661060214] [mavros.param]: PR: got an unsolicited param value idx=728, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426373.658132945] [mavros.param]: PR: got an unsolicited param value idx=729, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426374.190655083] [mavros.param]: PR: got an unsolicited param value idx=730, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426374.191215745] [mavros.param]: PR: got an unsolicited param value idx=731, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426374.658477995] [mavros.param]: PR: got an unsolicited param value idx=732, not resetting retries count 1
+[ai_node-7] [WARN] [1790426375.421987226] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426375.658202459] [mavros.param]: PR: got an unsolicited param value idx=733, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426376.658272069] [mavros.param]: PR: got an unsolicited param value idx=734, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426376.658375473] [mavros.param]: PR: request param #256 timeout, retries left 0, and 803 params still missing
+[mavros_node-1] [INFO] [1790426376.658659807] [mavros.param]: PR: got an unsolicited param value idx=735, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426376.658861435] [mavros.param]: PR: got an unsolicited param value idx=736, not resetting retries count 0
+[ai_node-7] [WARN] [1790426377.422080992] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426377.658365544] [mavros.param]: PR: got an unsolicited param value idx=737, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426378.658345234] [mavros.param]: PR: got an unsolicited param value idx=738, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426378.658779419] [mavros.param]: PR: got an unsolicited param value idx=739, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.190526481] [mavros.param]: PR: got an unsolicited param value idx=740, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.191423063] [mavros.param]: PR: got an unsolicited param value idx=741, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.192026354] [mavros.param]: PR: got an unsolicited param value idx=742, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.192523808] [mavros.param]: PR: got an unsolicited param value idx=743, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.192841514] [mavros.param]: PR: got an unsolicited param value idx=744, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.193108845] [mavros.param]: PR: got an unsolicited param value idx=745, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.193348294] [mavros.param]: PR: got an unsolicited param value idx=746, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.193579628] [mavros.param]: PR: got an unsolicited param value idx=747, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.193834907] [mavros.param]: PR: got an unsolicited param value idx=748, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.194077452] [mavros.param]: PR: got an unsolicited param value idx=749, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.194312964] [mavros.param]: PR: got an unsolicited param value idx=750, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.194565298] [mavros.param]: PR: got an unsolicited param value idx=751, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426379.194768509] [mavros.param]: PR: got an unsolicited param value idx=752, not resetting retries count 0
+[ai_node-7] [WARN] [1790426379.422066271] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426379.422258211] [ai_node]: stats pose=88 frames=2392 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426379.658440992] [mavros.param]: PR: got an unsolicited param value idx=753, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426380.658300385] [mavros.param]: PR: got an unsolicited param value idx=754, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426380.658688152] [mavros.param]: PR: got an unsolicited param value idx=755, not resetting retries count 0
+[ai_node-7] [WARN] [1790426381.421842915] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426381.658275814] [mavros.param]: PR: got an unsolicited param value idx=756, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426382.658192754] [mavros.param]: PR: got an unsolicited param value idx=757, not resetting retries count 0
+[ai_node-7] [WARN] [1790426383.421924888] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426383.658352738] [mavros.param]: PR: got an unsolicited param value idx=758, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.190484038] [mavros.param]: PR: got an unsolicited param value idx=759, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.191094303] [mavros.param]: PR: got an unsolicited param value idx=760, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.191471290] [mavros.param]: PR: got an unsolicited param value idx=761, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.191727922] [mavros.param]: PR: got an unsolicited param value idx=762, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.658436438] [mavros.param]: PR: got an unsolicited param value idx=763, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.658836358] [mavros.param]: PR: got an unsolicited param value idx=764, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426384.659032887] [mavros.param]: PR: got an unsolicited param value idx=765, not resetting retries count 0
+[ai_node-7] [WARN] [1790426385.422024000] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426385.658183586] [mavros.param]: PR: got an unsolicited param value idx=766, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426386.658392921] [mavros.param]: PR: got an unsolicited param value idx=767, not resetting retries count 0
+[ai_node-7] [WARN] [1790426387.422043089] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426387.658196713] [mavros.param]: PR: got an unsolicited param value idx=768, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426388.658116222] [mavros.param]: PR: got an unsolicited param value idx=769, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426389.190698406] [mavros.param]: PR: got an unsolicited param value idx=770, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426389.191472809] [mavros.param]: PR: got an unsolicited param value idx=771, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426389.192047367] [mavros.param]: PR: got an unsolicited param value idx=772, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426389.192248795] [mavros.param]: PR: got an unsolicited param value idx=773, not resetting retries count 0
+[ai_node-7] [WARN] [1790426389.421875654] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426389.422043740] [ai_node]: stats pose=88 frames=2518 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426389.658321166] [mavros.param]: PR: got an unsolicited param value idx=774, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426390.658153750] [mavros.param]: PR: got an unsolicited param value idx=775, not resetting retries count 0
+[ai_node-7] [WARN] [1790426391.421784930] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426391.658329788] [mavros.param]: PR: got an unsolicited param value idx=776, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426392.658111234] [mavros.param]: PR: got an unsolicited param value idx=777, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426392.658659263] [mavros.param]: PR: got an unsolicited param value idx=778, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426392.658945890] [mavros.param]: PR: got an unsolicited param value idx=779, not resetting retries count 0
+[ai_node-7] [WARN] [1790426393.421935255] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426393.658214103] [mavros.param]: PR: got an unsolicited param value idx=780, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.190502343] [mavros.param]: PR: got an unsolicited param value idx=781, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.190965693] [mavros.param]: PR: got an unsolicited param value idx=782, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.191188370] [mavros.param]: PR: got an unsolicited param value idx=783, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.191400929] [mavros.param]: PR: got an unsolicited param value idx=784, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.191594903] [mavros.param]: PR: got an unsolicited param value idx=785, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.191757909] [mavros.param]: PR: got an unsolicited param value idx=786, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426394.658167471] [mavros.param]: PR: got an unsolicited param value idx=787, not resetting retries count 0
+[ai_node-7] [WARN] [1790426395.421837682] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426395.658379873] [mavros.param]: PR: got an unsolicited param value idx=788, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426395.658750258] [mavros.param]: PR: got an unsolicited param value idx=789, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426395.658990880] [mavros.param]: PR: got an unsolicited param value idx=790, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426396.658938715] [mavros.param]: PR: got an unsolicited param value idx=791, not resetting retries count 0
+[ai_node-7] [WARN] [1790426397.421915744] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426397.658101517] [mavros.param]: PR: got an unsolicited param value idx=792, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426398.658778759] [mavros.param]: PR: got an unsolicited param value idx=793, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426398.658846907] [mavros.param]: PR: request param #256 completely missing.
+[mavros_node-1] [WARN] [1790426398.658901459] [mavros.param]: PR: 743 params still missing, trying to request next: #257
+[mavros_node-1] [INFO] [1790426398.659333730] [mavros.param]: PR: got an unsolicited param value idx=794, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426399.190772945] [mavros.param]: PR: got an unsolicited param value idx=795, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426399.191905270] [mavros.param]: PR: got an unsolicited param value idx=796, not resetting retries count 3
+[ai_node-7] [WARN] [1790426399.421863158] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426399.422090064] [ai_node]: stats pose=88 frames=2644 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426399.658337181] [mavros.param]: PR: got an unsolicited param value idx=797, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426400.658360676] [mavros.param]: PR: got an unsolicited param value idx=798, not resetting retries count 3
+[ai_node-7] [WARN] [1790426401.421923040] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426401.658403976] [mavros.param]: PR: got an unsolicited param value idx=799, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426402.658343311] [mavros.param]: PR: got an unsolicited param value idx=800, not resetting retries count 3
+[ai_node-7] [WARN] [1790426403.421827818] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426403.658390447] [mavros.param]: PR: got an unsolicited param value idx=801, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.190569598] [mavros.param]: PR: got an unsolicited param value idx=802, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.191018750] [mavros.param]: PR: got an unsolicited param value idx=803, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.191257198] [mavros.param]: PR: got an unsolicited param value idx=804, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.191515262] [mavros.param]: PR: got an unsolicited param value idx=805, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.191750523] [mavros.param]: PR: got an unsolicited param value idx=806, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.658437862] [mavros.param]: PR: got an unsolicited param value idx=807, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.658827653] [mavros.param]: PR: got an unsolicited param value idx=808, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.659098742] [mavros.param]: PR: got an unsolicited param value idx=809, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426404.659296202] [mavros.param]: PR: got an unsolicited param value idx=810, not resetting retries count 3
+[ai_node-7] [WARN] [1790426405.421782005] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426405.658222073] [mavros.param]: PR: got an unsolicited param value idx=811, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426406.659018673] [mavros.param]: PR: got an unsolicited param value idx=812, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426406.659095006] [mavros.param]: PR: request param #257 timeout, retries left 2, and 724 params still missing
+[mavros_node-1] [INFO] [1790426406.659492091] [mavros.param]: PR: got an unsolicited param value idx=813, not resetting retries count 2
+[ai_node-7] [WARN] [1790426407.422014461] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426407.658333151] [mavros.param]: PR: got an unsolicited param value idx=814, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426408.658262592] [mavros.param]: PR: got an unsolicited param value idx=815, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426409.190549253] [mavros.param]: PR: got an unsolicited param value idx=816, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426409.191074619] [mavros.param]: PR: got an unsolicited param value idx=817, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426409.191460062] [mavros.param]: PR: got an unsolicited param value idx=818, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426409.191673111] [mavros.param]: PR: got an unsolicited param value idx=819, not resetting retries count 2
+[ai_node-7] [WARN] [1790426409.421990934] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426409.422190227] [ai_node]: stats pose=88 frames=2770 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426409.658171845] [mavros.param]: PR: got an unsolicited param value idx=820, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426410.658341615] [mavros.param]: PR: got an unsolicited param value idx=821, not resetting retries count 2
+[ai_node-7] [WARN] [1790426411.421953437] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426411.658257949] [mavros.param]: PR: got an unsolicited param value idx=822, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426412.658147673] [mavros.param]: PR: got an unsolicited param value idx=823, not resetting retries count 2
+[ai_node-7] [WARN] [1790426413.421880550] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426413.658320757] [mavros.param]: PR: got an unsolicited param value idx=824, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426414.190587729] [mavros.param]: PR: got an unsolicited param value idx=825, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426414.191128924] [mavros.param]: PR: got an unsolicited param value idx=826, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426414.191480303] [mavros.param]: PR: got an unsolicited param value idx=827, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426414.658292182] [mavros.param]: PR: got an unsolicited param value idx=828, not resetting retries count 2
+[ai_node-7] [WARN] [1790426415.421814764] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426415.658358074] [mavros.param]: PR: got an unsolicited param value idx=829, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426416.658181139] [mavros.param]: PR: got an unsolicited param value idx=830, not resetting retries count 2
+[ai_node-7] [WARN] [1790426417.421805901] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426417.658301711] [mavros.param]: PR: got an unsolicited param value idx=831, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426417.658632392] [mavros.param]: PR: got an unsolicited param value idx=832, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426418.658356079] [mavros.param]: PR: got an unsolicited param value idx=833, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426419.190476063] [mavros.param]: PR: got an unsolicited param value idx=834, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426419.191006157] [mavros.param]: PR: got an unsolicited param value idx=835, not resetting retries count 2
+[ai_node-7] [WARN] [1790426419.422149897] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426419.422370210] [ai_node]: stats pose=88 frames=2896 blobs=484 stale=484 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426419.658202596] [mavros.param]: PR: got an unsolicited param value idx=836, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426420.658304060] [mavros.param]: PR: got an unsolicited param value idx=837, not resetting retries count 2
+[ai_node-7] [WARN] [1790426421.422159993] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426421.658330403] [mavros.param]: PR: got an unsolicited param value idx=838, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426422.658273168] [mavros.param]: PR: got an unsolicited param value idx=839, not resetting retries count 2
+[ai_node-7] [WARN] [1790426423.421917072] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426423.658284711] [mavros.param]: PR: got an unsolicited param value idx=840, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426423.658346817] [mavros.param]: PR: request param #257 timeout, retries left 1, and 696 params still missing
+[mavros_node-1] [INFO] [1790426423.658625861] [mavros.param]: PR: got an unsolicited param value idx=841, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426424.190577296] [mavros.param]: PR: got an unsolicited param value idx=842, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426424.191110957] [mavros.param]: PR: got an unsolicited param value idx=843, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426424.191333675] [mavros.param]: PR: got an unsolicited param value idx=844, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426424.658323735] [mavros.param]: PR: got an unsolicited param value idx=845, not resetting retries count 1
+[ai_node-7] [WARN] [1790426425.421939245] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426425.658197769] [mavros.param]: PR: got an unsolicited param value idx=846, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426426.658364250] [mavros.param]: PR: got an unsolicited param value idx=847, not resetting retries count 1
+[ai_node-7] [WARN] [1790426427.422042186] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426427.658136572] [mavros.param]: PR: got an unsolicited param value idx=848, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426428.658175302] [mavros.param]: PR: got an unsolicited param value idx=849, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426429.190823022] [mavros.param]: PR: got an unsolicited param value idx=850, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426429.191495463] [mavros.param]: PR: got an unsolicited param value idx=851, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426429.191838637] [mavros.param]: PR: got an unsolicited param value idx=852, not resetting retries count 1
+[ai_node-7] [WARN] [1790426429.422009339] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426429.422203774] [ai_node]: stats pose=88 frames=3021 blobs=537 stale=537 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426429.658503895] [mavros.param]: PR: got an unsolicited param value idx=853, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426430.658412310] [mavros.param]: PR: got an unsolicited param value idx=854, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426430.658942865] [mavros.param]: PR: got an unsolicited param value idx=855, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426430.659322898] [mavros.param]: PR: got an unsolicited param value idx=856, not resetting retries count 1
+[ai_node-7] [WARN] [1790426431.421837248] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426431.658373472] [mavros.param]: PR: got an unsolicited param value idx=857, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426432.658423651] [mavros.param]: PR: got an unsolicited param value idx=858, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426432.658823521] [mavros.param]: PR: got an unsolicited param value idx=859, not resetting retries count 1
+[ai_node-7] [WARN] [1790426433.421902640] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426433.658458580] [mavros.param]: PR: got an unsolicited param value idx=860, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.190696650] [mavros.param]: PR: got an unsolicited param value idx=861, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.191079538] [mavros.param]: PR: got an unsolicited param value idx=862, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.191358962] [mavros.param]: PR: got an unsolicited param value idx=863, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.191614902] [mavros.param]: PR: got an unsolicited param value idx=864, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.191804688] [mavros.param]: PR: got an unsolicited param value idx=865, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.658439087] [mavros.param]: PR: got an unsolicited param value idx=866, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426434.658756603] [mavros.param]: PR: got an unsolicited param value idx=867, not resetting retries count 1
+[ai_node-7] [WARN] [1790426435.421942921] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426435.658246538] [mavros.param]: PR: got an unsolicited param value idx=868, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426435.658544076] [mavros.param]: PR: got an unsolicited param value idx=869, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426435.658756194] [mavros.param]: PR: got an unsolicited param value idx=870, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426436.658749082] [mavros.param]: PR: got an unsolicited param value idx=871, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426436.659239613] [mavros.param]: PR: got an unsolicited param value idx=872, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426436.659503377] [mavros.param]: PR: got an unsolicited param value idx=873, not resetting retries count 1
+[ai_node-7] [WARN] [1790426437.421855791] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426437.658245258] [mavros.param]: PR: got an unsolicited param value idx=874, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426438.658428091] [mavros.param]: PR: got an unsolicited param value idx=875, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426439.190509043] [mavros.param]: PR: got an unsolicited param value idx=876, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426439.191053004] [mavros.param]: PR: got an unsolicited param value idx=877, not resetting retries count 1
+[ai_node-7] [WARN] [1790426439.421974002] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426439.422300434] [ai_node]: stats pose=88 frames=3147 blobs=537 stale=537 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426439.658446054] [mavros.param]: PR: got an unsolicited param value idx=878, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426440.658536462] [mavros.param]: PR: got an unsolicited param value idx=879, not resetting retries count 1
+[ai_node-7] [WARN] [1790426441.422040283] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426441.658318431] [mavros.param]: PR: got an unsolicited param value idx=880, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426441.658794354] [mavros.param]: PR: got an unsolicited param value idx=881, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426442.658260820] [mavros.param]: PR: got an unsolicited param value idx=882, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426442.658708790] [mavros.param]: PR: got an unsolicited param value idx=883, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426442.659030183] [mavros.param]: PR: got an unsolicited param value idx=884, not resetting retries count 1
+[ai_node-7] [WARN] [1790426443.422077667] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426443.658335696] [mavros.param]: PR: got an unsolicited param value idx=885, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426443.658722242] [mavros.param]: PR: got an unsolicited param value idx=886, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426444.190471931] [mavros.param]: PR: got an unsolicited param value idx=887, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426444.191015781] [mavros.param]: PR: got an unsolicited param value idx=888, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426444.191332305] [mavros.param]: PR: got an unsolicited param value idx=889, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426444.658230124] [mavros.param]: PR: got an unsolicited param value idx=890, not resetting retries count 1
+[ai_node-7] [WARN] [1790426445.421789076] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426445.658530763] [mavros.param]: PR: got an unsolicited param value idx=891, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426445.659220677] [mavros.param]: PR: got an unsolicited param value idx=892, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426445.659604537] [mavros.param]: PR: got an unsolicited param value idx=893, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426445.659920590] [mavros.param]: PR: got an unsolicited param value idx=894, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426445.660167553] [mavros.param]: PR: got an unsolicited param value idx=895, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426445.660368190] [mavros.param]: PR: got an unsolicited param value idx=896, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426445.660537347] [mavros.param]: PR: got an unsolicited param value idx=897, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426446.658255009] [mavros.param]: PR: got an unsolicited param value idx=898, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426446.658637978] [mavros.param]: PR: got an unsolicited param value idx=899, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426446.658840057] [mavros.param]: PR: got an unsolicited param value idx=900, not resetting retries count 1
+[ai_node-7] [WARN] [1790426447.421855268] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426447.658165655] [mavros.param]: PR: got an unsolicited param value idx=901, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426448.658907760] [mavros.param]: PR: got an unsolicited param value idx=902, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426448.658997117] [mavros.param]: PR: request param #257 timeout, retries left 0, and 634 params still missing
+[mavros_node-1] [INFO] [1790426448.659472078] [mavros.param]: PR: got an unsolicited param value idx=903, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426449.190565734] [mavros.param]: PR: got an unsolicited param value idx=904, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426449.191042429] [mavros.param]: PR: got an unsolicited param value idx=905, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426449.191248165] [mavros.param]: PR: got an unsolicited param value idx=906, not resetting retries count 0
+[ai_node-7] [WARN] [1790426449.421816440] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426449.422000365] [ai_node]: stats pose=88 frames=3273 blobs=537 stale=537 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426449.658291245] [mavros.param]: PR: got an unsolicited param value idx=907, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426450.658243126] [mavros.param]: PR: got an unsolicited param value idx=908, not resetting retries count 0
+[ai_node-7] [WARN] [1790426451.422143705] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426451.658281799] [mavros.param]: PR: got an unsolicited param value idx=909, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426451.658855915] [mavros.param]: PR: got an unsolicited param value idx=910, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426451.659133697] [mavros.param]: PR: got an unsolicited param value idx=911, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426452.658191769] [mavros.param]: PR: got an unsolicited param value idx=912, not resetting retries count 0
+[ai_node-7] [WARN] [1790426453.421878086] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426453.658203270] [mavros.param]: PR: got an unsolicited param value idx=913, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426454.190517153] [mavros.param]: PR: got an unsolicited param value idx=914, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426454.191064800] [mavros.param]: PR: got an unsolicited param value idx=915, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426454.658248933] [mavros.param]: PR: got an unsolicited param value idx=916, not resetting retries count 0
+[ai_node-7] [WARN] [1790426455.421846422] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426455.658176405] [mavros.param]: PR: got an unsolicited param value idx=917, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426455.658637179] [mavros.param]: PR: got an unsolicited param value idx=918, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426455.658958241] [mavros.param]: PR: got an unsolicited param value idx=919, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426456.658327314] [mavros.param]: PR: got an unsolicited param value idx=920, not resetting retries count 0
+[ai_node-7] [WARN] [1790426457.421931444] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426457.658451593] [mavros.param]: PR: got an unsolicited param value idx=921, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426457.658898141] [mavros.param]: PR: got an unsolicited param value idx=922, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426458.658310574] [mavros.param]: PR: got an unsolicited param value idx=923, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426459.190669760] [mavros.param]: PR: got an unsolicited param value idx=924, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426459.191284183] [mavros.param]: PR: got an unsolicited param value idx=925, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426459.191637285] [mavros.param]: PR: got an unsolicited param value idx=926, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426459.191885781] [mavros.param]: PR: got an unsolicited param value idx=927, not resetting retries count 0
+[ai_node-7] [WARN] [1790426459.421731519] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426459.421905315] [ai_node]: stats pose=88 frames=3399 blobs=537 stale=537 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426459.658109190] [mavros.param]: PR: got an unsolicited param value idx=928, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426460.658510727] [mavros.param]: PR: got an unsolicited param value idx=929, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426460.658578785] [mavros.param]: PR: request param #257 completely missing.
+[mavros_node-1] [WARN] [1790426460.658634991] [mavros.param]: PR: 606 params still missing, trying to request next: #258
+[mavros_node-1] [INFO] [1790426460.658993323] [mavros.param]: PR: got an unsolicited param value idx=930, not resetting retries count 3
+[ai_node-7] [WARN] [1790426461.423614368] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426461.659229940] [mavros.param]: PR: got an unsolicited param value idx=931, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426461.659885580] [mavros.param]: PR: got an unsolicited param value idx=932, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426461.660181144] [mavros.param]: PR: got an unsolicited param value idx=933, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426461.660442574] [mavros.param]: PR: got an unsolicited param value idx=934, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426461.660639905] [mavros.param]: PR: got an unsolicited param value idx=935, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426461.660794665] [mavros.param]: PR: got an unsolicited param value idx=936, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426461.660999128] [mavros.param]: PR: got an unsolicited param value idx=937, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426462.658180343] [mavros.param]: PR: got an unsolicited param value idx=938, not resetting retries count 3
+[ai_node-7] [WARN] [1790426463.421989985] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426463.658246999] [mavros.param]: PR: got an unsolicited param value idx=939, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426464.190696343] [mavros.param]: PR: got an unsolicited param value idx=940, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426464.190994873] [mavros.param]: PR: got an unsolicited param value idx=941, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426464.658491419] [mavros.param]: PR: got an unsolicited param value idx=942, not resetting retries count 3
+[ai_node-7] [WARN] [1790426465.421898525] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426465.658380460] [mavros.param]: PR: got an unsolicited param value idx=943, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426466.658522226] [mavros.param]: PR: got an unsolicited param value idx=944, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426466.658925282] [mavros.param]: PR: got an unsolicited param value idx=945, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426466.659177245] [mavros.param]: PR: got an unsolicited param value idx=946, not resetting retries count 3
+[ai_node-7] [WARN] [1790426467.421870580] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426467.658604278] [mavros.param]: PR: got an unsolicited param value idx=947, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426468.658197002] [mavros.param]: PR: got an unsolicited param value idx=948, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426469.190678835] [mavros.param]: PR: got an unsolicited param value idx=949, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426469.191052887] [mavros.param]: PR: got an unsolicited param value idx=950, not resetting retries count 3
+[ai_node-7] [WARN] [1790426469.421921231] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426469.422100698] [ai_node]: stats pose=88 frames=3526 blobs=608 stale=608 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426469.658275156] [mavros.param]: PR: got an unsolicited param value idx=951, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426470.658287385] [mavros.param]: PR: got an unsolicited param value idx=952, not resetting retries count 3
+[ai_node-7] [WARN] [1790426471.422024207] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426471.658188025] [mavros.param]: PR: got an unsolicited param value idx=953, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426472.658692757] [mavros.param]: PR: got an unsolicited param value idx=954, not resetting retries count 3
+[ai_node-7] [WARN] [1790426473.421864116] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426473.658209935] [mavros.param]: PR: got an unsolicited param value idx=955, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426473.658585540] [mavros.param]: PR: got an unsolicited param value idx=956, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426474.190512520] [mavros.param]: PR: got an unsolicited param value idx=957, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426474.190955981] [mavros.param]: PR: got an unsolicited param value idx=958, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426474.658565145] [mavros.param]: PR: got an unsolicited param value idx=959, not resetting retries count 3
+[ai_node-7] [WARN] [1790426475.421988747] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426475.658294560] [mavros.param]: PR: got an unsolicited param value idx=960, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426476.658336982] [mavros.param]: PR: got an unsolicited param value idx=961, not resetting retries count 3
+[ai_node-7] [WARN] [1790426477.421895716] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426477.658106021] [mavros.param]: PR: got an unsolicited param value idx=962, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426478.658207572] [mavros.param]: PR: got an unsolicited param value idx=963, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426479.190532626] [mavros.param]: PR: got an unsolicited param value idx=964, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426479.191108877] [mavros.param]: PR: got an unsolicited param value idx=965, not resetting retries count 3
+[ai_node-7] [WARN] [1790426479.421950861] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426479.422149844] [ai_node]: stats pose=88 frames=3651 blobs=628 stale=628 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426479.658292311] [mavros.param]: PR: got an unsolicited param value idx=966, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426479.658697822] [mavros.param]: PR: got an unsolicited param value idx=967, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426480.658348465] [mavros.param]: PR: got an unsolicited param value idx=968, not resetting retries count 3
+[ai_node-7] [WARN] [1790426481.421810526] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426481.658503435] [mavros.param]: PR: got an unsolicited param value idx=969, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426481.658930837] [mavros.param]: PR: got an unsolicited param value idx=970, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426482.658197629] [mavros.param]: PR: got an unsolicited param value idx=971, not resetting retries count 3
+[ai_node-7] [WARN] [1790426483.421903326] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426483.658179693] [mavros.param]: PR: got an unsolicited param value idx=972, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426484.190755927] [mavros.param]: PR: got an unsolicited param value idx=973, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426484.191182567] [mavros.param]: PR: got an unsolicited param value idx=974, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426484.658360188] [mavros.param]: PR: got an unsolicited param value idx=975, not resetting retries count 3
+[ai_node-7] [WARN] [1790426485.421911674] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426485.658361507] [mavros.param]: PR: got an unsolicited param value idx=976, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426486.658203345] [mavros.param]: PR: got an unsolicited param value idx=977, not resetting retries count 3
+[ai_node-7] [WARN] [1790426487.421904962] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426487.658509133] [mavros.param]: PR: got an unsolicited param value idx=978, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426488.658206790] [mavros.param]: PR: got an unsolicited param value idx=979, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426489.190550876] [mavros.param]: PR: got an unsolicited param value idx=980, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426489.191148057] [mavros.param]: PR: got an unsolicited param value idx=981, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426489.191521838] [mavros.param]: PR: got an unsolicited param value idx=982, not resetting retries count 3
+[ai_node-7] [WARN] [1790426489.421819458] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426489.422015536] [ai_node]: stats pose=88 frames=3778 blobs=628 stale=628 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426489.658336286] [mavros.param]: PR: got an unsolicited param value idx=983, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426490.658193821] [mavros.param]: PR: got an unsolicited param value idx=984, not resetting retries count 3
+[ai_node-7] [WARN] [1790426491.421826506] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426491.658123030] [mavros.param]: PR: got an unsolicited param value idx=985, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426492.658335760] [mavros.param]: PR: got an unsolicited param value idx=986, not resetting retries count 3
+[ai_node-7] [WARN] [1790426493.421932026] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426493.658333126] [mavros.param]: PR: got an unsolicited param value idx=987, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426494.190647675] [mavros.param]: PR: got an unsolicited param value idx=988, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426494.191205892] [mavros.param]: PR: got an unsolicited param value idx=989, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426494.191493151] [mavros.param]: PR: got an unsolicited param value idx=990, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426494.658567766] [mavros.param]: PR: got an unsolicited param value idx=991, not resetting retries count 3
+[ai_node-7] [WARN] [1790426495.421816569] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426495.658328826] [mavros.param]: PR: got an unsolicited param value idx=992, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426495.658814708] [mavros.param]: PR: got an unsolicited param value idx=993, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426495.659121473] [mavros.param]: PR: got an unsolicited param value idx=994, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426495.659334703] [mavros.param]: PR: got an unsolicited param value idx=995, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426495.659522997] [mavros.param]: PR: got an unsolicited param value idx=996, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426496.658235149] [mavros.param]: PR: got an unsolicited param value idx=997, not resetting retries count 3
+[ai_node-7] [WARN] [1790426497.421795926] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426497.658310879] [mavros.param]: PR: got an unsolicited param value idx=998, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426497.658605972] [mavros.param]: PR: got an unsolicited param value idx=999, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426497.658873574] [mavros.param]: PR: got an unsolicited param value idx=1000, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426497.659070323] [mavros.param]: PR: got an unsolicited param value idx=1001, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426498.658200799] [mavros.param]: PR: got an unsolicited param value idx=1002, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426498.658596692] [mavros.param]: PR: got an unsolicited param value idx=1003, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426499.190658065] [mavros.param]: PR: got an unsolicited param value idx=1004, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426499.191338982] [mavros.param]: PR: got an unsolicited param value idx=1005, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426499.191644846] [mavros.param]: PR: got an unsolicited param value idx=1006, not resetting retries count 3
+[ai_node-7] [WARN] [1790426499.421866262] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426499.422069022] [ai_node]: stats pose=88 frames=3904 blobs=628 stale=628 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426499.659025623] [mavros.param]: PR: got an unsolicited param value idx=1007, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426500.658195361] [mavros.param]: PR: got an unsolicited param value idx=1008, not resetting retries count 3
+[ai_node-7] [WARN] [1790426501.421824154] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426501.658149771] [mavros.param]: PR: got an unsolicited param value idx=1009, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426502.658477089] [mavros.param]: PR: got an unsolicited param value idx=1010, not resetting retries count 3
+[ai_node-7] [WARN] [1790426503.421959376] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426503.658347049] [mavros.param]: PR: got an unsolicited param value idx=1011, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426504.190648189] [mavros.param]: PR: got an unsolicited param value idx=1012, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426504.191199514] [mavros.param]: PR: got an unsolicited param value idx=1013, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426504.658363112] [mavros.param]: PR: got an unsolicited param value idx=1014, not resetting retries count 3
+[ai_node-7] [WARN] [1790426505.421855406] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426505.658418528] [mavros.param]: PR: got an unsolicited param value idx=1015, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426506.658187156] [mavros.param]: PR: got an unsolicited param value idx=1016, not resetting retries count 3
+[ai_node-7] [WARN] [1790426507.421774357] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426507.658270292] [mavros.param]: PR: got an unsolicited param value idx=1017, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426507.658338711] [mavros.param]: PR: request param #258 timeout, retries left 2, and 518 params still missing
+[mavros_node-1] [INFO] [1790426507.658838749] [mavros.param]: PR: got an unsolicited param value idx=1018, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426508.658307483] [mavros.param]: PR: got an unsolicited param value idx=1019, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426509.190743986] [mavros.param]: PR: got an unsolicited param value idx=1020, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426509.191122776] [mavros.param]: PR: got an unsolicited param value idx=1021, not resetting retries count 2
+[ai_node-7] [WARN] [1790426509.421814543] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426509.422014378] [ai_node]: stats pose=88 frames=4030 blobs=628 stale=628 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426509.658469606] [mavros.param]: PR: got an unsolicited param value idx=1022, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426509.658818601] [mavros.param]: PR: got an unsolicited param value idx=1023, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426510.658375068] [mavros.param]: PR: got an unsolicited param value idx=1024, not resetting retries count 2
+[ai_node-7] [WARN] [1790426511.421852863] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426511.658453103] [mavros.param]: PR: got an unsolicited param value idx=1025, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426512.658585799] [mavros.param]: PR: got an unsolicited param value idx=1026, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426512.658661872] [mavros.param]: PR: request param #258 timeout, retries left 1, and 509 params still missing
+[mavros_node-1] [INFO] [1790426512.658972104] [mavros.param]: PR: got an unsolicited param value idx=1027, not resetting retries count 1
+[ai_node-7] [WARN] [1790426513.421963034] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426513.658539740] [mavros.param]: PR: got an unsolicited param value idx=1028, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426514.190669576] [mavros.param]: PR: got an unsolicited param value idx=1029, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426514.191313935] [mavros.param]: PR: got an unsolicited param value idx=1030, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426514.659096050] [mavros.param]: PR: got an unsolicited param value idx=1031, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426514.659850495] [mavros.param]: PR: got an unsolicited param value idx=1032, not resetting retries count 1
+[ai_node-7] [WARN] [1790426515.421926758] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426515.658528872] [mavros.param]: PR: got an unsolicited param value idx=1033, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426516.658432185] [mavros.param]: PR: got an unsolicited param value idx=1034, not resetting retries count 1
+[ai_node-7] [WARN] [1790426517.421963747] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426517.658466745] [mavros.param]: PR: got an unsolicited param value idx=1035, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426518.658427966] [mavros.param]: PR: got an unsolicited param value idx=1036, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426519.190763225] [mavros.param]: PR: got an unsolicited param value idx=1037, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426519.191406722] [mavros.param]: PR: got an unsolicited param value idx=1038, not resetting retries count 1
+[ai_node-7] [WARN] [1790426519.422035369] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426519.422222470] [ai_node]: stats pose=88 frames=4155 blobs=677 stale=677 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426519.658875899] [mavros.param]: PR: got an unsolicited param value idx=1039, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426520.658622085] [mavros.param]: PR: got an unsolicited param value idx=1040, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426520.659230477] [mavros.param]: PR: got an unsolicited param value idx=1041, not resetting retries count 1
+[ai_node-7] [WARN] [1790426521.421942550] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426521.658231735] [mavros.param]: PR: got an unsolicited param value idx=1042, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426522.658753084] [mavros.param]: PR: got an unsolicited param value idx=1043, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426522.658816553] [mavros.param]: PR: request param #258 timeout, retries left 0, and 492 params still missing
+[mavros_node-1] [INFO] [1790426522.659140731] [mavros.param]: PR: got an unsolicited param value idx=1044, not resetting retries count 0
+[ai_node-7] [WARN] [1790426523.421910662] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426523.658417535] [mavros.param]: PR: got an unsolicited param value idx=1045, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426523.658799031] [mavros.param]: PR: got an unsolicited param value idx=1046, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426524.190690225] [mavros.param]: PR: got an unsolicited param value idx=1047, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426524.191159265] [mavros.param]: PR: got an unsolicited param value idx=1048, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426524.658381547] [mavros.param]: PR: got an unsolicited param value idx=1049, not resetting retries count 0
+[ai_node-7] [WARN] [1790426525.421976545] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426525.658812355] [mavros.param]: PR: got an unsolicited param value idx=1050, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426525.658887756] [mavros.param]: PR: request param #258 completely missing.
+[mavros_node-1] [WARN] [1790426525.658933983] [mavros.param]: PR: 484 params still missing, trying to request next: #259
+[mavros_node-1] [INFO] [1790426525.659285673] [mavros.param]: PR: got an unsolicited param value idx=1051, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426526.658432731] [mavros.param]: PR: got an unsolicited param value idx=1052, not resetting retries count 3
+[ai_node-7] [WARN] [1790426527.423488498] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426527.658621413] [mavros.param]: PR: got an unsolicited param value idx=1053, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426528.658525140] [mavros.param]: PR: got an unsolicited param value idx=1054, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426529.190835078] [mavros.param]: PR: got an unsolicited param value idx=1055, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426529.191385310] [mavros.param]: PR: got an unsolicited param value idx=1056, not resetting retries count 3
+[ai_node-7] [WARN] [1790426529.421778384] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426529.421958723] [ai_node]: stats pose=88 frames=4281 blobs=681 stale=681 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426529.658540245] [mavros.param]: PR: got an unsolicited param value idx=1057, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426530.658413974] [mavros.param]: PR: got an unsolicited param value idx=1058, not resetting retries count 3
+[ai_node-7] [WARN] [1790426531.421949266] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426531.658385897] [mavros.param]: PR: got an unsolicited param value idx=1059, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426532.658501599] [mavros.param]: PR: got an unsolicited param value idx=1060, not resetting retries count 3
+[ai_node-7] [WARN] [1790426533.421911334] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426533.658572395] [mavros.param]: PR: got an unsolicited param value idx=1061, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426533.659111497] [mavros.param]: PR: got an unsolicited param value idx=1062, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426533.659376995] [mavros.param]: PR: got an unsolicited param value idx=1063, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426534.190480909] [mavros.param]: PR: got an unsolicited param value idx=1064, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426534.191014280] [mavros.param]: PR: got an unsolicited param value idx=1065, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426534.658350162] [mavros.param]: PR: got an unsolicited param value idx=1066, not resetting retries count 3
+[ai_node-7] [WARN] [1790426535.421955995] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426535.658759894] [mavros.param]: PR: got an unsolicited param value idx=1067, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426536.658294653] [mavros.param]: PR: got an unsolicited param value idx=1068, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426536.658553529] [mavros.param]: PR: got an unsolicited param value idx=1069, not resetting retries count 3
+[ai_node-7] [WARN] [1790426537.421841685] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426537.658530467] [mavros.param]: PR: got an unsolicited param value idx=1070, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426538.658418929] [mavros.param]: PR: got an unsolicited param value idx=1071, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426539.190473134] [mavros.param]: PR: got an unsolicited param value idx=1072, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426539.190937996] [mavros.param]: PR: got an unsolicited param value idx=1073, not resetting retries count 3
+[ai_node-7] [WARN] [1790426539.421821038] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426539.422005043] [ai_node]: stats pose=88 frames=4407 blobs=681 stale=681 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426539.658292121] [mavros.param]: PR: got an unsolicited param value idx=1074, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426540.658771200] [mavros.param]: PR: got an unsolicited param value idx=1075, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426540.658852032] [mavros.param]: PR: request param #259 timeout, retries left 2, and 459 params still missing
+[mavros_node-1] [INFO] [1790426540.659397645] [mavros.param]: PR: got an unsolicited param value idx=1076, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426540.660161268] [mavros.param]: PR: got an unsolicited param value idx=1077, not resetting retries count 2
+[ai_node-7] [WARN] [1790426541.421793074] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426541.658404521] [mavros.param]: PR: got an unsolicited param value idx=1078, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426542.658396405] [mavros.param]: PR: got an unsolicited param value idx=1079, not resetting retries count 2
+[ai_node-7] [WARN] [1790426543.421892197] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426543.658367879] [mavros.param]: PR: got an unsolicited param value idx=1080, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426544.190522170] [mavros.param]: PR: got an unsolicited param value idx=1081, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426544.190980670] [mavros.param]: PR: got an unsolicited param value idx=1082, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426544.191306702] [mavros.param]: PR: got an unsolicited param value idx=1083, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426544.658289329] [mavros.param]: PR: got an unsolicited param value idx=1084, not resetting retries count 2
+[ai_node-7] [WARN] [1790426545.421789108] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426545.658434247] [mavros.param]: PR: got an unsolicited param value idx=1085, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426545.658704574] [mavros.param]: PR: got an unsolicited param value idx=1086, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426546.658517038] [mavros.param]: PR: got an unsolicited param value idx=1087, not resetting retries count 2
+[ai_node-7] [WARN] [1790426547.421853119] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426547.658299756] [mavros.param]: PR: got an unsolicited param value idx=1088, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426548.658327493] [mavros.param]: PR: got an unsolicited param value idx=1089, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426549.190512270] [mavros.param]: PR: got an unsolicited param value idx=1090, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426549.190986941] [mavros.param]: PR: got an unsolicited param value idx=1091, not resetting retries count 2
+[ai_node-7] [WARN] [1790426549.421882494] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426549.422099160] [ai_node]: stats pose=88 frames=4533 blobs=734 stale=734 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426549.658248279] [mavros.param]: PR: got an unsolicited param value idx=1092, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426550.658310379] [mavros.param]: PR: got an unsolicited param value idx=1093, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426550.658715088] [mavros.param]: PR: got an unsolicited param value idx=1094, not resetting retries count 2
+[ai_node-7] [WARN] [1790426551.422936788] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426551.658554239] [mavros.param]: PR: got an unsolicited param value idx=1095, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426551.659031545] [mavros.param]: PR: got an unsolicited param value idx=1096, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426552.658369044] [mavros.param]: PR: got an unsolicited param value idx=1097, not resetting retries count 2
+[ai_node-7] [WARN] [1790426553.421773430] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426553.658796468] [mavros.param]: PR: got an unsolicited param value idx=1098, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426554.190943913] [mavros.param]: PR: got an unsolicited param value idx=1099, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426554.191570549] [mavros.param]: PR: got an unsolicited param value idx=1100, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426554.658460038] [mavros.param]: PR: got an unsolicited param value idx=1101, not resetting retries count 2
+[ai_node-7] [WARN] [1790426555.421790875] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426555.658527044] [mavros.param]: PR: got an unsolicited param value idx=1102, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426556.658963222] [mavros.param]: PR: got an unsolicited param value idx=1103, not resetting retries count 2
+[ai_node-7] [WARN] [1790426557.421823847] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426557.658410755] [mavros.param]: PR: got an unsolicited param value idx=1104, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426558.658407297] [mavros.param]: PR: got an unsolicited param value idx=1105, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426559.190745168] [mavros.param]: PR: got an unsolicited param value idx=1106, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426559.191432378] [mavros.param]: PR: got an unsolicited param value idx=1107, not resetting retries count 2
+[ai_node-7] [WARN] [1790426559.421771015] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426559.421984265] [ai_node]: stats pose=88 frames=4660 blobs=734 stale=734 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426559.658375837] [mavros.param]: PR: got an unsolicited param value idx=1108, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426560.658373029] [mavros.param]: PR: got an unsolicited param value idx=1109, not resetting retries count 2
+[ai_node-7] [WARN] [1790426561.421779295] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426561.658367265] [mavros.param]: PR: got an unsolicited param value idx=1110, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426562.658377671] [mavros.param]: PR: got an unsolicited param value idx=1111, not resetting retries count 2
+[ai_node-7] [WARN] [1790426563.421798123] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426563.658341338] [mavros.param]: PR: got an unsolicited param value idx=1112, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.190481297] [mavros.param]: PR: got an unsolicited param value idx=1113, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.190897147] [mavros.param]: PR: got an unsolicited param value idx=1114, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.191186549] [mavros.param]: PR: got an unsolicited param value idx=1115, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.191382597] [mavros.param]: PR: got an unsolicited param value idx=1116, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.658440990] [mavros.param]: PR: got an unsolicited param value idx=1117, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.658834408] [mavros.param]: PR: got an unsolicited param value idx=1118, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426564.659121377] [mavros.param]: PR: got an unsolicited param value idx=1119, not resetting retries count 2
+[ai_node-7] [WARN] [1790426565.421842586] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426565.658397383] [mavros.param]: PR: got an unsolicited param value idx=1120, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426566.658882467] [mavros.param]: PR: got an unsolicited param value idx=1121, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426566.658950946] [mavros.param]: PR: request param #259 timeout, retries left 1, and 413 params still missing
+[ai_node-7] [WARN] [1790426567.421998837] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426567.658497348] [mavros.param]: PR: got an unsolicited param value idx=1122, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426568.658447818] [mavros.param]: PR: got an unsolicited param value idx=1123, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426569.190579369] [mavros.param]: PR: got an unsolicited param value idx=1124, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426569.191196927] [mavros.param]: PR: got an unsolicited param value idx=1125, not resetting retries count 1
+[ai_node-7] [WARN] [1790426569.422231038] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426569.422457813] [ai_node]: stats pose=88 frames=4785 blobs=781 stale=781 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426569.658444043] [mavros.param]: PR: got an unsolicited param value idx=1126, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426569.659016547] [mavros.param]: PR: got an unsolicited param value idx=1127, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426569.659316289] [mavros.param]: PR: got an unsolicited param value idx=1128, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426569.659540841] [mavros.param]: PR: got an unsolicited param value idx=1129, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426570.658328598] [mavros.param]: PR: got an unsolicited param value idx=1130, not resetting retries count 1
+[ai_node-7] [WARN] [1790426571.421785004] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426571.658491926] [mavros.param]: PR: got an unsolicited param value idx=1131, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426571.658576244] [mavros.param]: PR: request param #259 timeout, retries left 0, and 403 params still missing
+[mavros_node-1] [INFO] [1790426571.659004036] [mavros.param]: PR: got an unsolicited param value idx=1132, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426572.658430952] [mavros.param]: PR: got an unsolicited param value idx=1133, not resetting retries count 0
+[ai_node-7] [WARN] [1790426573.421938723] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426573.658283615] [mavros.param]: PR: got an unsolicited param value idx=1134, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426574.190514080] [mavros.param]: PR: got an unsolicited param value idx=1135, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426574.190839130] [mavros.param]: PR: got an unsolicited param value idx=1136, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426574.658506252] [mavros.param]: PR: got an unsolicited param value idx=1137, not resetting retries count 0
+[ai_node-7] [WARN] [1790426575.422047024] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426575.658283964] [mavros.param]: PR: got an unsolicited param value idx=1138, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426576.658288110] [mavros.param]: PR: got an unsolicited param value idx=1139, not resetting retries count 0
+[ai_node-7] [WARN] [1790426577.421824062] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426577.658349693] [mavros.param]: PR: got an unsolicited param value idx=1140, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426578.658478010] [mavros.param]: PR: got an unsolicited param value idx=1141, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426578.658856109] [mavros.param]: PR: got an unsolicited param value idx=1142, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.190538645] [mavros.param]: PR: got an unsolicited param value idx=1143, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.191229190] [mavros.param]: PR: got an unsolicited param value idx=1144, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.191584116] [mavros.param]: PR: got an unsolicited param value idx=1145, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.191776878] [mavros.param]: PR: got an unsolicited param value idx=1146, not resetting retries count 0
+[ai_node-7] [WARN] [1790426579.423252315] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426579.423413798] [ai_node]: stats pose=88 frames=4912 blobs=781 stale=781 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426579.658598102] [mavros.param]: PR: got an unsolicited param value idx=1147, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.659128317] [mavros.param]: PR: got an unsolicited param value idx=1148, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.659410937] [mavros.param]: PR: got an unsolicited param value idx=1149, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426579.659676044] [mavros.param]: PR: got an unsolicited param value idx=1150, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426580.658364069] [mavros.param]: PR: got an unsolicited param value idx=1151, not resetting retries count 0
+[ai_node-7] [WARN] [1790426581.421783270] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426581.658487135] [mavros.param]: PR: got an unsolicited param value idx=1152, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426581.658999145] [mavros.param]: PR: got an unsolicited param value idx=1153, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426581.659305660] [mavros.param]: PR: got an unsolicited param value idx=1154, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426582.658354741] [mavros.param]: PR: got an unsolicited param value idx=1155, not resetting retries count 0
+[ai_node-7] [WARN] [1790426583.421792837] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426583.658687519] [mavros.param]: PR: got an unsolicited param value idx=1156, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426584.190528441] [mavros.param]: PR: got an unsolicited param value idx=1157, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426584.191018881] [mavros.param]: PR: got an unsolicited param value idx=1158, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426584.191322480] [mavros.param]: PR: got an unsolicited param value idx=1159, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426584.659102101] [mavros.param]: PR: got an unsolicited param value idx=1160, not resetting retries count 0
+[ai_node-7] [WARN] [1790426585.421882943] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426585.658491268] [mavros.param]: PR: got an unsolicited param value idx=1161, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426586.658653695] [mavros.param]: PR: got an unsolicited param value idx=1162, not resetting retries count 0
+[ai_node-7] [WARN] [1790426587.421943521] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426587.658345979] [mavros.param]: PR: got an unsolicited param value idx=1163, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426588.658473520] [mavros.param]: PR: got an unsolicited param value idx=1164, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426588.658550424] [mavros.param]: PR: request param #259 completely missing.
+[mavros_node-1] [WARN] [1790426588.658590589] [mavros.param]: PR: 369 params still missing, trying to request next: #260
+[mavros_node-1] [INFO] [1790426588.658889741] [mavros.param]: PR: got an unsolicited param value idx=1165, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426589.190754715] [mavros.param]: PR: got an unsolicited param value idx=1166, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426589.191124659] [mavros.param]: PR: got an unsolicited param value idx=1167, not resetting retries count 3
+[ai_node-7] [WARN] [1790426589.421922514] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426589.422263233] [ai_node]: stats pose=88 frames=5037 blobs=781 stale=781 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426589.658598335] [mavros.param]: PR: got an unsolicited param value idx=1168, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426590.657851263] [mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-1] [INFO] [1790426590.658007957] [mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-1] [INFO] [1790426590.658668857] [mavros.param]: PR: got an unsolicited param value idx=1169, not resetting retries count 3
+[ai_node-7] [WARN] [1790426591.421853915] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426591.658449775] [mavros.param]: PR: got an unsolicited param value idx=1170, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426591.661729818] [mavros.param]: PR: got an unsolicited param value idx=1171, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426592.658392227] [mavros.param]: PR: got an unsolicited param value idx=1172, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426592.661091861] [mavros.param]: PR: got an unsolicited param value idx=1173, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426592.663798518] [mavros.sys]: VER: broadcast request timeout, retries left 4
+[ai_node-7] [WARN] [1790426593.421899388] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426593.658300353] [mavros.param]: PR: got an unsolicited param value idx=1174, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426593.660688012] [mavros.param]: PR: got an unsolicited param value idx=1175, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426593.662321165] [mavros.sys]: VER: broadcast request timeout, retries left 3
+[mavros_node-1] [INFO] [1790426594.190460329] [mavros.param]: PR: got an unsolicited param value idx=1176, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426594.190939768] [mavros.param]: PR: got an unsolicited param value idx=1177, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426594.191266672] [mavros.param]: PR: got an unsolicited param value idx=1178, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426594.658421728] [mavros.param]: PR: got an unsolicited param value idx=1179, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426594.660518461] [mavros.param]: PR: got an unsolicited param value idx=1180, not resetting retries count 3
+[ai_node-7] [WARN] [1790426595.421974775] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426595.658413290] [mavros.param]: PR: got an unsolicited param value idx=1181, not resetting retries count 3
+[mavros_node-1] [ERROR] [1790426595.659847300] [mavros.sys]: VER: autopilot version service timeout
+[mavros_node-1] [ERROR] [1790426595.659919425] [mavros.sys]: VER: command plugin service call failed!
+[mavros_node-1] [WARN] [1790426595.659923302] [mavros.sys]: VER: unicast request timeout, retries left 2
+[mavros_node-1] [INFO] [1790426596.658299122] [mavros.param]: PR: got an unsolicited param value idx=1182, not resetting retries count 3
+[mavros_node-1] [ERROR] [1790426596.663442290] [mavros.sys]: VER: autopilot version service timeout
+[mavros_node-1] [ERROR] [1790426596.663505539] [mavros.sys]: VER: command plugin service call failed!
+[mavros_node-1] [WARN] [1790426596.663511340] [mavros.sys]: VER: unicast request timeout, retries left 1
+[ai_node-7] [WARN] [1790426597.423026200] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426597.658714037] [mavros.param]: PR: got an unsolicited param value idx=1183, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426597.659209416] [mavros.param]: PR: got an unsolicited param value idx=1184, not resetting retries count 3
+[mavros_node-1] [ERROR] [1790426597.667222147] [mavros.sys]: VER: autopilot version service timeout
+[mavros_node-1] [ERROR] [1790426597.667301586] [mavros.sys]: VER: command plugin service call failed!
+[mavros_node-1] [WARN] [1790426597.667305102] [mavros.sys]: VER: unicast request timeout, retries left 0
+[mavros_node-1] [INFO] [1790426598.658439397] [mavros.param]: PR: got an unsolicited param value idx=1185, not resetting retries count 3
+[mavros_node-1] [ERROR] [1790426598.671451877] [mavros.sys]: VER: autopilot version service timeout
+[mavros_node-1] [ERROR] [1790426598.671525915] [mavros.sys]: VER: command plugin service call failed!
+[mavros_node-1] [WARN] [1790426598.671533319] [mavros.sys]: VER: your FCU don't support AUTOPILOT_VERSION, switched to default capabilities
+[mavros_node-1] [INFO] [1790426599.190578854] [mavros.param]: PR: got an unsolicited param value idx=1186, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426599.191237770] [mavros.param]: PR: got an unsolicited param value idx=1187, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426599.191504250] [mavros.param]: PR: got an unsolicited param value idx=1188, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426599.191701450] [mavros.param]: PR: got an unsolicited param value idx=1189, not resetting retries count 3
+[ai_node-7] [WARN] [1790426599.421760457] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426599.422009253] [ai_node]: stats pose=88 frames=5164 blobs=781 stale=781 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426599.658523891] [mavros.param]: PR: got an unsolicited param value idx=1190, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426599.660206998] [mavros.cmd]: CMD: Command 512 -- ack timeout
+[mavros_node-1] [INFO] [1790426599.661453466] [mavros.param]: PR: got an unsolicited param value idx=1191, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426600.658272744] [mavros]: CON: Lost connection, HEARTBEAT timed out.
+[mavros_node-1] [INFO] [1790426600.658339038] [mavros.param]: PR: got an unsolicited param value idx=1192, not resetting retries count 3
+[ai_node-7] [WARN] [1790426601.421898455] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426603.421887801] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426604.661144223] [mavros.cmd]: CMD: Command 512 -- ack timeout
+[mavros_node-1] [WARN] [1790426604.761278150] [mavros.cmd.rclcpp]: failed to send response to /mavros/cmd/command (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+[ai_node-7] [WARN] [1790426605.421962125] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426607.421872919] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426609.421806925] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426609.422188802] [ai_node]: stats pose=88 frames=5290 blobs=781 stale=781 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426609.762272448] [mavros.cmd]: CMD: Command 512 -- ack timeout
+[mavros_node-1] [WARN] [1790426609.862420580] [mavros.cmd.rclcpp]: failed to send response to /mavros/cmd/command (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+[ai_node-7] [WARN] [1790426611.421928361] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426613.421962070] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426614.863334474] [mavros.cmd]: CMD: Command 512 -- ack timeout
+[mavros_node-1] [WARN] [1790426614.963465194] [mavros.cmd.rclcpp]: failed to send response to /mavros/cmd/command (timeout): client will not receive response, at ./src/rmw_response.cpp:154, at ./src/rcl/service.c:314
+[ai_node-7] [WARN] [1790426615.421896150] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [WARN] [1790426617.422067522] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426617.658583820] [mavros.param]: PR: request param #0 timeout, retries left 2, and 1368 params still missing
+[mavros_node-1] [INFO] [1790426617.658893862] [mavros.param]: PR: got an unsolicited param value idx=1231, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426618.658940895] [mavros.param]: PR: got an unsolicited param value idx=1232, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426619.190670847] [mavros.param]: PR: got an unsolicited param value idx=1233, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426619.191055249] [mavros.param]: PR: got an unsolicited param value idx=1234, not resetting retries count 2
+[ai_node-7] [WARN] [1790426619.421850945] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426619.422027897] [ai_node]: stats pose=88 frames=5416 blobs=781 stale=781 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426619.658433758] [mavros.param]: PR: got an unsolicited param value idx=1235, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426620.658688860] [mavros.param]: PR: got an unsolicited param value idx=1236, not resetting retries count 2
+[ai_node-7] [WARN] [1790426621.421903040] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426621.658410731] [mavros.param]: PR: got an unsolicited param value idx=1237, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426622.658468913] [mavros.param]: PR: got an unsolicited param value idx=1238, not resetting retries count 2
+[ai_node-7] [WARN] [1790426623.421816172] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426623.658696993] [mavros.param]: PR: got an unsolicited param value idx=1239, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426624.190579330] [mavros.param]: PR: got an unsolicited param value idx=1240, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426624.191148788] [mavros.param]: PR: got an unsolicited param value idx=1241, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426624.658394437] [mavros.param]: PR: got an unsolicited param value idx=1242, not resetting retries count 2
+[ai_node-7] [WARN] [1790426625.421801006] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426625.658463558] [mavros.param]: PR: got an unsolicited param value idx=1243, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426626.658471813] [mavros.param]: PR: got an unsolicited param value idx=1244, not resetting retries count 2
+[ai_node-7] [WARN] [1790426627.421962510] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426627.658390340] [mavros.param]: PR: got an unsolicited param value idx=1245, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426628.658871392] [mavros.param]: PR: got an unsolicited param value idx=1246, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426628.658930503] [mavros.param]: PR: request param #0 timeout, retries left 1, and 1352 params still missing
+[mavros_node-1] [INFO] [1790426628.659294807] [mavros.param]: PR: got an unsolicited param value idx=1247, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426629.190699166] [mavros.param]: PR: got an unsolicited param value idx=1248, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426629.191121308] [mavros.param]: PR: got an unsolicited param value idx=1249, not resetting retries count 1
+[ai_node-7] [WARN] [1790426629.421952850] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426629.422158606] [ai_node]: stats pose=88 frames=5542 blobs=822 stale=822 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426629.658345435] [mavros.param]: PR: got an unsolicited param value idx=1250, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426630.658378535] [mavros.param]: PR: got an unsolicited param value idx=1251, not resetting retries count 1
+[ai_node-7] [WARN] [1790426631.421764754] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426631.658588897] [mavros.param]: PR: got an unsolicited param value idx=1252, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426631.658645383] [mavros.param]: PR: request param #0 timeout, retries left 0, and 1346 params still missing
+[mavros_node-1] [INFO] [1790426631.659029123] [mavros.param]: PR: got an unsolicited param value idx=1253, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426632.658463760] [mavros.param]: PR: got an unsolicited param value idx=1254, not resetting retries count 0
+[ai_node-7] [WARN] [1790426633.421807318] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426633.658490237] [mavros.param]: PR: got an unsolicited param value idx=1255, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426634.190593525] [mavros.param]: PR: got an unsolicited param value idx=1256, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426634.191146943] [mavros.param]: PR: got an unsolicited param value idx=1257, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426634.191502410] [mavros.param]: PR: got an unsolicited param value idx=1258, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426634.191787886] [mavros.param]: PR: got an unsolicited param value idx=1259, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426634.658553381] [mavros.param]: PR: got an unsolicited param value idx=1260, not resetting retries count 0
+[ai_node-7] [WARN] [1790426635.421903190] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426635.658378309] [mavros.param]: PR: got an unsolicited param value idx=1261, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426636.658562119] [mavros.param]: PR: got an unsolicited param value idx=1262, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426636.659158978] [mavros.param]: PR: got an unsolicited param value idx=1263, not resetting retries count 0
+[ai_node-7] [WARN] [1790426637.421877733] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426637.658478466] [mavros.param]: PR: got an unsolicited param value idx=1264, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426638.658464815] [mavros.param]: PR: got an unsolicited param value idx=1265, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426639.190902871] [mavros.param]: PR: got an unsolicited param value idx=1266, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426639.191514548] [mavros.param]: PR: got an unsolicited param value idx=1267, not resetting retries count 0
+[ai_node-7] [WARN] [1790426639.421913929] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426639.422089017] [ai_node]: stats pose=88 frames=5669 blobs=887 stale=887 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426639.659296860] [mavros.param]: PR: got an unsolicited param value idx=1268, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426640.658494808] [mavros.param]: PR: got an unsolicited param value idx=1269, not resetting retries count 0
+[ai_node-7] [WARN] [1790426641.421744978] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426641.658533433] [mavros.param]: PR: got an unsolicited param value idx=1270, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426642.658236629] [mavros.param]: PR: got an unsolicited param value idx=1271, not resetting retries count 0
+[ai_node-7] [WARN] [1790426643.421843657] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426643.658450923] [mavros.param]: PR: got an unsolicited param value idx=1272, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426644.190659346] [mavros.param]: PR: got an unsolicited param value idx=1273, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426644.191240245] [mavros.param]: PR: got an unsolicited param value idx=1274, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426644.191492018] [mavros.param]: PR: got an unsolicited param value idx=1275, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426644.658527207] [mavros.param]: PR: got an unsolicited param value idx=1276, not resetting retries count 0
+[ai_node-7] [WARN] [1790426645.421962192] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426645.658601577] [mavros.param]: PR: got an unsolicited param value idx=1277, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426645.658697216] [mavros.param]: PR: request param #0 completely missing.
+[mavros_node-1] [WARN] [1790426645.658727423] [mavros.param]: PR: 1320 params still missing, trying to request next: #1
+[mavros_node-1] [INFO] [1790426645.659131311] [mavros.param]: PR: got an unsolicited param value idx=1278, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426645.659416506] [mavros.param]: PR: got an unsolicited param value idx=1279, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426646.658522308] [mavros.param]: PR: got an unsolicited param value idx=1280, not resetting retries count 3
+[ai_node-7] [WARN] [1790426647.421815707] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426647.658406471] [mavros.param]: PR: got an unsolicited param value idx=1281, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426647.658748092] [mavros.param]: PR: got an unsolicited param value idx=1282, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426647.659024500] [mavros.param]: PR: got an unsolicited param value idx=1283, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426647.659249733] [mavros.param]: PR: got an unsolicited param value idx=1284, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426647.659483391] [mavros.param]: PR: got an unsolicited param value idx=1285, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426648.659046841] [mavros.param]: PR: got an unsolicited param value idx=1286, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426649.190564477] [mavros.param]: PR: got an unsolicited param value idx=1287, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426649.190994885] [mavros.param]: PR: got an unsolicited param value idx=1288, not resetting retries count 3
+[ai_node-7] [WARN] [1790426649.421912035] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426649.422093786] [ai_node]: stats pose=88 frames=5794 blobs=1012 stale=1012 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426649.658575746] [mavros.param]: PR: got an unsolicited param value idx=1289, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426650.658434159] [mavros.param]: PR: got an unsolicited param value idx=1290, not resetting retries count 3
+[ai_node-7] [WARN] [1790426651.421803147] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426651.658581603] [mavros.param]: PR: got an unsolicited param value idx=1291, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426652.658416330] [mavros.param]: PR: got an unsolicited param value idx=1292, not resetting retries count 3
+[ai_node-7] [WARN] [1790426653.421861200] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426653.658494233] [mavros.param]: PR: got an unsolicited param value idx=1293, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426654.191039034] [mavros.param]: PR: got an unsolicited param value idx=1294, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426654.191567506] [mavros.param]: PR: got an unsolicited param value idx=1295, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426654.191821853] [mavros.param]: PR: got an unsolicited param value idx=1296, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426654.658508896] [mavros.param]: PR: got an unsolicited param value idx=1297, not resetting retries count 3
+[ai_node-7] [WARN] [1790426655.421872333] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426655.658504333] [mavros.param]: PR: got an unsolicited param value idx=1298, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426656.658442693] [mavros.param]: PR: got an unsolicited param value idx=1299, not resetting retries count 3
+[ai_node-7] [WARN] [1790426657.421808433] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426657.658411088] [mavros.param]: PR: got an unsolicited param value idx=1300, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426658.658368232] [mavros.param]: PR: got an unsolicited param value idx=1301, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426659.190523682] [mavros.param]: PR: got an unsolicited param value idx=1302, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426659.190960621] [mavros.param]: PR: got an unsolicited param value idx=1303, not resetting retries count 3
+[ai_node-7] [WARN] [1790426659.421805025] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426659.421983590] [ai_node]: stats pose=88 frames=5920 blobs=1138 stale=1138 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426659.658515772] [mavros.param]: PR: got an unsolicited param value idx=1304, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426660.658630050] [mavros.param]: PR: got an unsolicited param value idx=1305, not resetting retries count 3
+[ai_node-7] [WARN] [1790426661.421982023] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426661.658311896] [mavros.param]: PR: got an unsolicited param value idx=1306, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426662.658517423] [mavros.param]: PR: got an unsolicited param value idx=1307, not resetting retries count 3
+[ai_node-7] [WARN] [1790426663.422238899] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426663.658738059] [mavros.param]: PR: got an unsolicited param value idx=1308, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426663.658793102] [mavros.param]: PR: request param #1 timeout, retries left 2, and 1289 params still missing
+[mavros_node-1] [INFO] [1790426663.659171963] [mavros.param]: PR: got an unsolicited param value idx=1309, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426664.190557958] [mavros.param]: PR: got an unsolicited param value idx=1310, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426664.191222635] [mavros.param]: PR: got an unsolicited param value idx=1311, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426664.658571718] [mavros.param]: PR: got an unsolicited param value idx=1312, not resetting retries count 2
+[ai_node-7] [WARN] [1790426665.421784719] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426665.658761214] [mavros.param]: PR: got an unsolicited param value idx=1313, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426665.658832859] [mavros.param]: PR: request param #1 timeout, retries left 1, and 1284 params still missing
+[mavros_node-1] [INFO] [1790426665.659323499] [mavros.param]: PR: got an unsolicited param value idx=1314, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426666.658568673] [mavros.param]: PR: got an unsolicited param value idx=1315, not resetting retries count 1
+[ai_node-7] [WARN] [1790426667.421778748] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426667.658385008] [mavros.param]: PR: got an unsolicited param value idx=1316, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426668.658499993] [mavros.param]: PR: got an unsolicited param value idx=1317, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426669.190724801] [mavros.param]: PR: got an unsolicited param value idx=1318, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426669.191510995] [mavros.param]: PR: got an unsolicited param value idx=1319, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426669.191863206] [mavros.param]: PR: got an unsolicited param value idx=1320, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426669.192089461] [mavros.param]: PR: got an unsolicited param value idx=1321, not resetting retries count 1
+[ai_node-7] [WARN] [1790426669.421918759] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426669.422124044] [ai_node]: stats pose=88 frames=6046 blobs=1245 stale=1245 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426669.658404273] [mavros.param]: PR: got an unsolicited param value idx=1322, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426670.658489751] [mavros.param]: PR: got an unsolicited param value idx=1323, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426670.658963009] [mavros.param]: PR: got an unsolicited param value idx=1324, not resetting retries count 1
+[ai_node-7] [WARN] [1790426671.421880674] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426671.658508093] [mavros.param]: PR: got an unsolicited param value idx=1325, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426672.658318465] [mavros.param]: PR: got an unsolicited param value idx=1326, not resetting retries count 1
+[ai_node-7] [WARN] [1790426673.421816698] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426673.658598758] [mavros.param]: PR: got an unsolicited param value idx=1327, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426673.658654913] [mavros.param]: PR: request param #1 timeout, retries left 0, and 1270 params still missing
+[mavros_node-1] [INFO] [1790426673.658949506] [mavros.param]: PR: got an unsolicited param value idx=1328, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426674.190647974] [mavros.param]: PR: got an unsolicited param value idx=1329, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426674.190945873] [mavros.param]: PR: got an unsolicited param value idx=1330, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426674.658439746] [mavros.param]: PR: got an unsolicited param value idx=1331, not resetting retries count 0
+[ai_node-7] [WARN] [1790426675.421969717] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426675.658507218] [mavros.param]: PR: got an unsolicited param value idx=1332, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426675.658960498] [mavros.param]: PR: got an unsolicited param value idx=1333, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426676.658563269] [mavros.param]: PR: got an unsolicited param value idx=1334, not resetting retries count 0
+[ai_node-7] [WARN] [1790426677.421865853] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426677.658323023] [mavros.param]: PR: got an unsolicited param value idx=1335, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426678.658492435] [mavros.param]: PR: got an unsolicited param value idx=1336, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426678.658553389] [mavros.param]: PR: request param #1 completely missing.
+[mavros_node-1] [WARN] [1790426678.658604175] [mavros.param]: PR: 1260 params still missing, trying to request next: #2
+[mavros_node-1] [INFO] [1790426678.658843474] [mavros.param]: PR: got an unsolicited param value idx=1337, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426679.190643692] [mavros.param]: PR: got an unsolicited param value idx=1338, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426679.191343825] [mavros.param]: PR: got an unsolicited param value idx=1339, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426679.191788259] [mavros.param]: PR: got an unsolicited param value idx=1340, not resetting retries count 3
+[ai_node-7] [WARN] [1790426679.421917128] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426679.422111563] [ai_node]: stats pose=88 frames=6172 blobs=1332 stale=1332 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426679.658527735] [mavros.param]: PR: got an unsolicited param value idx=1341, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426680.658604944] [mavros.param]: PR: got an unsolicited param value idx=1342, not resetting retries count 3
+[ai_node-7] [WARN] [1790426681.421757375] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426681.658481405] [mavros.param]: PR: got an unsolicited param value idx=1343, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426682.658542071] [mavros.param]: PR: got an unsolicited param value idx=1344, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426682.659013085] [mavros.param]: PR: got an unsolicited param value idx=1345, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426682.659250470] [mavros.param]: PR: got an unsolicited param value idx=1346, not resetting retries count 3
+[ai_node-7] [WARN] [1790426683.421805190] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426683.658903732] [mavros.param]: PR: got an unsolicited param value idx=1347, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426684.190548067] [mavros.param]: PR: got an unsolicited param value idx=1348, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426684.191023178] [mavros.param]: PR: got an unsolicited param value idx=1349, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426684.658549649] [mavros.param]: PR: got an unsolicited param value idx=1350, not resetting retries count 3
+[ai_node-7] [WARN] [1790426685.422037729] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426685.658466064] [mavros.param]: PR: got an unsolicited param value idx=1351, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426686.658804269] [mavros.param]: PR: got an unsolicited param value idx=1352, not resetting retries count 3
+[ai_node-7] [WARN] [1790426687.421853314] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426687.658539673] [mavros.param]: PR: got an unsolicited param value idx=1353, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426687.658996900] [mavros.param]: PR: got an unsolicited param value idx=1354, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426687.659251969] [mavros.param]: PR: got an unsolicited param value idx=1355, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426688.658430668] [mavros.param]: PR: got an unsolicited param value idx=1356, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426689.190553860] [mavros.param]: PR: got an unsolicited param value idx=1357, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426689.190947708] [mavros.param]: PR: got an unsolicited param value idx=1358, not resetting retries count 3
+[ai_node-7] [WARN] [1790426689.421793000] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426689.421997564] [ai_node]: stats pose=88 frames=6298 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426689.658549009] [mavros.param]: PR: got an unsolicited param value idx=1359, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426690.659180322] [mavros.param]: PR: got an unsolicited param value idx=1360, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426690.659260533] [mavros.param]: PR: request param #2 timeout, retries left 2, and 1236 params still missing
+[mavros_node-1] [INFO] [1790426690.659808941] [mavros.param]: PR: got an unsolicited param value idx=1361, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426690.660255399] [mavros.param]: PR: got an unsolicited param value idx=1362, not resetting retries count 2
+[ai_node-7] [WARN] [1790426691.421860063] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426691.658350644] [mavros.param]: PR: got an unsolicited param value idx=1363, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426692.658494041] [mavros.param]: PR: got an unsolicited param value idx=1364, not resetting retries count 2
+[mavros_node-1] [WARN] [1790426692.658551629] [mavros.param]: PR: request param #2 timeout, retries left 1, and 1232 params still missing
+[mavros_node-1] [INFO] [1790426692.658922234] [mavros.param]: PR: got an unsolicited param value idx=1365, not resetting retries count 1
+[ai_node-7] [WARN] [1790426693.421840242] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426693.658481795] [mavros.param]: PR: got an unsolicited param value idx=1366, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426694.190579879] [mavros.param]: PR: got an unsolicited param value idx=1367, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426694.190983376] [mavros.param]: PR: got an unsolicited param value idx=1368, not resetting retries count 1
+[mavros_node-1] [INFO] [1790426694.658399839] [mavros.param]: PR: got an unsolicited param value idx=1369, not resetting retries count 1
+[ai_node-7] [WARN] [1790426695.421726923] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426695.658627242] [mavros.param]: PR: got an unsolicited param value idx=1370, not resetting retries count 1
+[mavros_node-1] [WARN] [1790426695.658693215] [mavros.param]: PR: request param #2 timeout, retries left 0, and 1226 params still missing
+[mavros_node-1] [INFO] [1790426695.658961248] [mavros.param]: PR: got an unsolicited param value idx=1371, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426695.659210025] [mavros.param]: PR: got an unsolicited param value idx=1372, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426696.658587784] [mavros.param]: PR: got an unsolicited param value idx=1373, not resetting retries count 0
+[ai_node-7] [WARN] [1790426697.421943290] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426697.658601515] [mavros.param]: PR: got an unsolicited param value idx=1374, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426698.658850126] [mavros.param]: PR: got an unsolicited param value idx=1375, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426699.190671479] [mavros.param]: PR: got an unsolicited param value idx=1376, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426699.191278919] [mavros.param]: PR: got an unsolicited param value idx=1377, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426699.191533797] [mavros.param]: PR: got an unsolicited param value idx=1378, not resetting retries count 0
+[ai_node-7] [WARN] [1790426699.421817895] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426699.422021848] [ai_node]: stats pose=88 frames=6424 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [INFO] [1790426699.658322461] [mavros.param]: PR: got an unsolicited param value idx=1379, not resetting retries count 0
+[mavros_node-1] [INFO] [1790426700.658605547] [mavros.param]: PR: got an unsolicited param value idx=1380, not resetting retries count 0
+[mavros_node-1] [ERROR] [1790426700.658669136] [mavros.param]: PR: request param #2 completely missing.
+[mavros_node-1] [WARN] [1790426700.658700675] [mavros.param]: PR: 1215 params still missing, trying to request next: #3
+[mavros_node-1] [INFO] [1790426700.659074807] [mavros.param]: PR: got an unsolicited param value idx=1381, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426700.659320247] [mavros.param]: PR: got an unsolicited param value idx=1382, not resetting retries count 3
+[ai_node-7] [WARN] [1790426701.421929382] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426701.658470076] [mavros.param]: PR: got an unsolicited param value idx=1383, not resetting retries count 3
+[mavros_node-1] [INFO] [1790426702.658529731] [mavros.param]: PR: got an unsolicited param value idx=1384, not resetting retries count 3
+[ai_node-7] [WARN] [1790426703.421904221] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [INFO] [1790426703.659143005] [mavros.param]: PR: got an unsolicited param value idx=1385, not resetting retries count 3
+[mavros_node-1] [WARN] [1790426703.659198619] [mavros.param]: PR: request param #3 timeout, retries left 2, and 1210 params still missing
+[mavros_node-1] [INFO] [1790426703.659639526] [mavros.param]: PR: got an unsolicited param value idx=1386, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426704.190781744] [mavros.param]: PR: got an unsolicited param value idx=1387, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426704.191573409] [mavros.param]: PR: got an unsolicited param value idx=1388, not resetting retries count 2
+[mavros_node-1] [INFO] [1790426704.658662866] [mavros.param]: PR: got an unsolicited param value idx=1389, not resetting retries count 2
+[ai_node-7] [WARN] [1790426705.421782628] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426705.659138010] [mavros.param]: PR: request param #3 timeout, retries left 1, and 1206 params still missing
+[mavros_node-1] [WARN] [1790426706.659621177] [mavros.param]: PR: request param #3 timeout, retries left 0, and 1206 params still missing
+[ai_node-7] [WARN] [1790426707.423382882] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426707.660111178] [mavros.param]: PR: request param #3 completely missing.
+[mavros_node-1] [WARN] [1790426707.660169938] [mavros.param]: PR: 1205 params still missing, trying to request next: #4
+[mavros_node-1] [WARN] [1790426708.660633117] [mavros.param]: PR: request param #4 timeout, retries left 2, and 1205 params still missing
+[ai_node-7] [WARN] [1790426709.421852382] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426709.422019235] [ai_node]: stats pose=88 frames=6550 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426709.661139537] [mavros.param]: PR: request param #4 timeout, retries left 1, and 1205 params still missing
+[mavros_node-1] [WARN] [1790426710.661624797] [mavros.param]: PR: request param #4 timeout, retries left 0, and 1205 params still missing
+[ai_node-7] [WARN] [1790426711.422154749] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426711.662137798] [mavros.param]: PR: request param #4 completely missing.
+[mavros_node-1] [WARN] [1790426711.662214862] [mavros.param]: PR: 1204 params still missing, trying to request next: #5
+[mavros_node-1] [WARN] [1790426712.662788995] [mavros.param]: PR: request param #5 timeout, retries left 2, and 1204 params still missing
+[ai_node-7] [WARN] [1790426713.422066808] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426713.663716432] [mavros.param]: PR: request param #5 timeout, retries left 1, and 1204 params still missing
+[mavros_node-1] [WARN] [1790426714.664226532] [mavros.param]: PR: request param #5 timeout, retries left 0, and 1204 params still missing
+[ai_node-7] [WARN] [1790426715.421840047] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426715.664739273] [mavros.param]: PR: request param #5 completely missing.
+[mavros_node-1] [WARN] [1790426715.664802090] [mavros.param]: PR: 1203 params still missing, trying to request next: #6
+[mavros_node-1] [WARN] [1790426716.665374578] [mavros.param]: PR: request param #6 timeout, retries left 2, and 1203 params still missing
+[ai_node-7] [WARN] [1790426717.421905783] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426717.665984120] [mavros.param]: PR: request param #6 timeout, retries left 1, and 1203 params still missing
+[mavros_node-1] [WARN] [1790426718.666504470] [mavros.param]: PR: request param #6 timeout, retries left 0, and 1203 params still missing
+[ai_node-7] [WARN] [1790426719.421795571] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426719.421981609] [ai_node]: stats pose=88 frames=6676 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426719.666998305] [mavros.param]: PR: request param #6 completely missing.
+[mavros_node-1] [WARN] [1790426719.667054771] [mavros.param]: PR: 1202 params still missing, trying to request next: #7
+[mavros_node-1] [WARN] [1790426720.667691509] [mavros.param]: PR: request param #7 timeout, retries left 2, and 1202 params still missing
+[ai_node-7] [WARN] [1790426721.421929094] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426721.668591074] [mavros.param]: PR: request param #7 timeout, retries left 1, and 1202 params still missing
+[mavros_node-1] [WARN] [1790426722.669089293] [mavros.param]: PR: request param #7 timeout, retries left 0, and 1202 params still missing
+[ai_node-7] [WARN] [1790426723.421934899] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426723.669623724] [mavros.param]: PR: request param #7 completely missing.
+[mavros_node-1] [WARN] [1790426723.669690880] [mavros.param]: PR: 1201 params still missing, trying to request next: #8
+[mavros_node-1] [WARN] [1790426724.670270501] [mavros.param]: PR: request param #8 timeout, retries left 2, and 1201 params still missing
+[ai_node-7] [WARN] [1790426725.421800521] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426725.670823347] [mavros.param]: PR: request param #8 timeout, retries left 1, and 1201 params still missing
+[mavros_node-1] [WARN] [1790426726.671375206] [mavros.param]: PR: request param #8 timeout, retries left 0, and 1201 params still missing
+[ai_node-7] [WARN] [1790426727.421948332] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426727.671908175] [mavros.param]: PR: request param #8 completely missing.
+[mavros_node-1] [WARN] [1790426727.672042707] [mavros.param]: PR: 1200 params still missing, trying to request next: #9
+[mavros_node-1] [WARN] [1790426728.672570200] [mavros.param]: PR: request param #9 timeout, retries left 2, and 1200 params still missing
+[ai_node-7] [WARN] [1790426729.421797463] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426729.421999421] [ai_node]: stats pose=88 frames=6802 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [WARN] [1790426729.673059026] [mavros.param]: PR: request param #9 timeout, retries left 1, and 1200 params still missing
+[mavros_node-1] [WARN] [1790426730.673560250] [mavros.param]: PR: request param #9 timeout, retries left 0, and 1200 params still missing
+[ai_node-7] [WARN] [1790426731.421868950] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426731.674179320] [mavros.param]: PR: request param #9 completely missing.
+[mavros_node-1] [WARN] [1790426731.674251515] [mavros.param]: PR: 1199 params still missing, trying to request next: #10
+[mavros_node-1] [WARN] [1790426732.674862625] [mavros.param]: PR: request param #10 timeout, retries left 2, and 1199 params still missing
+[ai_node-7] [WARN] [1790426733.421885784] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426733.675577503] [mavros.param]: PR: request param #10 timeout, retries left 1, and 1199 params still missing
+[mavros_node-1] [WARN] [1790426734.676231854] [mavros.param]: PR: request param #10 timeout, retries left 0, and 1199 params still missing
+[ai_node-7] [WARN] [1790426735.421972830] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426735.677412735] [mavros.param]: PR: request param #10 completely missing.
+[mavros_node-1] [WARN] [1790426735.677498055] [mavros.param]: PR: 1198 params still missing, trying to request next: #11
+[mavros_node-1] [WARN] [1790426736.678047349] [mavros.param]: PR: request param #11 timeout, retries left 2, and 1198 params still missing
+[ai_node-7] [WARN] [1790426737.421910926] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426737.678439493] [mavros.param]: PR: request param #11 timeout, retries left 1, and 1198 params still missing
+[mavros_node-1] [WARN] [1790426738.679049720] [mavros.param]: PR: request param #11 timeout, retries left 0, and 1198 params still missing
+[ai_node-7] [WARN] [1790426739.422022316] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[ai_node-7] [INFO] [1790426739.422300557] [ai_node]: stats pose=88 frames=6927 blobs=1395 stale=1395 low=0 tilt=0 home=0 used=0
+[mavros_node-1] [ERROR] [1790426739.679530209] [mavros.param]: PR: request param #11 completely missing.
+[mavros_node-1] [WARN] [1790426739.679589340] [mavros.param]: PR: 1197 params still missing, trying to request next: #12
+[mavros_node-1] [WARN] [1790426740.680039858] [mavros.param]: PR: request param #12 timeout, retries left 2, and 1197 params still missing
+[ai_node-7] [WARN] [1790426741.421759615] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426741.680527420] [mavros.param]: PR: request param #12 timeout, retries left 1, and 1197 params still missing
+[mavros_node-1] [WARN] [1790426742.681000941] [mavros.param]: PR: request param #12 timeout, retries left 0, and 1197 params still missing
+[ai_node-7] [WARN] [1790426743.421917831] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [ERROR] [1790426743.681487541] [mavros.param]: PR: request param #12 completely missing.
+[mavros_node-1] [WARN] [1790426743.681557091] [mavros.param]: PR: 1196 params still missing, trying to request next: #13
+[mavros_node-1] [WARN] [1790426744.682066358] [mavros.param]: PR: request param #13 timeout, retries left 2, and 1196 params still missing
+[ai_node-7] [WARN] [1790426745.422086817] [ai_node]: POSE_STALE: no local pose for >1 s - detections paused
+[mavros_node-1] [WARN] [1790426745.682598673] [mavros.param]: PR: request param #13 timeout, retries left 1, and 1196 params still missing
+[mavros_node-1] [WARN] [1790426746.683092381] [mavros.param]: PR: request param #13 timeout, retries left 0, and 1196 params still missing
