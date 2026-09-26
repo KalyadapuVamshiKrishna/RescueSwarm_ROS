@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-import csv, math, os, re
+import csv, math, os, re, sys
 H = os.path.expanduser('~')
 world = open(f'{H}/ardupilot_gazebo/worlds/iris_runway.sdf').read()
 m = re.search(r'<uri>model://rescueswarm_quad_2</uri>\s*<pose[^>]*>([^<]+)</pose>', world)
 sx, sy = 0.0, 0.0   # SITL home = Gazebo world origin
 gt  = [(r['name'], float(r['x']) - sx, float(r['y']) - sy)
        for r in csv.DictReader(open(f'{H}/rescueswarm_sim/ground_truth.csv'))]
+BOX = float(sys.argv[1]) if len(sys.argv) > 1 else 1e9
+gt = [g for g in gt if abs(g[1]) <= BOX and abs(g[2]) <= BOX]
 det = [(int(r['id']), float(r['x']), float(r['y']), int(r['hits']))
        for r in csv.DictReader(open(f'{H}/rescueswarm_sim/detections.csv')) if r['confirmed'] == '1']
 print(f"{'survivor':10s} {'det':>5s} {'err m':>7s} {'dx':>6s} {'dy':>6s} {'hits':>5s}")

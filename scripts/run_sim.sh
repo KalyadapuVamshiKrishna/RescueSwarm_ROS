@@ -12,4 +12,4 @@ cd ~/ardupilot/build/sitl/bin
 ./arducopter --model JSON --speedup 1 -I1 --sysid 2 \
   --defaults ~/ardupilot/Tools/autotest/default_params/copter.parm > /tmp/sitl.log 2>&1 &
 sleep 5
-mavproxy.py --streamrate 20 --master=tcp:127.0.0.1:5770 --out=127.0.0.1:14552 --out=127.0.0.1:14551
+mavproxy.py --streamrate 10 --master=tcp:127.0.0.1:5770 --out=127.0.0.1:14552 --out=127.0.0.1:14551
