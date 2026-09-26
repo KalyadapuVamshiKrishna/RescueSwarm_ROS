@@ -6,7 +6,7 @@
    it from low altitude, re-centre on the refined position, descend to DROP_ALT,
    hold (simulated drop), climb.
 4. RTL."""
-import json, math, time
+import json, math, os, sys, time
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, qos_profile_sensor_data
@@ -16,14 +16,15 @@ from mavros_msgs.msg import State
 from mavros_msgs.srv import CommandBool, SetMode, CommandTOL
 
 SEARCH_ALT, REFINE_ALT, DROP_ALT = 20.0, 8.0, 5.0
-HALF_X = HALF_Y = 170.0   # search box half-size around home, m (ENU)
+HALF_X = HALF_Y = float(sys.argv[1]) if len(sys.argv) > 1 else 170.0  # search box half-size, m
 LANE_M = 30.0             # image is 37 m wide at 20 m -> ~20% sidelap
 ARRIVE_M, HOLD_S = 2.0, 5.0
+DROPS_CSV = os.path.expanduser('~/rescueswarm_sim/deliveries.csv')
 
 class Mission(Node):
     def __init__(s):
         super().__init__('rescue_mission')
-        s.pose = s.state = None; s.targets = []
+        s.pose = s.state = None; s.targets = []; s.drops = []
         s.create_subscription(PoseStamped, '/mavros/local_position/pose',
                               lambda m: setattr(s, 'pose', m), qos_profile_sensor_data)
         s.create_subscription(State, '/mavros/state',
@@ -62,8 +63,11 @@ class Mission(Node):
         return False
 
     def hold(s, x, y, z, sec):
-        t0 = time.time()
-        while time.time() - t0 < sec: s.goto(x, y, z, timeout=0.2)
+        t0, samples = time.time(), []
+        while time.time() - t0 < sec:
+            s.goto(x, y, z, timeout=0.2)
+            if s.pose: samples.append(s.here())
+        return samples
 
     def deliver(s, t):
         tid = t['id']
@@ -75,9 +79,24 @@ class Mission(Node):
                             f"-> refined ({r['x']:.1f}, {r['y']:.1f})")
         s.goto(r['x'], r['y'], REFINE_ALT)
         s.goto(r['x'], r['y'], DROP_ALT)
-        s.hold(r['x'], r['y'], DROP_ALT, HOLD_S)
-        s.get_logger().info(f'target #{tid}: payload dropped')
+        samples = s.hold(r['x'], r['y'], DROP_ALT, HOLD_S)
+        s.log_drop(tid, r, samples)
         s.goto(r['x'], r['y'], SEARCH_ALT)
+
+    def log_drop(s, tid, r, samples):
+        if not samples: samples = [s.here()]
+        rx, ry, rz = samples[-1]                      # release point = end of hold
+        mx = sum(p[0] for p in samples) / len(samples)
+        my = sum(p[1] for p in samples) / len(samples)
+        spread = max(math.hypot(p[0] - mx, p[1] - my) for p in samples)
+        off = math.hypot(rx - r['x'], ry - r['y'])
+        s.drops.append((tid, r['x'], r['y'], rx, ry, rz, mx, my, spread, len(samples)))
+        with open(DROPS_CSV, 'w') as f:
+            f.write('id,est_x,est_y,rel_x,rel_y,rel_z,mean_x,mean_y,spread_m,samples\n')
+            for d in s.drops:
+                f.write(','.join(f'{v:.3f}' if isinstance(v, float) else str(v) for v in d) + '\n')
+        s.get_logger().info(f'target #{tid}: payload released at ({rx:.2f}, {ry:.2f}, {rz:.1f}) '
+                            f'| {off:.2f} m from estimate | hold spread {spread:.2f} m')
 
     def run(s):
         s.get_logger().info('waiting for FCU connection + local pose...')
