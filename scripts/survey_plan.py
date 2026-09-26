@@ -15,6 +15,7 @@ def ll(x, y):   # local ENU metres -> lat, lon
 rows = [f"0\t1\t0\t16\t0\t0\t0\t0\t{HOME_LAT:.7f}\t{HOME_LON:.7f}\t0\t1",   # home
         f"1\t0\t3\t22\t0\t0\t0\t0\t0\t0\t{alt}\t1",                         # takeoff
         f"2\t0\t3\t178\t1\t{spd}\t-1\t0\t0\t0\t0\t1"]                       # set speed
+rows.append(f"{len(rows)}\t0\t3\t115\t90\t0\t0\t0\t0\t0\t0\t1")  # face east
 n = int(2 * half // lane) + 1
 y0 = -half + (2 * half - (n - 1) * lane) / 2                                # centre lanes
 for i in range(n):
