@@ -79,6 +79,7 @@ class P3(Node):
                                                 gz_echo(JOINTS, 30, 30), re.S)]
         if not v or not pwm: return None
         wh = sum(v) / len(v); cmd = mult * (sum(pwm) / len(pwm) - 1000) / 1000
+        if wh < 20: return None   # rotors not spinning: not airborne
         k = (p * (cmd - wh) - d * wh) / wh**2          # aerodynamic torque coefficient, from hover balance
         bb = p + d
         wmax = (-bb + math.sqrt(bb*bb + 4*k*p*mult)) / (2*k) if k > 1e-9 else mult * p / bb
@@ -102,8 +103,18 @@ class P3(Node):
             s.get_logger().info('arming refused (EKF3 still settling?), retrying in 3 s'); s.wait(3.0)
         else:
             s.get_logger().error('could not arm'); return
-        s.call(s.tko, CommandTOL.Request(altitude=5.0))
-        s.fly(0, 0, 5, 0, tol=0.5, timeout=60)
+        r = s.call(s.tko, CommandTOL.Request(altitude=5.0))
+        s.get_logger().info(f'takeoff command accepted: {r.success}')
+        # no position targets during takeoff: a new Guided target cancels an in-progress takeoff
+        t0 = time.time()
+        while rclpy.ok() and (s.pose is None or s.pose.pose.position.z < 4.5) and time.time() - t0 < 60:
+            s.wait(0.2)
+        z = s.pose.pose.position.z if s.pose else 0.0
+        if z < 4.5:
+            s.add('T0 takeoff to 5 m', f'reached only {z:.1f} m in 60 s', False,
+                  'motor PWM (/mavros/rc/out) ~2000 = not enough thrust; ~1000 = takeoff rejected')
+            return
+        s.add('T0 takeoff to 5 m', f'reached {z:.1f} m in {S(time.time() - t0):.1f} s', True)
 
         smp, _ = s.fly(0, 0, 5, 0, sec=20)
         zs = [r[3] for r in smp[len(smp)//4:]]; alt_std = st.pstdev(zs)
