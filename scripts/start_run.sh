@@ -4,9 +4,9 @@
 #   start_run.sh                          -> rescue_mission_v1.py, streamrate 20
 #   start_run.sh none                     -> bring the stack up and wait (Ctrl+C to stop)
 # no "set -u": ROS setup scripts reference unset variables
-MISSION=${1:-rescue_mission_v1.py}; SR=${2:-20}; LAUNCH_PID=""
+MISSION=${1:-rescue_mission_v1.py}; SR=${2:-20}; PARM=${3:-baseline}; LAUNCH_PID=""
 S=~/rescueswarm_sim
-RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_${MISSION%.py}_sr$SR
+RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_${MISSION%.py}_sr${SR}_${PARM%.parm}
 mkdir -p "$RUN"; echo "== run folder: $RUN"
 rm -f $S/detections.csv $S/deliveries.csv
 
@@ -44,13 +44,21 @@ pkill -f mavros_node; pkill -f parameter_bridge; pkill -9 -f mavproxy.py; pkill 
 pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"
 sleep 2
 rm -f $S/detections.csv $S/deliveries.csv
-cp $S/snapshots/eeprom_baseline.bin ~/ardupilot/build/sitl/bin/eeprom.bin && echo "== baseline parameters restored"
+DEFAULTS=~/ardupilot/Tools/autotest/default_params/copter.parm
+if [ "$PARM" = baseline ]; then
+  cp $S/snapshots/eeprom_baseline.bin ~/ardupilot/build/sitl/bin/eeprom.bin && echo "== baseline parameters restored"
+else
+  [ -f $S/params/$PARM ] || { echo "== ERROR: $S/params/$PARM not found"; exit 1; }
+  rm -f ~/ardupilot/build/sitl/bin/eeprom.bin
+  DEFAULTS=$DEFAULTS,$S/params/$PARM; cp $S/params/$PARM "$RUN/"
+  echo "== fresh parameters: copter.parm + $PARM"
+fi
 
 echo "== starting Gazebo, SITL, MAVProxy (streamrate $SR), ROS launch"
 gz sim -v1 -s -r --headless-rendering ~/ardupilot_gazebo/worlds/iris_runway.sdf > "$RUN/gz.log" 2>&1 &
 sleep 8
 ( cd ~/ardupilot/build/sitl/bin && exec ./arducopter --model JSON --speedup 1 -I1 --sysid 2 \
-    --defaults ~/ardupilot/Tools/autotest/default_params/copter.parm ) > "$RUN/sitl.log" 2>&1 &
+    --defaults $DEFAULTS ) > "$RUN/sitl.log" 2>&1 &
 sleep 5
 $MAVPY $MAVPROXY --non-interactive --streamrate $SR --master=tcp:127.0.0.1:5770 \
   --out=127.0.0.1:14551 --logfile="$RUN/flight.tlog" > "$RUN/mavproxy.log" 2>&1 &

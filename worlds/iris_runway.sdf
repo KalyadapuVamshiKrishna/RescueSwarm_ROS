@@ -112,12 +112,12 @@
     
 <include>
   <uri>model://rescueswarm_quad</uri>
-  <pose degrees="true">0 0 0.25 0 0 90</pose>
+  <pose degrees="true">0 0 0.32 0 0 90</pose>
 </include>
 
 <include>
   <uri>model://rescueswarm_quad_2</uri>
-  <pose degrees="true">5 0 0.195 0 0 90</pose>
+  <pose degrees="true">5 0 0.32 0 0 90</pose>
 </include>
 
     <include>
@@ -128,7 +128,7 @@
     <!--
     <include>
       <uri>model://rescueswarm_quad</uri>
-      <pose degrees="true">0 0 0.195 0 0 90</pose>
+      <pose degrees="true">0 0 0.32 0 0 90</pose>
     </include>
     -->
 
