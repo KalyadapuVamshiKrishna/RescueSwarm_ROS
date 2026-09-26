@@ -1,0 +1,123 @@
+[WARN] [1790431524.462114661] [pose_monitor]: POSE GAP 0.74 s
+[WARN] [1790431525.104177995] [pose_monitor]: POSE GAP 0.65 s
+[WARN] [1790431526.240402512] [pose_monitor]: POSE GAP 1.14 s
+[WARN] [1790431526.954493433] [pose_monitor]: POSE GAP 0.71 s
+[INFO] [1790431529.822471812] [pose_monitor]: pose 14.3 Hz | max gap 1.14 s | gaps>0.5s so far 4 | Received packets=7386 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431539.822483498] [pose_monitor]: pose 16.9 Hz | max gap 0.07 s | gaps>0.5s so far 4 | Received packets=11714 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431549.822331293] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=16286 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431559.822350676] [pose_monitor]: pose 16.9 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=21141 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431569.822345837] [pose_monitor]: pose 17.1 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=25995 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431579.822486214] [pose_monitor]: pose 16.9 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=30854 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431589.822405987] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=35677 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431599.822479810] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=40562 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431609.822484440] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=45416 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431619.822411714] [pose_monitor]: pose 17.1 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=50274 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431629.822347430] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=55154 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431639.822505240] [pose_monitor]: pose 16.8 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=59983 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431649.822353271] [pose_monitor]: pose 17.1 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=64837 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431659.822347105] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=4159 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431669.822370174] [pose_monitor]: pose 17.0 Hz | max gap 0.12 s | gaps>0.5s so far 4 | Received packets=9012 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431679.822376581] [pose_monitor]: pose 17.0 Hz | max gap 0.10 s | gaps>0.5s so far 4 | Received packets=13591 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431689.822403976] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=17997 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431699.822324439] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=22453 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431709.822362117] [pose_monitor]: pose 16.9 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=26856 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431719.822345649] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=31286 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431729.822504473] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=35717 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431739.822347689] [pose_monitor]: pose 16.9 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=40121 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431749.822510927] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=44550 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431759.822347394] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=48980 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431769.822430984] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=53412 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431779.822333303] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=57842 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431789.822497371] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=62245 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431799.822485876] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=1167 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431809.822359112] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=5596 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431819.822438971] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=10026 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431829.822345540] [pose_monitor]: pose 16.9 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=14429 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431839.822419245] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=18888 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431849.822500928] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=23291 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431859.822317236] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=27721 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431869.822347946] [pose_monitor]: pose 17.0 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=32123 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431879.822377826] [pose_monitor]: pose 16.9 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=36556 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1790431889.822476364] [pose_monitor]: pose 16.9 Hz | max gap 0.06 s | gaps>0.5s so far 4 | Received packets=40959 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431899.822463652] [pose_monitor]: POSE STALLED for 4.4 s
+[INFO] [1790431899.822610126] [pose_monitor]: pose 9.5 Hz | max gap 0.07 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431909.822447081] [pose_monitor]: POSE STALLED for 14.4 s
+[INFO] [1790431909.822643068] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431919.822769052] [pose_monitor]: POSE STALLED for 24.4 s
+[INFO] [1790431919.822939221] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431929.822581885] [pose_monitor]: POSE STALLED for 34.4 s
+[INFO] [1790431929.822811886] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431939.822443214] [pose_monitor]: POSE STALLED for 44.4 s
+[INFO] [1790431939.822586633] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431949.822518370] [pose_monitor]: POSE STALLED for 54.4 s
+[INFO] [1790431949.822720710] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431959.822636060] [pose_monitor]: POSE STALLED for 64.4 s
+[INFO] [1790431959.822879797] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431969.822436900] [pose_monitor]: POSE STALLED for 74.4 s
+[INFO] [1790431969.822582423] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431979.822437969] [pose_monitor]: POSE STALLED for 84.4 s
+[INFO] [1790431979.822588812] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431989.822576368] [pose_monitor]: POSE STALLED for 94.4 s
+[INFO] [1790431989.822758249] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790431999.822445744] [pose_monitor]: POSE STALLED for 104.4 s
+[INFO] [1790431999.822598129] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432009.822572423] [pose_monitor]: POSE STALLED for 114.4 s
+[INFO] [1790432009.822816351] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432019.822460516] [pose_monitor]: POSE STALLED for 124.4 s
+[INFO] [1790432019.822606821] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432029.822444169] [pose_monitor]: POSE STALLED for 134.4 s
+[INFO] [1790432029.822592627] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432039.822397284] [pose_monitor]: POSE STALLED for 144.4 s
+[INFO] [1790432039.822539681] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432049.822438032] [pose_monitor]: POSE STALLED for 154.4 s
+[INFO] [1790432049.822591319] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432059.822467076] [pose_monitor]: POSE STALLED for 164.4 s
+[INFO] [1790432059.822634450] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432069.822439572] [pose_monitor]: POSE STALLED for 174.4 s
+[INFO] [1790432069.822584293] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432079.822437994] [pose_monitor]: POSE STALLED for 184.4 s
+[INFO] [1790432079.822582435] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432089.822490895] [pose_monitor]: POSE STALLED for 194.4 s
+[INFO] [1790432089.822635556] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432099.822434277] [pose_monitor]: POSE STALLED for 204.4 s
+[INFO] [1790432099.822578377] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432109.822444821] [pose_monitor]: POSE STALLED for 214.4 s
+[INFO] [1790432109.822592127] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432119.822440041] [pose_monitor]: POSE STALLED for 224.4 s
+[INFO] [1790432119.822585283] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432129.822444413] [pose_monitor]: POSE STALLED for 234.4 s
+[INFO] [1790432129.822613139] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432139.822585004] [pose_monitor]: POSE STALLED for 244.4 s
+[INFO] [1790432139.822856002] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432149.822445344] [pose_monitor]: POSE STALLED for 254.4 s
+[INFO] [1790432149.822595977] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432159.822416135] [pose_monitor]: POSE STALLED for 264.4 s
+[INFO] [1790432159.822558752] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432169.822594427] [pose_monitor]: POSE STALLED for 274.4 s
+[INFO] [1790432169.822866677] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432179.822433105] [pose_monitor]: POSE STALLED for 284.4 s
+[INFO] [1790432179.822591873] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432189.822492529] [pose_monitor]: POSE STALLED for 294.4 s
+[INFO] [1790432189.822655104] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432199.822429966] [pose_monitor]: POSE STALLED for 304.4 s
+[INFO] [1790432199.822576561] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432209.822441383] [pose_monitor]: POSE STALLED for 314.4 s
+[INFO] [1790432209.822593217] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432219.822443122] [pose_monitor]: POSE STALLED for 324.4 s
+[INFO] [1790432219.822599745] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432229.822438299] [pose_monitor]: POSE STALLED for 334.4 s
+[INFO] [1790432229.822592128] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432239.822434438] [pose_monitor]: POSE STALLED for 344.4 s
+[INFO] [1790432239.822590601] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432249.822377317] [pose_monitor]: POSE STALLED for 354.4 s
+[INFO] [1790432249.822540794] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432259.822674770] [pose_monitor]: POSE STALLED for 364.4 s
+[INFO] [1790432259.822840150] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432269.822566070] [pose_monitor]: POSE STALLED for 374.4 s
+[INFO] [1790432269.822771736] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432279.822667503] [pose_monitor]: POSE STALLED for 384.4 s
+[INFO] [1790432279.822989066] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432289.822434797] [pose_monitor]: POSE STALLED for 394.4 s
+[INFO] [1790432289.822586602] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1790432299.822435096] [pose_monitor]: POSE STALLED for 404.4 s
+[INFO] [1790432299.822592131] [pose_monitor]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 4 | Received packets=44164 Dropped packets=0 Buffer overruns=0 Parse errors=0

@@ -31,6 +31,7 @@ cleanup() {
   git -C $S rev-parse --short HEAD > "$RUN/git_commit.txt"
   pkill -f pose_monitor.py; pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
   pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
+  pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"
   echo "== score:"; cat "$RUN/score.txt"
   echo "== position feed (last lines):"; tail -3 "$RUN/pose_monitor.log" 2>/dev/null
   echo "== everything is in $RUN"
@@ -40,6 +41,7 @@ trap cleanup EXIT
 echo "== clearing leftovers"
 pkill -f "python3 .*pose_monitor"; pkill -f "python3 .*rescue_mission"; pkill -f "python3 .*deliver_only"; pkill -f "ros2 launch"
 pkill -f mavros_node; pkill -f parameter_bridge; pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
+pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"
 sleep 2
 rm -f $S/detections.csv $S/deliveries.csv
 cp $S/snapshots/eeprom_baseline.bin ~/ardupilot/build/sitl/bin/eeprom.bin && echo "== baseline parameters restored"
@@ -51,7 +53,7 @@ sleep 8
     --defaults ~/ardupilot/Tools/autotest/default_params/copter.parm ) > "$RUN/sitl.log" 2>&1 &
 sleep 5
 $MAVPY $MAVPROXY --non-interactive --streamrate $SR --master=tcp:127.0.0.1:5770 \
-  --out=127.0.0.1:14552 --out=127.0.0.1:14551 --logfile="$RUN/flight.tlog" > "$RUN/mavproxy.log" 2>&1 &
+  --out=127.0.0.1:14551 --logfile="$RUN/flight.tlog" > "$RUN/mavproxy.log" 2>&1 &
 sleep 3
 ros2 launch nidar_bringup full_mission_launch.py > "$RUN/launch.log" 2>&1 &
 LAUNCH_PID=$!
@@ -60,9 +62,14 @@ echo -n "== waiting for MAVROS connection "
 for i in $(seq 90); do
   timeout 3 ros2 topic echo --once /mavros/state 2>/dev/null | grep -q "connected: true" && { echo "OK"; break; }
   echo -n "."; sleep 1
-  [ $i -eq 90 ] && { echo " FAILED. Check $RUN/launch.log and $RUN/mavproxy.log"; exit 1; }
+  [ $i -eq 90 ] && { echo " FAILED. Check $RUN/launch.log and $RUN/sitl.log"; exit 1; }
 done
+ros2 service call /mavros/set_stream_rate mavros_msgs/srv/StreamRate \
+  "{stream_id: 0, message_rate: $SR, on_off: true}" > "$RUN/streamrate.log" 2>&1 \
+  && echo "== MAVROS on direct SITL link, streams at $SR Hz" || echo "== WARNING: stream rate request failed"
 grep -q "ai_node up" "$RUN/launch.log" && echo "== ai_node up" || echo "== WARNING: no 'ai_node up' in launch.log"
+N=$(pgrep -fc "install/ai_node/lib/ai_node/ai_node")
+[ "$N" = 1 ] && echo "== exactly one ai_node running" || { echo "== ERROR: $N ai_node processes - aborting"; exit 1; }
 
 python3 $S/scripts/pose_monitor.py > "$RUN/pose_monitor.log" 2>&1 &
 sleep 12; echo "== pre-flight position feed: $(tail -1 $RUN/pose_monitor.log)"
