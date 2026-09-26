@@ -3,7 +3,7 @@ import csv, math, os, re
 H = os.path.expanduser('~')
 world = open(f'{H}/ardupilot_gazebo/worlds/iris_runway.sdf').read()
 m = re.search(r'<uri>model://rescueswarm_quad_2</uri>\s*<pose[^>]*>([^<]+)</pose>', world)
-sx, sy = map(float, m.group(1).split()[:2])            # drone spawn = local ENU origin
+sx, sy = 0.0, 0.0   # SITL home = Gazebo world origin
 gt  = [(r['name'], float(r['x']) - sx, float(r['y']) - sy)
        for r in csv.DictReader(open(f'{H}/rescueswarm_sim/ground_truth.csv'))]
 det = [(int(r['id']), float(r['x']), float(r['y']), int(r['hits']))

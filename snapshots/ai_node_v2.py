@@ -33,6 +33,7 @@ DEDUP_M      = 4.0   # sightings closer than this = same survivor
 CONFIRM_HITS = 3     # sightings before a target is trusted
 MAX_TILT_DEG = 25.0  # ignore frames taken during hard manoeuvres
 MIN_ALT_M    = 2.0
+HOME_EXCLUDE_M = 8.0  # ignore detections this close to home (launch pad, parked drones)
 CSV = os.path.expanduser('~/rescueswarm_sim/detections.csv')
 
 def rotate(q, v):
@@ -105,6 +106,7 @@ class AINode(Node):
 
     # ---- deduplication: altitude-weighted mean, low sightings count more ----
     def add(s, x, y, alt):
+        if math.hypot(x, y) < HOME_EXCLUDE_M: return
         w = 1.0 / max(alt, 1.0) ** 2
         for tr in s.tracks:
             cx, cy = tr['sx']/tr['sw'], tr['sy']/tr['sw']
