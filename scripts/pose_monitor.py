@@ -33,5 +33,6 @@ class Mon(Node):
         s.maxgap = 0.0
 
 rclpy.init(); n = Mon()
+from rclpy.executors import ExternalShutdownException
 try: rclpy.spin(n)
-except KeyboardInterrupt: pass
+except (KeyboardInterrupt, ExternalShutdownException): pass

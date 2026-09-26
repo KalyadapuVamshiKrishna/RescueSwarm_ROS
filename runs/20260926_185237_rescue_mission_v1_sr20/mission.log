@@ -1,0 +1,35 @@
+[INFO] [1790428994.138112955] [rescue_mission]: waiting for FCU connection + local pose...
+[INFO] [1790429011.199366534] [rescue_mission]: survey lane 1/12  y=-170 m
+[INFO] [1790429088.929847860] [rescue_mission]: survey lane 2/12  y=-140 m
+[INFO] [1790429140.554339366] [rescue_mission]: survey lane 3/12  y=-110 m
+[INFO] [1790429192.157378456] [rescue_mission]: survey lane 4/12  y=-80 m
+[INFO] [1790429243.719203082] [rescue_mission]: survey lane 5/12  y=-50 m
+[INFO] [1790429295.317039340] [rescue_mission]: survey lane 6/12  y=-20 m
+[INFO] [1790429346.869278308] [rescue_mission]: survey lane 7/12  y=10 m
+[INFO] [1790429398.506842611] [rescue_mission]: survey lane 8/12  y=40 m
+[INFO] [1790429450.188905109] [rescue_mission]: survey lane 9/12  y=70 m
+[INFO] [1790429501.958368311] [rescue_mission]: survey lane 10/12  y=100 m
+[INFO] [1790429553.626172944] [rescue_mission]: survey lane 11/12  y=130 m
+[INFO] [1790429605.201449987] [rescue_mission]: survey lane 12/12  y=160 m
+[INFO] [1790429658.859615948] [rescue_mission]: survey complete: 10 confirmed targets
+[INFO] [1790429681.945561580] [rescue_mission]: target #8: survey (-100.3, 140.5) -> refined (-100.0, 140.0)
+[INFO] [1790429688.583427374] [rescue_mission]: target #8: payload dropped
+[INFO] [1790429721.608208247] [rescue_mission]: target #6: survey (-60.3, 59.5) -> refined (-60.1, 60.0)
+[INFO] [1790429728.335281370] [rescue_mission]: target #6: payload dropped
+[INFO] [1790429761.390819157] [rescue_mission]: target #5: survey (-140.4, 20.5) -> refined (-140.1, 20.0)
+[INFO] [1790429768.073583599] [rescue_mission]: target #5: payload dropped
+[INFO] [1790429804.861308236] [rescue_mission]: target #1: survey (-120.3, -99.4) -> refined (-120.1, -100.0)
+[INFO] [1790429811.543275069] [rescue_mission]: target #1: payload dropped
+[INFO] [1790429844.177298477] [rescue_mission]: target #2: survey (-39.8, -129.5) -> refined (-40.1, -130.0)
+[INFO] [1790429850.788683446] [rescue_mission]: target #2: payload dropped
+[INFO] [1790429884.903528339] [rescue_mission]: target #4: survey (50.2, -90.5) -> refined (49.9, -90.0)
+[INFO] [1790429891.565436922] [rescue_mission]: target #4: payload dropped
+[INFO] [1790429923.780772241] [rescue_mission]: target #3: survey (129.7, -110.0) -> refined (130.0, -110.0)
+[INFO] [1790429930.485797051] [rescue_mission]: target #3: payload dropped
+[INFO] [1790429972.235055789] [rescue_mission]: target #0: survey (20.4, 10.5) -> refined (20.0, 10.1)
+[INFO] [1790429978.940114062] [rescue_mission]: target #0: payload dropped
+[INFO] [1790430013.042570342] [rescue_mission]: target #7: survey (89.7, 80.5) -> refined (90.0, 80.0)
+[INFO] [1790430019.730194730] [rescue_mission]: target #7: payload dropped
+[INFO] [1790430050.516325240] [rescue_mission]: target #9: survey (139.7, 130.0) -> refined (139.9, 130.1)
+[INFO] [1790430057.194550647] [rescue_mission]: target #9: payload dropped
+[INFO] [1790430065.094124490] [rescue_mission]: all deliveries done - RTL
