@@ -1,0 +1,9 @@
+[INFO] [1790434654.624531871] [phase3_tests]: Gazebo real-time factor 0.85; timings reported in sim seconds
+[INFO] [1790434683.659336509] [phase3_tests]: PASS  T1 sits still on ground: 2.1 cm drift in 6 s
+[WARN] [1790434744.745159577] [phase3_tests]: fly (0,0,5) timed out
+[INFO] [1790434764.778085469] [phase3_tests]: PASS  T2 hover altitude hold (5 m): std 0.000 m
+[INFO] [1790434765.458622612] [phase3_tests]: CHECK T2 thrust-to-weight: 62273464686912428041785441732369380802560.00 vs BOM 2.91 (hover 0 rad/s)
+[WARN] [1790434858.505918603] [phase3_tests]: fly (0,0,25.0) timed out
+[INFO] [1790434864.551980281] [phase3_tests]: CHECK T3 climb 5 -> 25 m: 76.1 s, overshoot 0.00 m
+[INFO] [1790434880.627235890] [phase3_tests]: CHECK T4 5 m step (wobble / settle): overshoot 0.00 m, settle 10.2 s, residual rate 0.0 deg/s, max tilt 0 deg
+[INFO] [1790434890.628804423] [phase3_tests]: PASS  T5 yaw 90 deg: not reached, final 89 deg

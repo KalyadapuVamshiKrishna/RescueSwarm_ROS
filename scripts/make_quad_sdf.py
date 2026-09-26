@@ -22,7 +22,7 @@ GEAR_Y, GEAR_Z, GEAR_LEN = 0.22, -0.28, 0.50   # item 1.06 tall gear (ASSUMED di
 SENSOR_LINKS_KG = 0.035       # imu + camera + lidar links, modelled separately
 # LiftDrag area: scaled from the flight-validated quad_2 (0.0045 @ cp 0.16, 565 rad/s, ~8 kg).
 # Corrected by the rotor-speed check in phase3_tests.py -> pass its suggestion as argv[1].
-AREA = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0021
+AREA = float(sys.argv[1]) if len(sys.argv) > 1 else 0.00236
 # ---------------------------------------------------------------------
 
 L = DIAG_M / 2; XY = L / math.sqrt(2); R = PROP_D_M / 2; CP = 0.70 * R

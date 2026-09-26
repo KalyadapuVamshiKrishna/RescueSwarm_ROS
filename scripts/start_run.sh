@@ -24,7 +24,7 @@ cleanup() {
   [ -n "$LAUNCH_PID" ] && kill -INT $LAUNCH_PID 2>/dev/null && sleep 3   # ai_node writes its final CSV
   if [ -z "$LAUNCH_PID" ]; then echo "== aborted before launch - nothing scored"; SCORE=0; else SCORE=1; fi
   [ $SCORE = 1 ] && cp $S/detections.csv $S/deliveries.csv "$RUN/" 2>/dev/null
-  python3 $S/scripts/ground_truth.py > /dev/null 2>&1 && cp $S/ground_truth.csv "$RUN/"
+  python3 $S/scripts/ground_truth.py $([ "$PARM" != baseline ] && echo --spawn-origin) > /dev/null 2>&1 && cp $S/ground_truth.csv "$RUN/"
   [ $SCORE = 1 ] && { python3 $S/scripts/compare.py
     [ -f $S/deliveries.csv ] && { echo; python3 $S/scripts/compare_drops.py; }
   } > "$RUN/score.txt" 2>&1
