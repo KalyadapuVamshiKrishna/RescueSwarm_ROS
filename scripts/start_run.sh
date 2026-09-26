@@ -3,7 +3,7 @@
 # Usage: start_run.sh [mission_script|none] [streamrate]
 #   start_run.sh                          -> rescue_mission_v1.py, streamrate 20
 #   start_run.sh none                     -> bring the stack up and wait (Ctrl+C to stop)
-set -u
+# no "set -u": ROS setup scripts reference unset variables
 MISSION=${1:-rescue_mission_v1.py}; SR=${2:-20}; LAUNCH_PID=""
 S=~/rescueswarm_sim
 RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_${MISSION%.py}_sr$SR
