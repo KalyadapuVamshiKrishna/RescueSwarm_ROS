@@ -50,10 +50,14 @@ class Mission(Node):
         t0 = time.time()
         while time.time() - t0 < sec: rclpy.spin_once(s, timeout_sec=0.05)
 
-    def call(s, cli, req):
-        cli.wait_for_service(); f = cli.call_async(req)
-        while not f.done(): rclpy.spin_once(s, timeout_sec=0.05)
-        return f.result()
+    def call(s, cli, req, tries=5, per_try=8.0):
+        cli.wait_for_service()
+        for _ in range(tries):              # a lost reply must not freeze the drone
+            f = cli.call_async(req); t0 = time.time()
+            while not f.done() and time.time() - t0 < per_try: rclpy.spin_once(s, timeout_sec=0.05)
+            if f.done(): return f.result()
+            s.get_logger().warn('service call got no reply, retrying')
+        raise RuntimeError('service call failed after retries')
 
     def here(s):
         p = s.pose.pose.position; return p.x, p.y, p.z
