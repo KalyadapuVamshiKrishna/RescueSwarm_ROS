@@ -1,0 +1,2 @@
+[INFO] [1790770003.877953738] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=7392 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[ERROR] [1790770006.237152382] [rclpy.signals]: rcl_trigger_guard_condition() failed: guard condition handle not from this implementation, at ./src/rmw_trigger_guard_condition.cpp:34, at ./src/rcl/guard_condition.c:161

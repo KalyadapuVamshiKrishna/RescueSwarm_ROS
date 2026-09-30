@@ -1,0 +1,21 @@
+[uav1] [INFO] [1790770005.894757031] [rescue_mission_uav1]: waiting for FCU connection + local pose...
+[uav1] Traceback (most recent call last):
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v2.py", line 148, in <module>
+[uav1]     if __name__ == '__main__': main()
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v2.py", line 144, in main
+[uav1]     try: m.run()
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v2.py", line 115, in run
+[uav1]     while rclpy.ok() and not (s.state and s.state.connected and s.pose): s.spin(0.2)
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v2.py", line 51, in spin
+[uav1]     while time.time() - t0 < sec: rclpy.spin_once(s, timeout_sec=0.05)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[uav1]     executor.spin_once(timeout_sec=timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[uav1]     self._spin_once_impl(timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[uav1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[uav1]     return next(self._cb_iter)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[uav1]     raise ExternalShutdownException()
+[uav1] rclpy.executors.ExternalShutdownException

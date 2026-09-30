@@ -1,0 +1,824 @@
+[INFO] [launch]: All log files can be found below /home/niat/.ros/log/2026-09-30-17-36-23-171651-lab-8135
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [parameter_bridge-1]: process started with pid [8171]
+[INFO] [mavros_node-2]: process started with pid [8173]
+[INFO] [ai_node-3]: process started with pid [8175]
+[INFO] [mavros_node-4]: process started with pid [8177]
+[INFO] [ai_node-5]: process started with pid [8179]
+[mavros_node-4] [INFO] [1790769983.225152118] [uav2.mavros]: Starting mavros_node container
+[mavros_node-4] [INFO] [1790769983.225217811] [uav2.mavros]: FCU URL: tcp://127.0.0.1:5772
+[mavros_node-4] [INFO] [1790769983.225221228] [uav2.mavros]: GCS URL: 
+[mavros_node-4] [INFO] [1790769983.225223582] [uav2.mavros]: UAS Prefix: /uas1
+[mavros_node-4] [INFO] [1790769983.225225856] [uav2.mavros]: Starting mavros router node
+[mavros_node-4] [WARN] [1790769983.225249430] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-2] [INFO] [1790769983.225867555] [uav1.mavros]: Starting mavros_node container
+[mavros_node-2] [INFO] [1790769983.225903532] [uav1.mavros]: FCU URL: tcp://127.0.0.1:5762
+[mavros_node-2] [INFO] [1790769983.225906978] [uav1.mavros]: GCS URL: 
+[mavros_node-2] [INFO] [1790769983.225909423] [uav1.mavros]: UAS Prefix: /uas1
+[mavros_node-2] [INFO] [1790769983.225911387] [uav1.mavros]: Starting mavros router node
+[mavros_node-2] [WARN] [1790769983.225928428] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-4] [INFO] [1790769983.227576417] [uav2.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-4] [INFO] [1790769983.227593288] [uav2.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-4] [INFO] [1790769983.227599870] [uav2.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-4] [INFO] [1790769983.227602876] [uav2.mavros]: MAVROS Router started
+[mavros_node-4] [INFO] [1790769983.227685160] [uav2.mavros]: Starting mavros uas node
+[mavros_node-4] [WARN] [1790769983.227712080] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-2] [INFO] [1790769983.227783994] [uav1.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-2] [INFO] [1790769983.227797870] [uav1.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-2] [INFO] [1790769983.227802679] [uav1.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-2] [INFO] [1790769983.227805334] [uav1.mavros]: MAVROS Router started
+[mavros_node-2] [INFO] [1790769983.227870626] [uav1.mavros]: Starting mavros uas node
+[mavros_node-2] [WARN] [1790769983.227901995] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-4] [INFO] [1790769983.239556603] [uav2.mavros]: Requested to add endpoint: type: 0, url: tcp://127.0.0.1:5772
+[mavros_node-2] [INFO] [1790769983.239566582] [uav1.mavros]: Requested to add endpoint: type: 0, url: tcp://127.0.0.1:5762
+[mavros_node-2] [INFO] [1790769983.239782075] [uav1.mavros]: Endpoint link[1000] created
+[mavros_node-4] [INFO] [1790769983.239782175] [uav2.mavros]: Endpoint link[1000] created
+[mavros_node-2] [INFO] [1790769983.240706962] [uav1.mavros]: link[1000] opened successfully
+[mavros_node-4] [INFO] [1790769983.240707233] [uav2.mavros]: link[1000] opened successfully
+[mavros_node-2] [INFO] [1790769983.240752056] [uav1.mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-2] [INFO] [1790769983.240822287] [uav1.mavros]: Endpoint link[1001] created
+[mavros_node-4] [INFO] [1790769983.240752457] [uav2.mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-4] [INFO] [1790769983.240822458] [uav2.mavros]: Endpoint link[1001] created
+[mavros_node-2] [INFO] [1790769983.242655051] [uav1.mavros]: link[1001] opened successfully
+[mavros_node-4] [INFO] [1790769983.242773482] [uav2.mavros]: link[1001] opened successfully
+[mavros_node-4] [INFO] [1790769983.244211067] [uav2.mavros]: link[1000] detected remote address 2.1
+[mavros_node-2] [INFO] [1790769983.244219763] [uav1.mavros]: link[1000] detected remote address 1.1
+[mavros_node-4] [INFO] [1790769983.249486461] [uav2.mavros]: UAS Executor started, threads: 4
+[mavros_node-2] [INFO] [1790769983.249553947] [uav1.mavros]: UAS Executor started, threads: 4
+[mavros_node-4] [INFO] [1790769983.262765834] [uav2.mavros]: Plugin actuator_control created
+[mavros_node-2] [INFO] [1790769983.262765824] [uav1.mavros]: Plugin actuator_control created
+[mavros_node-4] [INFO] [1790769983.262985815] [uav2.mavros]: Plugin actuator_control initialized
+[mavros_node-2] [INFO] [1790769983.262985895] [uav1.mavros]: Plugin actuator_control initialized
+[mavros_node-2] [INFO] [1790769983.281304481] [uav1.mavros]: Plugin adsb created
+[mavros_node-4] [INFO] [1790769983.281304421] [uav2.mavros]: Plugin adsb created
+[mavros_node-4] [INFO] [1790769983.281454791] [uav2.mavros]: Plugin adsb initialized
+[mavros_node-2] [INFO] [1790769983.281454832] [uav1.mavros]: Plugin adsb initialized
+[mavros_node-2] [INFO] [1790769983.283829467] [uav1.mavros]: Plugin altitude created
+[mavros_node-4] [INFO] [1790769983.283851468] [uav2.mavros]: Plugin altitude created
+[mavros_node-2] [INFO] [1790769983.283927470] [uav1.mavros]: Plugin altitude initialized
+[mavros_node-4] [INFO] [1790769983.283927560] [uav2.mavros]: Plugin altitude initialized
+[mavros_node-4] [INFO] [1790769983.286162414] [uav2.mavros]: Plugin cam_imu_sync created
+[mavros_node-2] [INFO] [1790769983.286188663] [uav1.mavros]: Plugin cam_imu_sync created
+[mavros_node-2] [INFO] [1790769983.286253875] [uav1.mavros]: Plugin cam_imu_sync initialized
+[mavros_node-4] [INFO] [1790769983.286255799] [uav2.mavros]: Plugin cam_imu_sync initialized
+[mavros_node-2] [INFO] [1790769983.289155214] [uav1.mavros]: Plugin camera created
+[mavros_node-2] [INFO] [1790769983.289294505] [uav1.mavros]: Plugin camera initialized
+[mavros_node-4] [INFO] [1790769983.289467508] [uav2.mavros]: Plugin camera created
+[mavros_node-4] [INFO] [1790769983.289573826] [uav2.mavros]: Plugin camera initialized
+[mavros_node-4] [INFO] [1790769983.295845851] [uav2.mavros]: Plugin cellular_status created
+[mavros_node-4] [INFO] [1790769983.295873252] [uav2.mavros]: Plugin cellular_status initialized
+[mavros_node-2] [INFO] [1790769983.297575141] [uav1.mavros]: Plugin cellular_status created
+[mavros_node-2] [INFO] [1790769983.297600118] [uav1.mavros]: Plugin cellular_status initialized
+[mavros_node-2] [INFO] [1790769983.308626984] [uav1.mavros]: Plugin command created
+[mavros_node-2] [INFO] [1790769983.309379219] [uav1.mavros]: Plugin command initialized
+[mavros_node-2] [INFO] [1790769983.315483160] [uav1.mavros]: Plugin companion_process_status created
+[mavros_node-2] [INFO] [1790769983.315506674] [uav1.mavros]: Plugin companion_process_status initialized
+[mavros_node-4] [INFO] [1790769983.315644772] [uav2.mavros]: Plugin command created
+[mavros_node-4] [INFO] [1790769983.315795183] [uav2.mavros]: Plugin command initialized
+[mavros_node-2] [INFO] [1790769983.324721806] [uav1.mavros]: Plugin debug_value created
+[mavros_node-2] [INFO] [1790769983.325031915] [uav1.mavros]: Plugin debug_value initialized
+[mavros_node-4] [INFO] [1790769983.327627243] [uav2.mavros]: Plugin companion_process_status created
+[mavros_node-4] [INFO] [1790769983.327660345] [uav2.mavros]: Plugin companion_process_status initialized
+[mavros_node-2] [INFO] [1790769983.336355906] [uav1.mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-2] [INFO] [1790769983.336519823] [uav1.mavros]: Plugin distance_sensor created
+[mavros_node-2] [INFO] [1790769983.336621042] [uav1.mavros]: Plugin distance_sensor initialized
+[mavros_node-4] [INFO] [1790769983.339380866] [uav2.mavros]: Plugin debug_value created
+[mavros_node-4] [INFO] [1790769983.339617889] [uav2.mavros]: Plugin debug_value initialized
+[mavros_node-2] [INFO] [1790769983.346591204] [uav1.mavros]: Plugin esc_status created
+[mavros_node-2] [INFO] [1790769983.346739872] [uav1.mavros]: Plugin esc_status initialized
+[mavros_node-4] [INFO] [1790769983.347379617] [uav2.mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-4] [INFO] [1790769983.347539936] [uav2.mavros]: Plugin distance_sensor created
+[mavros_node-4] [INFO] [1790769983.347667765] [uav2.mavros]: Plugin distance_sensor initialized
+[mavros_node-4] [INFO] [1790769983.352803257] [uav2.mavros]: Plugin esc_status created
+[mavros_node-4] [INFO] [1790769983.352960130] [uav2.mavros]: Plugin esc_status initialized
+[mavros_node-2] [INFO] [1790769983.353693650] [uav1.mavros]: Plugin esc_telemetry created
+[mavros_node-2] [INFO] [1790769983.353891470] [uav1.mavros]: Plugin esc_telemetry initialized
+[mavros_node-4] [INFO] [1790769983.356928021] [uav2.mavros]: Plugin esc_telemetry created
+[mavros_node-4] [INFO] [1790769983.357123617] [uav2.mavros]: Plugin esc_telemetry initialized
+[mavros_node-2] [INFO] [1790769983.359223048] [uav1.mavros]: Plugin fake_gps created
+[mavros_node-2] [INFO] [1790769983.359244799] [uav1.mavros]: Plugin fake_gps initialized
+[mavros_node-4] [INFO] [1790769983.362455125] [uav2.mavros]: Plugin fake_gps created
+[mavros_node-4] [INFO] [1790769983.362476365] [uav2.mavros]: Plugin fake_gps initialized
+[mavros_node-2] [INFO] [1790769983.369319857] [uav1.mavros]: Plugin ftp created
+[mavros_node-2] [INFO] [1790769983.369428310] [uav1.mavros]: Plugin ftp initialized
+[mavros_node-4] [INFO] [1790769983.370679396] [uav2.mavros]: Plugin ftp created
+[mavros_node-4] [INFO] [1790769983.370773282] [uav2.mavros]: Plugin ftp initialized
+[mavros_node-2] [INFO] [1790769983.375903314] [uav1.mavros]: Plugin geofence created
+[mavros_node-2] [INFO] [1790769983.376189478] [uav1.mavros]: Plugin geofence initialized
+[mavros_node-4] [INFO] [1790769983.376456257] [uav2.mavros]: Plugin geofence created
+[mavros_node-4] [INFO] [1790769983.376698168] [uav2.mavros]: Plugin geofence initialized
+[mavros_node-2] [INFO] [1790769983.388084075] [uav1.mavros]: Plugin gimbal_control created
+[mavros_node-4] [INFO] [1790769983.388109783] [uav2.mavros]: Plugin gimbal_control created
+[mavros_node-4] [INFO] [1790769983.388321108] [uav2.mavros]: Plugin gimbal_control initialized
+[mavros_node-2] [INFO] [1790769983.388321048] [uav1.mavros]: Plugin gimbal_control initialized
+[mavros_node-2] [INFO] [1790769983.407341584] [uav1.mavros]: Plugin global_position created
+[mavros_node-4] [INFO] [1790769983.407435981] [uav2.mavros]: Plugin global_position created
+[mavros_node-2] [INFO] [1790769983.407611579] [uav1.mavros]: Plugin global_position initialized
+[mavros_node-4] [INFO] [1790769983.407697860] [uav2.mavros]: Plugin global_position initialized
+[mavros_node-2] [INFO] [1790769983.416647566] [uav1.mavros]: Plugin gps_input created
+[mavros_node-2] [INFO] [1790769983.417341092] [uav1.mavros]: Plugin gps_input initialized
+[mavros_node-4] [INFO] [1790769983.420457873] [uav2.mavros]: Plugin gps_input created
+[mavros_node-4] [INFO] [1790769983.420493800] [uav2.mavros]: Plugin gps_input initialized
+[mavros_node-4] [INFO] [1790769983.428425996] [uav2.mavros]: Plugin gps_rtk created
+[mavros_node-4] [INFO] [1790769983.428562431] [uav2.mavros]: Plugin gps_rtk initialized
+[mavros_node-2] [INFO] [1790769983.430726383] [uav1.mavros]: Plugin gps_rtk created
+[mavros_node-2] [INFO] [1790769983.430865914] [uav1.mavros]: Plugin gps_rtk initialized
+[mavros_node-4] [INFO] [1790769983.436347853] [uav2.mavros]: Plugin gps_status created
+[mavros_node-4] [INFO] [1790769983.436666949] [uav2.mavros]: Plugin gps_status initialized
+[mavros_node-2] [INFO] [1790769983.445609802] [uav1.mavros]: Plugin gps_status created
+[mavros_node-2] [INFO] [1790769983.445961389] [uav1.mavros]: Plugin gps_status initialized
+[mavros_node-4] [INFO] [1790769983.447589811] [uav2.mavros]: Plugin guided_target created
+[mavros_node-4] [INFO] [1790769983.447738158] [uav2.mavros]: Plugin guided_target initialized
+[mavros_node-2] [INFO] [1790769983.472371198] [uav1.mavros]: Plugin guided_target created
+[mavros_node-2] [INFO] [1790769983.472519595] [uav1.mavros]: Plugin guided_target initialized
+[ai_node-3] [INFO] [1790769983.477318118] [uav1.ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[ai_node-5] [INFO] [1790769983.478503432] [uav2.ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[mavros_node-2] [INFO] [1790769983.483967688] [uav1.mavros]: Plugin hil created
+[mavros_node-2] [INFO] [1790769983.484110224] [uav1.mavros]: Plugin hil initialized
+[mavros_node-4] [INFO] [1790769983.485585499] [uav2.mavros]: Plugin hil created
+[mavros_node-4] [INFO] [1790769983.485729749] [uav2.mavros]: Plugin hil initialized
+[mavros_node-2] [INFO] [1790769983.490165374] [uav1.mavros]: Plugin home_position created
+[mavros_node-2] [INFO] [1790769983.490269398] [uav1.mavros]: Plugin home_position initialized
+[mavros_node-4] [INFO] [1790769983.492794374] [uav2.mavros]: Plugin home_position created
+[mavros_node-4] [INFO] [1790769983.492913918] [uav2.mavros]: Plugin home_position initialized
+[mavros_node-2] [INFO] [1790769983.498981441] [uav1.mavros]: Plugin imu created
+[mavros_node-2] [INFO] [1790769983.499250042] [uav1.mavros]: Plugin imu initialized
+[mavros_node-4] [INFO] [1790769983.500819584] [uav2.mavros]: Plugin imu created
+[mavros_node-4] [INFO] [1790769983.501065373] [uav2.mavros]: Plugin imu initialized
+[mavros_node-2] [INFO] [1790769983.507738537] [uav1.mavros]: Plugin landing_target created
+[mavros_node-2] [INFO] [1790769983.507859193] [uav1.mavros]: Plugin landing_target initialized
+[mavros_node-4] [INFO] [1790769983.508751129] [uav2.mavros]: Plugin landing_target created
+[mavros_node-4] [INFO] [1790769983.508861354] [uav2.mavros]: Plugin landing_target initialized
+[mavros_node-2] [INFO] [1790769983.516087982] [uav1.mavros]: Plugin local_position created
+[mavros_node-4] [INFO] [1790769983.516146251] [uav2.mavros]: Plugin local_position created
+[mavros_node-4] [INFO] [1790769983.516244054] [uav2.mavros]: Plugin local_position initialized
+[mavros_node-2] [INFO] [1790769983.516234706] [uav1.mavros]: Plugin local_position initialized
+[mavros_node-4] [INFO] [1790769983.523914451] [uav2.mavros]: Plugin log_transfer created
+[mavros_node-4] [INFO] [1790769983.524055134] [uav2.mavros]: Plugin log_transfer initialized
+[mavros_node-2] [INFO] [1790769983.526722706] [uav1.mavros]: Plugin log_transfer created
+[mavros_node-2] [INFO] [1790769983.526839364] [uav1.mavros]: Plugin log_transfer initialized
+[mavros_node-4] [INFO] [1790769983.529161822] [uav2.mavros]: Plugin mag_calibration_status created
+[mavros_node-4] [INFO] [1790769983.529313666] [uav2.mavros]: Plugin mag_calibration_status initialized
+[mavros_node-2] [INFO] [1790769983.534803189] [uav1.mavros]: Plugin mag_calibration_status created
+[mavros_node-4] [INFO] [1790769983.534821964] [uav2.mavros]: Plugin manual_control created
+[mavros_node-4] [INFO] [1790769983.534920698] [uav2.mavros]: Plugin manual_control initialized
+[mavros_node-2] [INFO] [1790769983.534932501] [uav1.mavros]: Plugin mag_calibration_status initialized
+[mavros_node-4] [INFO] [1790769983.540981088] [uav2.mavros]: Plugin mocap_pose_estimate created
+[mavros_node-4] [INFO] [1790769983.541008700] [uav2.mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-2] [INFO] [1790769983.541933758] [uav1.mavros]: Plugin manual_control created
+[mavros_node-2] [INFO] [1790769983.542033975] [uav1.mavros]: Plugin manual_control initialized
+[mavros_node-2] [INFO] [1790769983.547956717] [uav1.mavros]: Plugin mocap_pose_estimate created
+[mavros_node-2] [INFO] [1790769983.547979300] [uav1.mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-4] [INFO] [1790769983.549606008] [uav2.mavros]: Plugin mount_control created
+[mavros_node-4] [INFO] [1790769983.549757831] [uav2.mavros]: Plugin mount_control initialized
+[mavros_node-4] [INFO] [1790769983.555357390] [uav2.mavros]: Plugin nav_controller_output created
+[mavros_node-4] [INFO] [1790769983.555469760] [uav2.mavros]: Plugin nav_controller_output initialized
+[mavros_node-2] [INFO] [1790769983.556359111] [uav1.mavros]: Plugin mount_control created
+[mavros_node-2] [INFO] [1790769983.556505254] [uav1.mavros]: Plugin mount_control initialized
+[mavros_node-4] [INFO] [1790769983.561983857] [uav2.mavros]: Plugin obstacle_distance created
+[mavros_node-4] [INFO] [1790769983.562026207] [uav2.mavros]: Plugin obstacle_distance initialized
+[mavros_node-2] [INFO] [1790769983.562571826] [uav1.mavros]: Plugin nav_controller_output created
+[mavros_node-2] [INFO] [1790769983.562679897] [uav1.mavros]: Plugin nav_controller_output initialized
+[mavros_node-4] [INFO] [1790769983.568341793] [uav2.mavros]: Plugin obstacle_distance_3d created
+[mavros_node-4] [INFO] [1790769983.568382870] [uav2.mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-2] [INFO] [1790769983.570142326] [uav1.mavros]: Plugin obstacle_distance created
+[mavros_node-2] [INFO] [1790769983.570171961] [uav1.mavros]: Plugin obstacle_distance initialized
+[mavros_node-4] [INFO] [1790769983.575577478] [uav2.mavros]: Plugin odometry created
+[mavros_node-4] [INFO] [1790769983.575717569] [uav2.mavros]: Plugin odometry initialized
+[mavros_node-2] [INFO] [1790769983.577254350] [uav1.mavros]: Plugin obstacle_distance_3d created
+[mavros_node-2] [INFO] [1790769983.577279827] [uav1.mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-4] [INFO] [1790769983.581946213] [uav2.mavros]: Plugin onboard_computer_status created
+[mavros_node-4] [INFO] [1790769983.581972683] [uav2.mavros]: Plugin onboard_computer_status initialized
+[mavros_node-2] [INFO] [1790769983.585752823] [uav1.mavros]: Plugin odometry created
+[mavros_node-2] [INFO] [1790769983.585862308] [uav1.mavros]: Plugin odometry initialized
+[mavros_node-2] [INFO] [1790769983.594088383] [uav1.mavros]: Plugin onboard_computer_status created
+[mavros_node-2] [INFO] [1790769983.594133437] [uav1.mavros]: Plugin onboard_computer_status initialized
+[mavros_node-4] [INFO] [1790769983.594457833] [uav2.mavros]: Plugin open_drone_id created
+[mavros_node-4] [INFO] [1790769983.594483921] [uav2.mavros]: Plugin open_drone_id initialized
+[mavros_node-4] [INFO] [1790769983.616442757] [uav2.mavros]: Plugin optical_flow created
+[mavros_node-4] [INFO] [1790769983.616557741] [uav2.mavros]: Plugin optical_flow initialized
+[mavros_node-2] [INFO] [1790769983.618024020] [uav1.mavros]: Plugin open_drone_id created
+[mavros_node-2] [INFO] [1790769983.618061470] [uav1.mavros]: Plugin open_drone_id initialized
+[mavros_node-4] [INFO] [1790769983.625630698] [uav2.mavros]: Plugin param created
+[mavros_node-4] [INFO] [1790769983.625764398] [uav2.mavros]: Plugin param initialized
+[mavros_node-2] [INFO] [1790769983.626965090] [uav1.mavros]: Plugin optical_flow created
+[mavros_node-2] [INFO] [1790769983.627091076] [uav1.mavros]: Plugin optical_flow initialized
+[mavros_node-4] [INFO] [1790769983.632462178] [uav2.mavros]: Plugin play_tune created
+[mavros_node-4] [INFO] [1790769983.632484479] [uav2.mavros]: Plugin play_tune initialized
+[mavros_node-2] [INFO] [1790769983.637639398] [uav1.mavros]: Plugin param created
+[mavros_node-2] [INFO] [1790769983.637769791] [uav1.mavros]: Plugin param initialized
+[mavros_node-4] [INFO] [1790769983.641073823] [uav2.mavros]: Plugin px4flow created
+[mavros_node-4] [INFO] [1790769983.641189469] [uav2.mavros]: Plugin px4flow initialized
+[mavros_node-2] [INFO] [1790769983.644859905] [uav1.mavros]: Plugin play_tune created
+[mavros_node-2] [INFO] [1790769983.644891644] [uav1.mavros]: Plugin play_tune initialized
+[mavros_node-4] [INFO] [1790769983.649724461] [uav2.mavros]: Plugin rallypoint created
+[mavros_node-4] [INFO] [1790769983.649824397] [uav2.mavros]: Plugin rallypoint initialized
+[mavros_node-4] [INFO] [1790769983.655627236] [uav2.mavros]: Plugin rangefinder created
+[mavros_node-4] [INFO] [1790769983.655748452] [uav2.mavros]: Plugin rangefinder initialized
+[mavros_node-2] [INFO] [1790769983.660829232] [uav1.mavros]: Plugin px4flow created
+[mavros_node-2] [INFO] [1790769983.660981897] [uav1.mavros]: Plugin px4flow initialized
+[mavros_node-4] [INFO] [1790769983.664095323] [uav2.mavros]: Plugin rc_io created
+[mavros_node-4] [INFO] [1790769983.664282502] [uav2.mavros]: Plugin rc_io initialized
+[mavros_node-4] [INFO] [1790769983.671342940] [uav2.mavros]: Plugin setpoint_accel created
+[mavros_node-4] [INFO] [1790769983.671372305] [uav2.mavros]: Plugin setpoint_accel initialized
+[mavros_node-2] [INFO] [1790769983.672696027] [uav1.mavros]: Plugin rallypoint created
+[mavros_node-2] [INFO] [1790769983.672821532] [uav1.mavros]: Plugin rallypoint initialized
+[mavros_node-4] [INFO] [1790769983.681480505] [uav2.mavros]: Plugin setpoint_attitude created
+[mavros_node-4] [INFO] [1790769983.681510671] [uav2.mavros]: Plugin setpoint_attitude initialized
+[mavros_node-4] [INFO] [1790769983.691961481] [uav2.mavros]: Plugin setpoint_position created
+[mavros_node-4] [INFO] [1790769983.691995475] [uav2.mavros]: Plugin setpoint_position initialized
+[mavros_node-2] [INFO] [1790769983.697364453] [uav1.mavros]: Plugin rangefinder created
+[mavros_node-2] [INFO] [1790769983.697518852] [uav1.mavros]: Plugin rangefinder initialized
+[mavros_node-4] [INFO] [1790769983.709218224] [uav2.mavros]: Plugin setpoint_raw created
+[mavros_node-2] [INFO] [1790769983.709293194] [uav1.mavros]: Plugin rc_io created
+[mavros_node-4] [INFO] [1790769983.709409772] [uav2.mavros]: Plugin setpoint_raw initialized
+[mavros_node-2] [INFO] [1790769983.709484451] [uav1.mavros]: Plugin rc_io initialized
+[mavros_node-4] [INFO] [1790769983.719725089] [uav2.mavros]: Plugin setpoint_trajectory created
+[mavros_node-4] [INFO] [1790769983.719757319] [uav2.mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-2] [INFO] [1790769983.719755716] [uav1.mavros]: Plugin setpoint_accel created
+[mavros_node-2] [INFO] [1790769983.719782797] [uav1.mavros]: Plugin setpoint_accel initialized
+[mavros_node-4] [INFO] [1790769983.729429675] [uav2.mavros]: Plugin setpoint_velocity created
+[mavros_node-4] [INFO] [1790769983.729463608] [uav2.mavros]: Plugin setpoint_velocity initialized
+[mavros_node-2] [INFO] [1790769983.735741565] [uav1.mavros]: Plugin setpoint_attitude created
+[mavros_node-2] [INFO] [1790769983.735803120] [uav1.mavros]: Plugin setpoint_attitude initialized
+[mavros_node-4] [INFO] [1790769983.739446725] [uav2.mavros]: Plugin sim_state created
+[mavros_node-4] [INFO] [1790769983.739584362] [uav2.mavros]: Plugin sim_state initialized
+[mavros_node-2] [INFO] [1790769983.753157604] [uav1.mavros]: Plugin setpoint_position created
+[mavros_node-2] [INFO] [1790769983.753301253] [uav1.mavros]: Plugin setpoint_position initialized
+[mavros_node-4] [INFO] [1790769983.756601357] [uav2.mavros]: Plugin sys_status created
+[mavros_node-4] [INFO] [1790769983.757017484] [uav2.mavros]: Plugin sys_status initialized
+[mavros_node-4] [INFO] [1790769983.764584898] [uav2.mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-4] [INFO] [1790769983.767798030] [uav2.mavros]: Plugin sys_time created
+[mavros_node-2] [INFO] [1790769983.767954402] [uav1.mavros]: Plugin setpoint_raw created
+[mavros_node-4] [INFO] [1790769983.767959592] [uav2.mavros]: Plugin sys_time initialized
+[mavros_node-2] [INFO] [1790769983.768130952] [uav1.mavros]: Plugin setpoint_raw initialized
+[mavros_node-4] [INFO] [1790769983.778696556] [uav2.mavros]: Plugin tdr_radio created
+[mavros_node-4] [INFO] [1790769983.778890619] [uav2.mavros]: Plugin tdr_radio initialized
+[mavros_node-2] [INFO] [1790769983.780585274] [uav1.mavros]: Plugin setpoint_trajectory created
+[mavros_node-2] [INFO] [1790769983.780621943] [uav1.mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-4] [INFO] [1790769983.791515169] [uav2.mavros]: Plugin terrain created
+[mavros_node-4] [INFO] [1790769983.791786105] [uav2.mavros]: Plugin terrain initialized
+[mavros_node-2] [INFO] [1790769983.794470499] [uav1.mavros]: Plugin setpoint_velocity created
+[mavros_node-2] [INFO] [1790769983.794497159] [uav1.mavros]: Plugin setpoint_velocity initialized
+[mavros_node-4] [INFO] [1790769983.805417186] [uav2.mavros]: Plugin trajectory created
+[mavros_node-4] [INFO] [1790769983.805532040] [uav2.mavros]: Plugin trajectory initialized
+[mavros_node-2] [INFO] [1790769983.807982277] [uav1.mavros]: Plugin sim_state created
+[mavros_node-2] [INFO] [1790769983.808098273] [uav1.mavros]: Plugin sim_state initialized
+[mavros_node-4] [INFO] [1790769983.816415709] [uav2.mavros]: Plugin tunnel created
+[mavros_node-4] [INFO] [1790769983.816541874] [uav2.mavros]: Plugin tunnel initialized
+[mavros_node-4] [INFO] [1790769983.829200268] [uav2.mavros]: Plugin vfr_hud created
+[mavros_node-4] [INFO] [1790769983.829340099] [uav2.mavros]: Plugin vfr_hud initialized
+[mavros_node-2] [INFO] [1790769983.833098048] [uav1.mavros]: Plugin sys_status created
+[mavros_node-2] [INFO] [1790769983.833573987] [uav1.mavros]: Plugin sys_status initialized
+[mavros_node-4] [INFO] [1790769983.843110620] [uav2.mavros]: Plugin vibration created
+[mavros_node-4] [INFO] [1790769983.843250341] [uav2.mavros]: Plugin vibration initialized
+[mavros_node-2] [INFO] [1790769983.845650203] [uav1.mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-2] [INFO] [1790769983.849445703] [uav1.mavros]: Plugin sys_time created
+[mavros_node-2] [INFO] [1790769983.849622723] [uav1.mavros]: Plugin sys_time initialized
+[mavros_node-4] [INFO] [1790769983.857727792] [uav2.mavros]: Plugin vision_pose created
+[mavros_node-4] [INFO] [1790769983.857764300] [uav2.mavros]: Plugin vision_pose initialized
+[mavros_node-2] [INFO] [1790769983.862155302] [uav1.mavros]: Plugin tdr_radio created
+[mavros_node-2] [INFO] [1790769983.862347952] [uav1.mavros]: Plugin tdr_radio initialized
+[mavros_node-4] [INFO] [1790769983.871381625] [uav2.mavros]: Plugin vision_speed created
+[mavros_node-4] [INFO] [1790769983.871422451] [uav2.mavros]: Plugin vision_speed initialized
+[mavros_node-2] [INFO] [1790769983.879782686] [uav1.mavros]: Plugin terrain created
+[mavros_node-2] [INFO] [1790769983.879995564] [uav1.mavros]: Plugin terrain initialized
+[mavros_node-4] [INFO] [1790769983.887149536] [uav2.mavros]: Plugin waypoint created
+[mavros_node-4] [INFO] [1790769983.887402639] [uav2.mavros]: Plugin waypoint initialized
+[mavros_node-2] [INFO] [1790769983.897935132] [uav1.mavros]: Plugin trajectory created
+[mavros_node-2] [INFO] [1790769983.898066126] [uav1.mavros]: Plugin trajectory initialized
+[mavros_node-4] [INFO] [1790769983.898392526] [uav2.mavros]: Plugin wheel_odometry created
+[mavros_node-4] [INFO] [1790769983.898561101] [uav2.mavros]: Plugin wheel_odometry initialized
+[mavros_node-2] [INFO] [1790769983.910268789] [uav1.mavros]: Plugin tunnel created
+[mavros_node-2] [INFO] [1790769983.910392039] [uav1.mavros]: Plugin tunnel initialized
+[mavros_node-2] [INFO] [1790769983.918364931] [uav1.mavros]: Plugin vfr_hud created
+[mavros_node-2] [INFO] [1790769983.918501115] [uav1.mavros]: Plugin vfr_hud initialized
+[mavros_node-2] [INFO] [1790769983.927108001] [uav1.mavros]: Plugin vibration created
+[mavros_node-2] [INFO] [1790769983.927230300] [uav1.mavros]: Plugin vibration initialized
+[mavros_node-2] [INFO] [1790769983.937443837] [uav1.mavros]: Plugin vision_pose created
+[mavros_node-2] [INFO] [1790769983.937477269] [uav1.mavros]: Plugin vision_pose initialized
+[mavros_node-2] [INFO] [1790769983.949548286] [uav1.mavros]: Plugin vision_speed created
+[mavros_node-2] [INFO] [1790769983.949588090] [uav1.mavros]: Plugin vision_speed initialized
+[mavros_node-2] [INFO] [1790769983.965455127] [uav1.mavros]: Plugin waypoint created
+[mavros_node-2] [INFO] [1790769983.965703781] [uav1.mavros]: Plugin waypoint initialized
+[mavros_node-2] [INFO] [1790769983.978832573] [uav1.mavros]: Plugin wheel_odometry created
+[mavros_node-2] [INFO] [1790769983.979037456] [uav1.mavros]: Plugin wheel_odometry initialized
+[mavros_node-2] [INFO] [1790769983.990225253] [uav1.mavros]: Plugin wind_estimation created
+[mavros_node-2] [INFO] [1790769983.990473406] [uav1.mavros]: Plugin wind_estimation initialized
+[mavros_node-2] [INFO] [1790769983.992158433] [uav1.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-2] [INFO] [1790769983.992173822] [uav1.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-2] [INFO] [1790769983.992177860] [uav1.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-2] [INFO] [1790769983.992199430] [uav1.mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 1.1
+[mavros_node-4] [INFO] [1790769984.003488636] [uav2.mavros]: Plugin wind_estimation created
+[mavros_node-4] [INFO] [1790769984.003713226] [uav2.mavros]: Plugin wind_estimation initialized
+[mavros_node-4] [INFO] [1790769984.005585473] [uav2.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-4] [INFO] [1790769984.005600300] [uav2.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-4] [INFO] [1790769984.005604148] [uav2.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-4] [INFO] [1790769984.005626840] [uav2.mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 2.1
+[parameter_bridge-1] [INFO] [1790769984.244450598] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm/camera/image (gz.msgs.Image) -> /uav1/camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[mavros_node-2] [INFO] [1790769984.244753063] [uav1.mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-4] [INFO] [1790769984.244753664] [uav2.mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-2] [INFO] [1790769984.244925285] [uav1.mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-4] [INFO] [1790769984.244928651] [uav2.mavros.mission]: WP: detected enable_partial_push: 1
+[parameter_bridge-1] [INFO] [1790769984.245940731] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm/lidar/scan (gz.msgs.LaserScan) -> /uav1/lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1790769984.246416420] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/camera/image (gz.msgs.Image) -> /uav2/camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1790769984.246813041] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/lidar/scan (gz.msgs.LaserScan) -> /uav2/lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[mavros_node-4] [INFO] [1790769984.748317087] [uav2.mavros]: link[1001] detected remote address 1.191
+[mavros_node-2] [INFO] [1790769984.748444956] [uav1.mavros]: link[1001] detected remote address 1.191
+[mavros_node-4] [INFO] [1790769985.197543378] [uav2.mavros]: link[1000] detected remote address 255.230
+[mavros_node-2] [INFO] [1790769985.197543398] [uav1.mavros]: link[1000] detected remote address 255.230
+[mavros_node-4] [WARN] [1790769985.249757985] [uav2.mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-2] [WARN] [1790769985.249757855] [uav1.mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-2] [INFO] [1790769985.252706012] [uav1.mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-2] [INFO] [1790769985.252730728] [uav1.mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-2] [INFO] [1790769985.252737460] [uav1.mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1790769985.252705831] [uav2.mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1790769985.252730798] [uav2.mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1790769985.252737961] [uav2.mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1790769985.252750264] [uav2.mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1790769985.252750324] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1790769985.252757899] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1790769985.252760604] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1790769985.252763329] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1790769985.252766715] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1790769985.252770272] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1790769985.252772636] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1790769985.252758309] [uav2.mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-4] [INFO] [1790769985.252761636] [uav2.mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-4] [INFO] [1790769985.252764270] [uav2.mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-4] [INFO] [1790769985.252767256] [uav2.mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-4] [INFO] [1790769985.252770713] [uav2.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-4] [INFO] [1790769985.252773137] [uav2.mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1790769985.409758847] [uav2.mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-4] [INFO] [1790769985.409790526] [uav2.mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-4] [INFO] [1790769985.409794123] [uav2.mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-4] [INFO] [1790769985.409796878] [uav2.mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-4] [INFO] [1790769985.409799523] [uav2.mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-4] [INFO] [1790769985.409802929] [uav2.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-4] [INFO] [1790769985.409805364] [uav2.mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-2] [INFO] [1790769985.409758757] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1790769985.409790606] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1790769985.409794223] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1790769985.409796968] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1790769985.409799783] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1790769985.409802729] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1790769985.409805083] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-2] [INFO] [1790769985.437659300] [uav1.mavros.sys]: FCU: EKF3 IMU1 tilt alignment complete
+[mavros_node-2] [INFO] [1790769985.507755717] [uav1.mavros.sys]: FCU: EKF3 IMU0 tilt alignment complete
+[mavros_node-4] [INFO] [1790769985.507802554] [uav2.mavros.sys]: FCU: EKF3 IMU1 tilt alignment complete
+[mavros_node-4] [INFO] [1790769985.527835051] [uav2.mavros.sys]: FCU: EKF3 IMU0 tilt alignment complete
+[mavros_node-2] [INFO] [1790769985.527943554] [uav1.mavros.sys]: FCU: EKF3 IMU1 MAG0 initial yaw alignment complete
+[mavros_node-2] [INFO] [1790769985.528038071] [uav1.mavros.sys]: FCU: EKF3 IMU0 MAG0 initial yaw alignment complete
+[mavros_node-4] [INFO] [1790769985.748106237] [uav2.mavros.sys]: FCU: EKF3 IMU1 MAG0 initial yaw alignment complete
+[mavros_node-4] [INFO] [1790769985.748222624] [uav2.mavros.sys]: FCU: EKF3 IMU0 MAG0 initial yaw alignment complete
+[mavros_node-4] [INFO] [1790769989.438214144] [uav2.mavros.sys]: FCU: GPS 1: probing for u-blox at 230400 baud
+[mavros_node-4] [INFO] [1790769989.458134752] [uav2.mavros.sys]: FCU: GPS 1: detected u-blox
+[mavros_node-2] [INFO] [1790769989.458134732] [uav1.mavros.sys]: FCU: GPS 1: probing for u-blox at 230400 baud
+[mavros_node-2] [INFO] [1790769989.748151519] [uav1.mavros.sys]: FCU: GPS 1: detected u-blox
+[mavros_node-2] [INFO] [1790769990.828696276] [uav1.mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-2] [INFO] [1790769991.029952094] [uav1.mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-4] [INFO] [1790769993.623483518] [uav2.mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-4] [INFO] [1790769993.750237190] [uav2.mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-2] [INFO] [1790769994.245221869] [uav1.mavros.home_position]: HP: requesting home position
+[mavros_node-4] [INFO] [1790769994.245221769] [uav2.mavros.home_position]: HP: requesting home position
+[mavros_node-2] [INFO] [1790769994.248356504] [uav1.mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-2] [INFO] [1790769994.248820561] [uav1.mavros.sys]: FCU: e6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-2] [INFO] [1790769994.248848673] [uav1.mavros.sys]: FCU: Frame: QUAD/X
+[mavros_node-4] [INFO] [1790769994.249582274] [uav2.mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-4] [INFO] [1790769994.249670899] [uav2.mavros.sys]: FCU: f6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-4] [INFO] [1790769994.249714400] [uav2.mavros.sys]: FCU: Frame: QUAD/X
+[mavros_node-2] [WARN] [1790769997.499063649] [uav1.mavros.param]: PR: request param #308 timeout, retries left 2, and 124 params still missing
+[mavros_node-4] [WARN] [1790769997.748348687] [uav2.mavros.param]: PR: request param #305 timeout, retries left 2, and 136 params still missing
+[mavros_node-2] [INFO] [1790769999.249037274] [uav1.mavros.mission]: WP: mission received
+[mavros_node-4] [INFO] [1790769999.259060135] [uav2.mavros.mission]: WP: mission received
+[mavros_node-2] [INFO] [1790769999.675206138] [uav1.mavros.sys]: FCU: EKF3 IMU0 origin set
+[mavros_node-2] [INFO] [1790769999.675755584] [uav1.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.677663448] [uav2.mavros.sys]: FCU: EKF3 IMU0 origin set
+[mavros_node-4] [INFO] [1790769999.678013913] [uav2.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.699189004] [uav1.mavros.param]: PR: got an unsolicited param value idx=400, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.740702854] [uav2.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.741117278] [uav2.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.741196917] [uav2.mavros.sys]: FCU: Field Elevation Set: 584m
+[mavros_node-2] [INFO] [1790769999.742175094] [uav1.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.742587103] [uav1.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.742693221] [uav1.mavros.sys]: FCU: Field Elevation Set: 584m
+[mavros_node-4] [INFO] [1790769999.743150486] [uav2.mavros.param]: PR: got an unsolicited param value idx=323, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.743463651] [uav1.mavros.param]: PR: got an unsolicited param value idx=401, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.787442715] [uav2.mavros.param]: PR: got an unsolicited param value idx=323, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.801171328] [uav1.mavros.param]: PR: got an unsolicited param value idx=401, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.801493740] [uav1.mavros.param]: PR: got an unsolicited param value idx=401, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.802109580] [uav1.mavros.param]: PR: got an unsolicited param value idx=402, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.839400082] [uav1.mavros.param]: PR: got an unsolicited param value idx=402, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.840807932] [uav2.mavros.param]: PR: got an unsolicited param value idx=323, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.841678878] [uav2.mavros.param]: PR: got an unsolicited param value idx=324, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.842044982] [uav2.mavros.param]: PR: got an unsolicited param value idx=324, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.898876613] [uav1.mavros.sys]: FCU: EKF3 IMU1 origin set
+[mavros_node-2] [INFO] [1790769999.899494387] [uav1.mavros.param]: PR: got an unsolicited param value idx=402, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.899656159] [uav2.mavros.sys]: FCU: EKF3 IMU1 origin set
+[mavros_node-4] [INFO] [1790769999.900223549] [uav2.mavros.param]: PR: got an unsolicited param value idx=324, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.900680482] [uav1.mavros.param]: PR: got an unsolicited param value idx=403, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.901080159] [uav1.mavros.param]: PR: got an unsolicited param value idx=403, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.937287307] [uav2.mavros.param]: PR: got an unsolicited param value idx=325, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.937650375] [uav2.mavros.param]: PR: got an unsolicited param value idx=325, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.940374944] [uav1.mavros.param]: PR: got an unsolicited param value idx=403, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.986107234] [uav1.mavros.param]: PR: got an unsolicited param value idx=404, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.986507451] [uav2.mavros.param]: PR: got an unsolicited param value idx=325, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.986869477] [uav1.mavros.param]: PR: got an unsolicited param value idx=404, not resetting retries count 3
+[mavros_node-2] [INFO] [1790769999.987797280] [uav1.mavros.param]: PR: got an unsolicited param value idx=404, not resetting retries count 3
+[mavros_node-4] [INFO] [1790769999.988117488] [uav2.mavros.param]: PR: got an unsolicited param value idx=326, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.037363290] [uav2.mavros.param]: PR: got an unsolicited param value idx=326, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.089708832] [uav2.mavros.param]: PR: got an unsolicited param value idx=326, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.090275881] [uav2.mavros.param]: PR: got an unsolicited param value idx=327, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.090519216] [uav2.mavros.param]: PR: got an unsolicited param value idx=327, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.099444036] [uav1.mavros.param]: PR: got an unsolicited param value idx=405, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.100363152] [uav1.mavros.param]: PR: got an unsolicited param value idx=405, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.100613620] [uav1.mavros.param]: PR: got an unsolicited param value idx=405, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.204250124] [uav2.mavros.param]: PR: got an unsolicited param value idx=327, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.204545325] [uav1.mavros.param]: PR: got an unsolicited param value idx=406, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.204924934] [uav2.mavros.param]: PR: got an unsolicited param value idx=328, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.205124978] [uav1.mavros.param]: PR: got an unsolicited param value idx=406, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.205503585] [uav2.mavros.param]: PR: got an unsolicited param value idx=328, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.205521989] [uav1.mavros.param]: PR: got an unsolicited param value idx=406, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.301500720] [uav2.mavros.param]: PR: got an unsolicited param value idx=328, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.304808228] [uav2.mavros.param]: PR: got an unsolicited param value idx=329, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.305176926] [uav2.mavros.param]: PR: got an unsolicited param value idx=329, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.305690415] [uav1.mavros.param]: PR: got an unsolicited param value idx=407, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.306073501] [uav1.mavros.param]: PR: got an unsolicited param value idx=407, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.338014531] [uav1.mavros.param]: PR: got an unsolicited param value idx=407, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.339344555] [uav2.mavros.param]: PR: got an unsolicited param value idx=329, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.385869986] [uav2.mavros.param]: PR: got an unsolicited param value idx=330, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.386195895] [uav2.mavros.param]: PR: got an unsolicited param value idx=330, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.386462182] [uav2.mavros.param]: PR: got an unsolicited param value idx=330, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.500955604] [uav1.mavros.param]: PR: got an unsolicited param value idx=408, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.503093578] [uav2.mavros.param]: PR: got an unsolicited param value idx=395, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.503193795] [uav1.mavros.param]: PR: got an unsolicited param value idx=408, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.503374362] [uav2.mavros.param]: PR: got an unsolicited param value idx=395, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.503631222] [uav2.mavros.param]: PR: got an unsolicited param value idx=395, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.503696173] [uav1.mavros.param]: PR: got an unsolicited param value idx=408, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.602636806] [uav1.mavros.param]: PR: got an unsolicited param value idx=409, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.602878938] [uav1.mavros.param]: PR: got an unsolicited param value idx=409, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.603083380] [uav1.mavros.param]: PR: got an unsolicited param value idx=409, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.637368508] [uav2.mavros.param]: PR: got an unsolicited param value idx=396, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.637707742] [uav2.mavros.param]: PR: got an unsolicited param value idx=396, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.638302853] [uav2.mavros.param]: PR: got an unsolicited param value idx=396, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.684475205] [uav1.mavros.param]: PR: got an unsolicited param value idx=410, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.685058254] [uav1.mavros.param]: PR: got an unsolicited param value idx=410, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.685367522] [uav1.mavros.param]: PR: got an unsolicited param value idx=410, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.685567064] [uav2.mavros.param]: PR: got an unsolicited param value idx=397, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.685958956] [uav2.mavros.param]: PR: got an unsolicited param value idx=397, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.688035976] [uav2.mavros.param]: PR: got an unsolicited param value idx=397, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.749317919] [uav1.mavros.param]: PR: got an unsolicited param value idx=411, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.749790151] [uav2.mavros.param]: PR: got an unsolicited param value idx=398, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.750165502] [uav1.mavros.param]: PR: got an unsolicited param value idx=411, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.750586358] [uav1.mavros.param]: PR: got an unsolicited param value idx=411, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.750652041] [uav2.mavros.param]: PR: got an unsolicited param value idx=398, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.751315470] [uav2.mavros.param]: PR: got an unsolicited param value idx=398, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.784682223] [uav1.mavros.param]: PR: got an unsolicited param value idx=412, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.840758804] [uav1.mavros.param]: PR: got an unsolicited param value idx=412, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.842815595] [uav2.mavros.param]: PR: got an unsolicited param value idx=399, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.843083065] [uav2.mavros.param]: PR: got an unsolicited param value idx=399, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.843244236] [uav1.mavros.param]: PR: got an unsolicited param value idx=412, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.843285092] [uav2.mavros.param]: PR: got an unsolicited param value idx=399, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.850554600] [uav1.mavros.param]: PR: got an unsolicited param value idx=413, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.988231124] [uav2.mavros.param]: PR: got an unsolicited param value idx=400, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.988515125] [uav2.mavros.param]: PR: got an unsolicited param value idx=400, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770000.988833750] [uav2.mavros.param]: PR: got an unsolicited param value idx=400, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.989471892] [uav1.mavros.param]: PR: got an unsolicited param value idx=413, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.989758637] [uav1.mavros.param]: PR: got an unsolicited param value idx=413, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770000.991217462] [uav1.mavros.param]: PR: got an unsolicited param value idx=414, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.202510629] [uav1.mavros.param]: PR: got an unsolicited param value idx=414, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.204418923] [uav2.mavros.param]: PR: got an unsolicited param value idx=401, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.204642330] [uav1.mavros.param]: PR: got an unsolicited param value idx=414, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.204788383] [uav2.mavros.param]: PR: got an unsolicited param value idx=401, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.205090086] [uav2.mavros.param]: PR: got an unsolicited param value idx=401, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.240574284] [uav1.mavros.param]: PR: got an unsolicited param value idx=415, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.243981629] [uav1.mavros.param]: PR: got an unsolicited param value idx=415, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.288864822] [uav2.mavros.param]: PR: got an unsolicited param value idx=402, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.289324060] [uav2.mavros.param]: PR: got an unsolicited param value idx=402, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.289662232] [uav2.mavros.param]: PR: got an unsolicited param value idx=402, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.291128190] [uav1.mavros.param]: PR: got an unsolicited param value idx=415, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.291918175] [uav1.mavros.param]: PR: got an unsolicited param value idx=416, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.292208888] [uav1.mavros.param]: PR: got an unsolicited param value idx=416, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.341906204] [uav2.mavros.param]: PR: got an unsolicited param value idx=403, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.342203389] [uav2.mavros.param]: PR: got an unsolicited param value idx=403, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.342232814] [uav1.mavros.param]: PR: got an unsolicited param value idx=416, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.342517605] [uav2.mavros.param]: PR: got an unsolicited param value idx=403, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.350984300] [uav1.mavros.param]: PR: got an unsolicited param value idx=417, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.351301081] [uav1.mavros.param]: PR: got an unsolicited param value idx=417, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.452949351] [uav1.mavros.param]: PR: got an unsolicited param value idx=417, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.455445594] [uav2.mavros.param]: PR: got an unsolicited param value idx=404, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.455779167] [uav2.mavros.param]: PR: got an unsolicited param value idx=404, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.456053600] [uav2.mavros.param]: PR: got an unsolicited param value idx=404, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.540380517] [uav2.mavros.param]: PR: got an unsolicited param value idx=405, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.540694042] [uav2.mavros.param]: PR: got an unsolicited param value idx=405, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.541658494] [uav1.mavros.param]: PR: got an unsolicited param value idx=418, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.542036430] [uav1.mavros.param]: PR: got an unsolicited param value idx=418, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.542150753] [uav2.mavros.param]: PR: got an unsolicited param value idx=405, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.543203800] [uav1.mavros.param]: PR: got an unsolicited param value idx=418, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.585518045] [uav2.mavros.param]: PR: got an unsolicited param value idx=406, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.585990598] [uav2.mavros.param]: PR: got an unsolicited param value idx=406, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.586064506] [uav1.mavros.param]: PR: got an unsolicited param value idx=419, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.586273666] [uav2.mavros.param]: PR: got an unsolicited param value idx=406, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.586468811] [uav1.mavros.param]: PR: got an unsolicited param value idx=419, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.587254128] [uav1.mavros.param]: PR: got an unsolicited param value idx=419, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.641741249] [uav1.mavros.param]: PR: got an unsolicited param value idx=420, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.642035449] [uav1.mavros.param]: PR: got an unsolicited param value idx=420, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.642321694] [uav2.mavros.param]: PR: got an unsolicited param value idx=407, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.642726370] [uav1.mavros.param]: PR: got an unsolicited param value idx=420, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.643090770] [uav2.mavros.param]: PR: got an unsolicited param value idx=407, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.643438610] [uav2.mavros.param]: PR: got an unsolicited param value idx=407, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.741662935] [uav2.mavros.param]: PR: got an unsolicited param value idx=408, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.742276731] [uav2.mavros.param]: PR: got an unsolicited param value idx=408, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.743040167] [uav1.mavros.param]: PR: got an unsolicited param value idx=421, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.743427811] [uav1.mavros.param]: PR: got an unsolicited param value idx=421, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.743544028] [uav2.mavros.param]: PR: got an unsolicited param value idx=408, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.743777514] [uav1.mavros.param]: PR: got an unsolicited param value idx=421, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.786728208] [uav2.mavros.param]: PR: got an unsolicited param value idx=409, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.787032476] [uav2.mavros.param]: PR: got an unsolicited param value idx=409, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.787301519] [uav1.mavros.param]: PR: got an unsolicited param value idx=422, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.787735670] [uav2.mavros.param]: PR: got an unsolicited param value idx=409, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.788050267] [uav1.mavros.param]: PR: got an unsolicited param value idx=422, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.788756417] [uav1.mavros.param]: PR: got an unsolicited param value idx=422, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.841768153] [uav2.mavros.param]: PR: got an unsolicited param value idx=410, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.842185352] [uav2.mavros.param]: PR: got an unsolicited param value idx=410, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.842579959] [uav1.mavros.param]: PR: got an unsolicited param value idx=423, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.843000204] [uav2.mavros.param]: PR: got an unsolicited param value idx=410, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.843563646] [uav1.mavros.param]: PR: got an unsolicited param value idx=423, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.844131166] [uav1.mavros.param]: PR: got an unsolicited param value idx=423, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.888117224] [uav2.mavros.param]: PR: got an unsolicited param value idx=411, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.889860069] [uav1.mavros.param]: PR: got an unsolicited param value idx=424, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.890128140] [uav1.mavros.param]: PR: got an unsolicited param value idx=424, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.890433490] [uav1.mavros.param]: PR: got an unsolicited param value idx=424, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.955361464] [uav1.mavros.param]: PR: got an unsolicited param value idx=425, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.955601412] [uav1.mavros.param]: PR: got an unsolicited param value idx=425, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770001.955825550] [uav1.mavros.param]: PR: got an unsolicited param value idx=425, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.957349527] [uav2.mavros.param]: PR: got an unsolicited param value idx=411, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.957709560] [uav2.mavros.param]: PR: got an unsolicited param value idx=411, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.958268594] [uav2.mavros.param]: PR: got an unsolicited param value idx=412, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.986450182] [uav2.mavros.param]: PR: got an unsolicited param value idx=412, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.986894622] [uav2.mavros.param]: PR: got an unsolicited param value idx=412, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770001.991921461] [uav2.mavros.param]: PR: got an unsolicited param value idx=413, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.044385885] [uav2.mavros.param]: PR: got an unsolicited param value idx=413, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.045149541] [uav2.mavros.param]: PR: got an unsolicited param value idx=413, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.046137446] [uav1.mavros.param]: PR: got an unsolicited param value idx=426, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.046659191] [uav2.mavros.param]: PR: got an unsolicited param value idx=414, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.046991962] [uav1.mavros.param]: PR: got an unsolicited param value idx=426, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.047331617] [uav1.mavros.param]: PR: got an unsolicited param value idx=426, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.097020536] [uav2.mavros.param]: PR: got an unsolicited param value idx=414, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.097343299] [uav2.mavros.param]: PR: got an unsolicited param value idx=414, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.097696349] [uav1.mavros.param]: PR: got an unsolicited param value idx=427, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.097998964] [uav1.mavros.param]: PR: got an unsolicited param value idx=427, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.098148794] [uav2.mavros.param]: PR: got an unsolicited param value idx=415, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.098521660] [uav1.mavros.param]: PR: got an unsolicited param value idx=427, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.146782953] [uav2.mavros.param]: PR: got an unsolicited param value idx=415, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.147538314] [uav2.mavros.param]: PR: got an unsolicited param value idx=415, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.149033888] [uav1.mavros.param]: PR: got an unsolicited param value idx=428, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.149269307] [uav1.mavros.param]: PR: got an unsolicited param value idx=428, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.149459423] [uav1.mavros.param]: PR: got an unsolicited param value idx=428, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.149949017] [uav2.mavros.param]: PR: got an unsolicited param value idx=416, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.193073385] [uav2.mavros.param]: PR: got an unsolicited param value idx=416, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.195629049] [uav1.mavros.param]: PR: got an unsolicited param value idx=429, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.206364701] [uav1.mavros.param]: PR: got an unsolicited param value idx=429, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.206689307] [uav1.mavros.param]: PR: got an unsolicited param value idx=429, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.246875668] [uav1.mavros.param]: PR: got an unsolicited param value idx=430, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.294163713] [uav1.mavros.param]: PR: got an unsolicited param value idx=430, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.295832230] [uav2.mavros.param]: PR: got an unsolicited param value idx=416, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.296428153] [uav2.mavros.param]: PR: got an unsolicited param value idx=417, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.296658453] [uav1.mavros.param]: PR: got an unsolicited param value idx=430, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.296836225] [uav2.mavros.param]: PR: got an unsolicited param value idx=417, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.308937718] [uav1.mavros.param]: PR: got an unsolicited param value idx=431, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.398385360] [uav2.mavros.param]: PR: got an unsolicited param value idx=417, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.398887247] [uav2.mavros.param]: PR: got an unsolicited param value idx=418, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.399105024] [uav2.mavros.param]: PR: got an unsolicited param value idx=418, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.449269582] [uav2.mavros.param]: PR: got an unsolicited param value idx=418, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.449847501] [uav2.mavros.param]: PR: got an unsolicited param value idx=419, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.450084905] [uav2.mavros.param]: PR: got an unsolicited param value idx=419, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.450080477] [uav1.mavros.param]: PR: got an unsolicited param value idx=431, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.450756840] [uav1.mavros.param]: PR: got an unsolicited param value idx=431, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.493739914] [uav2.mavros.param]: PR: got an unsolicited param value idx=419, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.495084977] [uav2.mavros.param]: PR: got an unsolicited param value idx=420, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.495339342] [uav2.mavros.param]: PR: got an unsolicited param value idx=420, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.496884899] [uav1.mavros.param]: PR: got an unsolicited param value idx=432, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.550014785] [uav1.mavros.param]: PR: got an unsolicited param value idx=432, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.550371502] [uav1.mavros.param]: PR: got an unsolicited param value idx=432, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.551746390] [uav2.mavros.param]: PR: got an unsolicited param value idx=420, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.551992008] [uav1.mavros.param]: PR: got an unsolicited param value idx=433, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.593622176] [uav1.mavros.param]: PR: got an unsolicited param value idx=433, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.594019999] [uav1.mavros.param]: PR: got an unsolicited param value idx=433, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.594305602] [uav2.mavros.param]: PR: got an unsolicited param value idx=421, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.595072164] [uav2.mavros.param]: PR: got an unsolicited param value idx=421, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.595428189] [uav1.mavros.param]: PR: got an unsolicited param value idx=434, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.650754188] [uav2.mavros.param]: PR: got an unsolicited param value idx=421, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.651321758] [uav2.mavros.param]: PR: got an unsolicited param value idx=423, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.651533664] [uav2.mavros.param]: PR: got an unsolicited param value idx=423, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.651621698] [uav1.mavros.param]: PR: got an unsolicited param value idx=434, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.652068392] [uav1.mavros.param]: PR: got an unsolicited param value idx=434, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.658629918] [uav1.mavros.param]: PR: got an unsolicited param value idx=435, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.693741871] [uav1.mavros.param]: PR: got an unsolicited param value idx=435, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.694386845] [uav2.mavros.param]: PR: got an unsolicited param value idx=423, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.694819383] [uav1.mavros.param]: PR: got an unsolicited param value idx=435, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.748824485] [uav1.mavros.param]: PR: got an unsolicited param value idx=436, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.749172234] [uav1.mavros.param]: PR: got an unsolicited param value idx=436, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.750223428] [uav1.mavros.param]: PR: got an unsolicited param value idx=436, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.750774808] [uav2.mavros.param]: PR: got an unsolicited param value idx=424, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.751568750] [uav2.mavros.param]: PR: got an unsolicited param value idx=424, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.793681610] [uav1.mavros.param]: PR: got an unsolicited param value idx=437, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.794050619] [uav2.mavros.param]: PR: got an unsolicited param value idx=424, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.794473889] [uav1.mavros.param]: PR: got an unsolicited param value idx=437, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.794579978] [uav2.mavros.param]: PR: got an unsolicited param value idx=425, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.794791593] [uav1.mavros.param]: PR: got an unsolicited param value idx=437, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.795111019] [uav2.mavros.param]: PR: got an unsolicited param value idx=425, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.859104127] [uav1.mavros.param]: PR: got an unsolicited param value idx=438, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.859543437] [uav1.mavros.param]: PR: got an unsolicited param value idx=438, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.860874964] [uav2.mavros.param]: PR: got an unsolicited param value idx=425, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.861373636] [uav1.mavros.param]: PR: got an unsolicited param value idx=438, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.861549464] [uav2.mavros.param]: PR: got an unsolicited param value idx=426, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.861993844] [uav2.mavros.param]: PR: got an unsolicited param value idx=426, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.909219593] [uav1.mavros.param]: PR: got an unsolicited param value idx=439, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.949482316] [uav2.mavros.param]: PR: got an unsolicited param value idx=426, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.950651801] [uav2.mavros.param]: PR: got an unsolicited param value idx=427, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.951283010] [uav2.mavros.param]: PR: got an unsolicited param value idx=427, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.952788472] [uav1.mavros.param]: PR: got an unsolicited param value idx=439, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.953191825] [uav1.mavros.param]: PR: got an unsolicited param value idx=439, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.954145927] [uav1.mavros.param]: PR: got an unsolicited param value idx=440, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.994164945] [uav2.mavros.param]: PR: got an unsolicited param value idx=427, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.994677893] [uav1.mavros.param]: PR: got an unsolicited param value idx=440, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.995070026] [uav2.mavros.param]: PR: got an unsolicited param value idx=428, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770002.995388971] [uav1.mavros.param]: PR: got an unsolicited param value idx=440, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770002.995476064] [uav2.mavros.param]: PR: got an unsolicited param value idx=428, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.009522220] [uav1.mavros.param]: PR: got an unsolicited param value idx=441, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.059217421] [uav1.mavros.param]: PR: got an unsolicited param value idx=441, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.059705302] [uav1.mavros.param]: PR: got an unsolicited param value idx=441, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.098373858] [uav2.mavros.param]: PR: got an unsolicited param value idx=428, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.099020536] [uav1.mavros.param]: PR: got an unsolicited param value idx=442, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.099489121] [uav2.mavros.param]: PR: got an unsolicited param value idx=429, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.099819388] [uav1.mavros.param]: PR: got an unsolicited param value idx=442, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.100038076] [uav2.mavros.param]: PR: got an unsolicited param value idx=429, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.211244549] [uav1.mavros.param]: PR: got an unsolicited param value idx=442, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.212125655] [uav1.mavros.param]: PR: got an unsolicited param value idx=443, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.212344394] [uav2.mavros.param]: PR: got an unsolicited param value idx=429, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.212560337] [uav1.mavros.param]: PR: got an unsolicited param value idx=443, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.213347738] [uav2.mavros.param]: PR: got an unsolicited param value idx=430, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.227478481] [uav2.mavros.param]: PR: got an unsolicited param value idx=430, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.248614780] [uav1.mavros.param]: PR: got an unsolicited param value idx=443, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.296902152] [uav2.mavros.param]: PR: got an unsolicited param value idx=430, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.297723316] [uav2.mavros.param]: PR: got an unsolicited param value idx=431, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.298174158] [uav2.mavros.param]: PR: got an unsolicited param value idx=431, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.299414324] [uav1.mavros.param]: PR: got an unsolicited param value idx=444, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.299651146] [uav1.mavros.param]: PR: got an unsolicited param value idx=444, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.299858414] [uav1.mavros.param]: PR: got an unsolicited param value idx=444, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.393925403] [uav2.mavros.param]: PR: got an unsolicited param value idx=431, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.396485505] [uav2.mavros.param]: PR: got an unsolicited param value idx=432, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.397471436] [uav2.mavros.param]: PR: got an unsolicited param value idx=432, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.398570720] [uav1.mavros.param]: PR: got an unsolicited param value idx=445, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.398789699] [uav1.mavros.param]: PR: got an unsolicited param value idx=445, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.398965617] [uav1.mavros.param]: PR: got an unsolicited param value idx=445, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.511152011] [uav1.mavros.param]: PR: got an unsolicited param value idx=446, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.511417917] [uav1.mavros.param]: PR: got an unsolicited param value idx=446, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.512552316] [uav2.mavros.param]: PR: got an unsolicited param value idx=432, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.513041680] [uav1.mavros.param]: PR: got an unsolicited param value idx=446, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.513165331] [uav2.mavros.param]: PR: got an unsolicited param value idx=433, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.547436704] [uav2.mavros.param]: PR: got an unsolicited param value idx=433, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.594069936] [uav2.mavros.param]: PR: got an unsolicited param value idx=433, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.594730029] [uav2.mavros.param]: PR: got an unsolicited param value idx=434, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.595005283] [uav2.mavros.param]: PR: got an unsolicited param value idx=434, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.595276970] [uav1.mavros.param]: PR: got an unsolicited param value idx=447, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.608676057] [uav1.mavros.param]: PR: got an unsolicited param value idx=447, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.609740405] [uav1.mavros.param]: PR: got an unsolicited param value idx=447, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.660046498] [uav1.mavros.param]: PR: got an unsolicited param value idx=448, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.693712379] [uav1.mavros.param]: PR: got an unsolicited param value idx=448, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.694109862] [uav1.mavros.param]: PR: got an unsolicited param value idx=448, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.694600508] [uav1.mavros.param]: PR: got an unsolicited param value idx=449, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.748757373] [uav2.mavros.param]: PR: got an unsolicited param value idx=434, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.749672312] [uav1.mavros.param]: PR: got an unsolicited param value idx=449, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.750161696] [uav2.mavros.param]: PR: got an unsolicited param value idx=435, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.750583614] [uav1.mavros.param]: PR: got an unsolicited param value idx=449, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.750952253] [uav2.mavros.param]: PR: got an unsolicited param value idx=435, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.751668591] [uav1.mavros.param]: PR: got an unsolicited param value idx=450, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.794520340] [uav1.mavros.param]: PR: got an unsolicited param value idx=450, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.794832743] [uav1.mavros.param]: PR: got an unsolicited param value idx=450, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.794995377] [uav2.mavros.param]: PR: got an unsolicited param value idx=435, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.795862908] [uav1.mavros.param]: PR: got an unsolicited param value idx=451, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.796101243] [uav2.mavros.param]: PR: got an unsolicited param value idx=436, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.796586189] [uav2.mavros.param]: PR: got an unsolicited param value idx=436, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.849813217] [uav1.mavros.param]: PR: got an unsolicited param value idx=451, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.851432291] [uav2.mavros.param]: PR: got an unsolicited param value idx=436, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.852053140] [uav2.mavros.param]: PR: got an unsolicited param value idx=437, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.852173846] [uav1.mavros.param]: PR: got an unsolicited param value idx=451, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770003.852376725] [uav2.mavros.param]: PR: got an unsolicited param value idx=437, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770003.859519647] [uav1.mavros.param]: PR: got an unsolicited param value idx=452, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.061149423] [uav1.mavros.param]: PR: got an unsolicited param value idx=452, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.061652353] [uav1.mavros.param]: PR: got an unsolicited param value idx=452, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.063724613] [uav2.mavros.param]: PR: got an unsolicited param value idx=437, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.064505031] [uav2.mavros.param]: PR: got an unsolicited param value idx=438, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.064876134] [uav2.mavros.param]: PR: got an unsolicited param value idx=438, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.065468841] [uav1.mavros.param]: PR: got an unsolicited param value idx=453, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.094979822] [uav1.mavros.param]: PR: got an unsolicited param value idx=453, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.151048278] [uav1.mavros.param]: PR: got an unsolicited param value idx=453, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.151611089] [uav1.mavros.param]: PR: got an unsolicited param value idx=464, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.151838854] [uav1.mavros.param]: PR: got an unsolicited param value idx=464, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.153606656] [uav2.mavros.param]: PR: got an unsolicited param value idx=438, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.154382836] [uav2.mavros.param]: PR: got an unsolicited param value idx=439, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.154647811] [uav2.mavros.param]: PR: got an unsolicited param value idx=439, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.194537487] [uav1.mavros.param]: PR: got an unsolicited param value idx=464, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.195293870] [uav2.mavros.param]: PR: got an unsolicited param value idx=439, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.195462034] [uav1.mavros.param]: PR: got an unsolicited param value idx=465, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.196093925] [uav1.mavros.param]: PR: got an unsolicited param value idx=465, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.196131525] [uav2.mavros.param]: PR: got an unsolicited param value idx=440, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.196503620] [uav2.mavros.param]: PR: got an unsolicited param value idx=440, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.259843166] [uav1.mavros.param]: PR: got an unsolicited param value idx=465, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.261207054] [uav1.mavros.param]: PR: got an unsolicited param value idx=466, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.261889298] [uav1.mavros.param]: PR: got an unsolicited param value idx=466, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.262018970] [uav1.mavros.rallypoint]: RP: mission received
+[mavros_node-4] [INFO] [1790770004.262954528] [uav2.mavros.rallypoint]: RP: mission received
+[mavros_node-4] [INFO] [1790770004.263430557] [uav2.mavros.param]: PR: got an unsolicited param value idx=440, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.264028844] [uav2.mavros.param]: PR: got an unsolicited param value idx=441, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.264338873] [uav2.mavros.param]: PR: got an unsolicited param value idx=441, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.297740030] [uav2.mavros.param]: PR: got an unsolicited param value idx=441, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.298220157] [uav2.mavros.param]: PR: got an unsolicited param value idx=442, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.298414611] [uav2.mavros.param]: PR: got an unsolicited param value idx=442, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.298470555] [uav1.mavros.param]: PR: got an unsolicited param value idx=466, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.359815626] [uav1.mavros.param]: PR: got an unsolicited param value idx=467, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.360658971] [uav1.mavros.param]: PR: got an unsolicited param value idx=467, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.396009019] [uav1.mavros.param]: PR: got an unsolicited param value idx=467, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.711078319] [uav1.mavros.param]: PR: got an unsolicited param value idx=468, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.711221236] [uav2.mavros.param]: PR: got an unsolicited param value idx=442, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.748917666] [uav2.mavros.param]: PR: got an unsolicited param value idx=443, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.749339414] [uav2.mavros.param]: PR: got an unsolicited param value idx=443, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.755628250] [uav2.mavros.param]: PR: got an unsolicited param value idx=443, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.756323699] [uav1.mavros.param]: PR: got an unsolicited param value idx=468, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.756814877] [uav1.mavros.param]: PR: got an unsolicited param value idx=468, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.795334955] [uav2.mavros.param]: PR: got an unsolicited param value idx=444, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.795695749] [uav2.mavros.param]: PR: got an unsolicited param value idx=444, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.821304051] [uav1.mavros.param]: PR: got an unsolicited param value idx=469, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.821772175] [uav1.mavros.param]: PR: got an unsolicited param value idx=469, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770004.822107922] [uav1.mavros.param]: PR: got an unsolicited param value idx=469, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.849678589] [uav2.mavros.param]: PR: got an unsolicited param value idx=444, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.851372984] [uav2.mavros.param]: PR: got an unsolicited param value idx=445, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770004.851985027] [uav2.mavros.param]: PR: got an unsolicited param value idx=445, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.111193210] [uav1.mavros.param]: PR: got an unsolicited param value idx=470, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.111598957] [uav1.mavros.param]: PR: got an unsolicited param value idx=470, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.112028259] [uav1.mavros.param]: PR: got an unsolicited param value idx=470, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.112770135] [uav2.mavros.param]: PR: got an unsolicited param value idx=445, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.150062480] [uav1.mavros.param]: PR: got an unsolicited param value idx=471, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.150881390] [uav2.mavros.param]: PR: got an unsolicited param value idx=446, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.151181570] [uav2.mavros.param]: PR: got an unsolicited param value idx=446, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.510471787] [uav1.mavros.param]: PR: got an unsolicited param value idx=471, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.510866725] [uav1.mavros.param]: PR: got an unsolicited param value idx=471, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.511546024] [uav1.mavros.param]: PR: got an unsolicited param value idx=472, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.519102428] [uav2.mavros.param]: PR: got an unsolicited param value idx=446, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.519906800] [uav2.mavros.param]: PR: got an unsolicited param value idx=447, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.520139645] [uav2.mavros.param]: PR: got an unsolicited param value idx=447, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.549864756] [uav1.mavros.param]: PR: got an unsolicited param value idx=472, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.594841565] [uav2.mavros.param]: PR: got an unsolicited param value idx=447, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.596562799] [uav1.mavros.param]: PR: got an unsolicited param value idx=472, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.597426012] [uav1.mavros.param]: PR: got an unsolicited param value idx=473, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.597566084] [uav2.mavros.param]: PR: got an unsolicited param value idx=448, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.597976640] [uav1.mavros.param]: PR: got an unsolicited param value idx=473, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.598152419] [uav2.mavros.param]: PR: got an unsolicited param value idx=448, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.661882184] [uav1.mavros.param]: PR: got an unsolicited param value idx=473, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.662770233] [uav1.mavros.param]: PR: got an unsolicited param value idx=474, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.663150423] [uav1.mavros.param]: PR: got an unsolicited param value idx=474, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.663984801] [uav2.mavros.param]: PR: got an unsolicited param value idx=448, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.664764377] [uav2.mavros.param]: PR: got an unsolicited param value idx=449, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.665005798] [uav2.mavros.param]: PR: got an unsolicited param value idx=449, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.695030699] [uav1.mavros.param]: PR: got an unsolicited param value idx=474, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.800716400] [uav1.mavros.param]: PR: got an unsolicited param value idx=475, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.801412170] [uav2.mavros.param]: PR: got an unsolicited param value idx=449, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.801588599] [uav1.mavros.param]: PR: got an unsolicited param value idx=475, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.801951628] [uav1.mavros.param]: PR: got an unsolicited param value idx=475, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.810123862] [uav2.mavros.param]: PR: got an unsolicited param value idx=450, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.811569071] [uav2.mavros.param]: PR: got an unsolicited param value idx=450, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.850841334] [uav1.mavros.param]: PR: got an unsolicited param value idx=476, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.852791828] [uav1.mavros.param]: PR: got an unsolicited param value idx=476, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.853803437] [uav1.mavros.param]: PR: got an unsolicited param value idx=476, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.855276078] [uav2.mavros.param]: PR: got an unsolicited param value idx=450, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.912489372] [uav2.mavros.param]: PR: got an unsolicited param value idx=451, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.913535756] [uav2.mavros.param]: PR: got an unsolicited param value idx=451, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.917266595] [uav1.mavros.param]: PR: got an unsolicited param value idx=477, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.919877201] [uav1.mavros.param]: PR: got an unsolicited param value idx=477, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.922212252] [uav1.mavros.param]: PR: got an unsolicited param value idx=477, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.952866418] [uav2.mavros.param]: PR: got an unsolicited param value idx=451, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.954647755] [uav2.mavros.param]: PR: got an unsolicited param value idx=452, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.955262884] [uav2.mavros.param]: PR: got an unsolicited param value idx=452, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770005.997394508] [uav2.mavros.param]: PR: got an unsolicited param value idx=452, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770005.998042068] [uav1.mavros.param]: PR: got an unsolicited param value idx=523, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.011897197] [uav1.mavros.param]: PR: got an unsolicited param value idx=523, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.013175795] [uav1.mavros.param]: PR: got an unsolicited param value idx=523, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.065362149] [uav1.mavros.param]: PR: got an unsolicited param value idx=524, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.068819457] [uav2.mavros.param]: PR: got an unsolicited param value idx=453, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.098041428] [uav1.mavros.param]: PR: got an unsolicited param value idx=524, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.098526464] [uav1.mavros.param]: PR: got an unsolicited param value idx=524, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.098681564] [uav2.mavros.param]: PR: got an unsolicited param value idx=453, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.099481408] [uav2.mavros.param]: PR: got an unsolicited param value idx=453, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.122066633] [uav1.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.122200393] [uav2.mavros.param]: PR: got an unsolicited param value idx=65535, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.162357549] [uav1.mavros.param]: PR: got an unsolicited param value idx=525, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.162824841] [uav1.mavros.param]: PR: got an unsolicited param value idx=525, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.164165826] [uav2.mavros.param]: PR: got an unsolicited param value idx=455, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.164384655] [uav1.mavros.param]: PR: got an unsolicited param value idx=525, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.164494450] [uav2.mavros.param]: PR: got an unsolicited param value idx=455, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.165142571] [uav1.mavros.param]: PR: got an unsolicited param value idx=532, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.165188136] [uav2.mavros.param]: PR: got an unsolicited param value idx=455, not resetting retries count 3
+[mavros_node-2] [INFO] [1790770006.197276471] [uav1.mavros.param]: PR: got an unsolicited param value idx=532, not resetting retries count 3
+[mavros_node-4] [INFO] [1790770006.197312728] [uav2.mavros.param]: PR: got an unsolicited param value idx=455, not resetting retries count 3

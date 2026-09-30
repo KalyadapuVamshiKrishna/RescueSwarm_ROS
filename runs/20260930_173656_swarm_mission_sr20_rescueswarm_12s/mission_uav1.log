@@ -1,0 +1,19 @@
+[uav1] [INFO] [1790770058.797618993] [rescue_mission_uav1]: waiting for FCU connection + local pose...
+[uav1] [INFO] [1790770087.922422392] [rescue_mission_uav1]: survey lane 1/6  y=-170 m
+[uav1] [INFO] [1790770153.488847270] [rescue_mission_uav1]: survey lane 2/6  y=-140 m
+[uav1] [INFO] [1790770197.692989464] [rescue_mission_uav1]: survey lane 3/6  y=-110 m
+[uav1] [INFO] [1790770241.568591185] [rescue_mission_uav1]: survey lane 4/6  y=-80 m
+[uav1] [INFO] [1790770285.512463366] [rescue_mission_uav1]: survey lane 5/6  y=-50 m
+[uav1] [INFO] [1790770329.574829588] [rescue_mission_uav1]: survey lane 6/6  y=-20 m
+[uav1] [INFO] [1790770375.410846581] [rescue_mission_uav1]: survey complete: 5 confirmed targets
+[uav1] [INFO] [1790770397.976053084] [rescue_mission_uav1]: target #1: survey (-120.1, -99.4) -> refined (-120.0, -99.9)
+[uav1] [INFO] [1790770404.633832977] [rescue_mission_uav1]: target #1: payload released at (-120.04, -99.92, 5.0) | 0.03 m from estimate | hold spread 0.20 m
+[uav1] [INFO] [1790770432.709501520] [rescue_mission_uav1]: target #2: survey (-39.1, -129.7) -> refined (-40.0, -130.0)
+[uav1] [INFO] [1790770439.520517890] [rescue_mission_uav1]: target #2: payload released at (-40.01, -129.98, 5.0) | 0.03 m from estimate | hold spread 0.33 m
+[uav1] [INFO] [1790770468.894735677] [rescue_mission_uav1]: target #4: survey (50.7, -90.3) -> refined (50.0, -90.0)
+[uav1] [INFO] [1790770475.667964948] [rescue_mission_uav1]: target #4: payload released at (49.96, -90.03, 5.0) | 0.03 m from estimate | hold spread 0.31 m
+[uav1] [INFO] [1790770503.367370438] [rescue_mission_uav1]: target #3: survey (129.4, -110.0) -> refined (130.0, -110.0)
+[uav1] [INFO] [1790770510.010938669] [rescue_mission_uav1]: target #3: payload released at (129.98, -109.98, 5.0) | 0.02 m from estimate | hold spread 0.25 m
+[uav1] [INFO] [1790770545.689543226] [rescue_mission_uav1]: target #0: survey (20.5, 11.0) -> refined (19.9, 10.0)
+[uav1] [INFO] [1790770552.492293927] [rescue_mission_uav1]: target #0: payload released at (19.87, 10.00, 5.0) | 0.04 m from estimate | hold spread 0.55 m
+[uav1] [INFO] [1790770559.103881852] [rescue_mission_uav1]: all deliveries done - RTL
