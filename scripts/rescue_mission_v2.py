@@ -6,7 +6,7 @@
    it from low altitude, re-centre on the refined position, descend to DROP_ALT,
    hold (simulated drop), climb.
 4. RTL."""
-import json, math, os, sys, time
+import argparse, json, math, os, sys, time
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy, qos_profile_sensor_data
@@ -16,27 +16,35 @@ from mavros_msgs.msg import State
 from mavros_msgs.srv import CommandBool, SetMode, CommandTOL
 
 SEARCH_ALT, REFINE_ALT, DROP_ALT = 20.0, 8.0, 5.0
-HALF_X = HALF_Y = float(sys.argv[1]) if len(sys.argv) > 1 else 170.0  # search box half-size, m
+ap = argparse.ArgumentParser(description='RescueSwarm mission')
+ap.add_argument('half', nargs='?', type=float, default=170.0, help='search box half-size, m (world frame)')
+ap.add_argument('--ns', default='', help='ROS namespace of this drone, e.g. /uav1')
+ap.add_argument('--origin', nargs=2, type=float, default=[0.0, 0.0], help='home of this drone in world coords, m')
+ap.add_argument('--ylim', nargs=2, type=float, default=None, help='survey lane y range, world coords, m')
+ap.add_argument('--alt', type=float, default=SEARCH_ALT, help='search altitude, m')
+A, _ = ap.parse_known_args()
+HALF_X = HALF_Y = A.half
+NS, (OX, OY), SEARCH_ALT = A.ns, A.origin, A.alt
 LANE_M = 30.0             # image is 37 m wide at 20 m -> ~20% sidelap
 ARRIVE_M, HOLD_S = 2.0, 5.0
-DROPS_CSV = os.path.expanduser('~/rescueswarm_sim/deliveries.csv')
+DROPS_CSV = os.path.expanduser('~/rescueswarm_sim/deliveries' + ('_' + NS.strip('/') if NS else '') + '.csv')
 
 class Mission(Node):
     def __init__(s):
-        super().__init__('rescue_mission')
+        super().__init__('rescue_mission' + ('_' + NS.strip('/') if NS else ''))
         s.pose = s.state = None; s.targets = []; s.drops = []
-        s.create_subscription(PoseStamped, '/mavros/local_position/pose',
+        s.create_subscription(PoseStamped, NS + '/mavros/local_position/pose',
                               lambda m: setattr(s, 'pose', m), qos_profile_sensor_data)
-        s.create_subscription(State, '/mavros/state',
+        s.create_subscription(State, NS + '/mavros/state',
                               lambda m: setattr(s, 'state', m), qos_profile_sensor_data)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
-        s.create_subscription(String, '/ai/targets',
+        s.create_subscription(String, NS + '/ai/targets',
                               lambda m: setattr(s, 'targets', json.loads(m.data)), latched)
-        s.sp   = s.create_publisher(PoseStamped, '/mavros/setpoint_position/local', 10)
-        s.arm  = s.create_client(CommandBool, '/mavros/cmd/arming')
-        s.mode = s.create_client(SetMode, '/mavros/set_mode')
-        s.tko  = s.create_client(CommandTOL, '/mavros/cmd/takeoff')
+        s.sp   = s.create_publisher(PoseStamped, NS + '/mavros/setpoint_position/local', 10)
+        s.arm  = s.create_client(CommandBool, NS + '/mavros/cmd/arming')
+        s.mode = s.create_client(SetMode, NS + '/mavros/set_mode')
+        s.tko  = s.create_client(CommandTOL, NS + '/mavros/cmd/takeoff')
 
     def spin(s, sec):
         t0 = time.time()
@@ -102,16 +110,20 @@ class Mission(Node):
         s.get_logger().info('waiting for FCU connection + local pose...')
         while rclpy.ok() and not (s.state and s.state.connected and s.pose): s.spin(0.2)
         s.call(s.mode, SetMode.Request(custom_mode='GUIDED')); s.spin(1.0)
-        if not s.call(s.arm, CommandBool.Request(value=True)).success:
-            s.get_logger().error('arming refused - check the MAVProxy console'); return
+        for _ in range(30):          # EKF3 may refuse arming for a while after boot
+            if s.call(s.arm, CommandBool.Request(value=True)).success: break
+            s.get_logger().info('arming refused (EKF still settling?), retrying in 3 s'); s.spin(3.0)
+        else:
+            s.get_logger().error('could not arm'); return
         s.call(s.tko, CommandTOL.Request(altitude=SEARCH_ALT))
         while s.here()[2] < SEARCH_ALT - 1.0: s.spin(0.2)
 
-        ys = [-HALF_Y + i * LANE_M for i in range(int(2 * HALF_Y / LANE_M) + 1)]
+        Y0, Y1 = A.ylim if A.ylim else (-HALF_Y, HALF_Y)          # world frame
+        ys = [Y0 + i * LANE_M for i in range(int((Y1 - Y0) / LANE_M + 1e-6) + 1)]
         for i, y in enumerate(ys):
             xa, xb = (-HALF_X, HALF_X) if i % 2 == 0 else (HALF_X, -HALF_X)
             s.get_logger().info(f'survey lane {i+1}/{len(ys)}  y={y:.0f} m')
-            s.goto(xa, y, SEARCH_ALT); s.goto(xb, y, SEARCH_ALT)
+            s.goto(xa - OX, y - OY, SEARCH_ALT); s.goto(xb - OX, y - OY, SEARCH_ALT)   # world -> own local frame
         s.spin(2.0)
 
         todo = list(s.targets)

@@ -9789,3 +9789,10 @@
 [mavros_node-1] [INFO] [1790435668.607089566] [mavros.param]: PR: got an unsolicited param value idx=1404, not resetting retries count 3
 [mavros_node-1] [INFO] [1790435668.607369370] [mavros.param]: PR: parameters list received
 [ai_node-7] [INFO] [1790435673.365793515] [ai_node]: CONFIRMED target #2 @ (-44.6, -129.8)
+[ai_node-7] [INFO] [1790435736.146482705] [ai_node]: CONFIRMED target #3 @ (124.6, -110.1)
+[ai_node-7] [INFO] [1790435768.969423429] [ai_node]: CONFIRMED target #4 @ (45.1, -90.1)
+[ai_node-7] [INFO] [1790435916.721798557] [ai_node]: CONFIRMED target #5 @ (-145.2, 20.2)
+[ai_node-7] [INFO] [1790436031.561950673] [ai_node]: CONFIRMED target #6 @ (-65.2, 59.9)
+[ai_node-7] [INFO] [1790436049.612730597] [ai_node]: CONFIRMED target #7 @ (84.6, 80.1)
+[ai_node-7] [INFO] [1790436132.572295467] [ai_node]: CONFIRMED target #8 @ (-105.6, 140.0)
+[ai_node-7] [INFO] [1790436161.701513776] [ai_node]: CONFIRMED target #9 @ (134.8, 130.1)

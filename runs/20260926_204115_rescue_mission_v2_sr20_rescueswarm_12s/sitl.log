@@ -51,3 +51,5 @@ Loaded defaults from /home/niat/ardupilot/Tools/autotest/default_params/copter.p
 Loaded defaults from /home/niat/ardupilot/Tools/autotest/default_params/copter.parm,/home/niat/rescueswarm_sim/params/rescueswarm_12s.parm
 Loaded defaults from /home/niat/ardupilot/Tools/autotest/default_params/copter.parm,/home/niat/rescueswarm_sim/params/rescueswarm_12s.parm
 New connection on SERIAL1
+Closed connection on SERIAL1
+Closed connection on SERIAL0

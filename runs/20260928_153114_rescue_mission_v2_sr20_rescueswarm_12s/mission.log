@@ -1,0 +1,22 @@
+[INFO] [1790589714.686116570] [rescue_mission]: waiting for FCU connection + local pose...
+[INFO] [1790589756.925735126] [rescue_mission]: survey lane 1/12  y=-170 m
+[INFO] [1790589836.029165704] [rescue_mission]: survey lane 2/12  y=-140 m
+[INFO] [1790589889.304826617] [rescue_mission]: survey lane 3/12  y=-110 m
+[INFO] [1790589942.276077341] [rescue_mission]: survey lane 4/12  y=-80 m
+[INFO] [1790589994.979722294] [rescue_mission]: survey lane 5/12  y=-50 m
+[INFO] [1790590047.614325874] [rescue_mission]: survey lane 6/12  y=-20 m
+[INFO] [1790590100.319633328] [rescue_mission]: survey lane 7/12  y=10 m
+[INFO] [1790590153.020373099] [rescue_mission]: survey lane 8/12  y=40 m
+[INFO] [1790590205.747624107] [rescue_mission]: survey lane 9/12  y=70 m
+[INFO] [1790590258.542356747] [rescue_mission]: survey lane 10/12  y=100 m
+[INFO] [1790590311.209389507] [rescue_mission]: survey lane 11/12  y=130 m
+[INFO] [1790590363.900572186] [rescue_mission]: survey lane 12/12  y=160 m
+[INFO] [1790590418.643004940] [rescue_mission]: survey complete: 10 confirmed targets
+[INFO] [1790590441.690141496] [rescue_mission]: target #8: survey (-105.4, 140.3) -> refined (-105.0, 140.0)
+[INFO] [1790590448.577377040] [rescue_mission]: target #8: payload released at (-104.96, 140.02, 5.0) | 0.02 m from estimate | hold spread 0.19 m
+[INFO] [1790590482.208161585] [rescue_mission]: target #6: survey (-65.3, 59.7) -> refined (-65.0, 60.0)
+[INFO] [1790590489.106301959] [rescue_mission]: target #6: payload released at (-64.97, 60.02, 5.0) | 0.03 m from estimate | hold spread 0.19 m
+[INFO] [1790590522.811439019] [rescue_mission]: target #5: survey (-145.5, 20.3) -> refined (-145.0, 20.0)
+[INFO] [1790590529.744855618] [rescue_mission]: target #5: payload released at (-144.95, 20.02, 5.0) | 0.03 m from estimate | hold spread 0.23 m
+[INFO] [1790590567.146273330] [rescue_mission]: target #1: survey (-126.1, -99.4) -> refined (-125.1, -99.9)
+[INFO] [1790590574.094659195] [rescue_mission]: target #1: payload released at (-125.05, -99.93, 5.0) | 0.03 m from estimate | hold spread 0.44 m

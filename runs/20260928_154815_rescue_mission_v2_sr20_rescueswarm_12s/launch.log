@@ -1,0 +1,319 @@
+[INFO] [launch]: All log files can be found below /home/niat/.ros/log/2026-09-28-15-48-35-728286-lab-13181
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [mavros_node-1]: process started with pid [13217]
+[INFO] [parameter_bridge-2]: process started with pid [13219]
+[INFO] [navigation_node-3]: process started with pid [13221]
+[INFO] [camera_node-4]: process started with pid [13223]
+[INFO] [lidar_node-5]: process started with pid [13225]
+[INFO] [mission_manager-6]: process started with pid [13227]
+[INFO] [ai_node-7]: process started with pid [13229]
+[INFO] [communication_node-8]: process started with pid [13231]
+[INFO] [system_monitor-9]: process started with pid [13233]
+[mavros_node-1] [INFO] [1790590715.778662349] [mavros]: Starting mavros_node container
+[mavros_node-1] [INFO] [1790590715.778719877] [mavros]: FCU URL: tcp://127.0.0.1:5772
+[mavros_node-1] [INFO] [1790590715.778723965] [mavros]: GCS URL: 
+[mavros_node-1] [INFO] [1790590715.778726259] [mavros]: UAS Prefix: /uas1
+[mavros_node-1] [INFO] [1790590715.778728553] [mavros]: Starting mavros router node
+[mavros_node-1] [WARN] [1790590715.778745686] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-1] [INFO] [1790590715.780730885] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-1] [INFO] [1790590715.780748038] [mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-1] [INFO] [1790590715.780754620] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-1] [INFO] [1790590715.780757575] [mavros]: MAVROS Router started
+[mavros_node-1] [INFO] [1790590715.780815996] [mavros]: Starting mavros uas node
+[mavros_node-1] [WARN] [1790590715.780840652] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-1] [INFO] [1790590715.792199940] [mavros]: Requested to add endpoint: type: 0, url: tcp://127.0.0.1:5772
+[mavros_node-1] [INFO] [1790590715.792438379] [mavros]: Endpoint link[1000] created
+[mavros_node-1] [INFO] [1790590715.793271258] [mavros]: link[1000] opened successfully
+[mavros_node-1] [INFO] [1790590715.793308688] [mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-1] [INFO] [1790590715.793373651] [mavros]: Endpoint link[1001] created
+[mavros_node-1] [INFO] [1790590715.795032786] [mavros]: link[1000] detected remote address 2.1
+[mavros_node-1] [INFO] [1790590715.795272107] [mavros]: link[1001] opened successfully
+[mavros_node-1] [INFO] [1790590715.802173066] [mavros]: UAS Executor started, threads: 4
+[mavros_node-1] [INFO] [1790590715.817338604] [mavros]: Plugin actuator_control created
+[mavros_node-1] [INFO] [1790590715.817641034] [mavros]: Plugin actuator_control initialized
+[mavros_node-1] [INFO] [1790590715.837687245] [mavros]: Plugin adsb created
+[mavros_node-1] [INFO] [1790590715.837856664] [mavros]: Plugin adsb initialized
+[mavros_node-1] [INFO] [1790590715.840080413] [mavros]: Plugin altitude created
+[mavros_node-1] [INFO] [1790590715.840185962] [mavros]: Plugin altitude initialized
+[mavros_node-1] [INFO] [1790590715.842953165] [mavros]: Plugin cam_imu_sync created
+[mavros_node-1] [INFO] [1790590715.843073301] [mavros]: Plugin cam_imu_sync initialized
+[mavros_node-1] [INFO] [1790590715.846162530] [mavros]: Plugin camera created
+[mavros_node-1] [INFO] [1790590715.846307754] [mavros]: Plugin camera initialized
+[mavros_node-1] [INFO] [1790590715.850417115] [mavros]: Plugin cellular_status created
+[mavros_node-1] [INFO] [1790590715.850453343] [mavros]: Plugin cellular_status initialized
+[mavros_node-1] [INFO] [1790590715.859198075] [mavros]: Plugin command created
+[mavros_node-1] [INFO] [1790590715.859355943] [mavros]: Plugin command initialized
+[mavros_node-1] [INFO] [1790590715.864184829] [mavros]: Plugin companion_process_status created
+[mavros_node-1] [INFO] [1790590715.864226738] [mavros]: Plugin companion_process_status initialized
+[mavros_node-1] [INFO] [1790590715.870276133] [mavros]: Plugin debug_value created
+[mavros_node-1] [INFO] [1790590715.870653083] [mavros]: Plugin debug_value initialized
+[mavros_node-1] [INFO] [1790590715.874068417] [mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-1] [INFO] [1790590715.874194585] [mavros]: Plugin distance_sensor created
+[mavros_node-1] [INFO] [1790590715.874303390] [mavros]: Plugin distance_sensor initialized
+[mavros_node-1] [INFO] [1790590715.878233242] [mavros]: Plugin esc_status created
+[mavros_node-1] [INFO] [1790590715.878394967] [mavros]: Plugin esc_status initialized
+[mavros_node-1] [INFO] [1790590715.881741541] [mavros]: Plugin esc_telemetry created
+[mavros_node-1] [INFO] [1790590715.881937450] [mavros]: Plugin esc_telemetry initialized
+[mavros_node-1] [INFO] [1790590715.888735556] [mavros]: Plugin fake_gps created
+[mavros_node-1] [INFO] [1790590715.888876201] [mavros]: Plugin fake_gps initialized
+[mavros_node-1] [INFO] [1790590715.906361628] [mavros]: Plugin ftp created
+[mavros_node-1] [INFO] [1790590715.906520868] [mavros]: Plugin ftp initialized
+[mission_manager-6] [INFO] [1790590715.932087569] [mission_manager]: Mission manager started
+[mavros_node-1] [INFO] [1790590715.943214569] [mavros]: Plugin geofence created
+[mavros_node-1] [INFO] [1790590715.943668344] [mavros]: Plugin geofence initialized
+[camera_node-4] [INFO] [1790590715.949545835] [camera_node]: Camera node started (relaying Gazebo feed)
+[lidar_node-5] [INFO] [1790590715.950062679] [lidar_node]: LiDAR node started (relaying Gazebo scan)
+[communication_node-8] [INFO] [1790590715.951578574] [communication_node]: Communication node started
+[mavros_node-1] [INFO] [1790590715.986824518] [mavros]: Plugin gimbal_control created
+[mavros_node-1] [INFO] [1790590715.987555004] [mavros]: Plugin gimbal_control initialized
+[navigation_node-3] [INFO] [1790590715.988150786] [navigation_node]: Navigation node started
+[system_monitor-9] [INFO] [1790590715.989340147] [system_monitor]: System monitor started
+[mavros_node-1] [INFO] [1790590716.003665432] [mavros]: Plugin global_position created
+[mavros_node-1] [INFO] [1790590716.004077458] [mavros]: Plugin global_position initialized
+[mavros_node-1] [INFO] [1790590716.010468456] [mavros]: Plugin gps_input created
+[mavros_node-1] [INFO] [1790590716.010503302] [mavros]: Plugin gps_input initialized
+[ai_node-7] [INFO] [1790590716.048674545] [ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[mavros_node-1] [INFO] [1790590716.058631752] [mavros]: Plugin gps_rtk created
+[mavros_node-1] [INFO] [1790590716.058760955] [mavros]: Plugin gps_rtk initialized
+[mavros_node-1] [INFO] [1790590716.063486527] [mavros]: Plugin gps_status created
+[mavros_node-1] [INFO] [1790590716.063734414] [mavros]: Plugin gps_status initialized
+[mavros_node-1] [INFO] [1790590716.068763687] [mavros]: Plugin guided_target created
+[mavros_node-1] [INFO] [1790590716.068866912] [mavros]: Plugin guided_target initialized
+[mavros_node-1] [INFO] [1790590716.079703685] [mavros]: Plugin hil created
+[mavros_node-1] [INFO] [1790590716.079851674] [mavros]: Plugin hil initialized
+[mavros_node-1] [INFO] [1790590716.085224054] [mavros]: Plugin home_position created
+[mavros_node-1] [INFO] [1790590716.085345813] [mavros]: Plugin home_position initialized
+[mavros_node-1] [INFO] [1790590716.091738084] [mavros]: Plugin imu created
+[mavros_node-1] [INFO] [1790590716.092003023] [mavros]: Plugin imu initialized
+[mavros_node-1] [INFO] [1790590716.098998511] [mavros]: Plugin landing_target created
+[mavros_node-1] [INFO] [1790590716.099099301] [mavros]: Plugin landing_target initialized
+[mavros_node-1] [INFO] [1790590716.105318596] [mavros]: Plugin local_position created
+[mavros_node-1] [INFO] [1790590716.105470572] [mavros]: Plugin local_position initialized
+[mavros_node-1] [INFO] [1790590716.112189268] [mavros]: Plugin log_transfer created
+[mavros_node-1] [INFO] [1790590716.112318402] [mavros]: Plugin log_transfer initialized
+[mavros_node-1] [INFO] [1790590716.116829399] [mavros]: Plugin mag_calibration_status created
+[mavros_node-1] [INFO] [1790590716.117016491] [mavros]: Plugin mag_calibration_status initialized
+[mavros_node-1] [INFO] [1790590716.122291628] [mavros]: Plugin manual_control created
+[mavros_node-1] [INFO] [1790590716.122412195] [mavros]: Plugin manual_control initialized
+[mavros_node-1] [INFO] [1790590716.126979629] [mavros]: Plugin mocap_pose_estimate created
+[mavros_node-1] [INFO] [1790590716.126997773] [mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-1] [INFO] [1790590716.133640416] [mavros]: Plugin mount_control created
+[mavros_node-1] [INFO] [1790590716.133811378] [mavros]: Plugin mount_control initialized
+[mavros_node-1] [INFO] [1790590716.138486334] [mavros]: Plugin nav_controller_output created
+[mavros_node-1] [INFO] [1790590716.138644823] [mavros]: Plugin nav_controller_output initialized
+[mavros_node-1] [INFO] [1790590716.144037741] [mavros]: Plugin obstacle_distance created
+[mavros_node-1] [INFO] [1790590716.144077416] [mavros]: Plugin obstacle_distance initialized
+[mavros_node-1] [INFO] [1790590716.149927386] [mavros]: Plugin obstacle_distance_3d created
+[mavros_node-1] [INFO] [1790590716.149950299] [mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-1] [INFO] [1790590716.155977973] [mavros]: Plugin odometry created
+[mavros_node-1] [INFO] [1790590716.156082590] [mavros]: Plugin odometry initialized
+[mavros_node-1] [INFO] [1790590716.459218268] [mavros]: Plugin onboard_computer_status created
+[mavros_node-1] [INFO] [1790590716.459262121] [mavros]: Plugin onboard_computer_status initialized
+[mavros_node-1] [INFO] [1790590716.489556988] [mavros]: Plugin open_drone_id created
+[mavros_node-1] [INFO] [1790590716.489592344] [mavros]: Plugin open_drone_id initialized
+[mavros_node-1] [INFO] [1790590716.496615564] [mavros]: Plugin optical_flow created
+[mavros_node-1] [INFO] [1790590716.496724369] [mavros]: Plugin optical_flow initialized
+[mavros_node-1] [INFO] [1790590716.504429714] [mavros]: Plugin param created
+[mavros_node-1] [INFO] [1790590716.504543738] [mavros]: Plugin param initialized
+[mavros_node-1] [INFO] [1790590716.510467547] [mavros]: Plugin play_tune created
+[mavros_node-1] [INFO] [1790590716.510493947] [mavros]: Plugin play_tune initialized
+[mavros_node-1] [INFO] [1790590716.517414513] [mavros]: Plugin px4flow created
+[mavros_node-1] [INFO] [1790590716.517554607] [mavros]: Plugin px4flow initialized
+[mavros_node-1] [INFO] [1790590716.526096137] [mavros]: Plugin rallypoint created
+[mavros_node-1] [INFO] [1790590716.526199992] [mavros]: Plugin rallypoint initialized
+[mavros_node-1] [INFO] [1790590716.531049026] [mavros]: Plugin rangefinder created
+[mavros_node-1] [INFO] [1790590716.531171387] [mavros]: Plugin rangefinder initialized
+[mavros_node-1] [INFO] [1790590716.539666299] [mavros]: Plugin rc_io created
+[mavros_node-1] [INFO] [1790590716.539850516] [mavros]: Plugin rc_io initialized
+[mavros_node-1] [INFO] [1790590716.545682912] [mavros]: Plugin setpoint_accel created
+[mavros_node-1] [INFO] [1790590716.545710104] [mavros]: Plugin setpoint_accel initialized
+[mavros_node-1] [INFO] [1790590716.556036015] [mavros]: Plugin setpoint_attitude created
+[mavros_node-1] [INFO] [1790590716.556072433] [mavros]: Plugin setpoint_attitude initialized
+[mavros_node-1] [INFO] [1790590716.567033471] [mavros]: Plugin setpoint_position created
+[mavros_node-1] [INFO] [1790590716.567066332] [mavros]: Plugin setpoint_position initialized
+[mavros_node-1] [INFO] [1790590716.578829060] [mavros]: Plugin setpoint_raw created
+[mavros_node-1] [INFO] [1790590716.578999812] [mavros]: Plugin setpoint_raw initialized
+[mavros_node-1] [INFO] [1790590716.587211320] [mavros]: Plugin setpoint_trajectory created
+[mavros_node-1] [INFO] [1790590716.587238942] [mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-1] [INFO] [1790590716.596260075] [mavros]: Plugin setpoint_velocity created
+[mavros_node-1] [INFO] [1790590716.596298237] [mavros]: Plugin setpoint_velocity initialized
+[mavros_node-1] [INFO] [1790590716.603979937] [mavros]: Plugin sim_state created
+[mavros_node-1] [INFO] [1790590716.604104692] [mavros]: Plugin sim_state initialized
+[mavros_node-1] [INFO] [1790590716.620042474] [mavros]: Plugin sys_status created
+[mavros_node-1] [INFO] [1790590716.620506037] [mavros]: Plugin sys_status initialized
+[mavros_node-1] [INFO] [1790590716.627589460] [mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-1] [INFO] [1790590716.630037762] [mavros]: Plugin sys_time created
+[mavros_node-1] [INFO] [1790590716.630181773] [mavros]: Plugin sys_time initialized
+[mavros_node-1] [INFO] [1790590716.636852669] [mavros]: Plugin tdr_radio created
+[mavros_node-1] [INFO] [1790590716.637025345] [mavros]: Plugin tdr_radio initialized
+[mavros_node-1] [INFO] [1790590716.645524635] [mavros]: Plugin terrain created
+[mavros_node-1] [INFO] [1790590716.645708401] [mavros]: Plugin terrain initialized
+[mavros_node-1] [INFO] [1790590716.654824473] [mavros]: Plugin trajectory created
+[mavros_node-1] [INFO] [1790590716.654939630] [mavros]: Plugin trajectory initialized
+[mavros_node-1] [INFO] [1790590716.664188462] [mavros]: Plugin tunnel created
+[mavros_node-1] [INFO] [1790590716.664289673] [mavros]: Plugin tunnel initialized
+[mavros_node-1] [INFO] [1790590716.671314295] [mavros]: Plugin vfr_hud created
+[mavros_node-1] [INFO] [1790590716.671478063] [mavros]: Plugin vfr_hud initialized
+[mavros_node-1] [INFO] [1790590716.678794806] [mavros]: Plugin vibration created
+[mavros_node-1] [INFO] [1790590716.678933327] [mavros]: Plugin vibration initialized
+[mavros_node-1] [INFO] [1790590716.691165298] [mavros]: Plugin vision_pose created
+[mavros_node-1] [INFO] [1790590716.691201456] [mavros]: Plugin vision_pose initialized
+[mavros_node-1] [INFO] [1790590716.702498176] [mavros]: Plugin vision_speed created
+[mavros_node-1] [INFO] [1790590716.702528082] [mavros]: Plugin vision_speed initialized
+[mavros_node-1] [INFO] [1790590716.713539845] [mavros]: Plugin waypoint created
+[mavros_node-1] [INFO] [1790590716.713751334] [mavros]: Plugin waypoint initialized
+[mavros_node-1] [INFO] [1790590716.722658843] [mavros]: Plugin wheel_odometry created
+[mavros_node-1] [INFO] [1790590716.722834534] [mavros]: Plugin wheel_odometry initialized
+[mavros_node-1] [INFO] [1790590716.729423085] [mavros]: Plugin wind_estimation created
+[mavros_node-1] [INFO] [1790590716.729667365] [mavros]: Plugin wind_estimation initialized
+[mavros_node-1] [INFO] [1790590716.730987201] [mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-1] [INFO] [1790590716.731000576] [mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-1] [INFO] [1790590716.731003572] [mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-1] [INFO] [1790590716.731006467] [mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 2.1
+[parameter_bridge-2] [INFO] [1790590716.799542699] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/camera/image (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1790590716.808377441] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/lidar/scan (gz.msgs.LaserScan) -> /lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[mavros_node-1] [INFO] [1790590717.099903890] [mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-1] [INFO] [1790590717.100112803] [mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-1] [INFO] [1790590717.611470813] [mavros]: link[1001] detected remote address 1.191
+[mavros_node-1] [INFO] [1790590717.756297582] [mavros]: link[1000] detected remote address 255.230
+[mavros_node-1] [WARN] [1790590718.106521914] [mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-1] [INFO] [1790590718.106710940] [mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790590718.106733092] [mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790590718.106753550] [mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-1] [INFO] [1790590718.106765212] [mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-1] [INFO] [1790590718.106773869] [mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-1] [INFO] [1790590718.106776844] [mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-1] [INFO] [1790590718.106779469] [mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-1] [INFO] [1790590718.106782695] [mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-1] [INFO] [1790590718.106786883] [mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-1] [INFO] [1790590718.106789238] [mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-1] [INFO] [1790590718.980485667] [mavros.sys]: FCU: EKF3 IMU1 tilt alignment complete
+[mavros_node-1] [INFO] [1790590718.983864241] [mavros.sys]: FCU: EKF3 IMU0 tilt alignment complete
+[mavros_node-1] [INFO] [1790590719.100853379] [mavros.sys]: FCU: EKF3 IMU1 MAG0 initial yaw alignment complete
+[mavros_node-1] [INFO] [1790590719.103726852] [mavros.sys]: FCU: EKF3 IMU0 MAG0 initial yaw alignment complete
+[parameter_bridge-2] [INFO] [1790590719.657301207] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mavros_node-1] [INFO] [1790590719.657301057] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[mavros_node-1] [WARN] [1790590719.657778917] [mavros]: UAS Executor terminated
+[mavros_node-1] Error:   mavconn: tcp0: receive: End of file
+[mavros_node-1]          at line 307 in /home/niat/nidar_ws/src/mavros/libmavconn/src/tcp.cpp
+[mission_manager-6] Traceback (most recent call last):
+[mission_manager-6]   File "/home/niat/nidar_ws/install/mission_manager/lib/mission_manager/mission_manager", line 33, in <module>
+[mission_manager-6]     sys.exit(load_entry_point('mission-manager', 'console_scripts', 'mission_manager')())
+[mission_manager-6]   File "/home/niat/nidar_ws/build/mission_manager/mission_manager/mission_manager.py", line 71, in main
+[mission_manager-6]     rclpy.spin(node)
+[mission_manager-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[mission_manager-6]     executor.spin_once()
+[mission_manager-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[mission_manager-6]     self._spin_once_impl(timeout_sec)
+[mission_manager-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[mission_manager-6]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[mission_manager-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[mission_manager-6]     return next(self._cb_iter)
+[mission_manager-6]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[mission_manager-6]     raise ExternalShutdownException()
+[mission_manager-6] rclpy.executors.ExternalShutdownException
+[navigation_node-3] Traceback (most recent call last):
+[navigation_node-3]   File "/home/niat/nidar_ws/install/navigation_node/lib/navigation_node/navigation_node", line 33, in <module>
+[navigation_node-3]     sys.exit(load_entry_point('navigation-node', 'console_scripts', 'navigation_node')())
+[navigation_node-3]   File "/home/niat/nidar_ws/build/navigation_node/navigation_node/navigation_node.py", line 49, in main
+[navigation_node-3]     rclpy.spin(node)
+[navigation_node-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[navigation_node-3]     executor.spin_once()
+[navigation_node-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[navigation_node-3]     self._spin_once_impl(timeout_sec)
+[navigation_node-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[navigation_node-3]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[navigation_node-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[navigation_node-3]     return next(self._cb_iter)
+[navigation_node-3]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[navigation_node-3]     raise ExternalShutdownException()
+[navigation_node-3] rclpy.executors.ExternalShutdownException
+[camera_node-4] Traceback (most recent call last):
+[camera_node-4]   File "/home/niat/nidar_ws/install/camera_node/lib/camera_node/camera_node", line 33, in <module>
+[camera_node-4]     sys.exit(load_entry_point('camera-node', 'console_scripts', 'camera_node')())
+[camera_node-4]   File "/home/niat/nidar_ws/build/camera_node/camera_node/camera_node.py", line 24, in main
+[camera_node-4]     rclpy.spin(node)
+[camera_node-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[camera_node-4]     executor.spin_once()
+[camera_node-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[camera_node-4]     self._spin_once_impl(timeout_sec)
+[camera_node-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[communication_node-8] Traceback (most recent call last):
+[communication_node-8]   File "/home/niat/nidar_ws/install/communication_node/lib/communication_node/communication_node", line 33, in <module>
+[communication_node-8]     sys.exit(load_entry_point('communication-node', 'console_scripts', 'communication_node')())
+[communication_node-8]   File "/home/niat/nidar_ws/build/communication_node/communication_node/communication_node.py", line 86, in main
+[communication_node-8]     rclpy.spin(node)
+[communication_node-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[communication_node-8]     executor.spin_once()
+[communication_node-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[camera_node-4]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[camera_node-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[camera_node-4]     return next(self._cb_iter)
+[camera_node-4]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[camera_node-4]     raise ExternalShutdownException()
+[camera_node-4] rclpy.executors.ExternalShutdownException
+[communication_node-8]     self._spin_once_impl(timeout_sec)
+[communication_node-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[communication_node-8]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[communication_node-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[communication_node-8]     return next(self._cb_iter)
+[communication_node-8]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[communication_node-8]     raise ExternalShutdownException()
+[communication_node-8] rclpy.executors.ExternalShutdownException
+[system_monitor-9] Traceback (most recent call last):
+[system_monitor-9]   File "/home/niat/nidar_ws/install/system_monitor/lib/system_monitor/system_monitor", line 33, in <module>
+[system_monitor-9]     sys.exit(load_entry_point('system-monitor', 'console_scripts', 'system_monitor')())
+[system_monitor-9]   File "/home/niat/nidar_ws/build/system_monitor/system_monitor/system_monitor.py", line 67, in main
+[system_monitor-9]     rclpy.spin(node)
+[system_monitor-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[system_monitor-9]     executor.spin_once()
+[system_monitor-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[system_monitor-9]     self._spin_once_impl(timeout_sec)
+[system_monitor-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[system_monitor-9]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[system_monitor-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[system_monitor-9]     return next(self._cb_iter)
+[system_monitor-9]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[system_monitor-9]     raise ExternalShutdownException()
+[system_monitor-9] rclpy.executors.ExternalShutdownException
+[lidar_node-5] Traceback (most recent call last):
+[lidar_node-5]   File "/home/niat/nidar_ws/install/lidar_node/lib/lidar_node/lidar_node", line 33, in <module>
+[lidar_node-5]     sys.exit(load_entry_point('lidar-node', 'console_scripts', 'lidar_node')())
+[lidar_node-5]   File "/home/niat/nidar_ws/build/lidar_node/lidar_node/lidar_node.py", line 29, in main
+[lidar_node-5]     rclpy.spin(node)
+[lidar_node-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[lidar_node-5]     executor.spin_once()
+[lidar_node-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[lidar_node-5]     self._spin_once_impl(timeout_sec)
+[lidar_node-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[lidar_node-5]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[lidar_node-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[lidar_node-5]     return next(self._cb_iter)
+[lidar_node-5]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[lidar_node-5]     raise ExternalShutdownException()
+[lidar_node-5] rclpy.executors.ExternalShutdownException
+[ai_node-7] Traceback (most recent call last):
+[ai_node-7]   File "/home/niat/nidar_ws/install/ai_node/lib/ai_node/ai_node", line 33, in <module>
+[ai_node-7]     sys.exit(load_entry_point('ai-node==0.0.0', 'console_scripts', 'ai_node')())
+[ai_node-7]   File "/home/niat/nidar_ws/install/ai_node/lib/python3.10/site-packages/ai_node/ai_node.py", line 146, in main
+[ai_node-7]     try: rclpy.spin(n)
+[ai_node-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[ai_node-7]     executor.spin_once()
+[ai_node-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[ai_node-7]     self._spin_once_impl(timeout_sec)
+[ai_node-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[ai_node-7]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[ai_node-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[ai_node-7]     return next(self._cb_iter)
+[ai_node-7]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+[ai_node-7]     wait_set = _rclpy.WaitSet(
+[ai_node-7] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 13219]
+[ERROR] [camera_node-4]: process has died [pid 13223, exit code 1, cmd '/home/niat/nidar_ws/install/camera_node/lib/camera_node/camera_node --ros-args -r __node:=camera_node'].
+[ERROR] [mission_manager-6]: process has died [pid 13227, exit code 1, cmd '/home/niat/nidar_ws/install/mission_manager/lib/mission_manager/mission_manager --ros-args -r __node:=mission_manager'].
+[ERROR] [system_monitor-9]: process has died [pid 13233, exit code 1, cmd '/home/niat/nidar_ws/install/system_monitor/lib/system_monitor/system_monitor --ros-args -r __node:=system_monitor'].
+[ERROR] [communication_node-8]: process has died [pid 13231, exit code 1, cmd '/home/niat/nidar_ws/install/communication_node/lib/communication_node/communication_node --ros-args -r __node:=communication_node'].
+[ERROR] [lidar_node-5]: process has died [pid 13225, exit code 1, cmd '/home/niat/nidar_ws/install/lidar_node/lib/lidar_node/lidar_node --ros-args -r __node:=lidar_node'].
+[ERROR] [navigation_node-3]: process has died [pid 13221, exit code 1, cmd '/home/niat/nidar_ws/install/navigation_node/lib/navigation_node/navigation_node --ros-args -r __node:=navigation_node'].
+[ERROR] [ai_node-7]: process has died [pid 13229, exit code 1, cmd '/home/niat/nidar_ws/install/ai_node/lib/ai_node/ai_node --ros-args -r __node:=ai_node'].
+[INFO] [mavros_node-1]: process has finished cleanly [pid 13217]

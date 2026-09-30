@@ -1,0 +1,108 @@
+#!/bin/bash
+# RescueSwarm two-drone run: one command = one fully logged, scored run.
+# Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none]
+PARM=${1:-rescueswarm_12s.parm}; SR=${2:-20}; MODE=${3:-mission}; LAUNCH_PID=""
+S=~/rescueswarm_sim; BIN=~/ardupilot/build/sitl/bin/arducopter
+RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_swarm_${MODE}_sr${SR}_${PARM%.parm}
+mkdir -p "$RUN"; echo "== run folder: $RUN"
+rm -f $S/detections_uav*.csv $S/deliveries_uav*.csv
+
+for i in 1 2 3; do conda deactivate 2>/dev/null; done
+unset PYTHONNOUSERSITE
+source /opt/ros/humble/setup.bash; source ~/nidar_ws/install/setup.bash
+export __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+export PYTHONUNBUFFERED=1
+MAVPROXY=$(command -v mavproxy.py || echo ~/.local/bin/mavproxy.py)
+MAVPY=/usr/bin/python3; $MAVPY -c "import MAVProxy" 2>/dev/null || MAVPY=~/miniforge3/bin/python3
+
+# Per-drone settings. Homes must match the spawn poses in iris_runway.sdf.
+UAVS="uav1 uav2"
+declare -A INST=([uav1]=0 [uav2]=1) SYSID=([uav1]=1 [uav2]=2) ORIGIN=([uav1]="0 0" [uav2]="5 0")
+declare -A YLIM=([uav1]="-170 -20" [uav2]="10 160") ALT=([uav1]=20 [uav2]=25)
+
+cleanup() {
+  echo; echo "== stopping and archiving to $RUN"
+  pkill -TERM -f "python3 .*rescue_mission" 2>/dev/null
+  [ -n "$LAUNCH_PID" ] && kill -INT $LAUNCH_PID 2>/dev/null && sleep 3     # ai_nodes write final CSVs
+  if [ -n "$LAUNCH_PID" ]; then
+    cp $S/detections_uav*.csv $S/deliveries_uav*.csv "$RUN/" 2>/dev/null
+    python3 $S/scripts/compare_swarm.py "$RUN" > "$RUN/score.txt" 2>&1
+  else
+    echo "== aborted before launch - nothing scored"
+  fi
+  git -C $S rev-parse --short HEAD > "$RUN/git_commit.txt"
+  pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"
+  pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
+  pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
+  pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"
+  [ -f "$RUN/score.txt" ] && { echo "== score:"; cat "$RUN/score.txt"; }
+  for u in $UAVS; do echo "== $u position feed: $(tail -1 $RUN/pose_monitor_$u.log 2>/dev/null)"; done
+  echo "== everything is in $RUN"
+}
+trap cleanup EXIT
+
+echo "== clearing leftovers"
+pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -f "python3 .*deliver_only"
+pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
+pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
+pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"; sleep 2
+
+[ -f $S/params/$PARM ] || { echo "== ERROR: $S/params/$PARM not found"; exit 1; }
+cp $S/params/$PARM "$RUN/"
+DEFAULTS=~/ardupilot/Tools/autotest/default_params/copter.parm,$S/params/$PARM
+
+echo "== starting Gazebo"
+gz sim -v1 -s -r --headless-rendering ~/ardupilot_gazebo/worlds/iris_runway.sdf > "$RUN/gz.log" 2>&1 &
+sleep 8
+if grep -q "Failed to load a world" "$RUN/gz.log"; then
+  echo "== ERROR: Gazebo could not load the world:"; grep "\[Err\]" "$RUN/gz.log" | sort -u | head; exit 1
+fi
+
+for u in $UAVS; do
+  D=$S/sitl/$u; mkdir -p $D; rm -f $D/eeprom.bin          # own folder = own parameter store
+  I=${INST[$u]}
+  ( cd $D && exec $BIN --model JSON --speedup 1 -I$I --sysid ${SYSID[$u]} --defaults $DEFAULTS ) > "$RUN/sitl_$u.log" 2>&1 &
+  echo "== SITL $u: instance $I, sysid ${SYSID[$u]}, MAVLink TCP $((5760+10*I)) + $((5762+10*I)), physics UDP $((9002+10*I))"
+done
+sleep 5
+$MAVPY $MAVPROXY --non-interactive --streamrate $SR --master=tcp:127.0.0.1:5760 --master=tcp:127.0.0.1:5770 \
+  --out=127.0.0.1:14551 --logfile="$RUN/flight.tlog" > "$RUN/mavproxy.log" 2>&1 &
+sleep 3
+ros2 launch $S/launch/swarm_launch.py > "$RUN/launch.log" 2>&1 &
+LAUNCH_PID=$!
+
+for u in $UAVS; do
+  echo -n "== waiting for $u MAVROS "
+  for i in $(seq 90); do
+    timeout 3 ros2 topic echo --once /$u/mavros/state 2>/dev/null | grep -q "connected: true" && { echo "OK"; break; }
+    echo -n "."; sleep 1
+    [ $i -eq 90 ] && { echo " FAILED. Check $RUN/launch.log and $RUN/sitl_$u.log"; exit 1; }
+  done
+  ros2 service call /$u/mavros/set_stream_rate mavros_msgs/srv/StreamRate \
+    "{stream_id: 0, message_rate: $SR, on_off: true}" > "$RUN/streamrate_$u.log" 2>&1 \
+    && echo "== $u streams at $SR Hz" || echo "== WARNING: $u stream rate request failed"
+done
+N=$(pgrep -fc "install/ai_node/lib/ai_node/ai_node")
+[ "$N" = 2 ] && echo "== two ai_nodes running" || { echo "== ERROR: $N ai_node processes (expected 2) - aborting"; exit 1; }
+
+for u in $UAVS; do
+  python3 $S/scripts/pose_monitor.py --ros-args -r __node:=pose_monitor_$u \
+    -r /mavros/local_position/pose:=/$u/mavros/local_position/pose > "$RUN/pose_monitor_$u.log" 2>&1 &
+done
+sleep 12
+for u in $UAVS; do echo "== $u pre-flight feed: $(tail -1 $RUN/pose_monitor_$u.log)"; done
+
+if [ "$MODE" = "none" ]; then
+  echo "== both drones up (Mission Planner on UDP 14551). Ctrl+C to stop and archive."
+  while true; do sleep 3600; done
+fi
+
+echo "== launching both missions: uav1 south half at ${ALT[uav1]} m, uav2 north half at ${ALT[uav2]} m"
+PIDS=""
+for u in $UAVS; do
+  python3 $S/scripts/rescue_mission_v2.py 170 --ns /$u --origin ${ORIGIN[$u]} --ylim ${YLIM[$u]} --alt ${ALT[$u]} 2>&1 \
+    | sed -u "s/^/[$u] /" | tee "$RUN/mission_$u.log" &
+  PIDS="$PIDS $!"
+done
+wait $PIDS

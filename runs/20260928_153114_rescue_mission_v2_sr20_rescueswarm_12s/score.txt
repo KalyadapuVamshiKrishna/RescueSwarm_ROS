@@ -1,0 +1,28 @@
+survivor     det   err m     dx     dy  hits
+human_1        1    0.02  -0.02  -0.01   495
+human_2        2    0.20   0.19   0.06   213
+human_3        4    0.54   0.45  -0.30    43
+human_4        3    0.40  -0.40   0.04    43
+human_5        5    0.02  -0.02   0.00   473
+human_6        6    0.02  -0.02   0.01   482
+human_7        0    0.63   0.19   0.60   120
+human_8        7    0.52  -0.41   0.32    43
+human_9        9    0.31  -0.31   0.01    41
+human_10       8    0.03  -0.03   0.01   480
+
+found 10/10 | mean err 0.27 m | max 0.63 m | within 1 m: 10/10
+mean bias: dx -0.04 m (east), dy +0.07 m (north)
+
+survivor    tgt  est err  drop err  hold off  spread
+human_10      8     0.02      0.04      0.02    0.18
+human_6       6     0.01      0.04      0.03    0.19
+human_5       5     0.02      0.05      0.03    0.23
+human_1       1     0.10      0.08      0.03    0.44
+human_2     NOT DELIVERED
+human_3     NOT DELIVERED
+human_4     NOT DELIVERED
+human_7     NOT DELIVERED
+human_8     NOT DELIVERED
+human_9     NOT DELIVERED
+
+delivered 4/10 | drop err mean 0.05 m, max 0.08 m | within 1 m: 4/4

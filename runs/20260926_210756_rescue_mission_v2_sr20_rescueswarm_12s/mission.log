@@ -1,0 +1,18 @@
+[INFO] [1790437120.006908054] [rescue_mission]: waiting for FCU connection + local pose...
+[INFO] [1790437159.216911526] [rescue_mission]: survey lane 1/12  y=-170 m
+[INFO] [1790437238.328929443] [rescue_mission]: survey lane 2/12  y=-140 m
+[INFO] [1790437291.549134240] [rescue_mission]: survey lane 3/12  y=-110 m
+[INFO] [1790437344.454469166] [rescue_mission]: survey lane 4/12  y=-80 m
+[INFO] [1790437397.137103847] [rescue_mission]: survey lane 5/12  y=-50 m
+[INFO] [1790437449.788807545] [rescue_mission]: survey lane 6/12  y=-20 m
+[INFO] [1790437502.453177202] [rescue_mission]: survey lane 7/12  y=10 m
+[INFO] [1790437555.071014163] [rescue_mission]: survey lane 8/12  y=40 m
+[INFO] [1790437607.690494937] [rescue_mission]: survey lane 9/12  y=70 m
+[INFO] [1790437660.366026722] [rescue_mission]: survey lane 10/12  y=100 m
+[INFO] [1790437713.959972471] [rescue_mission]: survey lane 11/12  y=130 m
+[INFO] [1790437766.507665023] [rescue_mission]: survey lane 12/12  y=160 m
+[INFO] [1790437821.129716859] [rescue_mission]: survey complete: 10 confirmed targets
+[INFO] [1790437844.264184219] [rescue_mission]: target #9: survey (-105.4, 140.3) -> refined (-105.0, 140.0)
+[INFO] [1790437851.229778895] [rescue_mission]: target #9: payload released at (-104.98, 140.03, 5.0) | 0.02 m from estimate | hold spread 0.19 m
+[INFO] [1790437884.830420871] [rescue_mission]: target #7: survey (-65.4, 59.7) -> refined (-65.0, 60.0)
+[INFO] [1790437891.778532630] [rescue_mission]: target #7: payload released at (-64.97, 60.03, 5.0) | 0.03 m from estimate | hold spread 0.21 m

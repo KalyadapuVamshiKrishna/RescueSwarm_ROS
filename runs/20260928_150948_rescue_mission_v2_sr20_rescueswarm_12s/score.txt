@@ -1,0 +1,11 @@
+survivor     det   err m     dx     dy  hits
+human_1     MISS
+human_2     MISS
+human_3     MISS
+human_4     MISS
+human_5     MISS
+human_6     MISS
+human_7     MISS
+human_8     MISS
+human_9     MISS
+human_10    MISS
