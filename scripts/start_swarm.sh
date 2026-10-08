@@ -1,11 +1,13 @@
 #!/bin/bash
 # RescueSwarm two-drone run: one command = one fully logged, scored run.
-# Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none]
-PARM=${1:-rescueswarm_12s.parm}; SR=${2:-20}; MODE=${3:-mission}; LAUNCH_PID=""
+# Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none] [scenario=default]
+#   scenario:  default           the original fixed world (10 survivors, +-170 m box)   -> rescue_mission_v2.py
+#              random:SEED       a random 10 ha polygon + random survivors, made on the fly (kept for reuse)
+#              NAME              a folder in scenarios/ (made by make_area.py + place_humans.py)
+#              path/to/area.kml  any polygon drawn in Google Earth / Mission Planner
+PARM=${1:-rescueswarm_12s.parm}; SR=${2:-20}; MODE=${3:-mission}; SCEN=${4:-default}; LAUNCH_PID=""
 S=~/rescueswarm_sim; BIN=~/ardupilot/build/sitl/bin/arducopter
-RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_swarm_${MODE}_sr${SR}_${PARM%.parm}
-mkdir -p "$RUN"; echo "== run folder: $RUN"
-rm -f $S/detections_uav*.csv $S/deliveries_uav*.csv
+SCEN_TAG=$(basename "$SCEN" .kml | tr ':/' '__')
 
 for i in 1 2 3; do conda deactivate 2>/dev/null; done
 unset PYTHONNOUSERSITE
@@ -16,9 +18,50 @@ export PYTHONUNBUFFERED=1
 MAVPROXY=$(command -v mavproxy.py || echo ~/.local/bin/mavproxy.py)
 MAVPY=/usr/bin/python3; $MAVPY -c "import MAVProxy" 2>/dev/null || MAVPY=~/miniforge3/bin/python3
 
-# Per-drone settings. Homes must match the spawn poses in iris_runway.sdf.
+# ---- scenario -----------------------------------------------------------------------------
+WORLD=~/ardupilot_gazebo/worlds/iris_runway.sdf; SCEN_DIR=""
+case "$SCEN" in
+  default) ;;
+  random:*)
+    SEED=${SCEN#random:}; SCEN_DIR=$S/scenarios/rand_$SEED
+    if [ ! -f $SCEN_DIR/scenario.json ]; then
+      echo "== generating random scenario, seed $SEED"
+      python3 $S/scripts/make_area.py --seed $SEED --out $SCEN_DIR && \
+      python3 $S/scripts/place_humans.py $SCEN_DIR/area.kml --seed $SEED || { echo "== ERROR: scenario generation failed"; exit 1; }
+    fi ;;
+  *.kml)
+    [ -f "$SCEN" ] || { echo "== ERROR: $SCEN not found"; exit 1; }
+    SCEN_DIR=$S/scenarios/$(basename "$SCEN" .kml)
+    python3 $S/scripts/place_humans.py "$SCEN" --out $SCEN_DIR || { echo "== ERROR: scenario generation failed"; exit 1; } ;;
+  *)
+    SCEN_DIR=$S/scenarios/$SCEN
+    [ -f $SCEN_DIR/scenario.json ] || { echo "== ERROR: no scenario '$SCEN' (expected $SCEN_DIR/scenario.json)"; exit 1; } ;;
+esac
+[ -n "$SCEN_DIR" ] && WORLD=$SCEN_DIR/world.sdf
+[ -f "$WORLD" ] || { echo "== ERROR: world file $WORLD not found"; exit 1; }
+
+RUN=$S/runs/$(date +%Y%m%d_%H%M%S)_swarm_${MODE}_sr${SR}_${PARM%.parm}_${SCEN_TAG}
+mkdir -p "$RUN"; echo "== run folder: $RUN"
+rm -f $S/detections_uav*.csv $S/deliveries_uav*.csv
+cp "$WORLD" "$RUN/world.sdf"
+if [ -n "$SCEN_DIR" ]; then
+  cp $SCEN_DIR/scenario.json $SCEN_DIR/scenario.kml $SCEN_DIR/preview.svg "$RUN/" 2>/dev/null
+  python3 - "$SCEN_DIR/scenario.json" << 'PY'
+import json, sys
+sc = json.load(open(sys.argv[1])); c = sc['checks']
+print('== scenario %s: %.2f ha, %d survivors (%s), planned coverage %.1f%%, survivors per drone %s, survey %s km'
+      % (sc['name'], sc['area_m2'] / 1e4, len(sc['humans']), sc['humans_params']['layout'],
+         c['planned_coverage_pct'], c['survivors_per_drone'], c['path_km']))
+PY
+  echo "== view in Mission Planner: $SCEN_DIR/scenario.kml  (lanes: plan_uav1.waypoints, plan_uav2.waypoints; picture: preview.svg)"
+else
+  echo "== scenario: default (original fixed world)"
+fi
+T_START=$(date +%s)
+
+# Per-drone settings. Homes must match the spawn poses in the world file.
 UAVS="uav1 uav2"
-declare -A INST=([uav1]=0 [uav2]=1) SYSID=([uav1]=1 [uav2]=2) ORIGIN=([uav1]="0 0" [uav2]="5 0")
+declare -A INST=([uav1]=0 [uav2]=1) SYSID=([uav1]=1 [uav2]=2) IDX=([uav1]=0 [uav2]=1) ORIGIN=([uav1]="0 0" [uav2]="5 0")
 declare -A YLIM=([uav1]="-170 -20" [uav2]="10 160") ALT=([uav1]=20 [uav2]=25)
 
 cleanup() {
@@ -28,32 +71,37 @@ cleanup() {
   if [ -n "$LAUNCH_PID" ]; then
     cp $S/detections_uav*.csv $S/deliveries_uav*.csv "$RUN/" 2>/dev/null
     python3 $S/scripts/compare_swarm.py "$RUN" > "$RUN/score.txt" 2>&1
+    python3 $S/scripts/results_kml.py "$RUN" > /dev/null 2>&1
   else
     echo "== aborted before launch - nothing scored"
   fi
   git -C $S rev-parse --short HEAD > "$RUN/git_commit.txt"
+  echo $(( $(date +%s) - T_START )) > "$RUN/wall_seconds.txt"
   pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"
   pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
   pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
   pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"
   [ -f "$RUN/score.txt" ] && { echo "== score:"; cat "$RUN/score.txt"; }
   for u in $UAVS; do echo "== $u position feed: $(tail -1 $RUN/pose_monitor_$u.log 2>/dev/null)"; done
-  echo "== everything is in $RUN"
+  [ -f "$RUN/results.kml" ] && echo "== results.kml written (survivors, detections, release points): open it in Mission Planner / Google Earth"
+  echo "== live view stays up at http://localhost:8090 with the final state until the next run (stop it: pkill -f swarm_view)"
+  echo "== wall time $(( ($(date +%s) - T_START) / 60 )) min | everything is in $RUN"
 }
 trap cleanup EXIT
 
 echo "== clearing leftovers"
-pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -f "python3 .*deliver_only"
+pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -f "python3 .*deliver_only"; pkill -9 -f "python3 .*swarm_view"
 pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
 pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
 pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"; sleep 2
+for i in $(seq 10); do ss -ltn 2>/dev/null | grep -q ":8090 " || break; sleep 0.5; done   # the old live view must release its port
 
 [ -f $S/params/$PARM ] || { echo "== ERROR: $S/params/$PARM not found"; exit 1; }
 cp $S/params/$PARM "$RUN/"
 DEFAULTS=~/ardupilot/Tools/autotest/default_params/copter.parm,$S/params/$PARM
 
-echo "== starting Gazebo"
-gz sim -v1 -s -r --headless-rendering ~/ardupilot_gazebo/worlds/iris_runway.sdf > "$RUN/gz.log" 2>&1 &
+echo "== starting Gazebo ($(basename $WORLD))"
+gz sim -v1 -s -r --headless-rendering $WORLD > "$RUN/gz.log" 2>&1 &
 sleep 8
 if grep -q "Failed to load a world" "$RUN/gz.log"; then
   echo "== ERROR: Gazebo could not load the world:"; grep "\[Err\]" "$RUN/gz.log" | sort -u | head; exit 1
@@ -71,6 +119,10 @@ $MAVPY $MAVPROXY --non-interactive --streamrate $SR --master=tcp:127.0.0.1:5760 
 sleep 3
 ros2 launch $S/launch/swarm_launch.py > "$RUN/launch.log" 2>&1 &
 LAUNCH_PID=$!
+python3 $S/scripts/swarm_view.py --port 8090 ${SCEN_DIR:+--scenario $SCEN_DIR} --world "$RUN/world.sdf" \
+  --record "$RUN/viz.jsonl" > "$RUN/swarm_view.log" 2>&1 &
+IP=$(hostname -I 2>/dev/null | awk '{print $1}')
+echo "== live view: http://localhost:8090   (another machine on the network: http://${IP:-this-pc}:8090)"
 
 for u in $UAVS; do
   echo -n "== waiting for $u MAVROS "
@@ -79,9 +131,13 @@ for u in $UAVS; do
     echo -n "."; sleep 1
     [ $i -eq 90 ] && { echo " FAILED. Check $RUN/launch.log and $RUN/sitl_$u.log"; exit 1; }
   done
-  ros2 service call /$u/mavros/set_stream_rate mavros_msgs/srv/StreamRate \
-    "{stream_id: 0, message_rate: $SR, on_off: true}" > "$RUN/streamrate_$u.log" 2>&1 \
-    && echo "== $u streams at $SR Hz" || echo "== WARNING: $u stream rate request failed"
+  OKS=0
+  for t in 1 2 3; do
+    if timeout 20 ros2 service call /$u/mavros/set_stream_rate mavros_msgs/srv/StreamRate \
+         "{stream_id: 0, message_rate: $SR, on_off: true}" > "$RUN/streamrate_$u.log" 2>&1; then OKS=1; break; fi
+    echo "   $u stream-rate request attempt $t failed, retrying"; sleep 2
+  done
+  [ $OKS = 1 ] && echo "== $u streams at $SR Hz" || echo "== WARNING: $u stream rate not set (see $RUN/streamrate_$u.log)"
 done
 N=$(pgrep -fc "install/ai_node/lib/ai_node/ai_node")
 [ "$N" = 2 ] && echo "== two ai_nodes running" || { echo "== ERROR: $N ai_node processes (expected 2) - aborting"; exit 1; }
@@ -98,11 +154,15 @@ if [ "$MODE" = "none" ]; then
   while true; do sleep 3600; done
 fi
 
-echo "== launching both missions: uav1 south half at ${ALT[uav1]} m, uav2 north half at ${ALT[uav2]} m"
+echo "== launching both missions (scenario: $SCEN)"
 PIDS=""
 for u in $UAVS; do
-  python3 $S/scripts/rescue_mission_v2.py 170 --ns /$u --origin ${ORIGIN[$u]} --ylim ${YLIM[$u]} --alt ${ALT[$u]} 2>&1 \
-    | sed -u "s/^/[$u] /" | tee "$RUN/mission_$u.log" &
+  if [ -n "$SCEN_DIR" ]; then
+    CMD="python3 $S/scripts/rescue_mission_v3.py --scenario $SCEN_DIR --ns /$u --origin ${ORIGIN[$u]} --index ${IDX[$u]} --count 2 --alt ${ALT[$u]}"
+  else
+    CMD="python3 $S/scripts/rescue_mission_v2.py 170 --ns /$u --origin ${ORIGIN[$u]} --ylim ${YLIM[$u]} --alt ${ALT[$u]}"
+  fi
+  $CMD 2>&1 | sed -u "s/^/[$u] /" | tee "$RUN/mission_$u.log" &
   PIDS="$PIDS $!"
 done
 wait $PIDS

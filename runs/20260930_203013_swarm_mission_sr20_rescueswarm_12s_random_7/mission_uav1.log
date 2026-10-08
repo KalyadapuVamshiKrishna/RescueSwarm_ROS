@@ -1,0 +1,22 @@
+[uav1] [INFO] [1790780456.774051029] [rescue_mission_uav1]: scenario rand_7: 6 survey lanes for drone 1 of 2
+[uav1] [INFO] [1790780456.774284253] [rescue_mission_uav1]: waiting for FCU connection + local pose...
+[uav1] [INFO] [1790780485.995817967] [rescue_mission_uav1]: survey lane 1/6  y=-158 m  x -125 -> 143
+[uav1] [INFO] [1790780540.426587517] [rescue_mission_uav1]: survey lane 2/6  y=-128 m  x 172 -> -149
+[uav1] [INFO] [1790780584.045824258] [rescue_mission_uav1]: survey lane 3/6  y=-98 m  x -165 -> 187
+[uav1] [INFO] [1790780629.959105713] [rescue_mission_uav1]: survey lane 4/6  y=-68 m  x 202 -> -178
+[uav1] [INFO] [1790780678.506649678] [rescue_mission_uav1]: survey lane 5/6  y=-39 m  x -184 -> 204
+[uav1] [INFO] [1790780727.162450399] [rescue_mission_uav1]: survey lane 6/6  y=-9 m  x 203 -> -189
+[uav1] [INFO] [1790780778.374145841] [rescue_mission_uav1]: survey complete: 6 confirmed targets
+[uav1] [INFO] [1790780794.987318139] [rescue_mission_uav1]: target #6: survey (-151.4, -13.1) -> refined (-152.2, -13.0)
+[uav1] [INFO] [1790780801.678045361] [rescue_mission_uav1]: target #6: payload released at (-152.18, -13.03, 5.0) | 0.02 m from estimate | hold spread 0.28 m
+[uav1] [INFO] [1790780828.967461861] [rescue_mission_uav1]: target #5: survey (-75.8, -25.6) -> refined (-76.0, -25.9)
+[uav1] [INFO] [1790780835.723639577] [rescue_mission_uav1]: target #5: payload released at (-75.97, -25.95, 5.0) | 0.03 m from estimate | hold spread 0.14 m
+[uav1] [INFO] [1790780862.637599305] [rescue_mission_uav1]: target #1: survey (-88.6, -98.8) -> refined (-88.5, -99.2)
+[uav1] [INFO] [1790780869.368346028] [rescue_mission_uav1]: target #1: payload released at (-88.55, -99.21, 5.0) | 0.03 m from estimate | hold spread 0.15 m
+[uav1] [INFO] [1790780891.683215642] [rescue_mission_uav1]: target #3: survey (-116.4, -109.4) -> refined (-115.6, -109.0)
+[uav1] [INFO] [1790780898.533558184] [rescue_mission_uav1]: target #3: payload released at (-115.58, -109.06, 5.0) | 0.02 m from estimate | hold spread 0.33 m
+[uav1] [INFO] [1790780929.414204688] [rescue_mission_uav1]: target #4: survey (-7.2, -77.2) -> refined (-7.9, -77.0)
+[uav1] [INFO] [1790780936.161904219] [rescue_mission_uav1]: target #4: payload released at (-7.88, -76.96, 5.0) | 0.02 m from estimate | hold spread 0.28 m
+[uav1] [INFO] [1790780972.153751719] [rescue_mission_uav1]: target #2: survey (147.5, -128.9) -> refined (146.7, -128.8)
+[uav1] [INFO] [1790780978.953304170] [rescue_mission_uav1]: target #2: payload released at (146.70, -128.85, 5.0) | 0.02 m from estimate | hold spread 0.31 m
+[uav1] [INFO] [1790780985.642822851] [rescue_mission_uav1]: all deliveries done - RTL

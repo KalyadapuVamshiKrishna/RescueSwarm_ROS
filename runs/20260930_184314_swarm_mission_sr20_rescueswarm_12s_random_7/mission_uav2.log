@@ -1,0 +1,18 @@
+[uav2] [INFO] [1790774080.085000147] [rescue_mission_uav2]: scenario rand_7: 6 survey lanes for drone 2 of 2
+[uav2] [INFO] [1790774080.085161808] [rescue_mission_uav2]: waiting for FCU connection + local pose...
+[uav2] [INFO] [1790774097.809151618] [rescue_mission_uav2]: survey lane 1/6  y=21 m  x -191 -> 203
+[uav2] [INFO] [1790774164.321957947] [rescue_mission_uav2]: survey lane 2/6  y=50 m  x 199 -> -190
+[uav2] [INFO] [1790774213.133890087] [rescue_mission_uav2]: survey lane 3/6  y=80 m  x -188 -> 168
+[uav2] [INFO] [1790774258.617945704] [rescue_mission_uav2]: survey lane 4/6  y=110 m  x 114 -> -178
+[uav2] [INFO] [1790774301.096531371] [rescue_mission_uav2]: survey lane 5/6  y=140 m  x -146 -> 74
+[uav2] [INFO] [1790774334.706354932] [rescue_mission_uav2]: survey lane 6/6  y=169 m  x 60 -> -111
+[uav2] [INFO] [1790774364.008563744] [rescue_mission_uav2]: survey complete: 4 confirmed targets
+[uav2] [INFO] [1790774387.930779714] [rescue_mission_uav2]: target #2: survey (-94.2, 96.5) -> refined (-94.4, 96.5)
+[uav2] [INFO] [1790774394.627323365] [rescue_mission_uav2]: target #2: payload released at (-94.46, 96.47, 5.0) | 0.03 m from estimate | hold spread 0.08 m
+[uav2] [INFO] [1790774431.368034878] [rescue_mission_uav2]: target #3: survey (21.9, 120.4) -> refined (21.9, 120.5)
+[uav2] [INFO] [1790774438.068734809] [rescue_mission_uav2]: target #3: payload released at (21.86, 120.48, 5.0) | 0.03 m from estimate | hold spread 0.04 m
+[uav2] [INFO] [1790774476.503700655] [rescue_mission_uav2]: target #0: survey (125.9, 33.2) -> refined (125.7, 33.2)
+[uav2] [INFO] [1790774483.272895753] [rescue_mission_uav2]: target #0: payload released at (125.68, 33.19, 5.0) | 0.03 m from estimate | hold spread 0.07 m
+[uav2] [INFO] [1790774511.394192389] [rescue_mission_uav2]: target #1: survey (158.2, 41.3) -> refined (157.9, 41.3)
+[uav2] [INFO] [1790774518.054151115] [rescue_mission_uav2]: target #1: payload released at (157.88, 41.26, 5.0) | 0.03 m from estimate | hold spread 0.10 m
+[uav2] [INFO] [1790774526.774989580] [rescue_mission_uav2]: all deliveries done - RTL

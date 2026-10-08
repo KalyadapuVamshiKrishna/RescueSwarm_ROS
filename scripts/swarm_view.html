@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RescueSwarm live view</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--ink:#1d2330;--mute:#6b7280;--line:#e3e6ea;--u1:#1f6fd1;--u2:#1a9e3a;--warn:#c62828;--amber:#ffb300;--good:#2e7d32}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:22px;padding:8px 16px;background:#1d2330;color:#fff;flex-wrap:wrap}
+header .title{font-weight:700;font-size:15px;line-height:1.2}
+header .title small{display:block;font-weight:400;color:#aeb6c2;font-size:11px}
+.kpi{display:flex;flex-direction:column;min-width:70px}
+.kpi b{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi span{font-size:10px;color:#aeb6c2;text-transform:uppercase;letter-spacing:.05em}
+.kpi em{font-style:normal;font-size:11px;color:#aeb6c2}
+.timebar{width:150px;height:5px;background:#3a4252;border-radius:3px;overflow:hidden;margin-top:3px}
+.timebar i{display:block;height:100%;width:0;background:#4caf50}
+.spacer{flex:1}
+.conn{font-size:11px;padding:3px 8px;border-radius:10px;background:#2e7d32}
+.conn.bad{background:var(--warn)}
+main{flex:1;display:flex;min-height:0}
+#mapwrap{flex:1;position:relative;min-width:0;background:#fafbfc}
+#map{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#map.drag{cursor:grabbing}
+.mapbtns{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.mapbtns button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 9px;font:inherit;cursor:pointer}
+#legend{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.93);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:11px;line-height:1.7}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#banner{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--warn);color:#fff;padding:5px 12px;border-radius:6px;display:none;font-weight:600}
+aside{width:350px;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:10px}
+.card{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.card h3{margin:0;padding:6px 10px;font-size:14px;display:flex;align-items:center;gap:8px;color:#fff}
+.card h3 .dot{width:9px;height:9px;border-radius:50%;background:#bbb;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.card h3 .badge{margin-left:auto;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;background:rgba(255,255,255,.22)}
+.phase{padding:5px 10px;font-weight:600;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.phase span:last-child{color:var(--mute);font-weight:400}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr)}
+.tgrid div{padding:4px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.tgrid div:nth-child(3n){border-right:0}
+.tgrid small{display:block;color:var(--mute);font-size:9.5px;text-transform:uppercase;letter-spacing:.04em}
+.tgrid b{font-size:15px;font-variant-numeric:tabular-nums}
+.tgrid b u{text-decoration:none;font-size:10px;font-weight:400;color:var(--mute);margin-left:2px}
+.linklost{background:#fdecea}
+.card.over .tgrid b{color:#a0a6ad}
+.card.over .tgrid small::after{content:" (last)";text-transform:none}
+h4{margin:12px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.layers label{display:flex;align-items:center;gap:6px;padding:2px 0;cursor:pointer}
+.layers .truth{color:#8a6d00}
+#events{font-size:12px;border:1px solid var(--line);border-radius:8px;max-height:360px;overflow-y:auto}
+#events div{padding:3px 8px;border-bottom:1px solid #f0f1f3;display:flex;gap:6px}
+#events div:last-child{border-bottom:0}
+#events .t{color:var(--mute);font-variant-numeric:tabular-nums;min-width:44px}
+#events .tag{font-weight:700;min-width:34px}
+#events .warn{color:var(--warn);font-weight:600}
+#events .good{color:var(--good)}
+.foot{color:var(--mute);font-size:11px;margin-top:10px;line-height:1.5}
+.foot a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">RescueSwarm live view<small id="scname">loading...</small></div>
+  <div class="kpi"><span>Elapsed</span><b id="k_el">--:--</b><div class="timebar"><i id="k_bar"></i></div></div>
+  <div class="kpi"><span>Coverage</span><b id="k_cov">--</b><em>of area seen</em></div>
+  <div class="kpi"><span>Found</span><b id="k_found">0</b><em id="k_both">&nbsp;</em></div>
+  <div class="kpi"><span>Delivered</span><b id="k_del">0</b><em id="k_of">&nbsp;</em></div>
+  <div class="kpi"><span>Kits left</span><b id="k_kits">--</b><em>both drones</em></div>
+  <div class="spacer"></div>
+  <div class="kpi"><span>Clock</span><b id="k_clock">--:--:--</b><em>wall time</em></div>
+  <div class="conn" id="conn">connecting</div>
+</header>
+<main>
+  <div id="mapwrap">
+    <canvas id="map"></canvas>
+    <div class="mapbtns"><button id="fit" title="Fit the area">Fit</button><button id="follow1" title="Follow uav1">uav1</button><button id="follow2" title="Follow uav2">uav2</button></div>
+    <div id="banner">No data from swarm_view</div>
+    <div id="legend">
+      <div><i style="border:2px solid #9aa0a6;background:#fff"></i>true survivor (sim only)</div>
+      <div><i style="background:var(--u1)"></i>found by uav1 &nbsp; <i style="background:var(--u2)"></i>found by uav2</div>
+      <div><i style="background:#fff;border:3px solid var(--amber)"></i>being served &nbsp; <i style="background:#fff;border:3px solid #111"></i>delivered</div>
+      <div>&#9650; launch &nbsp; dashed box = camera footprint</div>
+      <div>arrow = direction of travel &nbsp; dark tick = nose (heading)</div>
+    </div>
+  </div>
+  <aside>
+    <div id="cards"></div>
+    <h4>Layers</h4>
+    <div class="layers" id="layers"></div>
+    <h4>Events</h4>
+    <div id="events"></div>
+    <div class="foot">Read-only: this page only listens. Drag to pan, scroll to zoom.<br>
+      Camera: <a id="cam1" target="_blank">uav1</a> &middot; <a id="cam2" target="_blank">uav2</a> (needs watch_swarm.sh)</div>
+  </aside>
+</main>
+<script>
+"use strict";
+const COL = {uav1: '#1f6fd1', uav2: '#1a9e3a'};
+const LAYERS = [
+  ['area', 'Search area', true], ['plan', 'Planned lanes', true], ['cov', 'Coverage (camera footprints)', true],
+  ['trail', 'Flown track', true], ['fp', 'Live camera footprint', true], ['dets', 'Detections', true],
+  ['truth', 'True survivors (sim only)', true], ['grid', '50 m grid', true]];
+const S = {sc: null, snap: null, lastMsg: 0, view: {cx: 0, cy: 0, s: 1}, follow: null, on: {}, trails: {}, cov: {}, covBox: null};
+for (const [k, , v] of LAYERS) S.on[k] = v;
+
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? '--' : Number(v).toFixed(d);
+const mmss = s => { if (s === null || s === undefined) return '--:--'; s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+
+// ---------------------------------------------------------------- geometry
+function fpHalf(alt) { const c = S.sc.cam; return [c.eff * alt * (c.h / 2) / c.f, c.eff * alt * (c.w / 2) / c.f]; }
+function w2s(x, y) { const v = S.view; return [cv.width / 2 + (x - v.cx) * v.s, cv.height / 2 - (y - v.cy) * v.s]; }
+function s2w(px, py) { const v = S.view; return [v.cx + (px - cv.width / 2) / v.s, v.cy - (py - cv.height / 2) / v.s]; }
+function bounds(pts) { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } return [x0, y0, x1, y1]; }
+function areaPts() {
+  const p = S.sc.polygon ? S.sc.polygon.slice() : [];
+  for (const u of S.sc.uavs) p.push(S.sc.spawns[u]);
+  for (const h of S.sc.humans) p.push([h.x, h.y]);
+  if (p.length < 2) p.push([-200, -200], [200, 200]);
+  return p;
+}
+function fit() {
+  const [x0, y0, x1, y1] = bounds(areaPts()), m = 40;
+  S.view.cx = (x0 + x1) / 2; S.view.cy = (y0 + y1) / 2;
+  S.view.s = Math.min(cv.width / (x1 - x0 + 2 * m), cv.height / (y1 - y0 + 2 * m));
+  S.follow = null; draw();
+}
+
+// ---------------------------------------------------------------- coverage layer (one offscreen canvas per drone, 2 px per metre)
+const COV_PX = 2;
+function initCoverage() {
+  const [x0, y0, x1, y1] = bounds(areaPts()), m = 80;
+  S.covBox = [x0 - m, y0 - m, x1 + m, y1 + m];
+  for (const u of S.sc.uavs) {
+    const c = document.createElement('canvas');
+    c.width = Math.ceil((S.covBox[2] - S.covBox[0]) * COV_PX); c.height = Math.ceil((S.covBox[3] - S.covBox[1]) * COV_PX);
+    const g = c.getContext('2d'); g.fillStyle = COL[u];
+    S.cov[u] = c; S.trails[u] = [];
+  }
+}
+function stamp(u, x, y, z, yaw) {
+  if (z < S.sc.cover_min_alt) return;
+  const [hx, hy] = fpHalf(z), c = S.cov[u], g = c.getContext('2d');
+  g.save();
+  g.translate((x - S.covBox[0]) * COV_PX, (S.covBox[3] - y) * COV_PX);
+  g.rotate(-yaw);
+  g.fillRect(-hx * COV_PX, -hy * COV_PX, 2 * hx * COV_PX, 2 * hy * COV_PX);
+  g.restore();
+}
+function addTrail(u, x, y, z, yaw) {
+  const t = S.trails[u], last = t[t.length - 1];
+  if (!last || Math.hypot(last[0] - x, last[1] - y) > 2 || Math.abs(last[2] - z) > 1) {
+    t.push([x, y, z, yaw]); if (t.length > 12000) t.shift();
+    if (last) {   // fill footprints between samples so fast legs leave no gaps
+      const n = Math.max(1, Math.floor(Math.hypot(last[0] - x, last[1] - y) / 3));
+      for (let k = 1; k <= n; k++) stamp(u, last[0] + (x - last[0]) * k / n, last[1] + (y - last[1]) * k / n, last[2] + (z - last[2]) * k / n, yaw);
+    } else stamp(u, x, y, z, yaw);
+  }
+}
+
+// ---------------------------------------------------------------- drawing
+function pathPoly(pts) { ctx.beginPath(); pts.forEach(([x, y], i) => { const [a, b] = w2s(x, y); i ? ctx.lineTo(a, b) : ctx.moveTo(a, b); }); }
+function circle(x, y, r, fill, stroke, lw) { const [a, b] = w2s(x, y); ctx.beginPath(); ctx.arc(a, b, r, 0, 7); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.lineWidth = lw || 1.5; ctx.strokeStyle = stroke; ctx.stroke(); } }
+function label(x, y, text, color, dx = 8, dy = -8, bold = false, bg = false) {
+  const [a, b] = w2s(x, y); ctx.font = (bold ? '600 ' : '') + '11px system-ui,Arial';
+  if (bg) { const w = ctx.measureText(text).width; ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(a + dx - 3, b + dy - 11, w + 6, 15); }
+  ctx.fillStyle = color; ctx.fillText(text, a + dx, b + dy);
+}
+function rotRect(x, y, yaw, hx, hy) {
+  const c = Math.cos(yaw), s = Math.sin(yaw), pts = [[hx, hy], [-hx, hy], [-hx, -hy], [hx, -hy]].map(([a, b]) => [x + a * c - b * s, y + a * s + b * c]);
+  pathPoly(pts); ctx.closePath();
+}
+function drawGrid() {
+  const step = 50, [wx0, wy1] = s2w(0, 0), [wx1, wy0] = s2w(cv.width, cv.height);
+  ctx.strokeStyle = '#e8ebef'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let x = Math.ceil(wx0 / step) * step; x < wx1; x += step) { const [a] = w2s(x, 0); ctx.moveTo(a, 0); ctx.lineTo(a, cv.height); }
+  for (let y = Math.ceil(wy0 / step) * step; y < wy1; y += step) { const [, b] = w2s(0, y); ctx.moveTo(0, b); ctx.lineTo(cv.width, b); }
+  ctx.stroke();
+}
+function drawScale() {
+  const opts = [10, 20, 50, 100, 200], px = S.view.s; let m = opts.find(o => o * px > 70) || 500;
+  const x = cv.width - m * px - 20, y = cv.height - 22;
+  ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x - 6, y - 19, m * px + 12, 28);
+  ctx.fillStyle = '#111'; ctx.fillRect(x, y, m * px, 3); ctx.font = '11px system-ui,Arial'; ctx.fillText(m + ' m', x, y - 5);
+  const nx = cv.width - 30, ny = 58;   // north arrow
+  ctx.beginPath(); ctx.moveTo(nx, ny - 16); ctx.lineTo(nx - 7, ny + 4); ctx.lineTo(nx, ny - 1); ctx.lineTo(nx + 7, ny + 4); ctx.closePath(); ctx.fillStyle = '#333'; ctx.fill();
+  ctx.fillText('N', nx - 4, ny + 17);
+}
+function drawDrone(d) {
+  const col = COL[d.u];
+  if (S.on.fp && d.z >= S.sc.cover_min_alt) { const [hx, hy] = fpHalf(d.z); ctx.setLineDash([5, 4]); ctx.lineWidth = 1.4; ctx.strokeStyle = col; rotRect(d.x, d.y, d.yaw, hx, hy); ctx.stroke(); ctx.setLineDash([]); }
+  const [a, b] = w2s(d.x, d.y), r = 11;
+  const moving = d.spd_xy > 1.0 && d.course !== null && d.course !== undefined;
+  const ang = moving ? (90 - d.course) * Math.PI / 180 : d.yaw;          // arrow: direction of travel, or the nose when hovering
+  ctx.save(); ctx.translate(a, b); ctx.rotate(-d.yaw);
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r * .2, 0); ctx.lineTo(r * 1.5, 0); ctx.stroke(); ctx.lineCap = 'butt';
+  ctx.restore();
+  ctx.save(); ctx.translate(a, b); ctx.rotate(-ang);
+  ctx.beginPath(); ctx.moveTo(r, 0); ctx.lineTo(-r * .7, r * .65); ctx.lineTo(-r * .35, 0); ctx.lineTo(-r * .7, -r * .65); ctx.closePath();
+  ctx.fillStyle = d.link ? col : '#9e9e9e'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.restore();
+  const hx = S.sc.cam ? fpHalf(Math.max(d.z, 5))[1] : 10;
+  const k = S.sc.uavs.indexOf(d.u), ground = d.z < S.sc.cover_min_alt;
+  label(d.x, d.y + (S.on.fp && !ground ? hx : 0), d.u + '  ' + fmt(d.z, 0) + ' m  ' + fmt(d.gs, 1) + ' m/s', d.link ? col : '#777', 10, (ground ? 22 * k : 0) - 6, true, true);
+}
+function draw() {
+  if (!S.sc) return;
+  const snap = S.snap;
+  if (S.follow && snap) { const d = snap.drones.find(e => e.u === S.follow); if (d && d.x !== null) { S.view.cx = d.x; S.view.cy = d.y; } }
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (S.on.grid) drawGrid();
+  const poly = S.sc.polygon;
+  if (poly && S.on.area) { pathPoly(poly); ctx.closePath(); ctx.fillStyle = '#f1f7ea'; ctx.fill(); }
+  if (S.on.cov && S.covBox) {
+    ctx.save();
+    if (poly) { pathPoly(poly); ctx.closePath(); ctx.clip(); }
+    const [a, b] = w2s(S.covBox[0], S.covBox[3]), w = (S.covBox[2] - S.covBox[0]) * S.view.s, h = (S.covBox[3] - S.covBox[1]) * S.view.s;
+    ctx.globalAlpha = .2; for (const u of S.sc.uavs) ctx.drawImage(S.cov[u], a, b, w, h);
+    ctx.restore();
+  }
+  if (poly && S.on.area) { pathPoly(poly); ctx.closePath(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#c62828'; ctx.stroke(); }
+  if (S.on.plan) S.sc.plans.forEach((p, i) => {
+    const pts = []; for (const [x0, x1, y] of p.legs) pts.push([x0, y], [x1, y]);
+    ctx.setLineDash([2, 4]); ctx.lineWidth = 1.2; ctx.strokeStyle = COL[S.sc.uavs[i]]; ctx.globalAlpha = .6; pathPoly(pts); ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]);
+  });
+  if (S.on.trail) for (const u of S.sc.uavs) { const t = S.trails[u]; if (t.length > 1) { ctx.lineWidth = 2.2; ctx.strokeStyle = COL[u]; pathPoly(t); ctx.stroke(); } }
+  for (const u of S.sc.uavs) { const [x, y] = S.sc.spawns[u], [a, b] = w2s(x, y); ctx.beginPath(); ctx.moveTo(a, b - 8); ctx.lineTo(a - 7, b + 5); ctx.lineTo(a + 7, b + 5); ctx.closePath(); ctx.fillStyle = '#ffd400'; ctx.fill(); ctx.strokeStyle = '#333'; ctx.lineWidth = 1; ctx.stroke(); }
+  if (S.on.truth) for (const h of S.sc.humans) { circle(h.x, h.y, 6.5, '#fff', '#9aa0a6', 2); label(h.x, h.y, h.name.replace('human_', ''), '#8a8f96', 8, -7); }
+  if (snap) {
+    const served = {};
+    for (const d of snap.drones) if (d.phase === 'deliver' && d.target !== null && d.target !== undefined) served[d.u + ':' + d.target] = d;
+    if (S.on.dets) {
+      for (const t of snap.dets) {
+        const delivered = snap.releases.some(r => Math.hypot(r.x - t.x, r.y - t.y) < 3);
+        circle(t.x, t.y, 5.5, COL[t.u], '#fff', 1.5);
+        if (delivered) circle(t.x, t.y, 9.5, null, '#111', 2.6);
+        if (served[t.u + ':' + t.id] && !delivered) circle(t.x, t.y, 9.5, null, '#ffb300', 3.2);
+      }
+      for (const key in served) {
+        const d = served[key], t = snap.dets.find(e => e.u === d.u && e.id === d.target);
+        if (t && d.x !== null) { const [a, b] = w2s(d.x, d.y), [c, e] = w2s(t.x, t.y); ctx.setLineDash([5, 4]); ctx.strokeStyle = COL[d.u]; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, e); ctx.stroke(); ctx.setLineDash([]); }
+      }
+    }
+    for (const d of snap.drones) if (d.x !== null) drawDrone(d);
+  }
+  drawScale();
+}
+
+// ---------------------------------------------------------------- panels
+const PHASE = {waiting: 'Waiting for EKF / arming', takeoff: 'Taking off', survey: 'Survey', deliver: 'Delivering', rtl: 'Returning to launch', done: 'Mission complete', failed: 'Mission failed', '': 'No mission status yet'};
+const FIX = {0: 'none', 1: 'none', 2: '2D', 3: '3D', 4: 'DGPS', 5: 'RTK float', 6: 'RTK fixed'};
+function buildCards() {
+  $('cards').innerHTML = S.sc.uavs.map(u => `
+    <div class="card" id="c_${u}">
+      <h3 style="background:${COL[u]}"><span class="dot" id="${u}_dot"></span>${u}<span class="badge" id="${u}_mode">--</span></h3>
+      <div class="phase"><span id="${u}_phase">--</span><span id="${u}_link">--</span></div>
+      <div class="tgrid">
+        <div><small>Altitude</small><b id="${u}_alt">--</b></div>
+        <div><small>Ground speed</small><b id="${u}_gs">--</b></div>
+        <div><small>Climb</small><b id="${u}_climb">--</b></div>
+        <div><small>Heading (nose)</small><b id="${u}_hdg">--</b></div>
+        <div><small>Course (travel)</small><b id="${u}_crs">--</b></div>
+        <div><small>Distance flown</small><b id="${u}_dist">--</b></div>
+        <div><small>Throttle</small><b id="${u}_thr">--</b></div>
+        <div><small>Battery</small><b id="${u}_bat">--</b></div>
+        <div><small>GPS</small><b id="${u}_gps">--</b></div>
+        <div><small>Found</small><b id="${u}_found">--</b></div>
+        <div><small>Delivered</small><b id="${u}_deliv">--</b></div>
+        <div><small>Kits left</small><b id="${u}_kits">--</b></div>
+      </div>
+    </div>`).join('');
+  $('layers').innerHTML = LAYERS.map(([k, name]) => `<label class="${k === 'truth' ? 'truth' : ''}"><input type="checkbox" data-k="${k}" ${S.on[k] ? 'checked' : ''}>${name}</label>`).join('');
+  $('layers').querySelectorAll('input').forEach(el => el.onchange = () => { S.on[el.dataset.k] = el.checked; draw(); });
+}
+function setText(id, html) { const el = $(id); if (el && el.innerHTML !== html) el.innerHTML = html; }
+function deg(v) { return v === null || v === undefined ? '--' : (Math.round(v) % 360 + 360) % 360 + '<u>&deg;</u>'; }
+function unit(v, d, u) { return v === null || v === undefined ? '--' : fmt(v, d) + '<u>' + u + '</u>'; }
+function updatePanels(s) {
+  const WHY = {complete: 'deliveries done', landed: 'landed', 'feed stopped': 'run ended'};
+  setText('k_el', mmss(s.elapsed) + (s.ended ? ' <u style="font-size:11px;text-decoration:none;color:#aeb6c2">final &middot; ' + (WHY[s.end_reason] || '') + '</u>' : ''));
+  const frac = s.elapsed ? Math.min(1, s.elapsed / S.sc.limit_s) : 0, bar = $('k_bar');
+  bar.style.width = (frac * 100).toFixed(1) + '%'; bar.style.background = frac > .9 ? '#e53935' : frac > .66 ? '#ffb300' : '#4caf50';
+  setText('k_cov', s.cov === null ? 'n/a' : fmt(s.cov, 0) + '%');
+  setText('k_found', String(s.found)); setText('k_both', s.both ? s.both + ' seen by both' : '&nbsp;');
+  setText('k_del', String(s.delivered)); setText('k_of', s.found ? 'of ' + s.found + ' found' : '&nbsp;');
+  setText('k_kits', String(s.drones.reduce((a, d) => a + (d.kits ?? 0), 0)));
+  setText('k_clock', new Date(s.t * 1000).toLocaleTimeString([], {hour12: false}));
+  for (const d of s.drones) {
+    const u = d.u;
+    const gone = !d.link && d.last > 0, over = gone && s.ended;
+    $(u + '_dot').style.background = d.link ? '#69f0ae' : over ? '#9e9e9e' : '#ff5252';
+    $('c_' + u).classList.toggle('linklost', gone && !s.ended);
+    $('c_' + u).classList.toggle('over', over);
+    setText(u + '_mode', (d.mode || '--') + ' &middot; ' + (d.armed ? 'ARMED' : 'disarmed'));
+    let ph = PHASE[d.phase] ?? d.phase;
+    if (d.phase === 'survey') ph += ` lane ${d.lane}/${d.lanes}`;
+    if (d.phase === 'deliver') ph += (d.target !== null && d.target !== undefined ? ` #${d.target}` : '') + ` (${d.delivered}/${d.targets})`;
+    setText(u + '_phase', over ? 'Run ended' : ph);
+    setText(u + '_link', d.last ? (d.link ? 'link ' + fmt(d.age, 1) + ' s' : over ? 'sim stopped' : '<b style="color:#c62828">LINK LOST</b>') : 'no data');
+    setText(u + '_alt', unit(d.z, 1, 'm'));
+    setText(u + '_gs', unit(d.gs, 1, 'm/s'));
+    setText(u + '_climb', unit(d.climb, 1, 'm/s'));
+    const hdg = d.hdg ?? (d.yaw !== null ? ((90 - d.yaw * 180 / Math.PI) % 360 + 360) % 360 : null);
+    setText(u + '_hdg', deg(hdg));
+    setText(u + '_crs', d.spd_xy > 1.0 && d.course !== null && d.course !== undefined ? deg(d.course) : '--');
+    setText(u + '_dist', unit((d.dist || 0) / 1000, 2, 'km'));
+    setText(u + '_deliv', String(d.delivered ?? 0));
+    setText(u + '_thr', d.thr === null || d.thr === undefined ? '--' : fmt(d.thr <= 1.5 ? d.thr * 100 : d.thr, 0) + '<u>%</u>');
+    setText(u + '_bat', unit(d.volt, 1, 'V'));
+    setText(u + '_gps', d.sats === null || d.sats === undefined ? '--' : d.sats + '<u>' + (FIX[d.fix] ?? '') + '</u>');
+    setText(u + '_found', String(d.found));
+    setText(u + '_kits', (d.kits ?? '--') + '<u>/ ' + S.sc.kits + '</u>');
+  }
+  const t0 = s.t_arm || s.t0;
+  const rows = s.events.slice().reverse().map(e => {
+    const rel = e.t - t0, t = (rel < 0 ? '-' : '') + mmss(Math.abs(rel));
+    return `<div><span class="t">${t}</span><span class="tag" style="color:${COL[e.u] || '#555'}">${e.u || ''}</span><span class="${e.kind}">${e.text}</span></div>`;
+  }).join('');
+  setText('events', rows || '<div><span class="t"></span><span>No events yet</span></div>');
+}
+
+// ---------------------------------------------------------------- feed
+function onSnap(s) {
+  if (S.run && s.run && S.run !== s.run) { location.reload(); return; }   // a new run started: rebuild everything
+  S.run = s.run;
+  S.snap = s; S.lastMsg = Date.now();
+  for (const d of s.drones) if (d.x !== null && d.x !== undefined) addTrail(d.u, d.x, d.y, d.z, d.yaw);
+  updatePanels(s); draw();
+}
+function connect() {
+  const es = new EventSource('events');
+  es.onmessage = e => { try { onSnap(JSON.parse(e.data)); } catch (err) { console.error(err); } };
+  es.onopen = () => { $('conn').textContent = 'live'; $('conn').classList.remove('bad'); };
+  es.onerror = () => { $('conn').textContent = 'reconnecting'; $('conn').classList.add('bad'); };
+}
+setInterval(() => { $('banner').style.display = (S.lastMsg && Date.now() - S.lastMsg > 3000) ? 'block' : 'none'; }, 1000);
+
+// ---------------------------------------------------------------- interaction
+function resize() { const r = cv.getBoundingClientRect(); cv.width = Math.round(r.width); cv.height = Math.round(r.height); draw(); }
+let drag = null;
+cv.addEventListener('mousedown', e => { drag = [e.offsetX, e.offsetY, S.view.cx, S.view.cy]; S.follow = null; cv.classList.add('drag'); });
+window.addEventListener('mouseup', () => { drag = null; cv.classList.remove('drag'); });
+cv.addEventListener('mousemove', e => { if (!drag) return; S.view.cx = drag[2] - (e.offsetX - drag[0]) / S.view.s; S.view.cy = drag[3] + (e.offsetY - drag[1]) / S.view.s; draw(); });
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); const [wx, wy] = s2w(e.offsetX, e.offsetY), k = Math.exp(-e.deltaY * 0.0015);
+  S.view.s = Math.min(40, Math.max(0.2, S.view.s * k)); const [nx, ny] = s2w(e.offsetX, e.offsetY);
+  S.view.cx += wx - nx; S.view.cy += wy - ny; draw();
+}, {passive: false});
+$('fit').onclick = fit; $('follow1').onclick = () => { S.follow = 'uav1'; draw(); }; $('follow2').onclick = () => { S.follow = 'uav2'; draw(); };
+window.addEventListener('resize', resize);
+
+async function init() {
+  S.sc = await (await fetch('api/scenario')).json();
+  const a = S.sc.area_m2 ? (S.sc.area_m2 / 1e4).toFixed(2) + ' ha, ' : '';
+  $('scname').textContent = S.sc.name + ' \u00b7 ' + a + S.sc.humans.length + ' survivors' + (S.sc.polygon ? '' : ' (no polygon: default world)');
+  document.title = 'RescueSwarm \u00b7 ' + S.sc.name;
+  const host = location.hostname || 'localhost';
+  $('cam1').href = `http://${host}:8081/stream`; $('cam2').href = `http://${host}:8082/stream`;
+  buildCards(); initCoverage();
+  const h = await (await fetch('api/history')).json();
+  for (const u of S.sc.uavs) for (const [x, y, z, yaw] of (h.trails[u] || [])) addTrail(u, x, y, z, yaw);
+  resize(); fit(); connect();
+}
+init();
+</script>
+</body>
+</html>
