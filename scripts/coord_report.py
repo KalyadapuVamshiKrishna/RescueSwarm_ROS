@@ -23,7 +23,7 @@ if alloc:
 if rel and bar:
     act = rel[-1]['t'] - bar['t']
     print('delivery phase actual: %s  (predicted %.1f s sim = %.1f s wall)' % (m(act), alloc[0]['makespan_s'], alloc[0]['makespan_s'] / rtf))
-    print('   -> if actual sim time >> predicted, revise deliver_base_s / deliver_s_per_m / cruise_ms in gcs_core.py')
+    print('   -> if actual sim time >> predicted, revise deliver_fixed_s / vertical_ms / cruise_ms in gcs_core.py')
     print('mission (start -> last release): %s' % m(rel[-1]['t'] - t0))
 for u in sorted({r['uav'] for r in rel}):
     print('  %s: %d releases' % (u, sum(1 for r in rel if r['uav'] == u)))

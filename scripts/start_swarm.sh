@@ -1,9 +1,12 @@
 #!/bin/bash
 # RescueSwarm two-drone run: one command = one fully logged, scored run.
 # Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none] [scenario=default] [fault]
+#   env: DROP_ALT / REFINE_ALT (m, default 15 / 15) set the delivery profile on scenario maps.
 #   fault (optional, scenario maps only): uavN:mission@SECONDS  kill that drone's mission program SECONDS after the missions start
 #                                         uavN:mavros@SECONDS   kill that drone's MAVROS (position feed lost, aircraft keeps flying its last command)
-#   scenario:  default           the original fixed world (10 survivors, +-170 m box)   -> rescue_mission_v2.py
+#   scenario:  gen:shape=3,launch=7,people=2[,dist=120,bearing=270,layout=clustered]
+#                              THREE independent controls, launch always OUTSIDE the area, 10 survivors (make_scenario.py)
+#              default           the original fixed world (10 survivors, +-170 m box)   -> rescue_mission_v2.py
 #              random:SEED       a random 10 ha polygon + random survivors, made on the fly (kept for reuse)
 #              NAME              a folder in scenarios/ (made by make_area.py + place_humans.py)
 #              path/to/area.kml  any polygon drawn in Google Earth / Mission Planner
@@ -42,6 +45,13 @@ case "$SCEN" in
       python3 $S/scripts/make_area.py --seed $SEED --out $SCEN_DIR && \
       python3 $S/scripts/place_humans.py $SCEN_DIR/area.kml --seed $SEED || { echo "== ERROR: scenario generation failed"; exit 1; }
     fi ;;
+  gen:*)
+    SPEC=${SCEN#gen:}                                   # e.g. gen:shape=3,launch=7,people=2[,dist=120,bearing=270,layout=clustered]
+    SCEN_DIR=$S/scenarios/gen_$(echo "$SPEC" | tr -c 'A-Za-z0-9\n' '_')
+    if [ ! -f $SCEN_DIR/scenario.json ]; then
+      echo "== generating scenario: $SPEC"
+      python3 $S/scripts/make_scenario.py --spec "$SPEC" --out $SCEN_DIR || { echo "== ERROR: scenario generation failed"; exit 1; }
+    fi ;;
   *.kml)
     [ -f "$SCEN" ] || { echo "== ERROR: $SCEN not found"; exit 1; }
     SCEN_DIR=$S/scenarios/$(basename "$SCEN" .kml)
@@ -76,6 +86,18 @@ T_START=$(date +%s)
 UAVS="uav1 uav2"
 declare -A INST=([uav1]=0 [uav2]=1) SYSID=([uav1]=1 [uav2]=2) IDX=([uav1]=0 [uav2]=1) ORIGIN=([uav1]="0 0" [uav2]="5 0")
 declare -A YLIM=([uav1]="-170 -20" [uav2]="10 160") ALT=([uav1]=20 [uav2]=25)
+# Launch positions come from the scenario (random inside the 12 ft grid), so the homes always match the world file.
+if [ -n "$SCEN_DIR" ]; then
+  eval "$(python3 - "$SCEN_DIR/scenario.json" << 'PY'
+import json, sys
+sp = json.load(open(sys.argv[1]))['spawns']
+for u in ('uav1', 'uav2'):
+    print('ORIGIN[%s]="%s %s"' % (u, sp[u][0], sp[u][1]))
+PY
+)"
+  echo "== launch positions: uav1 (${ORIGIN[uav1]})  uav2 (${ORIGIN[uav2]})   [world metres; the 12 ft launch grid is centred on 0 0]"
+fi
+DROP_ALT=${DROP_ALT:-15}; REFINE_ALT=${REFINE_ALT:-15}     # override per run:  DROP_ALT=10 REFINE_ALT=10 start_swarm.sh ...
 
 cleanup() {
   echo; echo "== stopping and archiving to $RUN"
@@ -171,7 +193,7 @@ fi
 
 echo "== launching both missions (scenario: $SCEN)"
 if [ -n "$SCEN_DIR" ]; then
-  python3 $S/scripts/gcs_coordinator.py --scenario $SCEN_DIR --uavs $UAVS --log "$RUN/gcs_log.jsonl" 2>&1 | sed -u "s/^/[gcs] /" | tee "$RUN/coordinator.log" &
+  python3 $S/scripts/gcs_coordinator.py --scenario $SCEN_DIR --uavs $UAVS --drop-alt $DROP_ALT --refine-alt $REFINE_ALT --log "$RUN/gcs_log.jsonl" 2>&1 | sed -u "s/^/[gcs] /" | tee "$RUN/coordinator.log" &
   sleep 3
   echo "== GCS coordinator up (log: $RUN/gcs_log.jsonl)"
   [ -n "$FAULT" ] && { ( sleep 1; $S/scripts/inject_fault.sh $FAULT ) & }
@@ -179,7 +201,7 @@ fi
 PIDS=""
 for u in $UAVS; do
   if [ -n "$SCEN_DIR" ]; then
-    CMD="python3 $S/scripts/rescue_mission_v4.py --ns /$u --origin ${ORIGIN[$u]} --alt ${ALT[$u]}"
+    CMD="python3 $S/scripts/rescue_mission_v4.py --ns /$u --origin ${ORIGIN[$u]} --alt ${ALT[$u]} --drop-alt $DROP_ALT --refine-alt $REFINE_ALT"
   else
     CMD="python3 $S/scripts/rescue_mission_v2.py 170 --ns /$u --origin ${ORIGIN[$u]} --ylim ${YLIM[$u]} --alt ${ALT[$u]}"
   fi

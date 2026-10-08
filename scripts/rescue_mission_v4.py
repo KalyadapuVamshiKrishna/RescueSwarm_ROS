@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """RescueSwarm drone-side mission, v4: follows the plan published by the GCS coordinator.
 
-  rescue_mission_v4.py --ns /uav1 --origin 0 0 --alt 20
+  rescue_mission_v4.py --ns /uav1 --origin 0 0 --alt 20 [--refine-alt 15 --drop-alt 15]
 
 What changed from v3: the drone no longer decides its own lanes or deliveries. It reads /uavN/gcs/plan
 (latched JSON) and executes it:
@@ -9,6 +9,9 @@ What changed from v3: the drone no longer decides its own lanes or deliveries. I
   mode 'deliver'  work through the queue: deliver items, and 'reload' items (land at launch, wait, relaunch)
   mode 'final'    return to launch
 Actions are atomic (a lane, a delivery, a reload); a newer plan is picked up between actions.
+Delivery profile: search altitude -> re-observe at --refine-alt (2 s) -> release at --drop-alt (5 s hold, stand-in for the
+winch) -> back to search altitude. Defaults 15 m / 15 m (v3: 8 m / 5 m). The kit's drift and swing below the drone are NOT
+simulated, so the scored release point is the drone's position, not where a lowered kit would land.
 Kits are ENFORCED: a delivery with no kit left forces a reload first (interlock).
 Safety: with no new plan for --gcs-timeout seconds while holding, the drone returns to launch by itself.
 
@@ -26,7 +29,7 @@ from std_msgs.msg import String
 from mavros_msgs.msg import State
 from mavros_msgs.srv import CommandBool, SetMode, CommandTOL
 
-SEARCH_ALT, REFINE_ALT, DROP_ALT = 20.0, 8.0, 5.0
+SEARCH_ALT, REFINE_ALT, DROP_ALT = 20.0, 15.0, 15.0
 ARRIVE_M, HOLD_S = 2.0, 5.0
 KITS = 6                      # BOM: 6 kits per drone
 REFINE_MATCH_M = 3.0          # a re-observation within this of the GCS estimate is the same survivor
@@ -35,11 +38,13 @@ ap = argparse.ArgumentParser(description='RescueSwarm plan-driven mission')
 ap.add_argument('--ns', default='', help='ROS namespace of this drone, e.g. /uav1')
 ap.add_argument('--origin', nargs=2, type=float, default=[0.0, 0.0], help="this drone's home in world coordinates, m")
 ap.add_argument('--alt', type=float, default=SEARCH_ALT, help='search altitude, m')
+ap.add_argument('--refine-alt', type=float, default=REFINE_ALT, help='altitude of the low re-observation before a drop, m (v3 used 8)')
+ap.add_argument('--drop-alt', type=float, default=DROP_ALT, help='payload release altitude, m (v3 used 5; the BOM winch lowers the kit from 10-15 m)')
 ap.add_argument('--plan-wait', type=float, default=120.0, help='give up if no plan arrives before take-off, s')
 ap.add_argument('--gcs-timeout', type=float, default=120.0, help='[placeholder] holding this long with no new plan -> return to launch, s')
 ap.add_argument('--reload-s', type=float, default=None, help='override the reload time carried in the plan, s')
 A, _ = ap.parse_known_args()
-NS, (OX, OY), SEARCH_ALT = A.ns, A.origin, A.alt
+NS, (OX, OY), SEARCH_ALT, REFINE_ALT, DROP_ALT = A.ns, A.origin, A.alt, A.refine_alt, A.drop_alt
 TAG = NS.strip('/')
 DROPS_CSV = os.path.expanduser('~/rescueswarm_sim/deliveries' + ('_' + TAG if TAG else '') + '.csv')
 

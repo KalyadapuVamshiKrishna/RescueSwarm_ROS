@@ -411,12 +411,95 @@ def write_svg(path, title, poly, humans, plans=None, spawns=None, size=900):
     open(path, 'w').write('\n'.join(o))
 
 
+# ----------------------------------------------------------------------------- launch grid
+FT = 0.3048
+LAUNCH_GRID_FT = 12.0              # the launch grid handed out by the organisers: 12 ft x 12 ft
+# [derived from the Rev 11 airframe] motor-to-motor diagonal 1.000 m -> motors 0.5 m from the centre, plus a 585 mm
+# prop (radius 0.2925 m): the drone fits in a circle of this radius around its centre.
+DRONE_RADIUS_M = 0.5 + 0.2925
+LAUNCH_CLEARANCE_M = 0.30          # [placeholder] gap kept between the prop tips of the two drones
+LAUNCH_EDGE_M = 0.0                # [placeholder] prop tips may touch the grid line but not cross it
+
+
+def random_launch(seed, grid_ft=LAUNCH_GRID_FT, n=2, radius=DRONE_RADIUS_M, clearance=LAUNCH_CLEARANCE_M, edge=LAUNCH_EDGE_M, tries=200000):
+    """Random launch positions for n drones inside a square launch grid centred on the origin (the origin is the
+    simulator home, so it is also where the search area is measured from). Each drone must fit inside the grid
+    (its prop-tip circle of `radius` m, plus `edge`, may not cross the edge) and the drones may not come
+    closer than 2*radius + clearance. Same seed, same positions. Returns {'uav1': (x, y), ...} in metres."""
+    import random as _r
+    rng = _r.Random('launch-%s' % seed)
+    half = grid_ft * FT / 2.0 - radius - edge
+    if half <= 0:
+        raise ValueError('the launch grid is too small for one drone')
+    for _ in range(tries):
+        pts = [(round(rng.uniform(-half, half), 2), round(rng.uniform(-half, half), 2)) for _ in range(n)]   # round first, then check
+        if any(abs(v) > half + 1e-9 for p in pts for v in p):
+            continue
+        if all(math.dist(a, b) >= 2 * radius + clearance for i, a in enumerate(pts) for b in pts[i + 1:]):
+            return {'uav%d' % (i + 1): (x, y) for i, (x, y) in enumerate(pts)}
+    raise ValueError('cannot fit %d drones in a %.1f ft grid with these sizes' % (n, grid_ft))
+
+
+_SPAWN_MODEL = {'uav1': 'rescueswarm_quad', 'uav2': 'rescueswarm_quad_2'}
+
+
+def set_spawns(world_text, spawns):
+    """Rewrite the x, y of each drone's include pose in a world file (z and yaw are kept). Returns (text, count)."""
+    count = 0
+    for u, model in _SPAWN_MODEL.items():
+        if u not in spawns:
+            continue
+        pat = re.compile(r'(<uri>model://%s</uri>\s*<pose[^>]*>)([^<]+)(</pose>)' % re.escape(model))
+
+        def sub(m, xy=spawns[u]):
+            v = m.group(2).split()
+            v[0], v[1] = '%.2f' % xy[0], '%.2f' % xy[1]
+            return m.group(1) + ' '.join(v) + m.group(3)
+        world_text, k = pat.subn(sub, world_text)
+        count += k
+    return world_text, count
+
+
+# ----------------------------------------------------------------------------- launch point OUTSIDE the area
+def place_outside(poly, bearing_deg, dist_m, step=1.0, max_r=4000.0):
+    """Translate a polygon so that the origin (the launch point) lies OUTSIDE it, `dist_m` metres from its nearest
+    boundary point, with the area lying towards `bearing_deg` (compass: 0 = north, clockwise) as seen from the launch point.
+    The polygon is first moved to have its centroid at the origin, then pushed out along the bearing until the launch point
+    is outside and at least dist_m from the boundary (concave bays are handled: the distance is measured to the real
+    boundary), then pulled back in 0.1 m steps to land just on dist_m.
+    Returns (polygon, achieved_distance_m, (dx, dy)) where (dx, dy) is the translation from the CENTRED polygon, so anything
+    placed in the centred polygon (survivors) moves with it by adding the same vector."""
+    cx, cy = poly_centroid(poly)
+    base = [(x - cx, y - cy) for x, y in poly]
+    ux, uy = math.sin(math.radians(bearing_deg)), math.cos(math.radians(bearing_deg))
+
+    def moved(R):
+        return [(x + R * ux, y + R * uy) for x, y in base]
+
+    def ok(R):
+        p = moved(R)
+        return (not point_in_poly(0.0, 0.0, p)) and dist_to_boundary(0.0, 0.0, p) >= dist_m
+    R = 0.0
+    while not ok(R):
+        R += step
+        if R > max_r:
+            raise ValueError('cannot place the area %.0f m from the launch point towards %.0f deg' % (dist_m, bearing_deg))
+    while R - 0.1 >= 0.0 and ok(R - 0.1):
+        R -= 0.1
+    dx, dy = R * ux, R * uy
+    out = [(round(x + dx, 2), round(y + dy, 2)) for x, y in base]
+    if point_in_poly(0.0, 0.0, out):
+        raise ValueError('internal: launch point ended up inside the area')
+    return out, dist_to_boundary(0.0, 0.0, out), (dx, dy)
+
+
 # ----------------------------------------------------------------------------- world file
 _HUMAN_RE = re.compile(r'[ \t]*<include>(?:(?!</include>).)*?<name>human_\d+</name>(?:(?!</include>).)*?</include>[ \t]*\n?', re.S)
 
 
-def make_world(base_text, humans, note=''):
-    """Base world with every existing human_N include removed and the given humans inserted."""
+def make_world(base_text, humans, note='', spawns=None):
+    """Base world with every existing human_N include removed and the given humans inserted.
+    With spawns, the drones' launch positions are rewritten too (both must be found in the base world)."""
     stripped, removed = _HUMAN_RE.subn('', base_text)
     block = '  <!-- SCENARIO: %d static humans %s -->\n' % (len(humans), note)
     for h in humans:
@@ -425,7 +508,12 @@ def make_world(base_text, humans, note=''):
     i = stripped.rfind('</world>')
     if i < 0:
         raise ValueError('base world has no </world>')
-    return stripped[:i] + block + stripped[i:], removed
+    out = stripped[:i] + block + stripped[i:]
+    if spawns:
+        out, k = set_spawns(out, spawns)
+        if k != len([u for u in spawns if u in _SPAWN_MODEL]):
+            raise ValueError('could not find every drone include with a <pose> in the base world (found %d)' % k)
+    return out, removed
 
 
 def read_world(text):

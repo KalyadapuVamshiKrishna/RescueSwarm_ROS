@@ -1,0 +1,6 @@
+scenario,found,total,false_pos,seen_by_both,delivered,dup_deliveries,to_nobody,uav1_kits,uav2_kits,geo_mean_m,drop_mean_m,drop_max_m,wall_min,run_folder
+gen:shape=2,launch=101,people=8,dist=15.0,bearing=0.0,FAILED,,,,,,,,,,,,0,none
+gen:shape=62,launch=111,people=78,dist=100.0,bearing=270.0,layout=clustered,irr=1.3,FAILED,,,,,,,,,,,,0,none
+gen:shape=7,launch=103,people=23,dist=250.0,bearing=180.0,layout=clustered,FAILED,,,,,,,,,,,,0,none
+gen:shape=10,launch=104,people=32,dist=15.0,bearing=90.0,layout=clustered,FAILED,,,,,,,,,,,,0,none
+gen:shape=19,launch=107,people=52,dist=15.0,bearing=180.0,layout=clustered,FAILED,,,,,,,,,,,,0,none

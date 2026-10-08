@@ -151,9 +151,64 @@ for t_ in range(8, 30):                                    # uav2 alone stops: s
     c.on_status('uav1', {}, t_); c.on_pose('uav1', 10.0, 20.0, t_); c.tick(t_)
 check('one drone stops while its peer is fresh -> still declared dead promptly', not c.d['uav2']['alive'] and c.d['uav1']['alive'] and c.phase != 'abort')
 
-# ---- measured delivery model -------------------------------------------------------------------------------
-check('delivery cycle model reproduces the two measured values (25.5 s at 20 m, 30.5 s at 25 m)',
-      abs(G.deliver_time(20.0) - 25.5) < 1e-9 and abs(G.deliver_time(25.0) - 30.5) < 1e-9)
+# ---- delivery-cycle model -------------------------------------------------------------------------------------
+old_profile = dict(G.CFG, refine_alt=8.0, drop_alt=5.0)
+check('delivery model reproduces the two measured cycles for the OLD 8 m / 5 m profile (25.5 s at 20 m, 30.5 s at 25 m)',
+      abs(G.deliver_time(20.0, old_profile) - 25.5) < 1e-9 and abs(G.deliver_time(25.0, old_profile) - 30.5) < 1e-9)
+check('new 15 m / 15 m profile is shorter than the old one at both altitudes',
+      G.deliver_time(20.0) < G.deliver_time(20.0, old_profile) and G.deliver_time(25.0) < G.deliver_time(25.0, old_profile),
+      '%.1f s / %.1f s (extrapolated, not yet measured)' % (G.deliver_time(20.0), G.deliver_time(25.0)))
+
+# ---- 12 ft launch grid ----------------------------------------------------------------------------------------
+half = L.LAUNCH_GRID_FT * L.FT / 2
+viol = 0
+for s_ in range(1500):
+    sp = L.random_launch(s_)
+    a_, b_ = sp['uav1'], sp['uav2']
+    if math.dist(a_, b_) < 2 * L.DRONE_RADIUS_M + L.LAUNCH_CLEARANCE_M or not all(abs(v) + L.DRONE_RADIUS_M <= half + 1e-9 for p_ in (a_, b_) for v in p_):
+        viol += 1
+check('1500 random launches: both drones wholly inside the 12 ft grid and never closer than prop-tip clearance', viol == 0)
+check('launch draw is reproducible and varies with the seed', L.random_launch(7) == L.random_launch(7) and L.random_launch(7) != L.random_launch(8))
+w_ = ('<world><include><name>rescueswarm_quad</name><uri>model://rescueswarm_quad</uri><pose>0 0 0.32 0 0 0</pose></include>'
+      '<include><name>rescueswarm_quad_2</name><uri>model://rescueswarm_quad_2</uri><pose degrees="true">5 0 0.32 0 0 0</pose></include></world>')
+w2_, k_ = L.set_spawns(w_, {'uav1': (1.0, -0.9), 'uav2': (-0.8, 1.0)})
+check('world file spawn rewrite keeps z and reads back exactly', k_ == 2 and L.read_world(w2_)[0] == {'uav1': (1.0, -0.9), 'uav2': (-0.8, 1.0)} and '0.32' in w2_)
+try:
+    L.make_world('<world></world>', [], 't', {'uav1': (0, 0), 'uav2': (1, 1)}); ok_ = False
+except ValueError:
+    ok_ = True
+check('a base world without the drone includes is refused, not silently left at the old spawns', ok_)
+
+# ---- three-axis scenario builder (scn.py) -----------------------------------------------------------------------------
+import scn
+badx = 0
+for i_ in range(1, 151):
+    r_ = scn.build(shape=i_, launch=i_ * 3, people=i_ * 7)
+    d_ = L.dist_to_boundary(0, 0, r_['poly'])
+    if L.point_in_poly(0, 0, r_['poly']) or d_ < scn.MIN_LAUNCH_DIST or len(r_['humans']) != 10 or \
+            any(not L.point_in_poly(h['x'], h['y'], r_['poly']) for h in r_['humans']) or abs(L.poly_area(r_['poly']) - 1e5) > 300:
+        badx += 1
+check('150 random scenarios: launch always OUTSIDE the area, exactly 10 survivors, all inside, 10 ha', badx == 0)
+a_ = scn.build(shape=5, launch=9, people=3); b_ = scn.build(shape=5, launch=9, people=4)
+check('changing only the people seed keeps the area and the launch point', a_['poly'] == b_['poly'] and a_['spawns'] == b_['spawns'] and a_['humans'] != b_['humans'])
+c_ = scn.build(shape=5, launch=11, people=3)
+rel = lambda r: [(round(h['x'] - r['poly'][0][0], 1), round(h['y'] - r['poly'][0][1], 1)) for h in r['humans']]
+check('changing only the launch seed moves the same area and survivors rigidly', rel(a_) == rel(c_) and a_['meta']['dist'] != c_['meta']['dist'])
+d_ = scn.build(shape=6, launch=9, people=3)
+check('changing only the shape seed keeps the launch distance, direction and grid', a_['poly'] != d_['poly'] and a_['spawns'] == d_['spawns'] and (a_['meta']['dist'], a_['meta']['bearing']) == (d_['meta']['dist'], d_['meta']['bearing']))
+e_ = scn.build(**scn.parse_spec('shape=5,launch=9,people=3,dist=120,bearing=270'))
+cx_, cy_ = L.poly_centroid(e_['poly'])
+check('explicit dist and bearing are honoured', abs(e_['meta']['dist'] - 120) < 0.3 and abs((math.degrees(math.atan2(cx_, cy_)) % 360) - 270) < 1.0)
+check('spec string round-trips exactly (short, only pinned controls)', scn.build(**scn.parse_spec(e_['meta']['spec']))['humans'] == e_['humans'] and len(e_['meta']['spec']) < 80)
+try:
+    scn.build(shape=1, launch=1, people=1, dist=2.0); ok2_ = False
+except ValueError:
+    ok2_ = True
+check('a launch distance inside the launch-grid footprint is refused', ok2_)
+# concave outline: the launch point must stay outside even when the nearest boundary is across a bay
+conc = [(0, 0), (200, 0), (200, 200), (120, 200), (120, 60), (80, 60), (80, 200), (0, 200)]
+pc, got_, _ = L.place_outside(conc, 0.0, 30.0)
+check('place_outside handles a concave outline (distance measured to the real boundary)', not L.point_in_poly(0, 0, pc) and got_ >= 29.9)
 
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

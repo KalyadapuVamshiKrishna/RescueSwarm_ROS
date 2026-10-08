@@ -20,21 +20,31 @@ import swarm_lib as L
 import make_area
 import place_humans
 import gcs_core as G
+import scn
 
 FRAME_HZ = 15.0
 DT = 0.5
 
 
-def make_scenario(seed, n=10, layout='uniform', area_ha=10.0, min_spacing=10.0):
-    poly, _, _ = make_area.generate(seed, area_ha * 1e4, 0.8, 1.3, 0, 0.0, 0.0, 400.0, 0.45)
+SCN_DEFAULT = dict(n=10, layout='uniform', area_ha=10.0, min_spacing=10.0, edge_margin=3.0, irregularity=0.8,
+                   stretch=1.3, offset=0.0, bearing=0.0, max_extent=400.0, home_clear=20.0)
+
+
+def make_scenario(seed, n=10, layout='uniform', area_ha=10.0, min_spacing=10.0, **kw):
+    """Same generators and seeds as make_area.py / place_humans.py. The launch grid is centred on the origin;
+    --offset/--bearing move the AREA away from it. Returns polygon, survivors, launch positions."""
+    p = dict(SCN_DEFAULT, n=n, layout=layout, area_ha=area_ha, min_spacing=min_spacing, **kw)
+    poly, _, _ = make_area.generate(seed, p['area_ha'] * 1e4, p['irregularity'], p['stretch'], 0, p['offset'],
+                                    p['bearing'], p['max_extent'], 0.45)
+    spawns = L.random_launch(seed)
     rng = random.Random('humans-%d' % seed)
-    humans = place_humans.place(poly, n, rng, min_spacing, 3.0, 20.0, L.DEFAULT_SPAWNS, layout)
-    return poly, humans
+    humans = place_humans.place(poly, p['n'], rng, p['min_spacing'], p['edge_margin'], p['home_clear'], spawns, p['layout'])
+    return poly, humans, spawns
 
 
 class SimDrone:
     def __init__(self, name, origin, alt, cfg, humans, rng, kill_at=None):
-        self.name, self.origin, self.alt, self.cfg = name, origin, alt, cfg
+        self.name, self.origin, self.alt, self.cfg = name, tuple(origin), alt, cfg
         self.truth = [(h['x'], h['y']) for h in humans]
         self.rng = rng
         self.pos = tuple(origin)
@@ -53,9 +63,28 @@ class SimDrone:
         self.reloads = 0
         self.state = 'takeoff'
         self.act = dict(kind='takeoff', t_end=cfg['takeoff_s'], a=self.pos, b=self.pos, t_start=0.0)
+        self.t_takeoff_done = None
+        self.t_first_lane = None
 
     def ev(self, **kw):
         self.events.append(kw)
+
+    @property
+    def z(self):
+        """Height above launch, m (conservative: a delivery is counted at its LOWEST altitude)."""
+        a = self.act
+        if self.dead and a is None:
+            return self.alt
+        if a is None:
+            return self.alt
+        k = a['kind']
+        if k == 'takeoff':
+            return self.alt * min(1.0, (self.t - a['t_start']) / max(a['t_end'] - a['t_start'], 1e-6))
+        if k == 'serve':
+            return min(self.cfg['drop_alt'], self.cfg['refine_alt'])
+        if k == 'reloading':
+            return 0.0
+        return self.alt
 
     # --- activity helpers --------------------------------------------------------------------
     def start(self, kind, a, b, dur, **kw):
@@ -107,8 +136,11 @@ class SimDrone:
         k = a['kind']
         self.act = None
         if k == 'takeoff':
+            self.t_takeoff_done = self.t
             self.ev(type='takeoff')
         elif k == 'transit':
+            if self.t_first_lane is None:
+                self.t_first_lane = self.t
             self.move('fly', (a['lane']['x1'], a['lane']['y']), lane=a['lane'])
         elif k == 'fly':
             self.flown.add(a['lane']['id'])
@@ -221,19 +253,34 @@ class Independent:
     take_plans = tick
 
 
-def run(seed, n=10, layout='uniform', coordinated=True, kill=None, cfg=None, max_t=3000.0):
+def run_spec(spec, coordinated=True, kill=None, cfg=None, max_t=3000.0, alts=(20.0, 25.0), lane_m=L.LANE_M):
+    """Fly one scenario built from the three axes (spec = scn.build keywords, e.g. dict(shape=3, launch=7, people=2))."""
+    r = scn.build(**spec)
+    return _simulate(r['poly'], r['humans'], r['spawns'], r['meta'], coordinated, kill, cfg, max_t, alts, lane_m)
+
+
+def run(seed, n=10, layout='uniform', coordinated=True, kill=None, cfg=None, max_t=3000.0, scn=None):
+    """Legacy entry (launch grid at the origin, area offset by make_area). Kept for the old experiments."""
+    scn = dict(scn or {})
+    scn.setdefault('n', n)
+    scn.setdefault('layout', layout)
+    poly, humans, spawns = make_scenario(seed, **scn)
+    return _simulate(poly, humans, spawns, dict(seed=seed), coordinated, kill, cfg, max_t, (20.0, 25.0), L.LANE_M)
+
+
+def _simulate(poly, humans, spawns, meta, coordinated, kill, cfg, max_t, alts, lane_m):
     cfg = dict(G.CFG, **(cfg or {}))
-    poly, humans = make_scenario(seed, n, layout)
-    starts = [L.DEFAULT_SPAWNS['uav1'], L.DEFAULT_SPAWNS['uav2']]
-    legs = G.make_initial_legs(poly, starts)
-    info = {'uav1': dict(origin=starts[0], alt=20.0), 'uav2': dict(origin=starts[1], alt=25.0)}
-    rng = random.Random(seed)
+    starts = [spawns['uav1'], spawns['uav2']]
+    legs = G.make_initial_legs(poly, starts, lane_m)
+    info = {'uav1': dict(origin=starts[0], alt=alts[0]), 'uav2': dict(origin=starts[1], alt=alts[1])}
+    rng = random.Random(str(meta.get('spec', meta.get('seed'))))
     kill = kill or {}
     drones = {u: SimDrone(u, info[u]['origin'], info[u]['alt'], cfg, humans, rng, kill.get(u)) for u in info}
     coord = G.Coordinator(info, legs, cfg) if coordinated else Independent(info, legs, cfg)
-    t, next_tick, plans_in = 0.0, 0.0, {}
+    t, next_tick = 0.0, 0.0
     last_release = 0.0
     barrier_t = None
+    min_sep = (1e9, 0.0, 1e9)      # (3D distance, time, horizontal distance at that moment)
     while t < max_t:
         t += DT
         for u, d in drones.items():
@@ -249,6 +296,11 @@ def run(seed, n=10, layout='uniform', coordinated=True, kill=None, cfg=None, max
                 if ev['type'] == 'release':
                     last_release = t
                 coord.on_event(u, ev, t)
+        d1, d2 = drones["uav1"], drones["uav2"]
+        if d1.z >= 10.0 and d2.z >= 10.0:                      # both airborne (launch and landing are in one 12 ft square by design)
+            hz = math.dist(d1.pos, d2.pos); d3 = math.hypot(hz, d1.z - d2.z)
+            if d3 < min_sep[0]:
+                min_sep = (d3, t, hz)
         if t >= next_tick:
             next_tick = t + 1.0
             for u, p in coord.tick(t).items():
@@ -264,10 +316,13 @@ def run(seed, n=10, layout='uniform', coordinated=True, kill=None, cfg=None, max
         if math.dist((x, y), (humans[j]['x'], humans[j]['y'])) < 1.5:
             got.setdefault(j, []).append(u)
     found = len({i for d in drones.values() for i in d.found})
-    return dict(seed=seed, layout=layout, n=len(humans), found=found, delivered=len(got),
+    live = [d for d in drones.values() if d.t_first_lane is not None and d.t_takeoff_done is not None]
+    transit = sum(d.t_first_lane - d.t_takeoff_done for d in live) / len(live) if live else 0.0
+    return dict(seed=meta.get('seed'), meta=meta, layout=meta.get('layout'), n=len(humans), found=found, delivered=len(got),
                 dup=sum(1 for v in got.values() if len(v) > 1), mission_s=last_release,
-                barrier_s=barrier_t, per_drone={u: len(d.releases) for u, d in drones.items()},
+                barrier_s=barrier_t, transit_in_s=transit, per_drone={u: len(d.releases) for u, d in drones.items()},
                 reloads=sum(d.reloads for d in drones.values()), dead=[u for u, d in drones.items() if d.dead],
+                min_sep_m=min_sep[0], min_sep_t=min_sep[1], launch=spawns, poly=poly, humans=humans, legs=legs,
                 log=getattr(coord, 'log', []), end=t)
 
 

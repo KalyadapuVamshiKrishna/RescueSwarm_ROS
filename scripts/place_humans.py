@@ -79,6 +79,9 @@ def main():
                     help='move a polygon that is far from the simulator home onto it (default auto: if > 3 km away)')
     ap.add_argument('--offset', type=float, default=0.0, help='with recentring: distance of the area centre from launch, m')
     ap.add_argument('--bearing', type=float, default=0.0, help='with recentring: direction of that offset, deg clockwise from north')
+    ap.add_argument('--launch-grid-ft', type=float, default=L.LAUNCH_GRID_FT, help='side of the square launch grid, ft (default 12)')
+    ap.add_argument('--launch-seed', default=None, help='seed for the launch positions inside the grid (default: the --seed value)')
+    ap.add_argument('--fixed-launch', action='store_true', help='keep the base world launch points (0,0) and (5,0) instead of a random draw in the grid')
     ap.add_argument('--base-world', default=None, help='base world SDF (default ~/rescueswarm_sim/worlds/iris_runway.sdf)')
     ap.add_argument('--out', default=None, help='output folder (default: the KML\'s own folder)')
     ap.add_argument('--name', default=None)
@@ -107,6 +110,11 @@ def main():
     base = find_base_world(A.base_world)
     base_text = open(base).read()
     spawns, _ = L.read_world(base_text)
+    launch = None
+    if not A.fixed_launch:
+        launch = dict(grid_ft=A.launch_grid_ft, seed=str(A.launch_seed if A.launch_seed is not None else A.seed), radius_m=round(L.DRONE_RADIUS_M, 4))
+        spawns = L.random_launch(launch['seed'], A.launch_grid_ft, n=A.drones)
+        print('launch positions inside the %.0f ft grid (seed %s): %s' % (A.launch_grid_ft, launch['seed'], '  '.join('%s (%.2f, %.2f)' % (u, x, y) for u, (x, y) in spawns.items())))
     rng = random.Random('humans-%d' % A.seed)
     humans = place(poly, A.n, rng, A.min_spacing, A.edge_margin, A.home_clear, spawns, A.layout)
 
@@ -120,7 +128,7 @@ def main():
     for h in humans:
         share[min(ylane, key=lambda t: abs(t[0] - h['y']))[1]] += 1
 
-    world, removed = L.make_world(base_text, humans, '(seed %d, %s, %s)' % (A.seed, A.layout, name))
+    world, removed = L.make_world(base_text, humans, '(seed %d, %s, %s)' % (A.seed, A.layout, name), None if A.fixed_launch else spawns)
     open(os.path.join(out, 'world.sdf'), 'w').write(world)
     L.write_scenario_kml(os.path.join(out, 'scenario.kml'), name, poly, humans, plans, spawns)
     L.write_poly(os.path.join(out, 'area.poly'), poly)
@@ -129,7 +137,7 @@ def main():
     L.write_svg(os.path.join(out, 'preview.svg'), '%s: %d survivors, %s layout' % (name, len(humans), A.layout), poly, humans, plans, spawns)
     json.dump({'name': name, 'created': time.strftime('%Y-%m-%d %H:%M:%S'), 'humans_seed': A.seed,
                'home': {'lat': L.HOME_LAT, 'lon': L.HOME_LON},
-               'spawns': {u: list(v) for u, v in spawns.items()}, 'area_m2': round(area, 1),
+               'spawns': {u: list(v) for u, v in spawns.items()}, 'launch': launch, 'area_m2': round(area, 1),
                'polygon': poly, 'humans': humans,
                'plan': {'count': A.drones, 'lane_m': A.lane, 'overshoot_m': L.OVERSHOOT_M,
                         'alts': {'uav%d' % (i + 1): a for i, a in enumerate(alts)}},

@@ -28,8 +28,11 @@ import swarm_lib as L
 
 CFG = dict(
     cruise_ms=L.CRUISE_MS,   # [measured] 8.9 m/s average over a 200 m leg (Phase 3 T6)
-    deliver_base_s=5.5,      # [measured, wall-clock, tools-v5 run on rand_21] non-travel time of one delivery cycle
-    deliver_s_per_m=1.0,     #   = base + per_m x search altitude: 25.5 s at 20 m (uav1), 30.5 s at 25 m (uav2); travel is separate
+    refine_alt=15.0,         # re-observation altitude before a drop, m (v4 default; was 8 m)
+    drop_alt=15.0,           # payload release altitude, m (was 5 m; the BOM winch lowers the kit from 10-15 m)
+    deliver_fixed_s=10.5,    # [fitted to two measured runs] non-vertical part of a delivery cycle: holds (2 s + 5 s) + goto overheads
+    vertical_ms=2.0,         # [fitted] effective vertical speed. 10.5 s + 0.5 s/m x vertical metres reproduces the measured
+                             #   25.5 s (uav1, 20 m) and 30.5 s (uav2, 25 m) for the old 8 m / 5 m profile. EXTRAPOLATED to the new profile
     deliver_s=28.0,          # fallback when a drone has no altitude (mean of the two measurements)
     merge_m=4.0,             # same as ai_node's de-duplication radius
     kits=6,                  # BOM: 6 kits per drone
@@ -48,8 +51,12 @@ def _d(a, b):
 
 
 def deliver_time(alt, cfg=CFG):
-    """Non-travel seconds of one delivery cycle (descend, re-observe, hold, climb) at search altitude alt."""
-    return cfg['deliver_base_s'] + cfg['deliver_s_per_m'] * alt if alt else cfg['deliver_s']
+    """Non-travel seconds of one delivery cycle for a drone surveying at `alt`: descend to the re-observation
+    altitude, descend to the drop altitude, hold, climb back to `alt`. Vertical metres / vertical_ms + fixed holds."""
+    if not alt:
+        return cfg['deliver_s']
+    vert = abs(alt - cfg['refine_alt']) + abs(cfg['refine_alt'] - cfg['drop_alt']) + abs(alt - cfg['drop_alt'])
+    return cfg['deliver_fixed_s'] + vert / cfg['vertical_ms']
 
 
 # ----------------------------------------------------------------------------- detection fusion
