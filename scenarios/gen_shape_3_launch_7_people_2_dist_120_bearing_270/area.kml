@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>gen_shape_3_launch_7_people_2_dist_120_bearing_270</name>
+
+  <Style id="area"><LineStyle><color>ff0000ff</color><width>3</width></LineStyle><PolyStyle><color>2600ff00</color></PolyStyle></Style>
+  <Style id="outline"><LineStyle><color>ff0000ff</color><width>3</width></LineStyle></Style>
+  <Style id="human"><IconStyle><color>ff0000ff</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LabelStyle><scale>0.7</scale></LabelStyle></Style>
+  <Style id="home"><IconStyle><color>ff00ffff</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/triangle.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>
+  <Style id="lane1"><LineStyle><color>ffff8000</color><width>2</width></LineStyle></Style>
+  <Style id="lane2"><LineStyle><color>ff00c000</color><width>2</width></LineStyle></Style>
+  <Style id="lane3"><LineStyle><color>ff00a5ff</color><width>2</width></LineStyle></Style>
+  <Style id="det1"><IconStyle><color>ffff8000</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="det2"><IconStyle><color>ff00c000</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="rel1"><IconStyle><color>ffff0000</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="rel2"><IconStyle><color>ff008000</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+<Placemark><name>Search area (10.00 ha)</name><description></description><styleUrl>#area</styleUrl><Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>149.1614024,-35.3624016,0 149.1611492,-35.3626490,0 149.1598560,-35.3623319,0 149.1594079,-35.3629954,0 149.1600121,-35.3635084,0 149.1609854,-35.3641588,0 149.1615942,-35.3646591,0 149.1621018,-35.3649135,0 149.1630953,-35.3650264,0 149.1634795,-35.3646187,0 149.1637726,-35.3641132,0 149.1640137,-35.3639109,0 149.1638711,-35.3630817,0 149.1639232,-35.3625709,0 149.1633388,-35.3619896,0 149.1624768,-35.3615510,0 149.1614751,-35.3615338,0 149.1614024,-35.3624016,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Search area outline</name><styleUrl>#outline</styleUrl><LineString><tessellate>1</tessellate><coordinates>149.1614024,-35.3624016,0 149.1611492,-35.3626490,0 149.1598560,-35.3623319,0 149.1594079,-35.3629954,0 149.1600121,-35.3635084,0 149.1609854,-35.3641588,0 149.1615942,-35.3646591,0 149.1621018,-35.3649135,0 149.1630953,-35.3650264,0 149.1634795,-35.3646187,0 149.1637726,-35.3641132,0 149.1640137,-35.3639109,0 149.1638711,-35.3630817,0 149.1639232,-35.3625709,0 149.1633388,-35.3619896,0 149.1624768,-35.3615510,0 149.1614751,-35.3615338,0 149.1614024,-35.3624016,0</coordinates></LineString></Placemark>
+</Document>
+</kml>

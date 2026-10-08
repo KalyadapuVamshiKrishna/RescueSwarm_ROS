@@ -1,0 +1,10 @@
+[gcs] [INFO] [1791474179.449726414] [gcs_coordinator]: plan -> uav1: seq 1 survey (7 lanes, 0 queue items)
+[gcs] [INFO] [1791474179.449956315] [gcs_coordinator]: plan -> uav2: seq 2 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791474179.450102981] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 13 survey lanes planned
+[gcs] [INFO] [1791474512.592902053] [gcs_coordinator]: plan -> uav1: seq 3 deliver (7 lanes, 8 queue items)
+[gcs] [INFO] [1791474512.593099364] [gcs_coordinator]: plan -> uav2: seq 4 deliver (6 lanes, 6 queue items)
+[gcs] [INFO] [1791474512.593232463] [gcs_coordinator]: {"kind": "barrier", "t": 1791474512.59, "targets": 13}
+[gcs] [INFO] [1791474512.593363028] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 255.7, "routes": {"uav1": [8, 6, 5, 4, 3, 2, "reload", 1], "uav2": [13, 10, 11, 9, 7, 12]}, "t": 1791474512.59}
+[gcs] [INFO] [1791474788.450431122] [gcs_coordinator]: plan -> uav1: seq 5 final (7 lanes, 8 queue items)
+[gcs] [INFO] [1791474788.450614456] [gcs_coordinator]: plan -> uav2: seq 6 final (6 lanes, 6 queue items)
+[gcs] [INFO] [1791474788.450763997] [gcs_coordinator]: {"kind": "done", "t": 1791474788.45}

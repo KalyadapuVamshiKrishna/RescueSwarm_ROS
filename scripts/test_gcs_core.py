@@ -210,5 +210,18 @@ conc = [(0, 0), (200, 0), (200, 200), (120, 200), (120, 60), (80, 60), (80, 200)
 pc, got_, _ = L.place_outside(conc, 0.0, 30.0)
 check('place_outside handles a concave outline (distance measured to the real boundary)', not L.point_in_poly(0, 0, pc) and got_ >= 29.9)
 
+# ---- real-world base files have surprises: commented-out and duplicate drone includes -------------------------------------
+w3_ = ('<world>\n<!-- old test drone\n<include><name>rescueswarm_quad</name><uri>model://rescueswarm_quad</uri><pose>9 9 0.32 0 0 0</pose></include>\n-->\n'
+       '<include><name>rescueswarm_quad</name><uri>model://rescueswarm_quad</uri><pose>0 0 0.32 0 0 0</pose></include>\n'
+       '<include><name>rescueswarm_quad_2</name><uri>model://rescueswarm_quad_2</uri><pose>5 0 0.32 0 0 0</pose></include>\n</world>')
+o3_, _ = L.make_world(w3_, [], 't', {'uav1': (0.5, 0.5), 'uav2': (-1.0, 1.0)})
+check('a commented-out duplicate include is left alone and the live ones are rewritten', 'pose>9 9 0.32' in o3_ and L.spawn_matches(o3_)['uav1'][0][1] == 'commented-out' and ' 0.50 0.50 0.32' in o3_ or '0.50 0.50 0.32' in o3_)
+w4_ = w3_.replace('<!--', '').replace('-->', '')
+try:
+    L.make_world(w4_, [], 't', {'uav1': (0.5, 0.5), 'uav2': (-1.0, 1.0)}); msg_ = ''
+except ValueError as e_:
+    msg_ = str(e_)
+check('two LIVE includes of one drone are refused with the line numbers shown', 'uav1' in msg_ and 'live include' in msg_ and '[' in msg_, msg_[:110])
+
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

@@ -441,23 +441,67 @@ def random_launch(seed, grid_ft=LAUNCH_GRID_FT, n=2, radius=DRONE_RADIUS_M, clea
 
 
 _SPAWN_MODEL = {'uav1': 'rescueswarm_quad', 'uav2': 'rescueswarm_quad_2'}
+_COMMENT = re.compile(r'<!--.*?-->', re.S)
+
+
+def _spawn_re(model):
+    return re.compile(r'(<uri>model://%s</uri>\s*<pose[^>]*>)([^<]+)(</pose>)' % re.escape(model))
+
+
+def spawn_matches(world_text):
+    """{uav: [(line number, 'live' | 'commented-out'), ...]} for every drone include with a pose in the world file."""
+    spans = [m.span() for m in _COMMENT.finditer(world_text)]
+    out = {}
+    for u, model in _SPAWN_MODEL.items():
+        out[u] = []
+        for m in _spawn_re(model).finditer(world_text):
+            live = not any(a <= m.start() < b for a, b in spans)
+            out[u].append((world_text.count('\n', 0, m.start()) + 1, 'live' if live else 'commented-out'))
+    return out
 
 
 def set_spawns(world_text, spawns):
-    """Rewrite the x, y of each drone's include pose in a world file (z and yaw are kept). Returns (text, count)."""
+    """Rewrite the x, y of each drone's include pose in a world file (z and yaw are kept). Only LIVE includes are
+    touched: anything inside an XML comment is left alone. Returns (text, number of live includes rewritten)."""
     count = 0
-    for u, model in _SPAWN_MODEL.items():
-        if u not in spawns:
-            continue
-        pat = re.compile(r'(<uri>model://%s</uri>\s*<pose[^>]*>)([^<]+)(</pose>)' % re.escape(model))
+    pieces, pos = [], 0
+    for m in _COMMENT.finditer(world_text):
+        pieces.append((False, world_text[pos:m.start()]))
+        pieces.append((True, m.group(0)))
+        pos = m.end()
+    pieces.append((False, world_text[pos:]))
+    out = []
+    for is_comment, seg in pieces:
+        if not is_comment:
+            for u, model in _SPAWN_MODEL.items():
+                if u not in spawns:
+                    continue
 
-        def sub(m, xy=spawns[u]):
-            v = m.group(2).split()
-            v[0], v[1] = '%.2f' % xy[0], '%.2f' % xy[1]
-            return m.group(1) + ' '.join(v) + m.group(3)
-        world_text, k = pat.subn(sub, world_text)
-        count += k
-    return world_text, count
+                def sub(m, xy=spawns[u]):
+                    v = m.group(2).split()
+                    v[0], v[1] = '%.2f' % xy[0], '%.2f' % xy[1]
+                    return m.group(1) + ' '.join(v) + m.group(3)
+                seg, k = _spawn_re(model).subn(sub, seg)
+                count += k
+        out.append(seg)
+    return ''.join(out), count
+
+
+def check_spawn_matches(world_text, spawns):
+    """Raise a ValueError that SHOWS what was found if each drone does not have exactly one live include with a pose."""
+    found = spawn_matches(world_text)
+    bad = []
+    for u in spawns:
+        if u not in _SPAWN_MODEL:
+            continue
+        live = [ln for ln, st in found[u] if st == 'live']
+        if len(live) != 1:
+            bad.append('%s (model://%s): %d live include(s) with a pose %s, %d commented out %s'
+                       % (u, _SPAWN_MODEL[u], len(live), live,
+                          len(found[u]) - len(live), [ln for ln, st in found[u] if st != 'live']))
+    if bad:
+        raise ValueError('the base world must have exactly ONE live include with a <pose> per drone, but: ' + '; '.join(bad) +
+                         '. Check with:  grep -n "rescueswarm_quad" <world file>')
 
 
 # ----------------------------------------------------------------------------- launch point OUTSIDE the area
@@ -510,9 +554,8 @@ def make_world(base_text, humans, note='', spawns=None):
         raise ValueError('base world has no </world>')
     out = stripped[:i] + block + stripped[i:]
     if spawns:
-        out, k = set_spawns(out, spawns)
-        if k != len([u for u in spawns if u in _SPAWN_MODEL]):
-            raise ValueError('could not find every drone include with a <pose> in the base world (found %d)' % k)
+        check_spawn_matches(out, spawns)
+        out, _ = set_spawns(out, spawns)
     return out, removed
 
 

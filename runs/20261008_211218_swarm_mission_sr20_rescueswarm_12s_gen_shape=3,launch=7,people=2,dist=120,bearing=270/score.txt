@@ -1,0 +1,44 @@
+scenario gen_shape_3_launch_7_people_2_dist_120_bearing_270: 10 survivors, 10.0 ha, layout uniform
+== DETECTIONS (world frame)
+survivor   found by     best err m
+human_1    uav1+uav2          0.09
+human_2    uav1+uav2          0.08
+human_3    uav1+uav2          0.07
+human_4    uav1+uav2          0.02
+human_5    uav1+uav2          0.11
+human_6    uav1+uav2          0.05
+human_7    uav2               0.08
+human_8    uav1+uav2          0.08
+human_9    uav2               0.04
+human_10   uav1+uav2          0.03
+
+found 10/10 | seen by both drones: 8 | false positives: 3 [('uav2', 2.7, 13.0), ('uav2', -10.0, -6.8), ('uav2', -15.1, -12.6)]
+geolocation (best per survivor): mean 0.06 m, max 0.11 m, within 1 m: 10/10
+  uav1: 8 survivors confirmed
+  uav2: 10 survivors confirmed
+
+== DELIVERIES (release point vs true position)
+human_1    uav1 0.11 m
+human_2    uav2 0.08 m
+human_3    uav2 0.10 m
+human_4    uav1 0.12 m
+human_5    uav1 0.10 m
+human_6    uav1 0.05 m
+human_7    uav2 0.05 m
+human_8    uav2 0.04 m
+human_9    uav2 0.02 m
+human_10   uav2 0.05 m
+
+delivered 10/10 | delivered more than once: 0 | deliveries to nobody: 3
+drop error: mean 0.07 m, max 0.12 m, within 1 m: 10/10
+  uav1: 4 deliveries
+  uav2: 6 deliveries
+== GCS COORDINATOR
+survey phase (start -> every living drone done): 5.5 min wall / 4.4 min sim, 13 targets fused
+first allocation: predicted delivery makespan 255.7 s  routes {'uav1': [8, 6, 5, 4, 3, 2, 'reload', 1], 'uav2': [13, 10, 11, 9, 7, 12]}
+delivery phase actual: 4.6 min wall / 3.7 min sim  (predicted 255.7 s sim = 319.6 s wall)
+   -> if actual sim time >> predicted, revise deliver_fixed_s / vertical_ms / cruise_ms in gcs_core.py
+mission (start -> last release): 10.1 min wall / 8.1 min sim
+  uav1: 7 releases
+  uav2: 6 releases
+reload trips in the last allocation: 1 | allocations made: 1 | final state: done

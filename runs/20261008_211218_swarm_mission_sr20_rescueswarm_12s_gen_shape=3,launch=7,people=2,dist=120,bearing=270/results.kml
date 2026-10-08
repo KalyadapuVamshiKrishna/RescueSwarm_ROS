@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>20261008_211218_swarm_mission_sr20_rescueswarm_12s_gen_shape=3,launch=7,people=2,dist=120,bearing=270</name>
+
+  <Style id="area"><LineStyle><color>ff0000ff</color><width>3</width></LineStyle><PolyStyle><color>2600ff00</color></PolyStyle></Style>
+  <Style id="outline"><LineStyle><color>ff0000ff</color><width>3</width></LineStyle></Style>
+  <Style id="human"><IconStyle><color>ff0000ff</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LabelStyle><scale>0.7</scale></LabelStyle></Style>
+  <Style id="home"><IconStyle><color>ff00ffff</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/triangle.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>
+  <Style id="lane1"><LineStyle><color>ffff8000</color><width>2</width></LineStyle></Style>
+  <Style id="lane2"><LineStyle><color>ff00c000</color><width>2</width></LineStyle></Style>
+  <Style id="lane3"><LineStyle><color>ff00a5ff</color><width>2</width></LineStyle></Style>
+  <Style id="det1"><IconStyle><color>ffff8000</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="det2"><IconStyle><color>ff00c000</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="rel1"><IconStyle><color>ffff0000</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="rel2"><IconStyle><color>ff008000</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+<Placemark><name>Search area (10.00 ha)</name><description></description><styleUrl>#area</styleUrl><Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>149.1614024,-35.3624016,0 149.1611492,-35.3626490,0 149.1598560,-35.3623319,0 149.1594079,-35.3629954,0 149.1600121,-35.3635084,0 149.1609854,-35.3641588,0 149.1615942,-35.3646591,0 149.1621018,-35.3649135,0 149.1630953,-35.3650264,0 149.1634795,-35.3646187,0 149.1637726,-35.3641132,0 149.1640137,-35.3639109,0 149.1638711,-35.3630817,0 149.1639232,-35.3625709,0 149.1633388,-35.3619896,0 149.1624768,-35.3615510,0 149.1614751,-35.3615338,0 149.1614024,-35.3624016,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Search area outline</name><styleUrl>#outline</styleUrl><LineString><tessellate>1</tessellate><coordinates>149.1614024,-35.3624016,0 149.1611492,-35.3626490,0 149.1598560,-35.3623319,0 149.1594079,-35.3629954,0 149.1600121,-35.3635084,0 149.1609854,-35.3641588,0 149.1615942,-35.3646591,0 149.1621018,-35.3649135,0 149.1630953,-35.3650264,0 149.1634795,-35.3646187,0 149.1637726,-35.3641132,0 149.1640137,-35.3639109,0 149.1638711,-35.3630817,0 149.1639232,-35.3625709,0 149.1633388,-35.3619896,0 149.1624768,-35.3615510,0 149.1614751,-35.3615338,0 149.1614024,-35.3624016,0</coordinates></LineString></Placemark>
+<Folder><name>Launch points</name>
+<Placemark><name>uav1 launch</name><description></description><styleUrl>#home</styleUrl><Point><coordinates>149.1652453,-35.3632554,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 launch</name><description></description><styleUrl>#home</styleUrl><Point><coordinates>149.1652356,-35.3632706,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Survivors (ground truth)</name>
+<Placemark><name>human_1</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1624656,-35.3630310,0</coordinates></Point></Placemark>
+<Placemark><name>human_2</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1620554,-35.3643610,0</coordinates></Point></Placemark>
+<Placemark><name>human_3</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1619182,-35.3646662,0</coordinates></Point></Placemark>
+<Placemark><name>human_4</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1620996,-35.3632027,0</coordinates></Point></Placemark>
+<Placemark><name>human_5</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1616270,-35.3630764,0</coordinates></Point></Placemark>
+<Placemark><name>human_6</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1596251,-35.3627697,0</coordinates></Point></Placemark>
+<Placemark><name>human_7</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1629049,-35.3624596,0</coordinates></Point></Placemark>
+<Placemark><name>human_8</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1626222,-35.3639573,0</coordinates></Point></Placemark>
+<Placemark><name>human_9</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1618258,-35.3618145,0</coordinates></Point></Placemark>
+<Placemark><name>human_10</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1611047,-35.3638869,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>uav1 detections</name>
+<Placemark><name>det 0</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1619111,-35.3646672,0</coordinates></Point></Placemark>
+<Placemark><name>det 1</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1620631,-35.3643608,0</coordinates></Point></Placemark>
+<Placemark><name>det 2</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1626232,-35.3639558,0</coordinates></Point></Placemark>
+<Placemark><name>det 3</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1611127,-35.3638888,0</coordinates></Point></Placemark>
+<Placemark><name>det 4</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1620994,-35.3632025,0</coordinates></Point></Placemark>
+<Placemark><name>det 5</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1596246,-35.3627695,0</coordinates></Point></Placemark>
+<Placemark><name>det 6</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1616260,-35.3630759,0</coordinates></Point></Placemark>
+<Placemark><name>det 7</name><description></description><styleUrl>#det1</styleUrl><Point><coordinates>149.1624646,-35.3630308,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>uav2 detections</name>
+<Placemark><name>det 0</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1652666,-35.3631449,0</coordinates></Point></Placemark>
+<Placemark><name>det 2</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1651273,-35.3633233,0</coordinates></Point></Placemark>
+<Placemark><name>det 3</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1650711,-35.3633748,0</coordinates></Point></Placemark>
+<Placemark><name>det 4</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1624720,-35.3630310,0</coordinates></Point></Placemark>
+<Placemark><name>det 5</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1621030,-35.3632003,0</coordinates></Point></Placemark>
+<Placemark><name>det 6</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1616326,-35.3630778,0</coordinates></Point></Placemark>
+<Placemark><name>det 7</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1596218,-35.3627716,0</coordinates></Point></Placemark>
+<Placemark><name>det 8</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1629052,-35.3624590,0</coordinates></Point></Placemark>
+<Placemark><name>det 9</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1618256,-35.3618143,0</coordinates></Point></Placemark>
+<Placemark><name>det 10</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1626227,-35.3639567,0</coordinates></Point></Placemark>
+<Placemark><name>det 12</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1620557,-35.3643604,0</coordinates></Point></Placemark>
+<Placemark><name>det 13</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1619190,-35.3646662,0</coordinates></Point></Placemark>
+<Placemark><name>det 15</name><description></description><styleUrl>#det2</styleUrl><Point><coordinates>149.1611049,-35.3638866,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>uav1 release points</name>
+<Placemark><name>uav1 #8</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1596252,-35.3627702,0</coordinates></Point></Placemark>
+<Placemark><name>uav1 #6</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1616260,-35.3630761,0</coordinates></Point></Placemark>
+<Placemark><name>uav1 #5</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1621005,-35.3632020,0</coordinates></Point></Placemark>
+<Placemark><name>uav1 #4</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1624644,-35.3630312,0</coordinates></Point></Placemark>
+<Placemark><name>uav1 #3</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1650710,-35.3633750,0</coordinates></Point></Placemark>
+<Placemark><name>uav1 #2</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1651271,-35.3633234,0</coordinates></Point></Placemark>
+<Placemark><name>uav1 #1</name><description></description><styleUrl>#rel1</styleUrl><Point><coordinates>149.1652668,-35.3631449,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>uav2 release points</name>
+<Placemark><name>uav2 #13</name><description></description><styleUrl>#rel2</styleUrl><Point><coordinates>149.1618260,-35.3618146,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 #10</name><description></description><styleUrl>#rel2</styleUrl><Point><coordinates>149.1629053,-35.3624594,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 #11</name><description></description><styleUrl>#rel2</styleUrl><Point><coordinates>149.1626221,-35.3639570,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 #9</name><description></description><styleUrl>#rel2</styleUrl><Point><coordinates>149.1620556,-35.3643603,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 #7</name><description></description><styleUrl>#rel2</styleUrl><Point><coordinates>149.1619189,-35.3646655,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 #12</name><description></description><styleUrl>#rel2</styleUrl><Point><coordinates>149.1611042,-35.3638870,0</coordinates></Point></Placemark>
+</Folder>
+</Document>
+</kml>
