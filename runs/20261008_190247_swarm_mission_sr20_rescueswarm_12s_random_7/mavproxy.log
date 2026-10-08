@@ -1,0 +1,21 @@
+Connect tcp:127.0.0.1:5760 source_system=255
+Connect tcp:127.0.0.1:5770 source_system=255
+Log Directory: /home/niat/rescueswarm_sim/runs/20261008_190247_swarm_mission_sr20_rescueswarm_12s_random_7
+Telemetry log: /home/niat/rescueswarm_sim/runs/20261008_190247_swarm_mission_sr20_rescueswarm_12s_random_7/flight.tlog
+Waiting for heartbeat from tcp:127.0.0.1:5760
+Detected vehicle 1:1 on link 0
+online system 1
+STABILIZE> Mode STABILIZE
+
+
+Init ArduCopter V4.8.0-dev (9165d224)
+
+Free RAM: 524288
+Booting 0/0
+Firmware change: erasing EEPROM...
+done.
+0 0 0 AP_Logger_File: buffer size=204800
+Detected vehicle 2:1 on link 1
+AP: RCInput: decoding UDP (Pulses)
+AP: Initialising ArduPilot
+AP: Calibrating barometer

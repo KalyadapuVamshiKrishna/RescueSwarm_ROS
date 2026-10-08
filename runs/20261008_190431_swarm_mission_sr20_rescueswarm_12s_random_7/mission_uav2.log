@@ -1,0 +1,5 @@
+[uav2] [INFO] [1791466515.540883829] [rescue_mission_uav2]: waiting for FCU connection, local pose and a GCS plan...
+[uav2] [INFO] [1791466515.541380049] [rescue_mission_uav2]: plan seq 2: survey, 6 lanes, 0 queue items
+[uav2] [INFO] [1791466544.638669561] [rescue_mission_uav2]: survey lane uav2-1 (1/6)  y=21 m  x -191 -> 203
+[uav2] [INFO] [1791466611.231813466] [rescue_mission_uav2]: survey lane uav2-2 (2/6)  y=50 m  x 199 -> -190
+[uav2] [INFO] [1791466660.017545671] [rescue_mission_uav2]: survey lane uav2-3 (3/6)  y=80 m  x -188 -> 168

@@ -1,0 +1,4 @@
+swarm_view: port 8090 is already in use (Address already in use).
+  Probably an earlier swarm_view; stop it with:  pkill -9 -f swarm_view.py
+  or pick another port with --port
+terminate called without an active exception

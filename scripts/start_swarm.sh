@@ -1,11 +1,13 @@
 #!/bin/bash
 # RescueSwarm two-drone run: one command = one fully logged, scored run.
-# Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none] [scenario=default]
+# Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none] [scenario=default] [fault]
+#   fault (optional, scenario maps only): uavN:mission@SECONDS  kill that drone's mission program SECONDS after the missions start
+#                                         uavN:sitl@SECONDS     kill that drone's flight controller (total loss of the aircraft)
 #   scenario:  default           the original fixed world (10 survivors, +-170 m box)   -> rescue_mission_v2.py
 #              random:SEED       a random 10 ha polygon + random survivors, made on the fly (kept for reuse)
 #              NAME              a folder in scenarios/ (made by make_area.py + place_humans.py)
 #              path/to/area.kml  any polygon drawn in Google Earth / Mission Planner
-PARM=${1:-rescueswarm_12s.parm}; SR=${2:-20}; MODE=${3:-mission}; SCEN=${4:-default}; LAUNCH_PID=""
+PARM=${1:-rescueswarm_12s.parm}; SR=${2:-20}; MODE=${3:-mission}; SCEN=${4:-default}; FAULT=${5:-}; LAUNCH_PID=""
 S=~/rescueswarm_sim; BIN=~/ardupilot/build/sitl/bin/arducopter
 SCEN_TAG=$(basename "$SCEN" .kml | tr ':/' '__')
 
@@ -66,18 +68,19 @@ declare -A YLIM=([uav1]="-170 -20" [uav2]="10 160") ALT=([uav1]=20 [uav2]=25)
 
 cleanup() {
   echo; echo "== stopping and archiving to $RUN"
-  pkill -TERM -f "python3 .*rescue_mission" 2>/dev/null
+  pkill -TERM -f "python3 .*rescue_mission" 2>/dev/null; pkill -TERM -f "python3 .*gcs_coordinator" 2>/dev/null
   [ -n "$LAUNCH_PID" ] && kill -INT $LAUNCH_PID 2>/dev/null && sleep 3     # ai_nodes write final CSVs
   if [ -n "$LAUNCH_PID" ]; then
     cp $S/detections_uav*.csv $S/deliveries_uav*.csv "$RUN/" 2>/dev/null
     python3 $S/scripts/compare_swarm.py "$RUN" > "$RUN/score.txt" 2>&1
+    python3 $S/scripts/coord_report.py "$RUN" >> "$RUN/score.txt" 2>&1
     python3 $S/scripts/results_kml.py "$RUN" > /dev/null 2>&1
   else
     echo "== aborted before launch - nothing scored"
   fi
   git -C $S rev-parse --short HEAD > "$RUN/git_commit.txt"
   echo $(( $(date +%s) - T_START )) > "$RUN/wall_seconds.txt"
-  pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"
+  pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -9 -f "python3 .*gcs_coordinator"
   pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
   pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
   pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"
@@ -90,7 +93,7 @@ cleanup() {
 trap cleanup EXIT
 
 echo "== clearing leftovers"
-pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -f "python3 .*deliver_only"; pkill -9 -f "python3 .*swarm_view"
+pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -9 -f "python3 .*gcs_coordinator"; pkill -f "python3 .*deliver_only"; pkill -9 -f "python3 .*swarm_view"
 pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
 pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
 pkill -f "nidar_ws/install"; sleep 1; pkill -9 -f "nidar_ws/install"; sleep 2
@@ -155,10 +158,16 @@ if [ "$MODE" = "none" ]; then
 fi
 
 echo "== launching both missions (scenario: $SCEN)"
+if [ -n "$SCEN_DIR" ]; then
+  python3 $S/scripts/gcs_coordinator.py --scenario $SCEN_DIR --uavs $UAVS --log "$RUN/gcs_log.jsonl" 2>&1 | sed -u "s/^/[gcs] /" | tee "$RUN/coordinator.log" &
+  sleep 3
+  echo "== GCS coordinator up (log: $RUN/gcs_log.jsonl)"
+  [ -n "$FAULT" ] && { ( sleep 1; $S/scripts/inject_fault.sh $FAULT ) & }
+fi
 PIDS=""
 for u in $UAVS; do
   if [ -n "$SCEN_DIR" ]; then
-    CMD="python3 $S/scripts/rescue_mission_v3.py --scenario $SCEN_DIR --ns /$u --origin ${ORIGIN[$u]} --index ${IDX[$u]} --count 2 --alt ${ALT[$u]}"
+    CMD="python3 $S/scripts/rescue_mission_v4.py --ns /$u --origin ${ORIGIN[$u]} --alt ${ALT[$u]}"
   else
     CMD="python3 $S/scripts/rescue_mission_v2.py 170 --ns /$u --origin ${ORIGIN[$u]} --ylim ${YLIM[$u]} --alt ${ALT[$u]}"
   fi

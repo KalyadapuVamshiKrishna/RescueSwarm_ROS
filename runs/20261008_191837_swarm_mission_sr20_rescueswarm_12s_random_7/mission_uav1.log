@@ -1,0 +1,27 @@
+[uav1] [INFO] [1791467364.514043851] [rescue_mission_uav1]: waiting for FCU connection, local pose and a GCS plan...
+[uav1] [INFO] [1791467364.514656117] [rescue_mission_uav1]: plan seq 1: survey, 6 lanes, 0 queue items
+[uav1] [INFO] [1791467388.501362439] [rescue_mission_uav1]: survey lane uav1-1 (1/6)  y=-158 m  x -125 -> 143
+[uav1] [INFO] [1791467442.925690067] [rescue_mission_uav1]: survey lane uav1-2 (2/6)  y=-128 m  x 172 -> -149
+[uav1] [INFO] [1791467486.523903366] [rescue_mission_uav1]: survey lane uav1-3 (3/6)  y=-98 m  x -165 -> 187
+[uav1] Traceback (most recent call last):
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 255, in <module>
+[uav1]     if __name__ == '__main__': main()
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 250, in main
+[uav1]     try: m.run()
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 227, in run
+[uav1]     if lane: s.fly_lane(lane, p); continue
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 151, in fly_lane
+[uav1]     s.goto(lane['x0'] - OX, lane['y'] - OY, SEARCH_ALT); s.goto(lane['x1'] - OX, lane['y'] - OY, SEARCH_ALT)
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 105, in goto
+[uav1]     rclpy.spin_once(s, timeout_sec=0.1)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[uav1]     executor.spin_once(timeout_sec=timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[uav1]     self._spin_once_impl(timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[uav1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[uav1]     return next(self._cb_iter)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+[uav1]     wait_set = _rclpy.WaitSet(
+[uav1] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

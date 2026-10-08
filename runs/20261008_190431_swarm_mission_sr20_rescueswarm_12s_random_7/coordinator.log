@@ -1,0 +1,29 @@
+[gcs] [INFO] [1791466512.199370822] [gcs_coordinator]: plan -> uav1: seq 1 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791466512.199588951] [gcs_coordinator]: plan -> uav2: seq 2 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791466512.199725216] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 12 survey lanes planned
+[gcs] [INFO] [1791466676.200197434] [gcs_coordinator]: plan -> uav1: seq 3 survey (8 lanes, 0 queue items)
+[gcs] [WARN] [1791466676.201067343] [gcs_coordinator]: uav2 declared dead - RTL requested on its flight controller
+[gcs] [INFO] [1791466676.201228084] [gcs_coordinator]: {"kind": "dead", "uav": "uav2", "why": "mission program silent for 11 s", "phase": "survey", "t": 1791466676.2}
+[gcs] [INFO] [1791466676.201367575] [gcs_coordinator]: {"kind": "survey_taken_over", "uav": "uav1", "extra_lanes": 4, "t": 1791466676.2}
+[gcs] [INFO] [1791466989.223343285] [gcs_coordinator]: plan -> uav1: seq 4 deliver (8 lanes, 11 queue items)
+[gcs] [INFO] [1791466989.223540083] [gcs_coordinator]: {"kind": "barrier", "t": 1791466989.22, "targets": 10}
+[gcs] [INFO] [1791466989.223668443] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 595.3, "routes": {"uav1": [9, 8, 7, 5, 1, 6, "reload", 10, 2, 4, 3]}, "t": 1791466989.22}
+[gcs] [INFO] [1791467071.212722281] [gcs_coordinator]: plan -> uav1: seq 5 deliver (8 lanes, 10 queue items)
+[gcs] [INFO] [1791467071.212911335] [gcs_coordinator]: {"kind": "replan", "why": "1 unassigned target(s)", "t": 1791467071.21}
+[gcs] [INFO] [1791467071.213023935] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 514.5, "routes": {"uav1": [7, 11, 5, 1, "reload", 6, 3, 4, 2, 10]}, "t": 1791467071.21}
+[gcs] Traceback (most recent call last):
+[gcs]   File "/home/niat/rescueswarm_sim/scripts/gcs_coordinator.py", line 124, in <module>
+[gcs]     main()
+[gcs]   File "/home/niat/rescueswarm_sim/scripts/gcs_coordinator.py", line 116, in main
+[gcs]     rclpy.spin(n)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[gcs]     executor.spin_once()
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[gcs]     self._spin_once_impl(timeout_sec)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[gcs]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[gcs]     return next(self._cb_iter)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[gcs]     raise ExternalShutdownException()
+[gcs] rclpy.executors.ExternalShutdownException

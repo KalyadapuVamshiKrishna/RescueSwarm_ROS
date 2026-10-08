@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="895" height="940" viewBox="0 0 895 940" font-family="Arial" font-size="13">
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="26" font-size="16" font-weight="bold">rand_21: 10 survivors, uniform layout</text>
+<text x="30" y="46" fill="#444">10.00 ha, north up. Survey lanes: uav1 blue, uav2 green. Survivors: red.</text>
+<path d="M 535.8 285.5 L 419.9 126.2 L 288.0 116.1 L 157.1 237.4 L 139.5 381.8 L 86.1 560.6 L 128.1 620.7 L 253.9 681.7 L 304.8 772.9 L 454.6 843.9 L 580.8 841.7 L 715.6 794.0 L 764.8 591.6 L 809.4 478.2 L 737.4 351.3 L 585.1 316.8 Z" fill="#eef5e6" stroke="#c00000" stroke-width="2.5"/>
+<polyline points="329.1,815.9 727.8,815.9 741.4,759.9 271.7,759.9 234.5,703.9 755.1,703.9 768.7,647.9 119.1,647.9 78.6,592.0 786.2,592.0 808.2,536.0 75.6,536.0" fill="none" stroke="#1f77b4" stroke-width="1.4" opacity="0.8"/>
+<polyline points="91.2,480.0 820.0,480.0 804.7,424.0 107.9,424.0 124.6,368.0 773.0,368.0 690.8,312.1 133.6,312.1 140.4,256.1 544.7,256.1 503.9,200.1 158.0,200.1 218.4,144.1 463.2,144.1" fill="none" stroke="#2ca02c" stroke-width="1.4" opacity="0.8"/>
+<circle cx="293.6" cy="552.7" r="4.5" fill="#d00000" stroke="white"/><text x="299.6" y="547.7" font-size="10" fill="#800000">1</text>
+<circle cx="646.6" cy="487.9" r="4.5" fill="#d00000" stroke="white"/><text x="652.6" y="482.9" font-size="10" fill="#800000">2</text>
+<circle cx="605.6" cy="576.9" r="4.5" fill="#d00000" stroke="white"/><text x="611.6" y="571.9" font-size="10" fill="#800000">3</text>
+<circle cx="737.4" cy="644.7" r="4.5" fill="#d00000" stroke="white"/><text x="743.4" y="639.7" font-size="10" fill="#800000">4</text>
+<circle cx="559.3" cy="769.5" r="4.5" fill="#d00000" stroke="white"/><text x="565.3" y="764.5" font-size="10" fill="#800000">5</text>
+<circle cx="743.6" cy="618.4" r="4.5" fill="#d00000" stroke="white"/><text x="749.6" y="613.4" font-size="10" fill="#800000">6</text>
+<circle cx="205.1" cy="447.7" r="4.5" fill="#d00000" stroke="white"/><text x="211.1" y="442.7" font-size="10" fill="#800000">7</text>
+<circle cx="389.5" cy="665.2" r="4.5" fill="#d00000" stroke="white"/><text x="395.5" y="660.2" font-size="10" fill="#800000">8</text>
+<circle cx="581.4" cy="803.7" r="4.5" fill="#d00000" stroke="white"/><text x="587.4" y="798.7" font-size="10" fill="#800000">9</text>
+<circle cx="339.8" cy="564.7" r="4.5" fill="#d00000" stroke="white"/><text x="345.8" y="559.7" font-size="10" fill="#800000">10</text>
+<polygon points="440.5,493.2 434.5,505.2 446.5,505.2" fill="#ffd700" stroke="black"/>
+<polygon points="449.8,493.2 443.8,505.2 455.8,505.2" fill="#ffd700" stroke="black"/>
+<line x1="30" y1="916" x2="123.6" y2="916" stroke="black" stroke-width="3"/><text x="30" y="910">50 m</text>
+<text x="150.0" y="916" fill="#444">Yellow triangle: launch points</text>
+</svg>

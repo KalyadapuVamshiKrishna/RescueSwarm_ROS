@@ -1,0 +1,6 @@
+waiting for service to become available...
+requester: making request: mavros_msgs.srv.StreamRate_Request(stream_id=0, message_rate=20, on_off=True)
+
+response:
+mavros_msgs.srv.StreamRate_Response()
+

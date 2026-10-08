@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>rand_21</name>
+
+  <Style id="area"><LineStyle><color>ff0000ff</color><width>3</width></LineStyle><PolyStyle><color>2600ff00</color></PolyStyle></Style>
+  <Style id="outline"><LineStyle><color>ff0000ff</color><width>3</width></LineStyle></Style>
+  <Style id="human"><IconStyle><color>ff0000ff</color><scale>0.9</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LabelStyle><scale>0.7</scale></LabelStyle></Style>
+  <Style id="home"><IconStyle><color>ff00ffff</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/triangle.png</href></Icon></IconStyle><LabelStyle><scale>0.8</scale></LabelStyle></Style>
+  <Style id="lane1"><LineStyle><color>ffff8000</color><width>2</width></LineStyle></Style>
+  <Style id="lane2"><LineStyle><color>ff00c000</color><width>2</width></LineStyle></Style>
+  <Style id="lane3"><LineStyle><color>ff00a5ff</color><width>2</width></LineStyle></Style>
+  <Style id="det1"><IconStyle><color>ffff8000</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="det2"><IconStyle><color>ff00c000</color><scale>0.7</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_square.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="rel1"><IconStyle><color>ffff0000</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+  <Style id="rel2"><IconStyle><color>ff008000</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle><LabelStyle><scale>0.6</scale></LabelStyle></Style>
+<Placemark><name>Search area (10.00 ha)</name><description></description><styleUrl>#area</styleUrl><Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>149.1657985,-35.3622313,0 149.1651159,-35.3614667,0 149.1643397,-35.3614185,0 149.1635694,-35.3620005,0 149.1634655,-35.3626938,0 149.1631515,-35.3635520,0 149.1633983,-35.3638404,0 149.1641389,-35.3641334,0 149.1644383,-35.3645711,0 149.1653202,-35.3649116,0 149.1660631,-35.3649013,0 149.1668563,-35.3646724,0 149.1671462,-35.3637007,0 149.1674088,-35.3631565,0 149.1669851,-35.3625473,0 149.1660887,-35.3623815,0 149.1657985,-35.3622313,0</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+<Placemark><name>Search area outline</name><styleUrl>#outline</styleUrl><LineString><tessellate>1</tessellate><coordinates>149.1657985,-35.3622313,0 149.1651159,-35.3614667,0 149.1643397,-35.3614185,0 149.1635694,-35.3620005,0 149.1634655,-35.3626938,0 149.1631515,-35.3635520,0 149.1633983,-35.3638404,0 149.1641389,-35.3641334,0 149.1644383,-35.3645711,0 149.1653202,-35.3649116,0 149.1660631,-35.3649013,0 149.1668563,-35.3646724,0 149.1671462,-35.3637007,0 149.1674088,-35.3631565,0 149.1669851,-35.3625473,0 149.1660887,-35.3623815,0 149.1657985,-35.3622313,0</coordinates></LineString></Placemark>
+<Folder><name>Launch points</name>
+<Placemark><name>uav1 launch</name><description></description><styleUrl>#home</styleUrl><Point><coordinates>149.1652370,-35.3632620,0</coordinates></Point></Placemark>
+<Placemark><name>uav2 launch</name><description></description><styleUrl>#home</styleUrl><Point><coordinates>149.1652921,-35.3632620,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Survivors (ground truth)</name>
+<Placemark><name>human_1</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1643728,-35.3635142,0</coordinates></Point></Placemark>
+<Placemark><name>human_2</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1664504,-35.3632030,0</coordinates></Point></Placemark>
+<Placemark><name>human_3</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1662092,-35.3636304,0</coordinates></Point></Placemark>
+<Placemark><name>human_4</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1669849,-35.3639556,0</coordinates></Point></Placemark>
+<Placemark><name>human_5</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1659365,-35.3645547,0</coordinates></Point></Placemark>
+<Placemark><name>human_6</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1670212,-35.3638296,0</coordinates></Point></Placemark>
+<Placemark><name>human_7</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1638519,-35.3630101,0</coordinates></Point></Placemark>
+<Placemark><name>human_8</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1649374,-35.3640539,0</coordinates></Point></Placemark>
+<Placemark><name>human_9</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1660665,-35.3647186,0</coordinates></Point></Placemark>
+<Placemark><name>human_10</name><description></description><styleUrl>#human</styleUrl><Point><coordinates>149.1646446,-35.3635715,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>Planned survey</name>
+<Placemark><name>uav1 survey (6 lanes, 2.0 km)</name><styleUrl>#lane1</styleUrl><LineString><tessellate>1</tessellate><coordinates>149.1645814,-35.3647772,20 149.1669285,-35.3647772,20 149.1670087,-35.3645085,20 149.1642436,-35.3645085,20 149.1640249,-35.3642398,20 149.1670889,-35.3642398,20 149.1671690,-35.3639711,20 149.1633457,-35.3639711,20 149.1631068,-35.3637024,20 149.1672720,-35.3637024,20 149.1674016,-35.3634337,20 149.1630893,-35.3634337,20</coordinates></LineString></Placemark>
+<Placemark><name>uav2 survey (7 lanes, 2.2 km)</name><styleUrl>#lane2</styleUrl><LineString><tessellate>1</tessellate><coordinates>149.1631811,-35.3631650,25 149.1674708,-35.3631650,25 149.1673812,-35.3628963,25 149.1632794,-35.3628963,25 149.1633777,-35.3626277,25 149.1671943,-35.3626277,25 149.1667108,-35.3623590,25 149.1634308,-35.3623590,25 149.1634711,-35.3620903,25 149.1658506,-35.3620903,25 149.1656107,-35.3618216,25 149.1635742,-35.3618216,25 149.1639298,-35.3615529,25 149.1653708,-35.3615529,25</coordinates></LineString></Placemark>
+</Folder>
+</Document>
+</kml>

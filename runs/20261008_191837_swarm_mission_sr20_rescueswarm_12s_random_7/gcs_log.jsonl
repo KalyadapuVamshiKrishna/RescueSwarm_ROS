@@ -1,0 +1,36 @@
+{"kind": "plan", "uav": "uav1", "seq": 1, "mode": "survey", "lanes": 6, "queue": [], "t": 1791467362.49}
+{"kind": "plan", "uav": "uav2", "seq": 2, "mode": "survey", "lanes": 6, "queue": [], "t": 1791467362.49}
+{"kind": "fused", "n": 1, "t": 1791467392.49}
+{"kind": "fused", "n": 2, "t": 1791467404.49}
+{"kind": "fused", "n": 2, "t": 1791467405.49}
+{"kind": "fused", "n": 2, "t": 1791467406.49}
+{"kind": "fused", "n": 3, "t": 1791467448.49}
+{"kind": "fused", "n": 4, "t": 1791467455.49}
+{"kind": "fused", "n": 4, "t": 1791467456.49}
+{"kind": "fused", "n": 4, "t": 1791467456.49}
+{"kind": "fused", "n": 4, "t": 1791467457.49}
+{"kind": "fused", "n": 4, "t": 1791467457.49}
+{"kind": "fused", "n": 5, "t": 1791467458.49}
+{"kind": "fused", "n": 5, "t": 1791467458.49}
+{"kind": "fused", "n": 5, "t": 1791467459.49}
+{"kind": "fused", "n": 5, "t": 1791467460.49}
+{"kind": "fused", "n": 5, "t": 1791467461.49}
+{"kind": "fused", "n": 5, "t": 1791467475.49}
+{"kind": "fused", "n": 5, "t": 1791467476.49}
+{"kind": "fused", "n": 5, "t": 1791467477.49}
+{"kind": "fused", "n": 5, "t": 1791467478.49}
+{"kind": "fused", "n": 5, "t": 1791467479.49}
+{"kind": "fused", "n": 5, "t": 1791467480.49}
+{"kind": "fused", "n": 5, "t": 1791467481.49}
+{"kind": "fused", "n": 5, "t": 1791467482.49}
+{"kind": "fused", "n": 6, "t": 1791467501.49}
+{"kind": "fused", "n": 6, "t": 1791467502.49}
+{"kind": "fused", "n": 6, "t": 1791467503.49}
+{"kind": "fused", "n": 6, "t": 1791467504.49}
+{"kind": "fused", "n": 6, "t": 1791467505.49}
+{"kind": "fused", "n": 6, "t": 1791467506.49}
+{"kind": "dead", "uav": "uav1", "why": "no position data for 10 s", "phase": "survey", "t": 1791467525.49}
+{"kind": "plan", "uav": "uav2", "seq": 3, "mode": "survey", "lanes": 8, "queue": [], "t": 1791467525.49}
+{"kind": "survey_taken_over", "uav": "uav2", "extra_lanes": 4, "t": 1791467525.49}
+{"kind": "dead", "uav": "uav2", "why": "no position data for 10 s", "phase": "survey", "t": 1791467525.49}
+{"kind": "abort", "why": "no drone left alive", "t": 1791467525.49}

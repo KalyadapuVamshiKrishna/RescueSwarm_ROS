@@ -1,0 +1,17 @@
+[uav1] [INFO] [1791467651.203998218] [rescue_mission_uav1]: waiting for FCU connection, local pose and a GCS plan...
+[uav1] [INFO] [1791467651.204563036] [rescue_mission_uav1]: plan seq 1: survey, 6 lanes, 0 queue items
+[uav1] [INFO] [1791467677.742435594] [rescue_mission_uav1]: survey lane uav1-1 (1/6)  y=-158 m  x -125 -> 143
+[uav1] [INFO] [1791467732.194757796] [rescue_mission_uav1]: survey lane uav1-2 (2/6)  y=-128 m  x 172 -> -149
+[uav1] [INFO] [1791467775.753400115] [rescue_mission_uav1]: survey lane uav1-3 (3/6)  y=-98 m  x -165 -> 187
+[uav1] [INFO] [1791467821.538308904] [rescue_mission_uav1]: survey lane uav1-4 (4/6)  y=-68 m  x 202 -> -178
+[uav1] [INFO] [1791467870.070582848] [rescue_mission_uav1]: survey lane uav1-5 (5/6)  y=-39 m  x -184 -> 204
+[uav1] [INFO] [1791467918.813511876] [rescue_mission_uav1]: survey lane uav1-6 (6/6)  y=-9 m  x 203 -> -189
+[uav1] [INFO] [1791467967.888764667] [rescue_mission_uav1]: survey done: holding for the next GCS plan
+[uav1] [INFO] [1791467968.246163522] [rescue_mission_uav1]: plan seq 3: deliver, 6 lanes, 5 queue items
+[uav1] [INFO] [1791467985.275645321] [rescue_mission_uav1]: target #10: GCS (-151.4, -13.1) -> refined (-152.2, -13.0) [own track]
+[uav1] [INFO] [1791467998.712989135] [rescue_mission_uav1]: target #10: payload released at (-152.17, -13.03, 5.0) | 0.02 m from estimate | hold spread 0.26 m
+[uav1] [INFO] [1791468019.261979240] [rescue_mission_uav1]: target #9: GCS (-76.0, -25.6) -> refined (-76.0, -25.9) [own track]
+[uav1] [INFO] [1791468032.666981242] [rescue_mission_uav1]: target #9: payload released at (-75.97, -25.95, 5.0) | 0.02 m from estimate | hold spread 0.13 m
+[uav1] [INFO] [1791468067.376415875] [rescue_mission_uav1]: target #3: GCS (130.8, 33.1) -> refined (130.7, 33.2) [own track]
+[uav1] [INFO] [1791468080.712518032] [rescue_mission_uav1]: target #3: payload released at (130.65, 33.16, 5.0) | 0.02 m from estimate | hold spread 0.07 m
+[uav1] [INFO] [1791468096.814608299] [rescue_mission_uav1]: target #4: GCS (163.1, 41.3) -> refined (162.9, 41.3) [own track]

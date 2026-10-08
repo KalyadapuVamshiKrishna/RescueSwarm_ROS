@@ -1,0 +1,26 @@
+[gcs] [INFO] [1791467361.490694345] [gcs_coordinator]: plan -> uav1: seq 1 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791467361.490934545] [gcs_coordinator]: plan -> uav2: seq 2 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791467361.491077051] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 12 survey lanes planned
+[gcs] [INFO] [1791467525.491529019] [gcs_coordinator]: plan -> uav2: seq 3 survey (8 lanes, 0 queue items)
+[gcs] [WARN] [1791467525.492087054] [gcs_coordinator]: uav1 declared dead - RTL requested on its flight controller
+[gcs] [WARN] [1791467525.492295965] [gcs_coordinator]: uav2 declared dead - RTL requested on its flight controller
+[gcs] [INFO] [1791467525.492419396] [gcs_coordinator]: {"kind": "dead", "uav": "uav1", "why": "no position data for 10 s", "phase": "survey", "t": 1791467525.49}
+[gcs] [INFO] [1791467525.492523631] [gcs_coordinator]: {"kind": "survey_taken_over", "uav": "uav2", "extra_lanes": 4, "t": 1791467525.49}
+[gcs] [INFO] [1791467525.492618809] [gcs_coordinator]: {"kind": "dead", "uav": "uav2", "why": "no position data for 10 s", "phase": "survey", "t": 1791467525.49}
+[gcs] [INFO] [1791467525.492713206] [gcs_coordinator]: {"kind": "abort", "why": "no drone left alive", "t": 1791467525.49}
+[gcs] Traceback (most recent call last):
+[gcs]   File "/home/niat/rescueswarm_sim/scripts/gcs_coordinator.py", line 124, in <module>
+[gcs]     main()
+[gcs]   File "/home/niat/rescueswarm_sim/scripts/gcs_coordinator.py", line 116, in main
+[gcs]     rclpy.spin(n)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[gcs]     executor.spin_once()
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[gcs]     self._spin_once_impl(timeout_sec)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[gcs]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[gcs]     return next(self._cb_iter)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[gcs]     raise ExternalShutdownException()
+[gcs] rclpy.executors.ExternalShutdownException

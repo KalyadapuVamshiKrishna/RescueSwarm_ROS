@@ -1,0 +1,34 @@
+[INFO] [1791467359.468275922] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=5346 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467369.461178907] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=10608 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467379.461077824] [pose_monitor_uav1]: pose 9.5 Hz | max gap 0.35 s | gaps>0.5s so far 0 | Received packets=16049 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467389.461128062] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.33 s | gaps>0.5s so far 0 | Received packets=21774 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467399.461181749] [pose_monitor_uav1]: pose 19.9 Hz | max gap 0.14 s | gaps>0.5s so far 0 | Received packets=27826 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467409.461133896] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.13 s | gaps>0.5s so far 0 | Received packets=34174 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467419.461176538] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.12 s | gaps>0.5s so far 0 | Received packets=39828 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467429.461106719] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.11 s | gaps>0.5s so far 0 | Received packets=45258 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467439.461180206] [pose_monitor_uav1]: pose 19.9 Hz | max gap 0.14 s | gaps>0.5s so far 0 | Received packets=50684 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467449.461141977] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.15 s | gaps>0.5s so far 0 | Received packets=56111 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467459.461138351] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.12 s | gaps>0.5s so far 0 | Received packets=61514 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467469.461124591] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.11 s | gaps>0.5s so far 0 | Received packets=1404 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467479.461135990] [pose_monitor_uav1]: pose 19.9 Hz | max gap 0.10 s | gaps>0.5s so far 0 | Received packets=6831 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467489.461112414] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.20 s | gaps>0.5s so far 0 | Received packets=12234 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467499.461111891] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.12 s | gaps>0.5s so far 0 | Received packets=17660 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467509.461113764] [pose_monitor_uav1]: pose 20.0 Hz | max gap 0.15 s | gaps>0.5s so far 0 | Received packets=23087 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467519.461196004] [pose_monitor_uav1]: POSE STALLED for 4.5 s
+[INFO] [1791467519.461337869] [pose_monitor_uav1]: pose 11.0 Hz | max gap 0.15 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467529.461191715] [pose_monitor_uav1]: POSE STALLED for 14.5 s
+[INFO] [1791467529.461342197] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467539.461177608] [pose_monitor_uav1]: POSE STALLED for 24.5 s
+[INFO] [1791467539.461319824] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467549.461179879] [pose_monitor_uav1]: POSE STALLED for 34.5 s
+[INFO] [1791467549.461330901] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467559.461191410] [pose_monitor_uav1]: POSE STALLED for 44.5 s
+[INFO] [1791467559.461344978] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467569.461172585] [pose_monitor_uav1]: POSE STALLED for 54.5 s
+[INFO] [1791467569.461312707] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467579.461199453] [pose_monitor_uav1]: POSE STALLED for 64.5 s
+[INFO] [1791467579.461362528] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467589.461280917] [pose_monitor_uav1]: POSE STALLED for 74.5 s
+[INFO] [1791467589.461438362] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467599.461178058] [pose_monitor_uav1]: POSE STALLED for 84.5 s
+[INFO] [1791467599.461325333] [pose_monitor_uav1]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=27595 Dropped packets=0 Buffer overruns=0 Parse errors=0

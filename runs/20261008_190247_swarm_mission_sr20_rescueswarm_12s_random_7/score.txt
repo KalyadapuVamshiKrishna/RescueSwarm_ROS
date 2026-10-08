@@ -1,0 +1,18 @@
+scenario rand_7: 10 survivors, 10.0 ha, layout uniform
+== DETECTIONS (world frame)
+survivor   found by     best err m
+human_1    MISSED      
+human_2    MISSED      
+human_3    MISSED      
+human_4    MISSED      
+human_5    MISSED      
+human_6    MISSED      
+human_7    MISSED      
+human_8    MISSED      
+human_9    MISSED      
+human_10   MISSED      
+
+found 0/10 | seen by both drones: 0 | false positives: 0 
+  uav1: 0 survivors confirmed
+  uav2: 0 survivors confirmed
+no gcs_log.jsonl in /home/niat/rescueswarm_sim/runs/20261008_190247_swarm_mission_sr20_rescueswarm_12s_random_7

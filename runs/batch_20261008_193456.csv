@@ -1,0 +1,6 @@
+scenario,found,total,false_pos,seen_by_both,delivered,dup_deliveries,to_nobody,uav1_kits,uav2_kits,geo_mean_m,drop_mean_m,drop_max_m,wall_min,run_folder
+random:5,10,10,0,4,10,0,0,5,5,0.03,0.04,0.08,9,/home/niat/rescueswarm_sim/runs/20261008_193457_swarm_mission_sr20_rescueswarm_12s_random_5
+random:6,10,10,0,2,10,0,0,5,5,0.03,0.04,0.09,9,/home/niat/rescueswarm_sim/runs/20261008_194433_swarm_mission_sr20_rescueswarm_12s_random_6
+random:14,10,10,0,7,10,0,0,5,5,0.02,0.06,0.10,9,/home/niat/rescueswarm_sim/runs/20261008_195414_swarm_mission_sr20_rescueswarm_12s_random_14
+random:21,10,10,0,5,10,0,0,5,5,0.03,0.07,0.13,9,/home/niat/rescueswarm_sim/runs/20261008_200344_swarm_mission_sr20_rescueswarm_12s_random_21
+reload14,FAILED,,,,,,,,,,,,0,none

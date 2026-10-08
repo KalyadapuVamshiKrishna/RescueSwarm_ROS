@@ -1,0 +1,424 @@
+[INFO] [launch]: All log files can be found below /home/niat/.ros/log/2026-10-08-19-03-06-516582-lab-7269
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [parameter_bridge-1]: process started with pid [7363]
+[INFO] [mavros_node-2]: process started with pid [7365]
+[INFO] [ai_node-3]: process started with pid [7367]
+[INFO] [mavros_node-4]: process started with pid [7369]
+[INFO] [ai_node-5]: process started with pid [7371]
+[mavros_node-4] [INFO] [1791466386.601028178] [uav2.mavros]: Starting mavros_node container
+[mavros_node-4] [INFO] [1791466386.601094583] [uav2.mavros]: FCU URL: tcp://127.0.0.1:5772
+[mavros_node-4] [INFO] [1791466386.601099392] [uav2.mavros]: GCS URL: 
+[mavros_node-4] [INFO] [1791466386.601102768] [uav2.mavros]: UAS Prefix: /uas1
+[mavros_node-4] [INFO] [1791466386.601105824] [uav2.mavros]: Starting mavros router node
+[mavros_node-4] [WARN] [1791466386.601143915] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-2] [INFO] [1791466386.601060950] [uav1.mavros]: Starting mavros_node container
+[mavros_node-2] [INFO] [1791466386.601107627] [uav1.mavros]: FCU URL: tcp://127.0.0.1:5762
+[mavros_node-2] [INFO] [1791466386.601112085] [uav1.mavros]: GCS URL: 
+[mavros_node-2] [INFO] [1791466386.601115311] [uav1.mavros]: UAS Prefix: /uas1
+[mavros_node-2] [INFO] [1791466386.601118287] [uav1.mavros]: Starting mavros router node
+[mavros_node-2] [WARN] [1791466386.601144797] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-4] [INFO] [1791466386.607111002] [uav2.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-4] [INFO] [1791466386.607128615] [uav2.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-4] [INFO] [1791466386.607137231] [uav2.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-4] [INFO] [1791466386.607141208] [uav2.mavros]: MAVROS Router started
+[mavros_node-4] [INFO] [1791466386.607234123] [uav2.mavros]: Starting mavros uas node
+[mavros_node-4] [WARN] [1791466386.607269308] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-2] [INFO] [1791466386.607172497] [uav1.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-2] [INFO] [1791466386.607187615] [uav1.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-2] [INFO] [1791466386.607192915] [uav1.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-2] [INFO] [1791466386.607196662] [uav1.mavros]: MAVROS Router started
+[mavros_node-2] [INFO] [1791466386.607283395] [uav1.mavros]: Starting mavros uas node
+[mavros_node-2] [WARN] [1791466386.607318030] [rcl.logging_rosout]: Publisher already registered for provided node name. If this is due to multiple nodes with the same name then all logs for that logger name will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[mavros_node-2] [INFO] [1791466386.635324729] [uav1.mavros]: Requested to add endpoint: type: 0, url: tcp://127.0.0.1:5762
+[mavros_node-4] [INFO] [1791466386.635325961] [uav2.mavros]: Requested to add endpoint: type: 0, url: tcp://127.0.0.1:5772
+[mavros_node-2] [INFO] [1791466386.635536415] [uav1.mavros]: Endpoint link[1000] created
+[mavros_node-4] [INFO] [1791466386.635538419] [uav2.mavros]: Endpoint link[1000] created
+[mavros_node-2] [ERROR] [1791466386.637398443] [uav1.mavros]: link[1000] open failed: DeviceError:tcp:connect: Connection refused
+[mavros_node-4] [ERROR] [1791466386.637398453] [uav2.mavros]: link[1000] open failed: DeviceError:tcp:connect: Connection refused
+[mavros_node-4] [INFO] [1791466386.637444920] [uav2.mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-2] [INFO] [1791466386.637447215] [uav1.mavros]: Requested to add endpoint: type: 2, url: /uas1
+[mavros_node-4] [INFO] [1791466386.637500384] [uav2.mavros]: Endpoint link[1001] created
+[mavros_node-2] [INFO] [1791466386.637504322] [uav1.mavros]: Endpoint link[1001] created
+[mavros_node-4] [INFO] [1791466386.640194210] [uav2.mavros]: link[1001] opened successfully
+[mavros_node-2] [INFO] [1791466386.640270253] [uav1.mavros]: link[1001] opened successfully
+[mavros_node-4] [INFO] [1791466386.645271580] [uav2.mavros]: UAS Executor started, threads: 4
+[mavros_node-2] [INFO] [1791466386.645361489] [uav1.mavros]: UAS Executor started, threads: 4
+[mavros_node-2] [INFO] [1791466386.729920226] [uav1.mavros]: Plugin actuator_control created
+[mavros_node-4] [INFO] [1791466386.729920236] [uav2.mavros]: Plugin actuator_control created
+[mavros_node-2] [INFO] [1791466386.730149976] [uav1.mavros]: Plugin actuator_control initialized
+[mavros_node-4] [INFO] [1791466386.730150036] [uav2.mavros]: Plugin actuator_control initialized
+[mavros_node-2] [INFO] [1791466386.854447117] [uav1.mavros]: Plugin adsb created
+[mavros_node-4] [INFO] [1791466386.854447207] [uav2.mavros]: Plugin adsb created
+[mavros_node-4] [INFO] [1791466386.854667660] [uav2.mavros]: Plugin adsb initialized
+[mavros_node-2] [INFO] [1791466386.854667620] [uav1.mavros]: Plugin adsb initialized
+[mavros_node-2] [INFO] [1791466386.857076983] [uav1.mavros]: Plugin altitude created
+[mavros_node-4] [INFO] [1791466386.857077243] [uav2.mavros]: Plugin altitude created
+[mavros_node-2] [INFO] [1791466386.857193431] [uav1.mavros]: Plugin altitude initialized
+[mavros_node-4] [INFO] [1791466386.857193812] [uav2.mavros]: Plugin altitude initialized
+[mavros_node-2] [INFO] [1791466386.859832815] [uav1.mavros]: Plugin cam_imu_sync created
+[mavros_node-2] [INFO] [1791466386.859943232] [uav1.mavros]: Plugin cam_imu_sync initialized
+[mavros_node-4] [INFO] [1791466386.860036677] [uav2.mavros]: Plugin cam_imu_sync created
+[mavros_node-4] [INFO] [1791466386.860112238] [uav2.mavros]: Plugin cam_imu_sync initialized
+[mavros_node-2] [INFO] [1791466386.869376311] [uav1.mavros]: Plugin camera created
+[mavros_node-2] [INFO] [1791466386.869492178] [uav1.mavros]: Plugin camera initialized
+[mavros_node-4] [INFO] [1791466386.872881206] [uav2.mavros]: Plugin camera created
+[mavros_node-4] [INFO] [1791466386.872987195] [uav2.mavros]: Plugin camera initialized
+[mavros_node-2] [INFO] [1791466386.873601866] [uav1.mavros]: Plugin cellular_status created
+[mavros_node-2] [INFO] [1791466386.873624809] [uav1.mavros]: Plugin cellular_status initialized
+[mavros_node-4] [INFO] [1791466386.876029743] [uav2.mavros]: Plugin cellular_status created
+[mavros_node-4] [INFO] [1791466386.876052696] [uav2.mavros]: Plugin cellular_status initialized
+[mavros_node-2] [INFO] [1791466386.883517569] [uav1.mavros]: Plugin command created
+[mavros_node-2] [INFO] [1791466386.883631813] [uav1.mavros]: Plugin command initialized
+[mavros_node-4] [INFO] [1791466386.884435418] [uav2.mavros]: Plugin command created
+[mavros_node-4] [INFO] [1791466386.884546857] [uav2.mavros]: Plugin command initialized
+[mavros_node-2] [INFO] [1791466386.887607880] [uav1.mavros]: Plugin companion_process_status created
+[mavros_node-2] [INFO] [1791466386.887632957] [uav1.mavros]: Plugin companion_process_status initialized
+[mavros_node-4] [INFO] [1791466386.887669606] [uav2.mavros]: Plugin companion_process_status created
+[mavros_node-4] [INFO] [1791466386.887691136] [uav2.mavros]: Plugin companion_process_status initialized
+[ai_node-5] [INFO] [1791466386.889762947] [uav2.ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[ai_node-3] [INFO] [1791466386.889824011] [uav1.ai_node]: ai_node up: red-blob detector (placeholder) + geolocation
+[mavros_node-2] [INFO] [1791466386.892060290] [uav1.mavros]: Plugin debug_value created
+[mavros_node-4] [INFO] [1791466386.892109462] [uav2.mavros]: Plugin debug_value created
+[mavros_node-4] [INFO] [1791466386.892308054] [uav2.mavros]: Plugin debug_value initialized
+[mavros_node-2] [INFO] [1791466386.892308455] [uav1.mavros]: Plugin debug_value initialized
+[mavros_node-4] [INFO] [1791466386.895021507] [uav2.mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-2] [INFO] [1791466386.895224307] [uav1.mavros.distance_sensor]: DS: Plugin not configured!
+[mavros_node-4] [INFO] [1791466386.895277236] [uav2.mavros]: Plugin distance_sensor created
+[mavros_node-2] [INFO] [1791466386.895324284] [uav1.mavros]: Plugin distance_sensor created
+[mavros_node-2] [INFO] [1791466386.895392381] [uav1.mavros]: Plugin distance_sensor initialized
+[mavros_node-4] [INFO] [1791466386.895393473] [uav2.mavros]: Plugin distance_sensor initialized
+[mavros_node-4] [INFO] [1791466386.898241108] [uav2.mavros]: Plugin esc_status created
+[mavros_node-4] [INFO] [1791466386.898367745] [uav2.mavros]: Plugin esc_status initialized
+[mavros_node-2] [INFO] [1791466386.898908367] [uav1.mavros]: Plugin esc_status created
+[mavros_node-2] [INFO] [1791466386.898998636] [uav1.mavros]: Plugin esc_status initialized
+[mavros_node-4] [INFO] [1791466386.901207855] [uav2.mavros]: Plugin esc_telemetry created
+[mavros_node-4] [INFO] [1791466386.901401117] [uav2.mavros]: Plugin esc_telemetry initialized
+[mavros_node-2] [INFO] [1791466386.902277648] [uav1.mavros]: Plugin esc_telemetry created
+[mavros_node-2] [INFO] [1791466386.902388316] [uav1.mavros]: Plugin esc_telemetry initialized
+[mavros_node-4] [INFO] [1791466386.907384314] [uav2.mavros]: Plugin fake_gps created
+[mavros_node-4] [INFO] [1791466386.907405714] [uav2.mavros]: Plugin fake_gps initialized
+[mavros_node-2] [INFO] [1791466386.907666001] [uav1.mavros]: Plugin fake_gps created
+[mavros_node-2] [INFO] [1791466386.907683714] [uav1.mavros]: Plugin fake_gps initialized
+[mavros_node-2] [INFO] [1791466386.917720665] [uav1.mavros]: Plugin ftp created
+[mavros_node-2] [INFO] [1791466386.917821944] [uav1.mavros]: Plugin ftp initialized
+[mavros_node-4] [INFO] [1791466386.917940206] [uav2.mavros]: Plugin ftp created
+[mavros_node-4] [INFO] [1791466386.918030214] [uav2.mavros]: Plugin ftp initialized
+[mavros_node-4] [INFO] [1791466386.924331397] [uav2.mavros]: Plugin geofence created
+[mavros_node-2] [INFO] [1791466386.924523136] [uav1.mavros]: Plugin geofence created
+[mavros_node-4] [INFO] [1791466386.924587417] [uav2.mavros]: Plugin geofence initialized
+[mavros_node-2] [INFO] [1791466386.924737909] [uav1.mavros]: Plugin geofence initialized
+[mavros_node-4] [INFO] [1791466386.937913528] [uav2.mavros]: Plugin gimbal_control created
+[mavros_node-4] [INFO] [1791466386.938093405] [uav2.mavros]: Plugin gimbal_control initialized
+[mavros_node-2] [INFO] [1791466386.938095489] [uav1.mavros]: Plugin gimbal_control created
+[mavros_node-2] [INFO] [1791466386.938262161] [uav1.mavros]: Plugin gimbal_control initialized
+[mavros_node-2] [INFO] [1791466386.950147734] [uav1.mavros]: Plugin global_position created
+[mavros_node-4] [INFO] [1791466386.950220670] [uav2.mavros]: Plugin global_position created
+[mavros_node-2] [INFO] [1791466386.950338271] [uav1.mavros]: Plugin global_position initialized
+[mavros_node-4] [INFO] [1791466386.950375961] [uav2.mavros]: Plugin global_position initialized
+[mavros_node-4] [INFO] [1791466386.954766235] [uav2.mavros]: Plugin gps_input created
+[mavros_node-4] [INFO] [1791466386.954785972] [uav2.mavros]: Plugin gps_input initialized
+[mavros_node-2] [INFO] [1791466386.955589968] [uav1.mavros]: Plugin gps_input created
+[mavros_node-2] [INFO] [1791466386.955609424] [uav1.mavros]: Plugin gps_input initialized
+[mavros_node-4] [INFO] [1791466386.959195140] [uav2.mavros]: Plugin gps_rtk created
+[mavros_node-4] [INFO] [1791466386.959291200] [uav2.mavros]: Plugin gps_rtk initialized
+[mavros_node-2] [INFO] [1791466386.961243878] [uav1.mavros]: Plugin gps_rtk created
+[mavros_node-2] [INFO] [1791466386.961323317] [uav1.mavros]: Plugin gps_rtk initialized
+[mavros_node-4] [INFO] [1791466386.963384037] [uav2.mavros]: Plugin gps_status created
+[mavros_node-4] [INFO] [1791466386.963601614] [uav2.mavros]: Plugin gps_status initialized
+[mavros_node-2] [INFO] [1791466386.967231013] [uav1.mavros]: Plugin gps_status created
+[mavros_node-2] [INFO] [1791466386.967420578] [uav1.mavros]: Plugin gps_status initialized
+[mavros_node-4] [INFO] [1791466386.967895357] [uav2.mavros]: Plugin guided_target created
+[mavros_node-4] [INFO] [1791466386.967984664] [uav2.mavros]: Plugin guided_target initialized
+[mavros_node-2] [INFO] [1791466386.973228797] [uav1.mavros]: Plugin guided_target created
+[mavros_node-2] [INFO] [1791466386.973316992] [uav1.mavros]: Plugin guided_target initialized
+[mavros_node-4] [INFO] [1791466386.979281885] [uav2.mavros]: Plugin hil created
+[mavros_node-4] [INFO] [1791466386.979406649] [uav2.mavros]: Plugin hil initialized
+[mavros_node-2] [INFO] [1791466386.981664227] [uav1.mavros]: Plugin hil created
+[mavros_node-2] [INFO] [1791466386.981767912] [uav1.mavros]: Plugin hil initialized
+[mavros_node-2] [INFO] [1791466386.987170130] [uav1.mavros]: Plugin home_position created
+[mavros_node-2] [INFO] [1791466386.987270568] [uav1.mavros]: Plugin home_position initialized
+[mavros_node-2] [INFO] [1791466386.993528059] [uav1.mavros]: Plugin imu created
+[mavros_node-2] [INFO] [1791466386.993889166] [uav1.mavros]: Plugin imu initialized
+[mavros_node-4] [INFO] [1791466386.996048761] [uav2.mavros]: Plugin home_position created
+[mavros_node-4] [INFO] [1791466386.996149049] [uav2.mavros]: Plugin home_position initialized
+[mavros_node-4] [INFO] [1791466387.002581327] [uav2.mavros]: Plugin imu created
+[mavros_node-4] [INFO] [1791466387.002868134] [uav2.mavros]: Plugin imu initialized
+[mavros_node-2] [INFO] [1791466387.006552726] [uav1.mavros]: Plugin landing_target created
+[mavros_node-2] [INFO] [1791466387.006681928] [uav1.mavros]: Plugin landing_target initialized
+[mavros_node-2] [INFO] [1791466387.015144950] [uav1.mavros]: Plugin local_position created
+[mavros_node-2] [INFO] [1791466387.015298678] [uav1.mavros]: Plugin local_position initialized
+[mavros_node-2] [INFO] [1791466387.023289616] [uav1.mavros]: Plugin log_transfer created
+[mavros_node-2] [INFO] [1791466387.023443604] [uav1.mavros]: Plugin log_transfer initialized
+[mavros_node-4] [INFO] [1791466387.024686672] [uav2.mavros]: Plugin landing_target created
+[mavros_node-4] [INFO] [1791466387.024793793] [uav2.mavros]: Plugin landing_target initialized
+[mavros_node-2] [INFO] [1791466387.030251747] [uav1.mavros]: Plugin mag_calibration_status created
+[mavros_node-2] [INFO] [1791466387.030409963] [uav1.mavros]: Plugin mag_calibration_status initialized
+[mavros_node-4] [INFO] [1791466387.033581233] [uav2.mavros]: Plugin local_position created
+[mavros_node-4] [INFO] [1791466387.033746743] [uav2.mavros]: Plugin local_position initialized
+[mavros_node-2] [INFO] [1791466387.038831217] [uav1.mavros]: Plugin manual_control created
+[mavros_node-2] [INFO] [1791466387.038970908] [uav1.mavros]: Plugin manual_control initialized
+[mavros_node-4] [INFO] [1791466387.043363095] [uav2.mavros]: Plugin log_transfer created
+[mavros_node-4] [INFO] [1791466387.043531180] [uav2.mavros]: Plugin log_transfer initialized
+[mavros_node-2] [INFO] [1791466387.046103248] [uav1.mavros]: Plugin mocap_pose_estimate created
+[mavros_node-2] [INFO] [1791466387.046139496] [uav1.mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-4] [INFO] [1791466387.050348259] [uav2.mavros]: Plugin mag_calibration_status created
+[mavros_node-4] [INFO] [1791466387.050518498] [uav2.mavros]: Plugin mag_calibration_status initialized
+[mavros_node-2] [INFO] [1791466387.057057506] [uav1.mavros]: Plugin mount_control created
+[mavros_node-2] [INFO] [1791466387.057232995] [uav1.mavros]: Plugin mount_control initialized
+[mavros_node-4] [INFO] [1791466387.057353932] [uav2.mavros]: Plugin manual_control created
+[mavros_node-4] [INFO] [1791466387.057487642] [uav2.mavros]: Plugin manual_control initialized
+[mavros_node-2] [INFO] [1791466387.064884287] [uav1.mavros]: Plugin nav_controller_output created
+[mavros_node-4] [INFO] [1791466387.065019109] [uav2.mavros]: Plugin mocap_pose_estimate created
+[mavros_node-4] [INFO] [1791466387.065043445] [uav2.mavros]: Plugin mocap_pose_estimate initialized
+[mavros_node-2] [INFO] [1791466387.065040970] [uav1.mavros]: Plugin nav_controller_output initialized
+[mavros_node-2] [INFO] [1791466387.073867563] [uav1.mavros]: Plugin obstacle_distance created
+[mavros_node-2] [INFO] [1791466387.073903611] [uav1.mavros]: Plugin obstacle_distance initialized
+[mavros_node-4] [INFO] [1791466387.082026906] [uav2.mavros]: Plugin mount_control created
+[mavros_node-4] [INFO] [1791466387.082182288] [uav2.mavros]: Plugin mount_control initialized
+[mavros_node-2] [INFO] [1791466387.083197780] [uav1.mavros]: Plugin obstacle_distance_3d created
+[mavros_node-2] [INFO] [1791466387.083295412] [uav1.mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-4] [INFO] [1791466387.088645183] [uav2.mavros]: Plugin nav_controller_output created
+[mavros_node-4] [INFO] [1791466387.088758926] [uav2.mavros]: Plugin nav_controller_output initialized
+[mavros_node-2] [INFO] [1791466387.094135988] [uav1.mavros]: Plugin odometry created
+[mavros_node-2] [INFO] [1791466387.094263497] [uav1.mavros]: Plugin odometry initialized
+[mavros_node-4] [INFO] [1791466387.096451936] [uav2.mavros]: Plugin obstacle_distance created
+[mavros_node-4] [INFO] [1791466387.096492452] [uav2.mavros]: Plugin obstacle_distance initialized
+[mavros_node-2] [INFO] [1791466387.103112973] [uav1.mavros]: Plugin onboard_computer_status created
+[mavros_node-2] [INFO] [1791466387.103146165] [uav1.mavros]: Plugin onboard_computer_status initialized
+[mavros_node-4] [INFO] [1791466387.105448507] [uav2.mavros]: Plugin obstacle_distance_3d created
+[mavros_node-4] [INFO] [1791466387.105488532] [uav2.mavros]: Plugin obstacle_distance_3d initialized
+[mavros_node-4] [INFO] [1791466387.114634494] [uav2.mavros]: Plugin odometry created
+[mavros_node-4] [INFO] [1791466387.114751613] [uav2.mavros]: Plugin odometry initialized
+[mavros_node-2] [INFO] [1791466387.119225643] [uav1.mavros]: Plugin open_drone_id created
+[mavros_node-2] [INFO] [1791466387.119261390] [uav1.mavros]: Plugin open_drone_id initialized
+[mavros_node-4] [INFO] [1791466387.121452975] [uav2.mavros]: Plugin onboard_computer_status created
+[mavros_node-4] [INFO] [1791466387.121505233] [uav2.mavros]: Plugin onboard_computer_status initialized
+[mavros_node-2] [INFO] [1791466387.129444705] [uav1.mavros]: Plugin optical_flow created
+[mavros_node-2] [INFO] [1791466387.129599765] [uav1.mavros]: Plugin optical_flow initialized
+[mavros_node-4] [INFO] [1791466387.135043081] [uav2.mavros]: Plugin open_drone_id created
+[mavros_node-4] [INFO] [1791466387.135081613] [uav2.mavros]: Plugin open_drone_id initialized
+[mavros_node-2] [INFO] [1791466387.142001345] [uav1.mavros]: Plugin param created
+[mavros_node-2] [INFO] [1791466387.142139183] [uav1.mavros]: Plugin param initialized
+[mavros_node-4] [INFO] [1791466387.146290659] [uav2.mavros]: Plugin optical_flow created
+[mavros_node-4] [INFO] [1791466387.146445098] [uav2.mavros]: Plugin optical_flow initialized
+[mavros_node-2] [INFO] [1791466387.151024015] [uav1.mavros]: Plugin play_tune created
+[mavros_node-2] [INFO] [1791466387.151164859] [uav1.mavros]: Plugin play_tune initialized
+[mavros_node-4] [INFO] [1791466387.158109206] [uav2.mavros]: Plugin param created
+[mavros_node-4] [INFO] [1791466387.158216597] [uav2.mavros]: Plugin param initialized
+[mavros_node-2] [INFO] [1791466387.162892806] [uav1.mavros]: Plugin px4flow created
+[mavros_node-2] [INFO] [1791466387.163036435] [uav1.mavros]: Plugin px4flow initialized
+[mavros_node-4] [INFO] [1791466387.167533910] [uav2.mavros]: Plugin play_tune created
+[mavros_node-4] [INFO] [1791466387.167589373] [uav2.mavros]: Plugin play_tune initialized
+[mavros_node-2] [INFO] [1791466387.174782607] [uav1.mavros]: Plugin rallypoint created
+[mavros_node-2] [INFO] [1791466387.174921377] [uav1.mavros]: Plugin rallypoint initialized
+[mavros_node-4] [INFO] [1791466387.179412700] [uav2.mavros]: Plugin px4flow created
+[mavros_node-4] [INFO] [1791466387.179566838] [uav2.mavros]: Plugin px4flow initialized
+[mavros_node-2] [INFO] [1791466387.185626870] [uav1.mavros]: Plugin rangefinder created
+[mavros_node-2] [INFO] [1791466387.185768976] [uav1.mavros]: Plugin rangefinder initialized
+[mavros_node-4] [INFO] [1791466387.191425771] [uav2.mavros]: Plugin rallypoint created
+[mavros_node-4] [INFO] [1791466387.191547299] [uav2.mavros]: Plugin rallypoint initialized
+[mavros_node-2] [INFO] [1791466387.198799573] [uav1.mavros]: Plugin rc_io created
+[mavros_node-2] [INFO] [1791466387.199011340] [uav1.mavros]: Plugin rc_io initialized
+[mavros_node-4] [INFO] [1791466387.200855254] [uav2.mavros]: Plugin rangefinder created
+[mavros_node-4] [INFO] [1791466387.201039088] [uav2.mavros]: Plugin rangefinder initialized
+[mavros_node-2] [INFO] [1791466387.210586632] [uav1.mavros]: Plugin setpoint_accel created
+[mavros_node-2] [INFO] [1791466387.210622128] [uav1.mavros]: Plugin setpoint_accel initialized
+[mavros_node-4] [INFO] [1791466387.212645608] [uav2.mavros]: Plugin rc_io created
+[mavros_node-4] [INFO] [1791466387.212843840] [uav2.mavros]: Plugin rc_io initialized
+[mavros_node-4] [INFO] [1791466387.221822387] [uav2.mavros]: Plugin setpoint_accel created
+[mavros_node-4] [INFO] [1791466387.221866891] [uav2.mavros]: Plugin setpoint_accel initialized
+[mavros_node-2] [INFO] [1791466387.223541938] [uav1.mavros]: Plugin setpoint_attitude created
+[mavros_node-2] [INFO] [1791466387.223568999] [uav1.mavros]: Plugin setpoint_attitude initialized
+[mavros_node-4] [INFO] [1791466387.233806144] [uav2.mavros]: Plugin setpoint_attitude created
+[mavros_node-4] [INFO] [1791466387.233855887] [uav2.mavros]: Plugin setpoint_attitude initialized
+[mavros_node-2] [INFO] [1791466387.237699567] [uav1.mavros]: Plugin setpoint_position created
+[mavros_node-2] [INFO] [1791466387.237730485] [uav1.mavros]: Plugin setpoint_position initialized
+[mavros_node-4] [INFO] [1791466387.245193975] [uav2.mavros]: Plugin setpoint_position created
+[mavros_node-4] [INFO] [1791466387.245226285] [uav2.mavros]: Plugin setpoint_position initialized
+[mavros_node-2] [INFO] [1791466387.256502376] [uav1.mavros]: Plugin setpoint_raw created
+[mavros_node-4] [INFO] [1791466387.256547872] [uav2.mavros]: Plugin setpoint_raw created
+[mavros_node-2] [INFO] [1791466387.256691831] [uav1.mavros]: Plugin setpoint_raw initialized
+[mavros_node-4] [INFO] [1791466387.256725494] [uav2.mavros]: Plugin setpoint_raw initialized
+[mavros_node-4] [INFO] [1791466387.269446061] [uav2.mavros]: Plugin setpoint_trajectory created
+[mavros_node-4] [INFO] [1791466387.269484814] [uav2.mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-2] [INFO] [1791466387.269976174] [uav1.mavros]: Plugin setpoint_trajectory created
+[mavros_node-2] [INFO] [1791466387.270018143] [uav1.mavros]: Plugin setpoint_trajectory initialized
+[mavros_node-4] [INFO] [1791466387.280574726] [uav2.mavros]: Plugin setpoint_velocity created
+[mavros_node-4] [INFO] [1791466387.280607999] [uav2.mavros]: Plugin setpoint_velocity initialized
+[mavros_node-2] [INFO] [1791466387.282757795] [uav1.mavros]: Plugin setpoint_velocity created
+[mavros_node-2] [INFO] [1791466387.282792621] [uav1.mavros]: Plugin setpoint_velocity initialized
+[mavros_node-4] [INFO] [1791466387.292060450] [uav2.mavros]: Plugin sim_state created
+[mavros_node-4] [INFO] [1791466387.292211383] [uav2.mavros]: Plugin sim_state initialized
+[mavros_node-2] [INFO] [1791466387.297480312] [uav1.mavros]: Plugin sim_state created
+[mavros_node-2] [INFO] [1791466387.297609073] [uav1.mavros]: Plugin sim_state initialized
+[mavros_node-4] [INFO] [1791466387.314239524] [uav2.mavros]: Plugin sys_status created
+[mavros_node-4] [INFO] [1791466387.314709264] [uav2.mavros]: Plugin sys_status initialized
+[mavros_node-2] [INFO] [1791466387.319262803] [uav1.mavros]: Plugin sys_status created
+[mavros_node-2] [INFO] [1791466387.319652793] [uav1.mavros]: Plugin sys_status initialized
+[mavros_node-4] [INFO] [1791466387.324935649] [uav2.mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-4] [INFO] [1791466387.328987418] [uav2.mavros]: Plugin sys_time created
+[mavros_node-4] [INFO] [1791466387.329194396] [uav2.mavros]: Plugin sys_time initialized
+[mavros_node-2] [INFO] [1791466387.334823199] [uav1.mavros.time]: TM: Timesync mode: MAVLINK
+[mavros_node-2] [INFO] [1791466387.338617576] [uav1.mavros]: Plugin sys_time created
+[mavros_node-2] [INFO] [1791466387.338795029] [uav1.mavros]: Plugin sys_time initialized
+[mavros_node-4] [INFO] [1791466387.342648917] [uav2.mavros]: Plugin tdr_radio created
+[mavros_node-4] [INFO] [1791466387.342860253] [uav2.mavros]: Plugin tdr_radio initialized
+[mavros_node-2] [INFO] [1791466387.356154625] [uav1.mavros]: Plugin tdr_radio created
+[mavros_node-2] [INFO] [1791466387.356348859] [uav1.mavros]: Plugin tdr_radio initialized
+[mavros_node-4] [INFO] [1791466387.359793661] [uav2.mavros]: Plugin terrain created
+[mavros_node-4] [INFO] [1791466387.360015216] [uav2.mavros]: Plugin terrain initialized
+[mavros_node-2] [INFO] [1791466387.371522039] [uav1.mavros]: Plugin terrain created
+[mavros_node-2] [INFO] [1791466387.371771537] [uav1.mavros]: Plugin terrain initialized
+[mavros_node-4] [INFO] [1791466387.379098561] [uav2.mavros]: Plugin trajectory created
+[mavros_node-4] [INFO] [1791466387.379224026] [uav2.mavros]: Plugin trajectory initialized
+[mavros_node-2] [INFO] [1791466387.388573038] [uav1.mavros]: Plugin trajectory created
+[mavros_node-2] [INFO] [1791466387.388714653] [uav1.mavros]: Plugin trajectory initialized
+[mavros_node-4] [INFO] [1791466387.393816199] [uav2.mavros]: Plugin tunnel created
+[mavros_node-4] [INFO] [1791466387.393948196] [uav2.mavros]: Plugin tunnel initialized
+[mavros_node-4] [INFO] [1791466387.405224498] [uav2.mavros]: Plugin vfr_hud created
+[mavros_node-4] [INFO] [1791466387.405372375] [uav2.mavros]: Plugin vfr_hud initialized
+[mavros_node-2] [INFO] [1791466387.406103374] [uav1.mavros]: Plugin tunnel created
+[mavros_node-2] [INFO] [1791466387.406253335] [uav1.mavros]: Plugin tunnel initialized
+[mavros_node-4] [INFO] [1791466387.416523902] [uav2.mavros]: Plugin vibration created
+[mavros_node-4] [INFO] [1791466387.416707316] [uav2.mavros]: Plugin vibration initialized
+[mavros_node-2] [INFO] [1791466387.422654826] [uav1.mavros]: Plugin vfr_hud created
+[mavros_node-2] [INFO] [1791466387.422809506] [uav1.mavros]: Plugin vfr_hud initialized
+[mavros_node-4] [INFO] [1791466387.432862666] [uav2.mavros]: Plugin vision_pose created
+[mavros_node-4] [INFO] [1791466387.432935353] [uav2.mavros]: Plugin vision_pose initialized
+[mavros_node-2] [INFO] [1791466387.436717086] [uav1.mavros]: Plugin vibration created
+[mavros_node-2] [INFO] [1791466387.436853302] [uav1.mavros]: Plugin vibration initialized
+[mavros_node-2] [INFO] [1791466387.452812414] [uav1.mavros]: Plugin vision_pose created
+[mavros_node-2] [INFO] [1791466387.452852059] [uav1.mavros]: Plugin vision_pose initialized
+[mavros_node-4] [INFO] [1791466387.453223314] [uav2.mavros]: Plugin vision_speed created
+[mavros_node-4] [INFO] [1791466387.453250806] [uav2.mavros]: Plugin vision_speed initialized
+[mavros_node-2] [INFO] [1791466387.467056535] [uav1.mavros]: Plugin vision_speed created
+[mavros_node-2] [INFO] [1791466387.467096961] [uav1.mavros]: Plugin vision_speed initialized
+[mavros_node-4] [INFO] [1791466387.474939681] [uav2.mavros]: Plugin waypoint created
+[mavros_node-4] [INFO] [1791466387.475271322] [uav2.mavros]: Plugin waypoint initialized
+[mavros_node-2] [INFO] [1791466387.487104888] [uav1.mavros]: Plugin waypoint created
+[mavros_node-2] [INFO] [1791466387.487356930] [uav1.mavros]: Plugin waypoint initialized
+[mavros_node-4] [INFO] [1791466387.492905743] [uav2.mavros]: Plugin wheel_odometry created
+[mavros_node-4] [INFO] [1791466387.493172813] [uav2.mavros]: Plugin wheel_odometry initialized
+[mavros_node-2] [INFO] [1791466387.506102121] [uav1.mavros]: Plugin wheel_odometry created
+[mavros_node-2] [INFO] [1791466387.506288340] [uav1.mavros]: Plugin wheel_odometry initialized
+[mavros_node-4] [INFO] [1791466387.512224169] [uav2.mavros]: Plugin wind_estimation created
+[mavros_node-4] [INFO] [1791466387.512458618] [uav2.mavros]: Plugin wind_estimation initialized
+[mavros_node-4] [INFO] [1791466387.515296924] [uav2.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-4] [INFO] [1791466387.515316631] [uav2.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-4] [INFO] [1791466387.515321220] [uav2.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-4] [INFO] [1791466387.515324816] [uav2.mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 2.1
+[mavros_node-2] [INFO] [1791466387.518777213] [uav1.mavros]: Plugin wind_estimation created
+[mavros_node-2] [INFO] [1791466387.518963542] [uav1.mavros]: Plugin wind_estimation initialized
+[mavros_node-2] [INFO] [1791466387.520476386] [uav1.mavros]: Built-in SIMD instructions: SSE, SSE2
+[mavros_node-2] [INFO] [1791466387.520494840] [uav1.mavros]: Built-in MAVLink package version: 2026.8.8
+[mavros_node-2] [INFO] [1791466387.520498066] [uav1.mavros]: Known MAVLink dialects: common ardupilotmega ASLUAV AVSSUAS all csAirLink cubepilot development icarous loweheiser marsh paparazzi standard stemstudios storm32 uAvionix ualberta
+[mavros_node-2] [INFO] [1791466387.520501533] [uav1.mavros]: MAVROS UAS via /uas1 started. MY ID 1.191, TARGET ID 1.1
+[parameter_bridge-1] [INFO] [1791466387.624653871] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm/camera/image (gz.msgs.Image) -> /uav1/camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1791466387.627379486] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm/lidar/scan (gz.msgs.LaserScan) -> /uav1/lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1791466387.627764157] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/camera/image (gz.msgs.Image) -> /uav2/camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-1] [INFO] [1791466387.628001421] [swarm_bridge]: Creating GZ->ROS Bridge: [/rescueswarm_2/lidar/scan (gz.msgs.LaserScan) -> /uav2/lidar/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[mavros_node-4] [INFO] [1791466388.305411016] [uav2.mavros]: link[1001] detected remote address 1.191
+[mavros_node-2] [INFO] [1791466388.305693976] [uav1.mavros]: link[1001] detected remote address 1.191
+[mavros_node-4] [WARN] [1791466389.328632590] [uav2.mavros.sys]: VER: broadcast request timeout, retries left 4
+[mavros_node-2] [WARN] [1791466389.341648419] [uav1.mavros.sys]: VER: broadcast request timeout, retries left 4
+[mavros_node-4] [WARN] [1791466390.319580721] [uav2.mavros.sys]: VER: broadcast request timeout, retries left 3
+[mavros_node-2] [WARN] [1791466390.323875275] [uav1.mavros.sys]: VER: broadcast request timeout, retries left 3
+[mavros_node-2] [WARN] [1791466391.324538885] [uav1.mavros.sys]: VER: unicast request timeout, retries left 2
+[mavros_node-4] [WARN] [1791466391.340525129] [uav2.mavros.sys]: VER: unicast request timeout, retries left 2
+[mavros_node-4] [WARN] [1791466392.320145393] [uav2.mavros.sys]: VER: unicast request timeout, retries left 1
+[mavros_node-2] [WARN] [1791466392.323977852] [uav1.mavros.sys]: VER: unicast request timeout, retries left 1
+[mavros_node-4] [WARN] [1791466393.324019647] [uav2.mavros.sys]: VER: unicast request timeout, retries left 0
+[mavros_node-2] [WARN] [1791466393.324690514] [uav1.mavros.sys]: VER: unicast request timeout, retries left 0
+[mavros_node-4] [WARN] [1791466394.319539271] [uav2.mavros.sys]: VER: your FCU don't support AUTOPILOT_VERSION, switched to default capabilities
+[mavros_node-2] [WARN] [1791466394.323734760] [uav1.mavros.sys]: VER: your FCU don't support AUTOPILOT_VERSION, switched to default capabilities
+[mavros_node-2] [INFO] [1791466410.005478550] [uav1.mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-2] [INFO] [1791466410.005704563] [uav1.mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-2] [WARN] [1791466411.021767081] [uav1.mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-2] [INFO] [1791466411.022150409] [uav1.mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-2] [INFO] [1791466411.022175015] [uav1.mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-2] [INFO] [1791466411.022183200] [uav1.mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-2] [INFO] [1791466411.022201514] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1791466411.022211213] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1791466411.022215541] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1791466411.022219448] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1791466411.022224878] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1791466411.022230408] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1791466411.022234085] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1791466411.330597658] [uav2.mavros]: CON: Got HEARTBEAT, connected. FCU: ArduPilot
+[mavros_node-4] [INFO] [1791466411.330808443] [uav2.mavros.mission]: WP: detected enable_partial_push: 1
+[mavros_node-4] [WARN] [1791466411.940762182] [uav2.mavros.cmd]: CMD: Unexpected command 512, result 0
+[mavros_node-2] [INFO] [1791466411.941102570] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1791466411.941141823] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1791466411.941145741] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1791466411.941148756] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1791466411.941151601] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1791466411.941155469] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1791466411.941158274] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1791466411.941325497] [uav2.mavros.geofence]: GF: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1791466411.941347689] [uav2.mavros.rallypoint]: RP: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1791466411.941355002] [uav2.mavros.mission]: WP: Using MISSION_ITEM_INT
+[mavros_node-4] [INFO] [1791466411.941369079] [uav2.mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-4] [INFO] [1791466411.941378376] [uav2.mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-4] [INFO] [1791466411.941381442] [uav2.mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-4] [INFO] [1791466411.941384438] [uav2.mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-4] [INFO] [1791466411.941388445] [uav2.mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-4] [INFO] [1791466411.941392863] [uav2.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-4] [INFO] [1791466411.941395258] [uav2.mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1791466411.952313108] [uav2.mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-4] [INFO] [1791466411.952338215] [uav2.mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-4] [INFO] [1791466411.952342052] [uav2.mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-4] [INFO] [1791466411.952344807] [uav2.mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-4] [INFO] [1791466411.952347603] [uav2.mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-4] [INFO] [1791466411.952350759] [uav2.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-4] [INFO] [1791466411.952353574] [uav2.mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-2] [INFO] [1791466411.952442741] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1791466411.952467076] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1791466411.952471014] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1791466411.952473879] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1791466411.952476705] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1791466411.952479650] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1791466411.952482365] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1791466411.956310726] [uav2.mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-4] [INFO] [1791466411.956327968] [uav2.mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-4] [INFO] [1791466411.956332407] [uav2.mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-4] [INFO] [1791466411.956335933] [uav2.mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-4] [INFO] [1791466411.956340101] [uav2.mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-4] [INFO] [1791466411.956343868] [uav2.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-4] [INFO] [1791466411.956347345] [uav2.mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-2] [INFO] [1791466411.956326946] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1791466411.956347946] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1791466411.956351402] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1791466411.956354147] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1791466411.956356802] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1791466411.956360008] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1791466411.956362293] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-2] [INFO] [1791466413.008376831] [uav1.mavros.sys]: VER: 1.1: Capabilities         0x000000000000fbef
+[mavros_node-2] [INFO] [1791466413.008426414] [uav1.mavros.sys]: VER: 1.1: Flight software:     04080000 (9165d224)
+[mavros_node-2] [INFO] [1791466413.008432465] [uav1.mavros.sys]: VER: 1.1: Middleware software: 00000000 (        )
+[mavros_node-2] [INFO] [1791466413.008437104] [uav1.mavros.sys]: VER: 1.1: OS software:         00000000 (        )
+[mavros_node-2] [INFO] [1791466413.008441512] [uav1.mavros.sys]: VER: 1.1: Board hardware:      00000000
+[mavros_node-2] [INFO] [1791466413.008445660] [uav1.mavros.sys]: VER: 1.1: VID/PID:             0000:0000
+[mavros_node-2] [INFO] [1791466413.008450048] [uav1.mavros.sys]: VER: 1.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1791466413.008712740] [uav2.mavros.sys]: VER: 2.1: Capabilities         0x000000000000fbef
+[mavros_node-4] [INFO] [1791466413.008741314] [uav2.mavros.sys]: VER: 2.1: Flight software:     04080000 (9165d224)
+[mavros_node-4] [INFO] [1791466413.008745081] [uav2.mavros.sys]: VER: 2.1: Middleware software: 00000000 (        )
+[mavros_node-4] [INFO] [1791466413.008748197] [uav2.mavros.sys]: VER: 2.1: OS software:         00000000 (        )
+[mavros_node-4] [INFO] [1791466413.008751192] [uav2.mavros.sys]: VER: 2.1: Board hardware:      00000000
+[mavros_node-4] [INFO] [1791466413.008754368] [uav2.mavros.sys]: VER: 2.1: VID/PID:             0000:0000
+[mavros_node-4] [INFO] [1791466413.008756903] [uav2.mavros.sys]: VER: 2.1: UID:                 0000000000000000
+[mavros_node-4] [INFO] [1791466414.759518507] [uav2.mavros.sys]: FCU: GPS 1: probing for u-blox at 230400 baud
+[mavros_node-2] [INFO] [1791466414.764095851] [uav1.mavros.sys]: FCU: GPS 1: probing for u-blox at 230400 baud
+[mavros_node-4] [INFO] [1791466414.778902265] [uav2.mavros.sys]: FCU: GPS 1: detected u-blox
+[mavros_node-2] [INFO] [1791466414.783895778] [uav1.mavros.sys]: FCU: GPS 1: detected u-blox
+[mavros_node-2] [INFO] [1791466415.744945130] [uav1.mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-2] [INFO] [1791466415.798742156] [uav1.mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-4] [INFO] [1791466416.606947337] [uav2.mavros]: link[1000] trying to reconnect...
+[mavros_node-2] [INFO] [1791466416.607014964] [uav1.mavros]: link[1000] trying to reconnect...
+[mavros_node-4] [INFO] [1791466416.607300759] [uav2.mavros]: link[1000] reconnected
+[mavros_node-2] [INFO] [1791466416.607301711] [uav1.mavros]: link[1000] reconnected
+[mavros_node-4] [INFO] [1791466418.060001527] [uav2.mavros.imu]: IMU: Raw IMU message used.
+[mavros_node-4] [INFO] [1791466418.113126224] [uav2.mavros.rc]: RC_CHANNELS message detected!
+[mavros_node-2] [INFO] [1791466420.006277905] [uav1.mavros.home_position]: HP: requesting home position
+[mavros_node-2] [INFO] [1791466420.009684265] [uav1.mavros.sys]: FCU: ArduCopter V4.8.0-dev (9165d224)
+[mavros_node-2] [INFO] [1791466420.009802437] [uav1.mavros.sys]: FCU: e6e18bdfd0584fe8866b9c274d29953a
+[mavros_node-2] [INFO] [1791466420.009909507] [uav1.mavros.sys]: FCU: Frame: QUAD/X

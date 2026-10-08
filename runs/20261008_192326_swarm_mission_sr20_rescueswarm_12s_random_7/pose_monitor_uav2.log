@@ -1,0 +1,84 @@
+[INFO] [1791467645.861312025] [pose_monitor_uav2]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=7255 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467655.855092988] [pose_monitor_uav2]: pose 0.0 Hz | max gap 0.00 s | gaps>0.5s so far 0 | Received packets=12307 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467665.855178894] [pose_monitor_uav2]: pose 3.7 Hz | max gap 0.37 s | gaps>0.5s so far 0 | Received packets=17216 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791467671.812577725] [pose_monitor_uav2]: POSE GAP 0.54 s
+[INFO] [1791467675.855175023] [pose_monitor_uav2]: pose 20.4 Hz | max gap 0.54 s | gaps>0.5s so far 1 | Received packets=22440 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467685.855245689] [pose_monitor_uav2]: pose 20.3 Hz | max gap 0.44 s | gaps>0.5s so far 1 | Received packets=27824 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467695.855132786] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.30 s | gaps>0.5s so far 1 | Received packets=33245 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467705.855081733] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.15 s | gaps>0.5s so far 1 | Received packets=38667 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467715.855079741] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.10 s | gaps>0.5s so far 1 | Received packets=44065 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467725.855171884] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.12 s | gaps>0.5s so far 1 | Received packets=49486 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467735.855232303] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.12 s | gaps>0.5s so far 1 | Received packets=54908 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467745.855125534] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.11 s | gaps>0.5s so far 1 | Received packets=60333 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467755.855240460] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.21 s | gaps>0.5s so far 1 | Received packets=218 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467765.855115898] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.10 s | gaps>0.5s so far 1 | Received packets=5640 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467775.855177811] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.11 s | gaps>0.5s so far 1 | Received packets=11038 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467785.855083037] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.13 s | gaps>0.5s so far 1 | Received packets=16459 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467795.855266787] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.13 s | gaps>0.5s so far 1 | Received packets=21881 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467805.855068282] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.12 s | gaps>0.5s so far 1 | Received packets=27306 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467815.855072807] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.12 s | gaps>0.5s so far 1 | Received packets=32727 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467825.855180231] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.11 s | gaps>0.5s so far 1 | Received packets=38149 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467835.855152748] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.11 s | gaps>0.5s so far 1 | Received packets=43574 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467845.855257706] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.10 s | gaps>0.5s so far 1 | Received packets=48968 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467855.855255405] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.19 s | gaps>0.5s so far 1 | Received packets=54390 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467865.855264666] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.31 s | gaps>0.5s so far 1 | Received packets=59815 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467875.855109783] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.15 s | gaps>0.5s so far 1 | Received packets=65236 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467885.855258228] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.19 s | gaps>0.5s so far 1 | Received packets=5122 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467895.855101317] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.29 s | gaps>0.5s so far 1 | Received packets=10547 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467905.855086545] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.25 s | gaps>0.5s so far 1 | Received packets=15967 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467915.855200135] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.31 s | gaps>0.5s so far 1 | Received packets=21362 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467925.855085357] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.15 s | gaps>0.5s so far 1 | Received packets=26784 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467935.855244831] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.13 s | gaps>0.5s so far 1 | Received packets=32208 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467945.855146860] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.14 s | gaps>0.5s so far 1 | Received packets=37630 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467955.855146627] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.14 s | gaps>0.5s so far 1 | Received packets=43052 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467965.855247758] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.14 s | gaps>0.5s so far 1 | Received packets=48476 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467975.855174685] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.25 s | gaps>0.5s so far 1 | Received packets=53898 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467985.855105391] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.14 s | gaps>0.5s so far 1 | Received packets=59320 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791467995.855300671] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.15 s | gaps>0.5s so far 1 | Received packets=64744 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468005.855216379] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.15 s | gaps>0.5s so far 1 | Received packets=4603 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468015.855142141] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.14 s | gaps>0.5s so far 1 | Received packets=10025 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468025.855334797] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.26 s | gaps>0.5s so far 1 | Received packets=15449 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468035.855082836] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.13 s | gaps>0.5s so far 1 | Received packets=20871 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468045.855100061] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.22 s | gaps>0.5s so far 1 | Received packets=26293 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468055.855252262] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.14 s | gaps>0.5s so far 1 | Received packets=31717 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468065.855188910] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.32 s | gaps>0.5s so far 1 | Received packets=37139 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468075.855097464] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.20 s | gaps>0.5s so far 1 | Received packets=42561 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468085.855092058] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.25 s | gaps>0.5s so far 1 | Received packets=47985 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468095.855157392] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.29 s | gaps>0.5s so far 1 | Received packets=53380 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468105.855223414] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.19 s | gaps>0.5s so far 1 | Received packets=58802 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468115.855165779] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.30 s | gaps>0.5s so far 1 | Received packets=64227 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468125.855175664] [pose_monitor_uav2]: pose 19.2 Hz | max gap 0.33 s | gaps>0.5s so far 1 | Received packets=4113 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468135.855222722] [pose_monitor_uav2]: pose 20.7 Hz | max gap 0.47 s | gaps>0.5s so far 1 | Received packets=9535 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468145.855176778] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.30 s | gaps>0.5s so far 1 | Received packets=14959 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468155.855164298] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.33 s | gaps>0.5s so far 1 | Received packets=20199 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468165.855253718] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.39 s | gaps>0.5s so far 1 | Received packets=25421 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468175.855130629] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.15 s | gaps>0.5s so far 1 | Received packets=30621 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468185.855106124] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.30 s | gaps>0.5s so far 1 | Received packets=35843 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468195.855087897] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.40 s | gaps>0.5s so far 1 | Received packets=41065 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468205.855364438] [pose_monitor_uav2]: pose 19.6 Hz | max gap 0.30 s | gaps>0.5s so far 1 | Received packets=46287 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468215.855178909] [pose_monitor_uav2]: pose 20.2 Hz | max gap 0.26 s | gaps>0.5s so far 1 | Received packets=51509 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468225.855081680] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.44 s | gaps>0.5s so far 1 | Received packets=56731 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468235.855117013] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.25 s | gaps>0.5s so far 1 | Received packets=61953 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468245.855088639] [pose_monitor_uav2]: pose 20.0 Hz | max gap 0.33 s | gaps>0.5s so far 1 | Received packets=1639 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[INFO] [1791468255.855087388] [pose_monitor_uav2]: pose 19.9 Hz | max gap 0.23 s | gaps>0.5s so far 1 | Received packets=6861 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791468261.194624101] [pose_monitor_uav2]: POSE GAP 0.55 s
+[INFO] [1791468265.855190039] [pose_monitor_uav2]: pose 19.2 Hz | max gap 0.55 s | gaps>0.5s so far 2 | Received packets=12056 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791468272.215059218] [pose_monitor_uav2]: POSE GAP 0.52 s
+[INFO] [1791468275.855206923] [pose_monitor_uav2]: pose 20.3 Hz | max gap 0.52 s | gaps>0.5s so far 3 | Received packets=17279 Dropped packets=0 Buffer overruns=0 Parse errors=0
+[WARN] [1791468276.799879455] [pose_monitor_uav2]: POSE GAP 0.53 s
+[WARN] [1791468283.214686111] [pose_monitor_uav2]: POSE GAP 0.60 s
+[INFO] [1791468285.855220000] [pose_monitor_uav2]: pose 20.1 Hz | max gap 0.60 s | gaps>0.5s so far 5 | Received packets=22501 Dropped packets=0 Buffer overruns=0 Parse errors=0
+Traceback (most recent call last):
+  File "/home/niat/rescueswarm_sim/scripts/pose_monitor.py", line 37, in <module>
+    try: rclpy.spin(n)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+    executor.spin_once()
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

@@ -249,7 +249,7 @@ function draw() {
 }
 
 // ---------------------------------------------------------------- panels
-const PHASE = {waiting: 'Waiting for EKF / arming', takeoff: 'Taking off', survey: 'Survey', deliver: 'Delivering', rtl: 'Returning to launch', done: 'Mission complete', failed: 'Mission failed', '': 'No mission status yet'};
+const PHASE = {waiting: 'Waiting for EKF / arming', takeoff: 'Taking off', survey: 'Survey', deliver: 'Delivering', hold: 'Holding for GCS plan', reload: 'Reloading kits', rtl: 'Returning to launch', done: 'Mission complete', failed: 'Mission failed', '': 'No mission status yet'};
 const FIX = {0: 'none', 1: 'none', 2: '2D', 3: '3D', 4: 'DGPS', 5: 'RTK float', 6: 'RTK fixed'};
 function buildCards() {
   $('cards').innerHTML = S.sc.uavs.map(u => `
