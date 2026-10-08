@@ -91,7 +91,7 @@ class Gcs(Node):
             s.nlog += 1
             if s.logf:
                 s.logf.write(json.dumps(rec) + '\n'); s.logf.flush()
-            if rec['kind'] in ('barrier', 'allocated', 'dead', 'replan', 'survey_taken_over', 'done', 'abort'):
+            if rec['kind'] in ('barrier', 'allocated', 'dead', 'replan', 'survey_taken_over', 'done', 'abort', 'stall', 'stall_cleared'):
                 s.get_logger().info('%s' % json.dumps(rec))
         tr = s.co.fuse.tracks
         st = dict(phase=s.co.phase, targets=len(tr), delivered=sum(1 for t in tr.values() if t['status'] == 'delivered'),
@@ -116,8 +116,14 @@ def main():
         rclpy.spin(n)
     except KeyboardInterrupt:
         pass
+    except Exception as e:                      # start_swarm.sh stops the stack under us: not an error
+        if type(e).__name__ != 'ExternalShutdownException':
+            raise
     n.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.shutdown()
+    except Exception:
+        pass
 
 
 if __name__ == '__main__':

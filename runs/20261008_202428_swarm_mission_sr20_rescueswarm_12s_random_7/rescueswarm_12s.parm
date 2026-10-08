@@ -1,0 +1,43 @@
+# RescueSwarm Rev 11: X4 ~1000 mm, 4x T-Motor A6-M-12S KV160 + 23in, GenX 12S 22Ah, AUW 10.165 kg
+# Loaded on a fresh eeprom as: --defaults copter.parm,rescueswarm_12s.parm
+# Frame: X (the old baseline eeprom had FRAME_TYPE 0 = Plus, the wrong mixer)
+FRAME_CLASS 1
+FRAME_TYPE 1
+# Real EKF3 instead of SITL perfect-truth AHRS (type 10, used by the baseline)
+AHRS_EKF_TYPE 3
+# Thrust model. Sim thrust ~ omega^2 with 15% spin-min offset -> effective expo ~0.63.
+# Real A6-M bench points (45%/50% throttle) fit ~0.5 -> use that on hardware.
+MOT_THST_EXPO 0.65
+# BOM: 2.54 kg hover / 7.4 kg max per motor = 0.34; learned in flight
+MOT_THST_HOVER 0.34
+MOT_HOVER_LEARN 2
+MOT_SPIN_ARM 0.10
+MOT_SPIN_MIN 0.15
+# 12S battery (charge 4.20 V/cell = 50.4 V; failsafe 42 V -> RTL per BOM Sec.8)
+SIM_BATT_VOLTAGE 50.4
+MOT_BAT_VOLT_MAX 50.4
+MOT_BAT_VOLT_MIN 42.0
+BATT_CAPACITY 22000
+BATT_LOW_VOLT 42.0
+BATT_FS_LOW_ACT 2
+# Attitude: starting point = old tune x2.25 (inertia/torque authority) x0.5 (Plus->X mixer)
+ATC_RAT_RLL_P 0.045
+ATC_RAT_RLL_I 0.045
+ATC_RAT_RLL_D 0.006
+ATC_RAT_PIT_P 0.045
+ATC_RAT_PIT_I 0.045
+ATC_RAT_PIT_D 0.006
+ATC_RAT_YAW_P 0.20
+ATC_RAT_YAW_I 0.02
+ATC_ANG_RLL_P 4.0
+ATC_ANG_PIT_P 4.0
+# Heavy 23in craft: gentler attitude accelerations than Iris defaults
+ATC_ACC_R_MAX 500
+ATC_ACC_P_MAX 500
+ATC_ACC_Y_MAX 150
+INS_GYRO_FILTER 15
+# Position controller: ArduPilot defaults. The old PSC_D_* retune compensated for the over-thrust model.
+WP_SPD 10
+# Same simulated wind as every previous run
+SIM_WIND_SPD 6
+SIM_WIND_DIR 180

@@ -28,7 +28,9 @@ import swarm_lib as L
 
 CFG = dict(
     cruise_ms=L.CRUISE_MS,   # [measured] 8.9 m/s average over a 200 m leg (Phase 3 T6)
-    deliver_s=40.0,          # [measured, rough] "each delivery takes about 40 s" (Rev 11 doc, section 8)
+    deliver_base_s=5.5,      # [measured, wall-clock, tools-v5 run on rand_21] non-travel time of one delivery cycle
+    deliver_s_per_m=1.0,     #   = base + per_m x search altitude: 25.5 s at 20 m (uav1), 30.5 s at 25 m (uav2); travel is separate
+    deliver_s=28.0,          # fallback when a drone has no altitude (mean of the two measurements)
     merge_m=4.0,             # same as ai_node's de-duplication radius
     kits=6,                  # BOM: 6 kits per drone
     reload_s=60.0,           # [placeholder] time on the ground to swap kits
@@ -36,12 +38,18 @@ CFG = dict(
     takeoff_s=10.0,          # [placeholder] climb to search altitude (Rev 11 T3: 20 m in about 10 s)
     dead_after_s=10.0,       # [placeholder] silence before a drone is declared dead
     start_timeout_s=240.0,   # [placeholder] a drone that never reports within this is declared dead
+    stall_abort_s=90.0,      # [placeholder] ALL feeds stale this long = a GCS/sim-wide stall, not a drone loss: abort after this
     lane_overlap=2.0,        # re-fly this many along-track footprint half-widths behind a dead drone's last position
 )
 
 
 def _d(a, b):
     return math.hypot(a[0] - b[0], a[1] - b[1])
+
+
+def deliver_time(alt, cfg=CFG):
+    """Non-travel seconds of one delivery cycle (descend, re-observe, hold, climb) at search altitude alt."""
+    return cfg['deliver_base_s'] + cfg['deliver_s_per_m'] * alt if alt else cfg['deliver_s']
 
 
 # ----------------------------------------------------------------------------- detection fusion
@@ -121,13 +129,13 @@ def schedule(drone, order, pts, cfg=CFG):
     Inserts a reload trip (fly home, land, reload, take off) whenever the kits run out.
     Returns (finish_time_s, items) with items = [('deliver', gid) | ('reload', None)]."""
     t, pos, kits, items = drone['t0'], drone['pos'], drone['kits'], []
-    v = cfg['cruise_ms']
+    v, ds = cfg['cruise_ms'], drone.get('deliver_s', cfg['deliver_s'])
     for g in order:
         if kits <= 0:
             t += _d(pos, drone['home']) / v + cfg['land_s'] + cfg['reload_s'] + cfg['takeoff_s']
             pos, kits = drone['home'], cfg['kits']
             items.append(('reload', None))
-        t += _d(pos, pts[g]) / v + cfg['deliver_s']
+        t += _d(pos, pts[g]) / v + ds
         pos, kits = pts[g], kits - 1
         items.append(('deliver', g))
     return t, items
@@ -370,17 +378,7 @@ class Coordinator:
         """Call at about 1 Hz. Returns {name: plan} for plans that changed (also via take_plans())."""
         if self.t0 is None:
             self.t0 = now
-        for n in self.alive():
-            d, why = self.d[n], None
-            if d['last_status'] is None:                       # never heard from its mission program
-                if now - self.t0 > self.cfg['start_timeout_s']:
-                    why = 'no mission status for %.0f s after start' % (now - self.t0)
-            elif now - d['last_status'] > self.cfg['dead_after_s']:
-                why = 'mission program silent for %.0f s' % (now - d['last_status'])
-            elif d['last_pose'] is not None and now - d['last_pose'] > self.cfg['dead_after_s']:
-                why = 'no position data for %.0f s' % (now - d['last_pose'])
-            if why:
-                self._declare_dead(n, now, why)
+        self._liveness(now)
         alive = self.alive()
         if not alive:
             if self.phase != 'abort':
@@ -399,6 +397,50 @@ class Coordinator:
                 self._finish()
         return self.take_plans()
 
+    def _stale_reason(self, n, now):
+        d = self.d[n]
+        if d['last_status'] is None:                           # never heard from its mission program
+            if now - self.t0 > self.cfg['start_timeout_s']:
+                return 'no mission status for %.0f s after start' % (now - self.t0)
+        elif now - d['last_status'] > self.cfg['dead_after_s']:
+            return 'mission program silent for %.0f s' % (now - d['last_status'])
+        elif d['last_pose'] is not None and now - d['last_pose'] > self.cfg['dead_after_s']:
+            return 'no position data for %.0f s' % (now - d['last_pose'])
+        return None
+
+    def _liveness(self, now):
+        """A drone is declared dead only when it is stale while at least one OTHER drone is still fresh.
+        If every living drone goes stale together, the problem is common to all (the simulator or the GCS
+        link stalled, a laptop hiccup, a paused Gazebo): the GCS waits, and only after `stall_abort_s`
+        declares them lost and aborts. Right after a stall clears there is a grace period, so a drone that
+        resumes a moment later than its peer is not mistaken for a dead one."""
+        alive = self.alive()
+        if not alive or now < getattr(self, 'grace_until', 0.0):
+            return
+        stale = {n: self._stale_reason(n, now) for n in alive}
+        stale = {n: w for n, w in stale.items() if w}
+        fresh = [n for n in alive if n not in stale]
+        if not stale:
+            if getattr(self, 'stall_since', None) is not None:
+                self.note('stall_cleared', after_s=round(now - self.stall_since, 1))
+                self.stall_since = None
+            return
+        if fresh:
+            if getattr(self, 'stall_since', None) is not None:     # feeds are coming back: give everyone a fresh window
+                self.note('stall_cleared', after_s=round(now - self.stall_since, 1))
+                self.stall_since = None
+                self.grace_until = now + self.cfg['dead_after_s']
+                return
+            for n, why in stale.items():
+                self._declare_dead(n, now, why)
+            return
+        if getattr(self, 'stall_since', None) is None:
+            self.stall_since = now
+            self.note('stall', drones=sorted(stale), why='every living drone is stale at once: treating it as a common-mode stall, not a loss')
+        elif now - self.stall_since > self.cfg['stall_abort_s']:
+            for n, why in stale.items():
+                self._declare_dead(n, now, 'all feeds stale for %.0f s (%s)' % (now - self.stall_since, why))
+
     def _start_delivery(self, now):
         self.phase = 'deliver'
         self.note('barrier', t=round(now - (self.t0 or now), 1), targets=len(self.fuse.tracks))
@@ -414,19 +456,19 @@ class Coordinator:
         for n in self.alive():
             d = self.d[n]
             g = d['serving']
-            real = dict(name=n, pos=d['pos'], t0=0.0, kits=d['kits'], home=d['origin'])
+            real = dict(name=n, pos=d['pos'], t0=0.0, kits=d['kits'], home=d['origin'], deliver_s=deliver_time(d['alt'], c))
             if g in self.fuse.tracks and self.fuse.tracks[g]['status'] != 'delivered':
                 pinned[n] = g
                 todo = [t for t in todo if t['gid'] != g]
                 # for the optimiser the drone is already at the pinned target with one kit fewer
-                plan_in.append(dict(real, pos=pts[g], t0=c['deliver_s'] / 2, kits=d['kits'] - 1))
+                plan_in.append(dict(real, pos=pts[g], t0=real['deliver_s'] / 2, kits=d['kits'] - 1))
             else:
                 plan_in.append(real)
         routes, mk = allocate(todo, plan_in, c)
         for n in self.alive():
             d = self.d[n]
             order = ([pinned[n]] if n in pinned else []) + routes[n]
-            real = dict(name=n, pos=d['pos'], t0=0.0, kits=d['kits'], home=d['origin'])
+            real = dict(name=n, pos=d['pos'], t0=0.0, kits=d['kits'], home=d['origin'], deliver_s=deliver_time(d['alt'], c))
             _, items = schedule(real, order, pts, c)
             queue = []
             for kind, g in items:

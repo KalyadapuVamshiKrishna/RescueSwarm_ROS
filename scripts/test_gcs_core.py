@@ -116,10 +116,44 @@ for t_ in range(1, 60):
     c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.tick(t_)
 check('no position yet (EKF settling) while status flows -> not dead', c.d['uav1']['alive'] and c.d['uav2']['alive'])
 
-c = G.Coordinator(info, legs, dict(dead_after_s=2.0))
-c.take_plans(); c.on_status('uav1', {}, 1); c.on_status('uav2', {}, 1)
-c.tick(10)
-check('both drones lost -> abort, not a crash', c.phase == 'abort')
+# ---- common-mode stall: the failure seen in the first fault run (a lockstep stall froze BOTH drones) ----------
+def both_flying(c, t_):
+    for u in ('uav1', 'uav2'):
+        c.on_status(u, {}, t_); c.on_pose(u, 10.0, 20.0, t_)
+
+c = G.Coordinator(info, legs, dict(dead_after_s=5.0, stall_abort_s=60.0))
+c.take_plans()
+for t_ in range(1, 11):
+    both_flying(c, t_); c.tick(t_)
+for t_ in range(11, 40):                                   # sim freezes: nothing arrives from either drone
+    c.tick(t_)
+check('all feeds freeze together -> NOT declared dead, logged as a stall', c.d['uav1']['alive'] and c.d['uav2']['alive'] and any(r['kind'] == 'stall' for r in c.log))
+check('a stall does not abort the mission', c.phase == 'survey')
+for t_ in range(40, 44):                                   # uav1 resumes a moment before uav2
+    c.on_status('uav1', {}, t_); c.on_pose('uav1', 10.0, 20.0, t_); c.tick(t_)
+for t_ in range(44, 60):
+    both_flying(c, t_); c.tick(t_)
+check('feeds resume: nobody declared dead, stall logged as cleared', c.d['uav1']['alive'] and c.d['uav2']['alive'] and any(r['kind'] == 'stall_cleared' for r in c.log))
+
+c = G.Coordinator(info, legs, dict(dead_after_s=5.0, stall_abort_s=20.0))
+c.take_plans()
+for t_ in range(1, 6):
+    both_flying(c, t_); c.tick(t_)
+for t_ in range(6, 60):
+    c.tick(t_)
+check('everything stale for longer than stall_abort_s -> abort, both RTL', c.phase == 'abort' and set(getattr(c, 'kill_cmds', [])) == {'uav1', 'uav2'})
+
+c = G.Coordinator(info, legs, dict(dead_after_s=5.0, stall_abort_s=60.0))
+c.take_plans()
+for t_ in range(1, 8):
+    both_flying(c, t_); c.tick(t_)
+for t_ in range(8, 30):                                    # uav2 alone stops: still caught quickly while uav1 is fresh
+    c.on_status('uav1', {}, t_); c.on_pose('uav1', 10.0, 20.0, t_); c.tick(t_)
+check('one drone stops while its peer is fresh -> still declared dead promptly', not c.d['uav2']['alive'] and c.d['uav1']['alive'] and c.phase != 'abort')
+
+# ---- measured delivery model -------------------------------------------------------------------------------
+check('delivery cycle model reproduces the two measured values (25.5 s at 20 m, 30.5 s at 25 m)',
+      abs(G.deliver_time(20.0) - 25.5) < 1e-9 and abs(G.deliver_time(25.0) - 30.5) < 1e-9)
 
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

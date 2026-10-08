@@ -11,7 +11,7 @@ Run (scenario maps only; `default` still uses the old v2 mission):
 
     start_swarm.sh rescueswarm_12s.parm 20 mission random:7
     start_swarm.sh rescueswarm_12s.parm 20 mission random:7 uav2:mission@150    # companion-computer crash on uav2, 150 s after missions start
-    start_swarm.sh rescueswarm_12s.parm 20 mission random:7 uav2:sitl@150       # flight controller of uav2 killed
+    start_swarm.sh rescueswarm_12s.parm 20 mission random:7 uav2:mavros@150     # MAVROS of uav2 killed (position feed lost)
 
 ## What it does
 
@@ -35,22 +35,33 @@ Run (scenario maps only; `default` still uses the old v2 mission):
 | `coord_report.py` | Added to `score.txt` at the end of a run: barrier time, predicted vs actual delivery time, deaths, takeovers |
 | `inject_fault.sh` | Fault injection used by the 5th argument of `start_swarm.sh` |
 | `sim_harness.py`, `test_gcs_core.py` | Run without ROS or Gazebo: unit tests and a kinematic two-drone model |
-| `start_swarm.sh` | Starts the coordinator and v4 missions on scenario maps; 5th argument = fault |
+| `start_swarm.sh` | Starts the coordinator and v4 missions on scenario maps; 5th argument = fault; refuses to start while another run is active |
 | `swarm_view.html` | Two new phase labels: Holding for GCS plan, Reloading kits |
 
 Topics: `/uavN/gcs/plan` (GCS to drone, latched JSON), `/gcs/status` (1 Hz JSON). Drones keep publishing
 `/uavN/mission/status`, `/uavN/mission/events` and `/uavN/ai/targets` exactly as in v3.
 
-## Settings that are NOT measured yet (gcs_core.py, CFG; override with --name on gcs_coordinator.py)
+## Settings (gcs_core.py, CFG; override with --name on gcs_coordinator.py)
 
-`reload_s` 60, `land_s` 10, `takeoff_s` 10, `dead_after_s` 10, `start_timeout_s` 240, and the drone's
-`--gcs-timeout` 120. `deliver_s` 40 is a rough figure from the Rev 11 doc: the `release` events now carry
-`cycle_s`, and `coord_report.py` prints predicted vs actual delivery time, so the next runs calibrate it.
+Measured on the first Gazebo run (rand_21, wall-clock): delivery cycle without travel = 25.5 s at 20 m (uav1) and
+30.5 s at 25 m (uav2), modelled as `deliver_base_s` 5.5 + `deliver_s_per_m` 1.0 x altitude; travel is added at
+`cruise_ms` 8.9 (Phase 3 T6). Still placeholders: `reload_s` 60, `land_s` 10, `takeoff_s` 10, `dead_after_s` 10,
+`start_timeout_s` 240, `stall_abort_s` 90, and the drone's `--gcs-timeout` 120. `coord_report.py` prints predicted vs
+actual delivery time after every run, so each run keeps calibrating the model.
+
+## Failure handling
+
+A drone is declared dead only if it is stale WHILE ITS PEER IS FRESH. If every living drone goes stale at once the
+GCS logs a `stall` and waits (abort after `stall_abort_s`): a frozen simulator or a laptop hiccup must not look like
+two lost aircraft. After a stall clears there is a short grace period.
+Do not inject a flight-controller kill (SITL): Gazebo steps in lockstep with both SITL instances, so killing one
+freezes the other drone too. Use `mission` (companion crash) and `mavros` (position feed lost) instead.
 
 ## Known limits
 
 - The harness is kinematic (8.9 m/s, fixed delivery time, ideal perception). It tests the logic, not the physics.
-- Reload (land, wait, re-arm, take off) and fault injection have not been run in Gazebo yet.
+- Reload (land, wait, re-arm, take off) and fault injection have not been run in Gazebo yet. The mission/mavros
+  faults and the stall logic are covered by unit tests only.
 - The ai_node target JSON key for the sighting count is not documented; `gcs_core.sightings()` tries n, count,
   sightings, hits and falls back to equal weights.
 - The survivor merge radius is 4 m, like ai_node. Survivors closer than that merge into one target.

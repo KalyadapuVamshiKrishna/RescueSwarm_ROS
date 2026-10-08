@@ -1,0 +1,10 @@
+[gcs] [INFO] [1791471310.776856180] [gcs_coordinator]: plan -> uav1: seq 1 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791471310.777076164] [gcs_coordinator]: plan -> uav2: seq 2 survey (6 lanes, 0 queue items)
+[gcs] [INFO] [1791471310.777211539] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 12 survey lanes planned
+[gcs] [INFO] [1791471474.777730643] [gcs_coordinator]: plan -> uav1: seq 3 survey (8 lanes, 0 queue items)
+[gcs] [WARN] [1791471474.778343696] [gcs_coordinator]: uav2 declared dead - RTL requested on its flight controller
+[gcs] [INFO] [1791471474.778518014] [gcs_coordinator]: {"kind": "dead", "uav": "uav2", "why": "mission program silent for 10 s", "phase": "survey", "t": 1791471474.78}
+[gcs] [INFO] [1791471474.778665611] [gcs_coordinator]: {"kind": "survey_taken_over", "uav": "uav1", "extra_lanes": 4, "t": 1791471474.78}
+[gcs] [INFO] [1791471782.800677802] [gcs_coordinator]: plan -> uav1: seq 4 deliver (8 lanes, 11 queue items)
+[gcs] [INFO] [1791471782.800906532] [gcs_coordinator]: {"kind": "barrier", "t": 1791471782.8, "targets": 10}
+[gcs] [INFO] [1791471782.801035094] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 450.3, "routes": {"uav1": [6, 9, 8, 5, 1, 7, "reload", 10, 2, 4, 3]}, "t": 1791471782.8}

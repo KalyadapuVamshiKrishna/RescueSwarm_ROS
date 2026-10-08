@@ -1,0 +1,49 @@
+[uav1] [INFO] [1791471314.102657214] [rescue_mission_uav1]: waiting for FCU connection, local pose and a GCS plan...
+[uav1] [INFO] [1791471314.103169177] [rescue_mission_uav1]: plan seq 1: survey, 6 lanes, 0 queue items
+[uav1] [INFO] [1791471339.681508245] [rescue_mission_uav1]: survey lane uav1-1 (1/6)  y=-158 m  x -125 -> 143
+[uav1] [INFO] [1791471394.158246782] [rescue_mission_uav1]: survey lane uav1-2 (2/6)  y=-128 m  x 172 -> -149
+[uav1] [INFO] [1791471437.805744838] [rescue_mission_uav1]: survey lane uav1-3 (3/6)  y=-98 m  x -165 -> 187
+[uav1] [INFO] [1791471474.777950066] [rescue_mission_uav1]: plan seq 3: survey, 8 lanes, 0 queue items
+[uav1] [INFO] [1791471483.753469977] [rescue_mission_uav1]: survey lane uav1-4 (2/8)  y=-68 m  x 202 -> -178
+[uav1] [INFO] [1791471532.419246492] [rescue_mission_uav1]: survey lane uav1-5 (3/8)  y=-39 m  x -184 -> 204
+[uav1] [INFO] [1791471581.339089318] [rescue_mission_uav1]: survey lane uav1-6 (4/8)  y=-9 m  x 203 -> -189
+[uav1] [INFO] [1791471630.418028839] [rescue_mission_uav1]: survey lane uav2-3r (5/8)  y=80 m  x -132 -> 168
+[uav1] [INFO] [1791471678.539643611] [rescue_mission_uav1]: survey lane uav2-4 (6/8)  y=110 m  x 114 -> -178
+[uav1] [INFO] [1791471720.965125829] [rescue_mission_uav1]: survey lane uav2-5 (7/8)  y=140 m  x -146 -> 74
+[uav1] [INFO] [1791471754.594315477] [rescue_mission_uav1]: survey lane uav2-6 (8/8)  y=169 m  x 60 -> -111
+[uav1] [INFO] [1791471782.117737502] [rescue_mission_uav1]: survey done: holding for the next GCS plan
+[uav1] [INFO] [1791471782.800878710] [rescue_mission_uav1]: plan seq 4: deliver, 8 lanes, 11 queue items
+[uav1] [INFO] [1791471803.294964771] [rescue_mission_uav1]: target #6: GCS (-89.6, 96.8) -> refined (-89.4, 96.4) [own track]
+[uav1] [INFO] [1791471816.700807065] [rescue_mission_uav1]: target #6: payload released at (-89.43, 96.41, 5.0) | 0.02 m from estimate | hold spread 0.15 m
+[uav1] [INFO] [1791471842.240744049] [rescue_mission_uav1]: target #9: GCS (-151.3, -13.1) -> refined (-152.1, -13.0) [own track]
+[uav1] [INFO] [1791471855.685486303] [rescue_mission_uav1]: target #9: payload released at (-152.15, -13.00, 5.0) | 0.03 m from estimate | hold spread 0.33 m
+[uav1] [INFO] [1791471876.354252178] [rescue_mission_uav1]: target #8: GCS (-75.9, -25.6) -> refined (-76.0, -25.9) [own track]
+[uav1] [INFO] [1791471889.668602206] [rescue_mission_uav1]: target #8: payload released at (-75.97, -25.95, 5.0) | 0.03 m from estimate | hold spread 0.14 m
+[uav1] [INFO] [1791471911.885962581] [rescue_mission_uav1]: target #5: GCS (-116.3, -109.4) -> refined (-115.6, -109.0) [own track]
+[uav1] [INFO] [1791471925.297427577] [rescue_mission_uav1]: target #5: payload released at (-115.56, -109.01, 5.0) | 0.03 m from estimate | hold spread 0.32 m
+[uav1] [INFO] [1791471940.841488311] [rescue_mission_uav1]: target #1: GCS (-88.6, -98.7) -> refined (-88.6, -99.2) [own track]
+[uav1] [INFO] [1791471954.221123548] [rescue_mission_uav1]: target #1: payload released at (-88.56, -99.18, 5.0) | 0.03 m from estimate | hold spread 0.18 m
+[uav1] [INFO] [1791471975.590321561] [rescue_mission_uav1]: target #7: GCS (-6.9, -77.2) -> refined (-7.9, -76.9) [own track]
+[uav1] [INFO] [1791471988.910218250] [rescue_mission_uav1]: target #7: payload released at (-7.84, -76.92, 5.0) | 0.03 m from estimate | hold spread 0.37 m
+[uav1] Traceback (most recent call last):
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 255, in <module>
+[uav1]     if __name__ == '__main__': main()
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 250, in main
+[uav1]     try: m.run()
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 238, in run
+[uav1]     if q['type'] == 'reload': s.reload(reload_s)
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 138, in reload
+[uav1]     s.spin(reload_s)
+[uav1]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 84, in spin
+[uav1]     while time.time() - t0 < sec: rclpy.spin_once(s, timeout_sec=0.05)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[uav1]     executor.spin_once(timeout_sec=timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[uav1]     self._spin_once_impl(timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[uav1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[uav1]     return next(self._cb_iter)
+[uav1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 685, in _wait_for_ready_callbacks
+[uav1]     raise ExternalShutdownException()
+[uav1] rclpy.executors.ExternalShutdownException

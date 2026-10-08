@@ -115,7 +115,7 @@ class SimDrone:
             self.ev(type='lane_done', id=a['lane']['id'])
         elif k == 'to_target':
             self.ev(type='serve', gid=a['item']['gid'])
-            self.start('serve', self.pos, self.pos, self.cfg['deliver_s'], item=a['item'])
+            self.start('serve', self.pos, self.pos, G.deliver_time(self.alt, self.cfg), item=a['item'])
         elif k == 'serve':
             it = a['item']
             self.done_gids.add(it['gid'])

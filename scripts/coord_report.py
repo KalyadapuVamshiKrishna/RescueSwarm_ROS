@@ -23,7 +23,7 @@ if alloc:
 if rel and bar:
     act = rel[-1]['t'] - bar['t']
     print('delivery phase actual: %s  (predicted %.1f s sim = %.1f s wall)' % (m(act), alloc[0]['makespan_s'], alloc[0]['makespan_s'] / rtf))
-    print('   -> if actual sim time >> predicted, raise CFG deliver_s / lower cruise_ms in gcs_core.py')
+    print('   -> if actual sim time >> predicted, revise deliver_base_s / deliver_s_per_m / cruise_ms in gcs_core.py')
     print('mission (start -> last release): %s' % m(rel[-1]['t'] - t0))
 for u in sorted({r['uav'] for r in rel}):
     print('  %s: %d releases' % (u, sum(1 for r in rel if r['uav'] == u)))
@@ -34,6 +34,10 @@ for r in R:
         print('TAKEOVER  %s took %d extra survey lane(s)' % (r['uav'], r['extra_lanes']))
     elif r['kind'] == 'replan':
         print('REPLAN  at +%.0f s: %s' % (r['t'] - t0, r['why']))
+    elif r['kind'] == 'stall':
+        print('STALL  at +%.0f s: %s' % (r['t'] - t0, r['why']))
+    elif r['kind'] == 'stall_cleared':
+        print('STALL CLEARED  after %.0f s' % r['after_s'])
     elif r['kind'] == 'abort':
         print('ABORT  %s' % r['why'])
 n_re = sum(q == 'reload' for a in alloc[-1:] for v in a['routes'].values() for q in v)

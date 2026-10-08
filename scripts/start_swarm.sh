@@ -2,7 +2,7 @@
 # RescueSwarm two-drone run: one command = one fully logged, scored run.
 # Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none] [scenario=default] [fault]
 #   fault (optional, scenario maps only): uavN:mission@SECONDS  kill that drone's mission program SECONDS after the missions start
-#                                         uavN:sitl@SECONDS     kill that drone's flight controller (total loss of the aircraft)
+#                                         uavN:mavros@SECONDS   kill that drone's MAVROS (position feed lost, aircraft keeps flying its last command)
 #   scenario:  default           the original fixed world (10 survivors, +-170 m box)   -> rescue_mission_v2.py
 #              random:SEED       a random 10 ha polygon + random survivors, made on the fly (kept for reuse)
 #              NAME              a folder in scenarios/ (made by make_area.py + place_humans.py)
@@ -11,6 +11,17 @@ PARM=${1:-rescueswarm_12s.parm}; SR=${2:-20}; MODE=${3:-mission}; SCEN=${4:-defa
 S=~/rescueswarm_sim; BIN=~/ardupilot/build/sitl/bin/arducopter
 SCEN_TAG=$(basename "$SCEN" .kml | tr ':/' '__')
 
+# Two runs at once corrupt each other (one run's cleanup kills the other's Gazebo/SITL, ai_nodes double up).
+PIDF=/tmp/rescueswarm_start_swarm.pid
+if [ -f "$PIDF" ]; then
+  OLD=$(cat "$PIDF" 2>/dev/null)
+  if [ -n "$OLD" ] && [ "$OLD" != "$$" ] && kill -0 "$OLD" 2>/dev/null && tr '\0' ' ' < /proc/$OLD/cmdline 2>/dev/null | grep -q "start_swarm"; then
+    echo "== ERROR: another start_swarm.sh is still running (PID $OLD)."
+    echo "   Wait for its '== wall time ... everything is in' line (or press Ctrl+C in that terminal), then start again."
+    exit 1
+  fi
+fi
+echo $$ > "$PIDF"
 for i in 1 2 3; do conda deactivate 2>/dev/null; done
 unset PYTHONNOUSERSITE
 source /opt/ros/humble/setup.bash; source ~/nidar_ws/install/setup.bash
@@ -80,6 +91,7 @@ cleanup() {
   fi
   git -C $S rev-parse --short HEAD > "$RUN/git_commit.txt"
   echo $(( $(date +%s) - T_START )) > "$RUN/wall_seconds.txt"
+  [ "$(cat $PIDF 2>/dev/null)" = "$$" ] && rm -f "$PIDF"          # release the single-run guard (stack is stopped below)
   pkill -f "python3 .*pose_monitor"; pkill -9 -f "python3 .*rescue_mission"; pkill -9 -f "python3 .*gcs_coordinator"
   pkill -f "ros2 launch"; pkill -f mavros_node; pkill -f parameter_bridge
   pkill -9 -f mavproxy.py; pkill -9 -f arducopter; pkill -9 -f "gz sim"
