@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
-"""RescueSwarm drone-side mission, v4: follows the plan published by the GCS coordinator.
+"""RescueSwarm drone-side mission, v4 (run flow): follows the plan published by the GCS coordinator.
 
   rescue_mission_v4.py --ns /uav1 --origin 0 0 --alt 20 [--refine-alt 15 --drop-alt 15]
 
-What changed from v3: the drone no longer decides its own lanes or deliveries. It reads /uavN/gcs/plan
-(latched JSON) and executes it:
-  mode 'survey'   fly the listed lanes (skipping ids already flown); when none are left, report survey_done and hold
-  mode 'deliver'  work through the queue: deliver items, and 'reload' items (land at launch, wait, relaunch)
-  mode 'final'    return to launch
-Actions are atomic (a lane, a delivery, a reload); a newer plan is picked up between actions.
-Delivery profile: search altitude -> re-observe at --refine-alt (2 s) -> release at --drop-alt (5 s hold, stand-in for the
-winch) -> back to search altitude. Defaults 15 m / 15 m (v3: 8 m / 5 m). The kit's drift and swing below the drone are NOT
-simulated, so the scored release point is the drone's position, not where a lowered kit would land.
-Kits are ENFORCED: a delivery with no kit left forces a reload first (interlock).
-Safety: with no new plan for --gcs-timeout seconds while holding, the drone returns to launch by itself.
+The drone reads /uavN/gcs/plan (latched JSON) and works through ONE list, with no waiting for the other drone:
+  1. the plan's survey lanes (skipping ids already flown); each lane carries the altitude it was planned for
+  2. then its delivery queue: 'deliver' items and 'reload' items (land at launch, wait, relaunch)
+  3. then it reports 'idle' and holds until the GCS sends a newer plan; mode 'final' = return to launch
+A newer plan is picked up between actions (a lane, a delivery, a reload).
 
-Same /uavN/mission/status and /uavN/mission/events feed as v3 (dashboard unchanged), plus:
-  events: lane_done, queue_done, reload; fields id/gid/seq/cycle_s
-  status: serving_gid
+Immediate delivery (reflex): lanes are flown as a continuous carrot, so the drone reacts at once. When ITS OWN ai_node confirms a
+new survivor whose row lies inside the plan's 'auto_zone' (rows only this drone's camera covers), the drone claims it
+('auto_serve' event, with position), leaves the lane, delivers, and resumes the lane. Everything outside the zone is left to
+the GCS, which assigns it (so two drones never deliver to the same survivor). Kits are counted: no claim without a spare kit.
+
+Delivery profile: transit altitude (--alt) -> re-observe at --refine-alt (2 s) -> release at --drop-alt (5 s hold, stand-in for the
+winch) -> back to where it came from. Defaults 15 m / 15 m (v3: 8 m / 5 m). The kit's drift and swing below the drone are NOT
+simulated, so the scored release point is the drone's position, not where a lowered kit would land.
+Verification: before releasing, the drone re-observes from the refine altitude; if none of ITS OWN confirmed tracks lies within
+3 m of the target (after a short extra look) it refuses, uses no kit and tells the GCS ('rejected'). --no-verify disables this.
+Kits are ENFORCED: a delivery with no kit left forces a reload first (interlock).
+Safety: with no new plan for --gcs-timeout seconds while idle, the drone returns to launch by itself.
+
+/uavN/mission/status and /uavN/mission/events as before, plus: events idle, lane_done, auto_serve, reload; status serving_gid.
 """
 import argparse, json, math, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -33,13 +38,19 @@ SEARCH_ALT, REFINE_ALT, DROP_ALT = 20.0, 15.0, 15.0
 ARRIVE_M, HOLD_S = 2.0, 5.0
 KITS = 6                      # BOM: 6 kits per drone
 REFINE_MATCH_M = 3.0          # a re-observation within this of the GCS estimate is the same survivor
+FRESH_MIN = 5                 # a real survivor under the drone keeps adding sightings: at least this many while it looks
+CARROT_M = 30.0               # lanes are flown towards a point this far ahead, so the drone never stops to react
 
 ap = argparse.ArgumentParser(description='RescueSwarm plan-driven mission')
 ap.add_argument('--ns', default='', help='ROS namespace of this drone, e.g. /uav1')
 ap.add_argument('--origin', nargs=2, type=float, default=[0.0, 0.0], help="this drone's home in world coordinates, m")
-ap.add_argument('--alt', type=float, default=SEARCH_ALT, help='search altitude, m')
+ap.add_argument('--alt', type=float, default=SEARCH_ALT, help='base altitude: take-off, transit between deliveries, reload (lanes carry their own altitude), m')
+ap.add_argument('--no-reflex', action='store_true', help='never deliver on its own: leave every target to the GCS')
 ap.add_argument('--refine-alt', type=float, default=REFINE_ALT, help='altitude of the low re-observation before a drop, m (v3 used 8)')
 ap.add_argument('--drop-alt', type=float, default=DROP_ALT, help='payload release altitude, m (v3 used 5; the BOM winch lowers the kit from 10-15 m)')
+ap.add_argument('--verify-extra', type=float, default=3.0, help='extra seconds of looking at the refine altitude when nothing is confirmed yet, before refusing the target (0 = refuse at once)')
+ap.add_argument('--no-verify', action='store_true', help='release even when nothing of ours confirms a survivor there (the old behaviour)')
+ap.add_argument('--start-delay', type=float, default=0.0, help='wait this long after the plan arrives before arming (the second drone waits so the two never climb side by side), s')
 ap.add_argument('--plan-wait', type=float, default=120.0, help='give up if no plan arrives before take-off, s')
 ap.add_argument('--gcs-timeout', type=float, default=120.0, help='[placeholder] holding this long with no new plan -> return to launch, s')
 ap.add_argument('--reload-s', type=float, default=None, help='override the reload time carried in the plan, s')
@@ -55,6 +66,7 @@ class Mission(Node):
         s.pose = s.state = s.plan = None
         s.plan_t = time.time()
         s.targets, s.drops = [], []
+        s.seen, s.claims = set(), []                    # local track ids already judged for the reflex; claimed targets waiting their turn
         s.create_subscription(PoseStamped, NS + '/mavros/local_position/pose', lambda m: setattr(s, 'pose', m), qos_profile_sensor_data)
         s.create_subscription(State, NS + '/mavros/state', lambda m: setattr(s, 'state', m), qos_profile_sensor_data)
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE, durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -112,6 +124,14 @@ class Mission(Node):
         if timeout > 1.0: s.get_logger().warn(f'goto ({x:.0f},{y:.0f},{z:.0f}) timed out')
         return False
 
+    def stream(s, x, y, z):
+        """One setpoint, one spin: lets a lane be flown as a moving carrot and polled between steps."""
+        sp = PoseStamped(); sp.header.frame_id = 'map'
+        sp.pose.position.x, sp.pose.position.y, sp.pose.position.z = float(x), float(y), float(z)
+        sp.pose.orientation.w = 1.0
+        sp.header.stamp = s.get_clock().now().to_msg(); s.sp.publish(sp)
+        rclpy.spin_once(s, timeout_sec=0.1)
+
     def hold(s, x, y, z, sec):
         t0, samples = time.time(), []
         while time.time() - t0 < sec:
@@ -148,33 +168,90 @@ class Mission(Node):
         s.get_logger().info('reloaded: %d kits, back at %.0f m' % (KITS, SEARCH_ALT))
 
     # ---- survey ----------------------------------------------------------------------------------
+    def poll_reflex(s, p):
+        """Judge each NEW confirmed track of this drone exactly once, with the zone the plan has right now."""
+        zone = p.get('auto_zone') or []
+        for t in s.targets:
+            if t['id'] in s.seen:
+                continue
+            s.seen.add(t['id'])
+            if A.no_reflex or not zone:
+                continue
+            wx, wy = t['x'] + OX, t['y'] + OY
+            if s.st['kits'] - len(s.claims) <= 0:                                 # no spare kit: leave it to the GCS
+                continue
+            if any(a <= wy <= b for a, b in zone):
+                s.claims.append(dict(x=wx, y=wy))
+                s.ev(type='auto_serve', x=round(wx, 2), y=round(wy, 2))           # claim it NOW; deliver in turn
+                s.get_logger().info(f"claimed own detection #{t['id']} at ({wx:.1f}, {wy:.1f}) for an immediate delivery")
+
     def fly_lane(s, lane, p):
+        alt = lane.get('alt', SEARCH_ALT)
         n_done = len([l for l in p['survey'] if l['id'] in s.flown])
         s.st.update(phase='survey', lane=n_done + 1, lanes=len(p['survey']), target=None)
         s.ev(type='lane', id=lane['id'], lane=n_done + 1, lanes=len(p['survey']), y=round(lane['y'], 1))
-        s.get_logger().info(f"survey lane {lane['id']} ({n_done + 1}/{len(p['survey'])})  y={lane['y']:.0f} m  x {lane['x0']:.0f} -> {lane['x1']:.0f}")
-        s.goto(lane['x0'] - OX, lane['y'] - OY, SEARCH_ALT); s.goto(lane['x1'] - OX, lane['y'] - OY, SEARCH_ALT)
+        s.get_logger().info(f"survey lane {lane['id']} ({n_done + 1}/{len(p['survey'])})  y={lane['y']:.0f} m  x {lane['x0']:.0f} -> {lane['x1']:.0f}  at {alt:.0f} m")
+        ly, x1 = lane['y'] - OY, lane['x1'] - OX
+        s.goto(lane['x0'] - OX, ly, alt)                                           # transit to the lane start
+        d = 1.0 if x1 >= lane['x0'] - OX else -1.0
+        while rclpy.ok():
+            px, py, pz = s.here()
+            rem = (x1 - px) * d
+            if rem <= ARRIVE_M:
+                break
+            s.stream(px + d * min(CARROT_M, rem), ly, alt)                         # carrot: never stops, can react at once
+            s.poll_reflex(s.plan)
+            if s.claims:
+                s.deliver(s.claims.pop(0), from_alt=alt)                           # leave the lane, serve it, come back
         s.flown.add(lane['id'])
         s.ev(type='lane_done', id=lane['id'])
 
     # ---- delivery ---------------------------------------------------------------------------------
-    def refined(s, lx, ly):
-        """Best local-frame estimate for a survivor expected at (lx, ly): the nearest of this drone's own
-        confirmed tracks within REFINE_MATCH_M, else the GCS estimate. (Matched by position, not id: the
-        survivor may have been found by the OTHER drone.)"""
-        c = [u for u in s.targets if math.hypot(u['x'] - lx, u['y'] - ly) < REFINE_MATCH_M]
-        if not c: return lx, ly, False
-        b = min(c, key=lambda u: math.hypot(u['x'] - lx, u['y'] - ly)); return b['x'], b['y'], True
+    @staticmethod
+    def count_of(t):
+        """Sighting count of an ai_node track, or None if the key is not there (the key name is not documented)."""
+        for k in ('n', 'count', 'sightings', 'hits'):
+            if k in t and t[k] is not None:
+                return float(t[k])
+        return None
 
-    def deliver(s, q):
-        gid, t0 = q['gid'], time.time()
+    def refined(s, lx, ly):
+        """Best local-frame estimate for a survivor expected at (lx, ly): the nearest of this drone's own confirmed tracks within
+        REFINE_MATCH_M, else the GCS estimate. Matched by position, not id: the survivor may have been found by the OTHER drone.
+        Returns (x, y, own, count)."""
+        c = [u for u in s.targets if math.hypot(u['x'] - lx, u['y'] - ly) < REFINE_MATCH_M]
+        if not c: return lx, ly, False, None
+        b = min(c, key=lambda u: math.hypot(u['x'] - lx, u['y'] - ly)); return b['x'], b['y'], True, s.count_of(b)
+
+    def deliver(s, q, from_alt=None):
+        """Serve one target. q = {gid, x, y} from the GCS queue, or {x, y} (no gid) for the drone's own claimed detection."""
+        gid, t0 = q.get('gid'), time.time()
+        auto = gid is None
+        label = ('A%d' % (len(s.drops) + 1)) if auto else gid
+        from_alt = from_alt if from_alt is not None else SEARCH_ALT
         lx, ly = q['x'] - OX, q['y'] - OY
-        s.st.update(phase='deliver', target=gid, serving_gid=gid)
-        s.ev(type='serve', id=gid, gid=gid, x=round(q['x'], 2), y=round(q['y'], 2))
-        s.goto(lx, ly, SEARCH_ALT); s.goto(lx, ly, REFINE_ALT)
+        s.st.update(phase='deliver', target=None if auto else gid, serving_gid=gid)
+        if not auto:
+            s.ev(type='serve', id=gid, gid=gid, x=round(q['x'], 2), y=round(q['y'], 2))
+        s.goto(lx, ly, from_alt); s.goto(lx, ly, REFINE_ALT)
+        _, _, _, c0 = s.refined(lx, ly)                       # sightings of whatever track is here when we arrive
         s.spin(2.0)                                           # low-altitude re-observation
-        rx, ry, own = s.refined(lx, ly)
-        s.get_logger().info(f"target #{gid}: GCS ({lx:.1f}, {ly:.1f}) -> refined ({rx:.1f}, {ry:.1f}) [{'own track' if own else 'no own track'}]")
+        rx, ry, own, c1 = s.refined(lx, ly)
+        t_look = time.time()
+        def fresh():                                          # real evidence: the track keeps gaining sightings while we look
+            return c1 is None or (c1 - (c0 or 0.0)) >= FRESH_MIN
+        while (not own or not fresh()) and not A.no_verify and time.time() - t_look < A.verify_extra:   # look a little longer
+            s.spin(0.5); rx, ry, own, c1 = s.refined(lx, ly)
+        own = own and fresh()
+        s.get_logger().info(f"target #{label}: GCS ({lx:.1f}, {ly:.1f}) -> refined ({rx:.1f}, {ry:.1f}) [{'own track' if own else 'no own track'}]")
+        if not own and not A.no_verify:                       # nothing here: do not waste a kit on a false target
+            s.st.update(target=None, serving_gid=None)
+            s.get_logger().warn(f'target #{label}: REJECTED - no confirmed survivor within {REFINE_MATCH_M:.0f} m at {REFINE_ALT:.0f} m. No kit used.')
+            s.goto(lx, ly, from_alt)
+            ev = dict(type='rejected', x=round(q['x'], 2), y=round(q['y'], 2), why='no confirmed track within %.0f m at the refine altitude' % REFINE_MATCH_M)
+            if not auto: ev.update(id=gid, gid=gid)
+            s.ev(**ev)
+            return
         s.goto(rx, ry, REFINE_ALT); s.goto(rx, ry, DROP_ALT)
         samples = s.hold(rx, ry, DROP_ALT, HOLD_S)
         if not samples: samples = [s.here()]
@@ -182,16 +259,17 @@ class Mission(Node):
         mx = sum(p[0] for p in samples) / len(samples); my = sum(p[1] for p in samples) / len(samples)
         spread = max(math.hypot(p[0] - mx, p[1] - my) for p in samples)
         off = math.hypot(px - rx, py - ry)
-        s.drops.append((gid, rx, ry, px, py, pz, mx, my, spread, len(samples)))
+        s.drops.append((label, rx, ry, px, py, pz, mx, my, spread, len(samples)))
         with open(DROPS_CSV, 'w') as f:
             f.write('id,est_x,est_y,rel_x,rel_y,rel_z,mean_x,mean_y,spread_m,samples\n')
             for d in s.drops: f.write(','.join(f'{v:.3f}' if isinstance(v, float) else str(v) for v in d) + '\n')
-        s.done.add(gid)
+        if not auto: s.done.add(gid)
         s.st['delivered'] += 1; s.st['kits'] -= 1; s.st.update(target=None, serving_gid=None)
-        s.goto(px, py, SEARCH_ALT)
-        s.ev(type='release', id=gid, gid=gid, x=round(px + OX, 2), y=round(py + OY, 2), off=round(off, 2),
-             cycle_s=round(time.time() - t0, 1))
-        s.get_logger().info(f'target #{gid}: payload released at ({px:.2f}, {py:.2f}, {pz:.1f}) | {off:.2f} m from estimate | hold spread {spread:.2f} m')
+        s.goto(px, py, from_alt)
+        ev = dict(type='release', x=round(px + OX, 2), y=round(py + OY, 2), off=round(off, 2), cycle_s=round(time.time() - t0, 1))
+        if not auto: ev.update(id=gid, gid=gid)
+        s.ev(**ev)
+        s.get_logger().info(f'target #{label}: payload released at ({px:.2f}, {py:.2f}, {pz:.1f}) | {off:.2f} m from estimate | hold spread {spread:.2f} m')
 
     def next_item(s, p):
         for q in p['queue']:
@@ -205,9 +283,9 @@ class Mission(Node):
         s.st.update(phase='hold', target=None, serving_gid=None)
         s.get_logger().info(f'{what}: holding for the next GCS plan')
         t0 = time.time()
-        x, y, _ = s.here()
+        x, y, z = s.here()
         while rclpy.ok() and s.plan['seq'] <= seq:
-            s.goto(x, y, SEARCH_ALT, timeout=0.3)
+            s.goto(x, y, z, timeout=0.3)
             if time.time() - max(t0, s.plan_t) > A.gcs_timeout:
                 s.get_logger().error(f'no plan from the GCS for {A.gcs_timeout:.0f} s - returning to launch')
                 s.ev(type='gcs_timeout'); return False
@@ -221,30 +299,30 @@ class Mission(Node):
             s.spin(0.2)
             if time.time() - t0 > A.plan_wait and not s.plan:
                 s.st['phase'] = 'failed'; s.ev(type='failed', why='no GCS plan'); s.get_logger().error('no GCS plan - not flying'); return
+        if A.start_delay > 0:
+            s.get_logger().info(f'staggered start: waiting {A.start_delay:.0f} s'); s.spin(A.start_delay)
         if not s.launch():
             s.st['phase'] = 'failed'; s.ev(type='failed', why='could not arm'); s.get_logger().error('could not arm'); return
         s.st['phase'] = 'takeoff'; s.ev(type='takeoff', alt=SEARCH_ALT)
         s.ev(type='plan', lanes=len(s.plan['survey']), km=round(sum(abs(l['x1'] - l['x0']) for l in s.plan['survey']) / 1000, 2))
         while rclpy.ok():
             p = s.plan
-            if p['mode'] == 'survey':
-                lane = next((l for l in p['survey'] if l['id'] not in s.flown), None)
-                if lane: s.fly_lane(lane, p); continue
-                s.ev(type='survey_done', seq=p['seq'], targets=len(s.targets))
-                if not s.wait_new_plan(p['seq'], 'survey done'): break
-            elif p['mode'] == 'deliver':
-                s.st.update(targets=len([q for q in p['queue'] if q['type'] == 'deliver']))
-                q = s.next_item(p)
-                if q is None:
-                    s.ev(type='queue_done', seq=p['seq'])
-                    if not s.wait_new_plan(p['seq'], 'queue done'): break
-                    continue
-                reload_s = A.reload_s if A.reload_s is not None else p.get('reload_s', 60.0)
-                if q['type'] == 'reload': s.reload(reload_s)
-                elif s.st['kits'] <= 0: s.reload(reload_s, forced=True)   # interlock: never fly out without a kit
-                else: s.deliver(q)
-            else:                                                          # 'final'
+            if p['mode'] == 'final':
                 break
+            lane = next((l for l in p['survey'] if l['id'] not in s.flown), None)
+            if lane:
+                s.fly_lane(lane, p)
+                continue
+            s.st.update(targets=len([q for q in p['queue'] if q['type'] == 'deliver']))
+            q = s.next_item(p)
+            if q is None:
+                s.ev(type='idle', seq=p['seq'], targets=len(s.targets))
+                if not s.wait_new_plan(p['seq'], 'nothing left to do'): break
+                continue
+            reload_s = A.reload_s if A.reload_s is not None else p.get('reload_s', 60.0)
+            if q['type'] == 'reload': s.reload(reload_s)
+            elif s.st['kits'] <= 0: s.reload(reload_s, forced=True)           # interlock: never fly out without a kit
+            else: s.deliver(q)
         s.st.update(phase='rtl', target=None, serving_gid=None); s.ev(type='rtl')
         s.call(s.mode, SetMode.Request(custom_mode='RTL'))
         s.get_logger().info('RTL')

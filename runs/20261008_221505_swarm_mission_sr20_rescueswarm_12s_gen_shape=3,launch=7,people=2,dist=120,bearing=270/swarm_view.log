@@ -1,0 +1,1 @@
+swarm_view: ROS topics /uav1, /uav2 | scenario gen_shape_3_launch_7_people_2_dist_120_bearing_270 | http://localhost:8090 | recording /home/niat/rescueswarm_sim/runs/20261008_221505_swarm_mission_sr20_rescueswarm_12s_gen_shape=3,launch=7,people=2,dist=120,bearing=270/viz.jsonl

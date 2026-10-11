@@ -1,7 +1,8 @@
 #!/bin/bash
 # RescueSwarm two-drone run: one command = one fully logged, scored run.
 # Usage: start_swarm.sh [params=rescueswarm_12s.parm] [streamrate=20] [mode=mission|none] [scenario=default] [fault]
-#   env: DROP_ALT / REFINE_ALT (m, default 15 / 15) set the delivery profile on scenario maps.
+#   env: DROP_ALT / REFINE_ALT (m, default 15 / 15) set the delivery profile on scenario maps; STAGGER (s, default 5) delays the second drone's take-off;
+#        SURVEY_ALTS=30,35 flies the lanes at those altitudes (deliveries stay at 20/25 m); CRUISE_MS=10 tells the planner the real cruise speed.
 #   fault (optional, scenario maps only): uavN:mission@SECONDS  kill that drone's mission program SECONDS after the missions start
 #                                         uavN:mavros@SECONDS   kill that drone's MAVROS (position feed lost, aircraft keeps flying its last command)
 #   scenario:  gen:shape=3,launch=7,people=2[,dist=120,bearing=270,layout=clustered]
@@ -97,6 +98,7 @@ PY
 )"
   echo "== launch positions: uav1 (${ORIGIN[uav1]})  uav2 (${ORIGIN[uav2]})   [world metres; the 12 ft launch grid is centred on 0 0]"
 fi
+STAGGER=${STAGGER:-5}; declare -A DELAY=([uav1]=0 [uav2]=$STAGGER)      # the second drone waits so the two never climb side by side from the 12 ft grid
 DROP_ALT=${DROP_ALT:-15}; REFINE_ALT=${REFINE_ALT:-15}     # override per run:  DROP_ALT=10 REFINE_ALT=10 start_swarm.sh ...
 
 cleanup() {
@@ -193,7 +195,7 @@ fi
 
 echo "== launching both missions (scenario: $SCEN)"
 if [ -n "$SCEN_DIR" ]; then
-  python3 $S/scripts/gcs_coordinator.py --scenario $SCEN_DIR --uavs $UAVS --drop-alt $DROP_ALT --refine-alt $REFINE_ALT --log "$RUN/gcs_log.jsonl" 2>&1 | sed -u "s/^/[gcs] /" | tee "$RUN/coordinator.log" &
+  python3 $S/scripts/gcs_coordinator.py --scenario $SCEN_DIR --uavs $UAVS --drop-alt $DROP_ALT --refine-alt $REFINE_ALT ${SURVEY_ALTS:+--survey-alts $SURVEY_ALTS} ${CRUISE_MS:+--cruise-ms $CRUISE_MS} --log "$RUN/gcs_log.jsonl" 2>&1 | sed -u "s/^/[gcs] /" | tee "$RUN/coordinator.log" &
   sleep 3
   echo "== GCS coordinator up (log: $RUN/gcs_log.jsonl)"
   [ -n "$FAULT" ] && { ( sleep 1; $S/scripts/inject_fault.sh $FAULT ) & }
@@ -201,7 +203,7 @@ fi
 PIDS=""
 for u in $UAVS; do
   if [ -n "$SCEN_DIR" ]; then
-    CMD="python3 $S/scripts/rescue_mission_v4.py --ns /$u --origin ${ORIGIN[$u]} --alt ${ALT[$u]} --drop-alt $DROP_ALT --refine-alt $REFINE_ALT"
+    CMD="python3 $S/scripts/rescue_mission_v4.py --ns /$u --origin ${ORIGIN[$u]} --alt ${ALT[$u]} --start-delay ${DELAY[$u]} --drop-alt $DROP_ALT --refine-alt $REFINE_ALT"
   else
     CMD="python3 $S/scripts/rescue_mission_v2.py 170 --ns /$u --origin ${ORIGIN[$u]} --ylim ${YLIM[$u]} --alt ${ALT[$u]}"
   fi

@@ -3,6 +3,8 @@
 
   gcs_coordinator.py --scenario ~/rescueswarm_sim/scenarios/rand_7 --uavs uav1 uav2 --log RUN/gcs_log.jsonl
 
+Flow: no barrier. Each drone flies its lanes and goes straight on to its delivery queue; deliveries are re-planned as targets appear;
+lane stealing balances the survey; a drone delivers at once to its own detections inside the rows only it covers (plan 'auto_zone').
 Reads, per drone:   /uavN/ai/targets   /uavN/mission/status   /uavN/mission/events   /uavN/mavros/local_position/pose
 Publishes, per drone: /uavN/gcs/plan   (latched JSON: survey lanes, delivery queue, final)
 Publishes: /gcs/status (JSON, 1 Hz: phase, targets, drones alive) for the dashboard.
@@ -30,8 +32,14 @@ ap.add_argument('--scenario', required=True, help='scenario folder containing sc
 ap.add_argument('--uavs', nargs='+', default=['uav1', 'uav2'])
 ap.add_argument('--log', default=None, help='write every coordinator decision here (JSON lines)')
 ap.add_argument('--lane', type=float, default=None, help='lane spacing override, m')
+def _boolean(s):
+    return str(s).lower() in ('1', 'true', 'yes', 'on')
+
+
 for k, v in G.CFG.items():
-    ap.add_argument('--' + k.replace('_', '-'), type=float, default=None, help='override CFG %s (default %s)' % (k, v))
+    ap.add_argument('--' + k.replace('_', '-'), type=(_boolean if isinstance(v, bool) else str if isinstance(v, str) else float),
+                    default=None, help='override CFG %s (default %s)' % (k, v))
+ap.add_argument('--survey-alts', default=None, help='survey altitudes per drone, comma separated (default: the scenario altitudes); deliveries stay at the scenario altitudes')
 A = ap.parse_args()
 
 
@@ -42,11 +50,17 @@ class Gcs(Node):
         pl = sc.get('plan', {})
         starts = [tuple(sc['spawns'].get(u, L.DEFAULT_SPAWNS.get(u, (0.0, 0.0)))) for u in A.uavs]
         alts = [pl.get('alts', {}).get(u, L.DEFAULT_ALTS.get(u, 20.0)) for u in A.uavs]
-        plans = L.plan_all([tuple(p) for p in sc['polygon']], len(A.uavs), A.lane or pl.get('lane_m', L.LANE_M),
-                           pl.get('overshoot_m', L.OVERSHOOT_M), starts)
-        legs = {u: plans[i]['legs'] for i, u in enumerate(A.uavs)}
-        info = {u: dict(origin=starts[i], alt=alts[i]) for i, u in enumerate(A.uavs)}
         cfg = {k: getattr(A, k) for k in G.CFG if getattr(A, k, None) is not None}
+        merged = dict(G.CFG, **cfg)
+        salts = [float(x) for x in A.survey_alts.split(',')] if A.survey_alts else list(alts)       # lanes at survey altitude
+        poly = [tuple(p) for p in sc['polygon']]
+        if merged['planner'] == 'blocks' and len(A.uavs) == 2:
+            legs, pinfo = G.plan_blocks(poly, starts, salts, merged['cruise_ms'])
+            s.get_logger().info('lane planner: %s' % pinfo)
+        else:
+            plans = L.plan_all(poly, len(A.uavs), A.lane or pl.get('lane_m', L.LANE_M), pl.get('overshoot_m', L.OVERSHOOT_M), starts)
+            legs = {u: plans[i]['legs'] for i, u in enumerate(A.uavs)}
+        info = {u: dict(origin=starts[i], alt=salts[i], dalt=alts[i]) for i, u in enumerate(A.uavs)}
         s.co = G.Coordinator(info, legs, cfg)
         s.logf = open(os.path.expanduser(A.log), 'a') if A.log else None
         s.nlog, s.seen_ev = 0, set()
@@ -67,7 +81,7 @@ class Gcs(Node):
         s.get_logger().info('GCS coordinator up: %s, %d survey lanes planned' % (', '.join(A.uavs), sum(len(v) for v in legs.values())))
 
     def on_event(s, u, ev):
-        key = (u, ev.get('t'), ev.get('type'), ev.get('id'), ev.get('lane'))
+        key = (u, ev.get('t'), ev.get('type'), ev.get('id'), ev.get('lane'), ev.get('x'), ev.get('y'))
         if key in s.seen_ev:                              # TRANSIENT_LOCAL replays old events to late subscribers
             return
         s.seen_ev.add(key)
@@ -91,7 +105,7 @@ class Gcs(Node):
             s.nlog += 1
             if s.logf:
                 s.logf.write(json.dumps(rec) + '\n'); s.logf.flush()
-            if rec['kind'] in ('barrier', 'allocated', 'dead', 'replan', 'survey_taken_over', 'done', 'abort', 'stall', 'stall_cleared'):
+            if rec['kind'] in ('barrier', 'allocated', 'dead', 'replan', 'survey_taken_over', 'done', 'abort', 'stall', 'stall_cleared', 'rejected', 'lane_stolen', 'claimed'):
                 s.get_logger().info('%s' % json.dumps(rec))
         tr = s.co.fuse.tracks
         st = dict(phase=s.co.phase, targets=len(tr), delivered=sum(1 for t in tr.values() if t['status'] == 'delivered'),

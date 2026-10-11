@@ -63,7 +63,7 @@ check('extra lanes are swept monotonically from the near end', [l['y'] for l in 
 starts = [(0.0, 0.0), (5.0, 0.0)]
 legs = {'uav1': [(-100, 100, -50), (100, -100, -20)], 'uav2': [(-100, 100, 10), (100, -100, 40)]}
 info = {'uav1': dict(origin=starts[0], alt=20.0), 'uav2': dict(origin=starts[1], alt=25.0)}
-c = G.Coordinator(info, legs)
+c = G.Coordinator(info, legs, dict(flow='barrier'))
 pl = c.take_plans()
 check('initial survey plans are published for both drones', set(pl) == {'uav1', 'uav2'} and all(p['mode'] == 'survey' for p in pl.values()))
 c.on_targets('uav1', [dict(id=1, x=10, y=-45, n=10)], 1.0)
@@ -76,7 +76,7 @@ out = c.tick(6.0)
 check('barrier releases and both drones get a deliver plan', c.phase == 'deliver' and set(out) == {'uav1', 'uav2'} and all(p['mode'] == 'deliver' for p in out.values()))
 check('the single target is assigned to exactly one drone', sum(1 for p in out.values() for q in p['queue'] if q['type'] == 'deliver') == 1)
 
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0))
 pl = c.take_plans()
 for t in (1, 2, 3):
     c.on_status('uav1', {}, t); c.on_status('uav2', {}, t)
@@ -94,7 +94,7 @@ check('flown lane is not re-flown', not any(l['id'] == 'uav2-1' for l in c.d['ua
 check('GCS asks for RTL on the dead drone', getattr(c, 'kill_cmds', []) == ['uav2'])
 
 # flight controller dies but the mission program keeps publishing: caught by position staleness
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0))
 c.take_plans()
 for t_ in range(1, 20):
     c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.on_pose('uav1', 0, 0, t_)
@@ -102,7 +102,7 @@ for t_ in range(1, 20):
     c.tick(t_)
 check('FCU lost, mission program still talking -> declared dead from missing position data', not c.d['uav2']['alive'] and c.d['uav1']['alive'])
 # mission program dies but the FCU keeps publishing pose (companion-computer crash): caught by missing status
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0))
 c.take_plans()
 for t_ in range(1, 20):
     c.on_pose('uav1', 0, 0, t_); c.on_pose('uav2', 0, 0, t_); c.on_status('uav1', {}, t_)
@@ -110,7 +110,7 @@ for t_ in range(1, 20):
     c.tick(t_)
 check('mission program lost, FCU still talking -> declared dead from missing status', not c.d['uav2']['alive'] and c.d['uav1']['alive'])
 # the long EKF settle before the first pose must not be mistaken for a failure
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0))
 c.take_plans()
 for t_ in range(1, 60):
     c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.tick(t_)
@@ -121,7 +121,7 @@ def both_flying(c, t_):
     for u in ('uav1', 'uav2'):
         c.on_status(u, {}, t_); c.on_pose(u, 10.0, 20.0, t_)
 
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0, stall_abort_s=60.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0, stall_abort_s=60.0))
 c.take_plans()
 for t_ in range(1, 11):
     both_flying(c, t_); c.tick(t_)
@@ -135,7 +135,7 @@ for t_ in range(44, 60):
     both_flying(c, t_); c.tick(t_)
 check('feeds resume: nobody declared dead, stall logged as cleared', c.d['uav1']['alive'] and c.d['uav2']['alive'] and any(r['kind'] == 'stall_cleared' for r in c.log))
 
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0, stall_abort_s=20.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0, stall_abort_s=20.0))
 c.take_plans()
 for t_ in range(1, 6):
     both_flying(c, t_); c.tick(t_)
@@ -143,7 +143,7 @@ for t_ in range(6, 60):
     c.tick(t_)
 check('everything stale for longer than stall_abort_s -> abort, both RTL', c.phase == 'abort' and set(getattr(c, 'kill_cmds', [])) == {'uav1', 'uav2'})
 
-c = G.Coordinator(info, legs, dict(dead_after_s=5.0, stall_abort_s=60.0))
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=5.0, stall_abort_s=60.0))
 c.take_plans()
 for t_ in range(1, 8):
     both_flying(c, t_); c.tick(t_)
@@ -222,6 +222,153 @@ try:
 except ValueError as e_:
     msg_ = str(e_)
 check('two LIVE includes of one drone are refused with the line numbers shown', 'uav1' in msg_ and 'live include' in msg_ and '[' in msg_, msg_[:110])
+
+# ---- false targets: a drone that refuses a target must not waste a kit, and the GCS must not re-plan it ---------------------
+c = G.Coordinator(info, legs, dict(flow='barrier'))
+pl = c.take_plans()
+c.on_targets('uav1', [dict(id=1, x=10, y=-45, n=10), dict(id=2, x=30, y=-40, n=10)], 1.0)
+c.on_event('uav1', dict(type='survey_done', seq=pl['uav1']['seq']), 2.0); c.on_event('uav2', dict(type='survey_done', seq=pl['uav2']['seq']), 2.0)
+out = c.tick(3.0)
+gids = sorted(q['gid'] for p in out.values() for q in p['queue'] if q['type'] == 'deliver')
+check('two targets allocated', len(gids) == 2)
+owner = {q['gid']: u for u, p in out.items() for q in p['queue'] if q['type'] == 'deliver'}
+c.on_event(owner[gids[0]], dict(type='rejected', gid=gids[0], why='nothing there'), 4.0)
+check('a rejected target is out of the plan for good', c.fuse.tracks[gids[0]]['status'] == 'rejected')
+c.on_event(owner[gids[1]], dict(type='release', gid=gids[1]), 5.0)
+for u in ('uav1', 'uav2'):
+    c.on_event(u, dict(type='queue_done', seq=c.d[u]['plan_seq']), 6.0)
+c.tick(7.0)
+check('mission finishes when every target is delivered or rejected', c.phase == 'done')
+c = G.Coordinator(info, legs, dict(flow='barrier', dead_after_s=3.0))
+pl = c.take_plans()
+c.on_targets('uav1', [dict(id=1, x=10, y=-45, n=10)], 1.0)
+for u in ('uav1', 'uav2'):
+    c.on_event(u, dict(type='survey_done', seq=pl[u]['seq']), 2.0)
+out = c.tick(3.0)
+g_ = [q['gid'] for p in out.values() for q in p['queue'] if q['type'] == 'deliver'][0]
+o_ = [u for u, p in out.items() if any(q.get('gid') == g_ for q in p['queue'])][0]
+c.on_event(o_, dict(type='rejected', gid=g_), 4.0)
+other = 'uav2' if o_ == 'uav1' else 'uav1'
+for t_ in range(5, 12):
+    c.on_status(other, {}, t_); c.on_pose(other, 0, 0, t_); c.tick(t_)
+check('after a refusal, losing a drone does not bring the refused target back', c.fuse.tracks[g_]['status'] == 'rejected' and not any(q.get('gid') == g_ for p in c.take_plans().values() for q in p['queue']))
+import sim_harness as H_
+ph_ = {'uav2': [(2.7, 13.0), (-10.0, -6.8), (-15.1, -12.6)]}
+sp_ = dict(shape=3, launch=7, people=2, dist=120, bearing=270)
+old_ = H_.run_spec(sp_, phantoms=ph_, verify=False, cfg=dict(flow='barrier', interleave=False), stagger=0.0)
+new_ = H_.run_spec(sp_, phantoms=ph_, verify=True, cfg=dict(flow='barrier', interleave=False), stagger=0.0)
+check('harness, 3 false targets, verification OFF: kits wasted and a reload forced (what the Gazebo run showed)', old_['to_nobody'] == 3 and old_['kits_used'] == 13 and old_['reloads'] == 1)
+check('harness, same false targets, verification ON: 10/10 delivered, 10 kits, nothing wasted, 3 refusals',
+      new_['delivered'] == 10 and new_['kits_used'] == 10 and new_['to_nobody'] == 0 and new_['rejects'] == 3 and new_['reloads'] == 0 and new_['mission_s'] < old_['mission_s'])
+
+# ============================== the no-barrier flow (v7) ====================================================================
+info2 = {'uav1': dict(origin=(0.0, 0.0), alt=20.0), 'uav2': dict(origin=(5.0, 0.0), alt=25.0)}
+legsR = {'uav1': [(-100, 100, -50)], 'uav2': [(-100, 100, 10), (100, -100, 40), (-100, 100, 70), (100, -100, 100)]}
+c = G.Coordinator(info2, legsR)
+pl = c.take_plans()
+check('run flow: plans are mode run and every lane carries the altitude it was planned for',
+      all(p['mode'] == 'run' for p in pl.values()) and pl['uav1']['survey'][0]['alt'] == 20.0 and pl['uav2']['survey'][0]['alt'] == 25.0)
+check('run flow: plans carry an auto_zone for the immediate-delivery reflex', all(len(p['auto_zone']) >= 1 for p in pl.values()))
+for t_ in range(1, 4):
+    c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.on_pose('uav1', 0, 0, t_); c.on_pose('uav2', 0, 0, t_)
+# uav1 finishes its only lane and goes idle; uav2 is still flying; a target is known
+c.on_event('uav1', dict(type='lane_done', id='uav1-1'), 4)
+c.on_event('uav1', dict(type='idle', seq=pl['uav1']['seq']), 4)
+c.on_targets('uav2', [dict(id=1, x=40 - 5, y=100, n=10)], 4)          # in uav2's rows, seen by uav2 only
+out_ = c.tick(5)
+check('run flow: a target inside its finder\'s own zone is held for the claim grace, not handed to the idle drone yet',
+      not any(q['type'] == 'deliver' for p in out_.values() for q in p['queue']) and c.phase == 'run')
+for t_ in range(5, 9):
+    c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.on_pose('uav1', 0, 0, t_); c.on_pose('uav2', 0, 0, t_)
+out_ = c.tick(8)
+check('run flow: after the grace the idle drone gets the delivery at once, with uav2 still surveying (no barrier)',
+      any(q['type'] == 'deliver' for p in out_.values() for q in p['queue']) and c.d['uav2']['st'] != 'hold' and c.phase == 'run')
+
+# claims: a drone announces a delivery at a place; the GCS binds it to the fused track there and never queues it
+c = G.Coordinator(info2, legsR)
+c.take_plans()
+for t_ in range(1, 4):
+    c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_)
+c.on_targets('uav2', [dict(id=1, x=40 - 5, y=100, n=10)], 3)
+c.on_event('uav2', dict(type='auto_serve', x=40.0, y=100.2), 3.2)
+check('a claim by position binds to the fused target', [t['status'] for t in c.fuse.tracks.values()] == ['claimed'])
+out_ = c.tick(4)
+check('a claimed target is never queued for anyone', not any(q['type'] == 'deliver' for p in out_.values() for q in p['queue']))
+c.on_event('uav2', dict(type='release', x=40.1, y=100.1), 9)
+check('its release (by position) marks it delivered', [t['status'] for t in c.fuse.tracks.values()] == ['delivered'])
+c2 = G.Coordinator(info2, legsR)
+c2.take_plans(); c2.on_status('uav1', {}, 1); c2.on_status('uav2', {}, 1)
+c2.on_event('uav2', dict(type='auto_serve', x=40.0, y=100.2), 1.1)       # claim arrives BEFORE the track is fused
+c2.on_targets('uav2', [dict(id=1, x=35, y=100, n=10)], 2)
+c2.tick(2.5)
+check('a claim that arrives before the track still binds when the track appears', [t['status'] for t in c2.fuse.tracks.values()] == ['claimed'])
+
+# exclusive rows
+info3 = {'uav1': dict(origin=(0.0, 0.0), alt=20.0), 'uav2': dict(origin=(5.0, 0.0), alt=25.0)}
+c = G.Coordinator(info3, {'uav1': [(-100, 100, -50)], 'uav2': [(-100, 100, -30)]})
+z1, z2 = c.exclusive_rows('uav1'), c.exclusive_rows('uav2')
+hy1, hy2 = L.footprint_half(20.0)[1], L.footprint_half(25.0)[1]
+check('exclusive rows stop short of the other drone\'s footprint by the safety margin',
+      len(z1) == 1 and abs(z1[0][1] - (-30 - hy2 - c.cfg['zone_margin_m'])) < 0.2 and abs(z2[0][0] - (-50 + hy1 + c.cfg['zone_margin_m'])) < 0.2, '%s %s' % (z1, z2))
+check('the two exclusive zones never overlap', z1[0][1] < z2[0][0])
+
+# lane stealing: only an IDLE drone steals, only unstarted lanes, never the same lane twice, and the lane keeps its planned altitude
+c = G.Coordinator(info2, legsR)
+c.take_plans()
+for t_ in range(1, 4):
+    c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.on_pose('uav1', 0, 0, t_); c.on_pose('uav2', 0, 0, t_)
+c.tick(3)
+check('no stealing while the other drone is still busy', not any(x['kind'] == 'lane_stolen' for x in c.log))
+c.on_event('uav1', dict(type='lane_done', id='uav1-1'), 4)
+c.on_event('uav1', dict(type='idle', seq=c.d['uav1']['plan_seq']), 4)
+c.tick(5)
+st_ = [x for x in c.log if x['kind'] == 'lane_stolen']
+check('an idle drone takes a lane from the busy one', len(st_) == 1 and st_[0]['by'] == 'uav1')
+moved = [l for l in c.d['uav1']['survey'] if l.get('stolen')]
+check('the stolen lane keeps the altitude it was planned for (uav2\'s 25 m), so the coverage guarantee still holds', len(moved) == 1 and moved[0]['alt'] == 25.0)
+c.on_event('uav1', dict(type='lane_done', id=moved[0]['id']), 9)
+c.on_event('uav1', dict(type='idle', seq=c.d['uav1']['plan_seq']), 9)
+c.tick(10); c.tick(11)
+check('a lane that was moved once is never moved again',
+      sum(1 for x in c.log if x['kind'] == 'lane_stolen' and x['lane'] == moved[0]['id']) == 1)
+
+# finishing
+c = G.Coordinator(info2, {'uav1': [(-100, 100, -50)], 'uav2': [(100, -100, 10)]})
+pl = c.take_plans()
+for u in ('uav1', 'uav2'):
+    c.on_status(u, {}, 1)
+    c.on_event(u, dict(type='lane_done', id='%s-1' % u), 2)
+    c.on_event(u, dict(type='idle', seq=pl[u]['seq']), 2)
+out_ = c.tick(3)
+check('all lanes flown, nothing left to deliver, both idle -> final plans and phase done', c.phase == 'done' and all(p['mode'] == 'final' for p in out_.values()))
+
+# lane planner v2
+import scn as scn_
+cov_bad, shorter, n_ = 0, 0, 0
+for i_ in range(1, 26):
+    r_ = scn_.build(shape=i_, launch=i_ * 3 + 1, people=i_ * 7 + 2)
+    st2 = [r_['spawns']['uav1'], r_['spawns']['uav2']]
+    new_, _ = G.plan_blocks(r_['poly'], st2, [20.0, 25.0])
+    old_ = G.make_initial_legs(r_['poly'], st2, planner='legacy')
+    mk_ = lambda lg: [dict(legs=lg[u], lanes=len(lg[u]), length_m=0) for u in ('uav1', 'uav2')]
+    if L.coverage(r_['poly'], mk_(new_), [20.0, 25.0]) < 0.99:
+        cov_bad += 1
+    if sum(G.legs_length(v) for v in new_.values()) < sum(G.legs_length(v) for v in old_.values()):
+        shorter += 1
+    n_ += 1
+check('lane planner v2: planned coverage stays at or above 99%% on %d scenarios' % n_, cov_bad == 0)
+check('lane planner v2: shorter total path than the legacy planner on every scenario', shorter == n_)
+r_ = scn_.build(shape=3, launch=7, people=2)
+bl_, info_ = G.plan_blocks(r_['poly'], [r_['spawns']['uav1'], r_['spawns']['uav2']], [20.0, 25.0])
+check('lane planner v2: the two drones\' predicted survey times are within 15%% of each other', abs(info_['predicted_s']['uav1'] - info_['predicted_s']['uav2']) < 0.15 * max(info_['predicted_s'].values()), str(info_['predicted_s']))
+
+# the headline claim, checked end to end in the harness (kinematic model)
+rows_ = [H_.run_spec(dict(shape=i_, launch=i_ * 3 + 1, people=i_ * 7 + 2), cfg=dict(flow='run'), planner='blocks') for i_ in range(1, 13)]
+rows_old = [H_.run_spec(dict(shape=i_, launch=i_ * 3 + 1, people=i_ * 7 + 2), cfg=dict(flow='barrier', interleave=False), stagger=0.0) for i_ in range(1, 13)]
+check('harness, 12 scenarios: every one clean (10/10, no duplicates, no kit wasted) with the new design',
+      all(r['found'] == 10 and r['delivered'] == 10 and r['dup'] == 0 and r['to_nobody'] == 0 for r in rows_))
+check('harness, 12 scenarios: new design is at least 1.5 min faster than the old flow on average',
+      sum(r['mission_s'] for r in rows_old) / 12 - sum(r['mission_s'] for r in rows_) / 12 > 90)
 
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

@@ -1,22 +1,22 @@
 case,kind,shape_level,dist_level,dir_level,people_level,spec,launch_dist_m,bearing,compactness,aspect,axis_deg,split,pred_transit_s,pred_survey_min,pred_mission_min,pred_reloads,harness_ok
-c01,pairwise,compact,near,area_N,uniform,"shape=2,launch=101,people=8,dist=15.0,bearing=0.0",15.0,0.0,0.9,1.12,-84,5/5,22,4.6,6.8,0,1
-c02,pairwise,compact,mid,area_E,clustered,"shape=6,launch=102,people=16,dist=100.0,bearing=90.0,layout=clustered",100.1,90.0,0.82,1.12,25,2/8,19,4.9,7.2,0,1
-c03,pairwise,compact,far,area_S,one_sided,"shape=7,launch=103,people=23,dist=250.0,bearing=180.0,layout=clustered",250.1,180.0,0.82,1.1,-68,10/0,62,5.4,7.5,0,1
-c04,pairwise,elong_EW,near,area_E,one_sided,"shape=10,launch=104,people=32,dist=15.0,bearing=90.0,layout=clustered",15.1,90.0,0.86,1.64,15,1/9,9,4.3,6.5,0,1
-c05,pairwise,elong_EW,mid,area_S,uniform,"shape=15,launch=105,people=36,dist=100.0,bearing=180.0",100.1,180.0,0.62,1.63,26,4/6,43,5.6,8.0,0,1
-c06,pairwise,elong_EW,far,area_N,clustered,"shape=120,launch=106,people=45,dist=250.0,bearing=0.0,layout=clustered",250.0,0.0,0.9,1.6,8,8/2,42,5.3,7.6,0,1
-c07,pairwise,elong_NS,near,area_S,clustered,"shape=19,launch=107,people=52,dist=15.0,bearing=180.0,layout=clustered",15.0,180.0,0.85,1.67,61,7/3,38,5.3,7.5,0,1
-c08,pairwise,elong_NS,mid,area_N,one_sided,"shape=135,launch=108,people=57,dist=100.0,bearing=0.0,layout=clustered",100.0,0.0,0.9,1.69,66,1/9,26,5.2,7.3,0,1
-c09,pairwise,elong_NS,far,area_E,uniform,"shape=407,launch=109,people=64,dist=250.0,bearing=90.0",250.0,90.0,0.86,1.68,-66,4/6,38,5.2,7.5,0,1
-c10,pairwise,lumpy,near,area_W,uniform,"shape=41,launch=110,people=72,dist=15.0,bearing=270.0,irr=1.3",15.0,270.0,0.59,1.22,-31,5/5,10,4.9,7.2,0,1
-c11,pairwise,lumpy,mid,area_W,clustered,"shape=62,launch=111,people=78,dist=100.0,bearing=270.0,layout=clustered,irr=1.3",100.0,270.0,0.57,1.38,60,3/7,27,5.2,7.6,0,1
-c12,pairwise,lumpy,far,area_W,one_sided,"shape=128,launch=112,people=85,dist=250.0,bearing=270.0,layout=clustered,irr=1.3",250.1,270.0,0.6,1.36,-74,1/9,41,5.4,7.6,0,1
-c13,pairwise,compact,near,area_W,uniform,"shape=8,launch=113,people=93,dist=15.0,bearing=270.0",15.0,270.0,0.85,1.24,14,4/6,13,4.9,7.2,0,1
-c14,pairwise,elong_EW,near,area_W,uniform,"shape=205,launch=114,people=99,dist=15.0,bearing=270.0",15.0,270.0,0.81,1.68,-25,6/4,14,5.0,7.5,0,1
-c15,pairwise,elong_NS,near,area_W,uniform,"shape=419,launch=115,people=106,dist=15.0,bearing=270.0",15.1,270.0,0.82,1.79,-67,4/6,12,4.6,7.0,0,1
-c16,pairwise,lumpy,near,area_N,uniform,"shape=140,launch=116,people=113,dist=15.0,bearing=0.0,irr=1.3",15.0,0.0,0.57,1.63,35,6/4,21,4.9,7.4,0,1
-c17,pairwise,lumpy,near,area_E,uniform,"shape=41,launch=117,people=120,dist=15.0,bearing=90.0,irr=1.3",15.1,90.0,0.59,1.22,-31,5/5,18,5.0,7.5,0,1
-c18,pairwise,lumpy,near,area_S,uniform,"shape=62,launch=118,people=127,dist=15.0,bearing=180.0,irr=1.3",15.1,180.0,0.57,1.38,60,6/4,39,5.4,7.9,0,1
-c19,worst,random,294 m,182 deg,clustered,"shape=1742,launch=1627,people=112,dist=294.3,bearing=182.3,layout=clustered",294.3,182.3,0.73,1.39,55,10/0,66,6.1,8.3,0,1
-c20,worst,random,284 m,82 deg,uniform,"shape=1513,launch=3981,people=608,dist=283.8,bearing=81.5",283.9,81.5,0.76,1.37,-36,6/4,42,5.7,8.2,0,1
-c21,worst,random,198 m,324 deg,uniform,"shape=3400,launch=1287,people=4524,dist=198.1,bearing=324.1",198.1,324.1,0.64,1.32,-37,5/5,33,5.7,8.1,0,1
+c01,pairwise,compact,near,area_N,uniform,"shape=2,launch=101,people=8,dist=15.0,bearing=0.0",15.0,0.0,0.9,1.12,-84,5/5,22,4.8,4.5,0,1
+c02,pairwise,compact,mid,area_E,clustered,"shape=6,launch=102,people=16,dist=100.0,bearing=90.0,layout=clustered",100.1,90.0,0.82,1.12,25,2/8,13,5.1,5.4,0,1
+c03,pairwise,compact,far,area_S,one_sided,"shape=7,launch=103,people=23,dist=250.0,bearing=180.0,layout=clustered",250.1,180.0,0.82,1.1,-68,10/0,42,5.8,7.0,0,1
+c04,pairwise,elong_EW,near,area_E,one_sided,"shape=10,launch=104,people=32,dist=15.0,bearing=90.0,layout=clustered",15.1,90.0,0.86,1.64,15,1/9,3,5.0,5.2,0,1
+c05,pairwise,elong_EW,mid,area_S,uniform,"shape=15,launch=105,people=36,dist=100.0,bearing=180.0",100.1,180.0,0.62,1.63,26,4/6,28,5.3,4.4,0,1
+c06,pairwise,elong_EW,far,area_N,clustered,"shape=120,launch=106,people=45,dist=250.0,bearing=0.0,layout=clustered",250.0,0.0,0.9,1.6,8,8/2,41,5.2,6.2,0,1
+c07,pairwise,elong_NS,near,area_S,clustered,"shape=19,launch=107,people=52,dist=15.0,bearing=180.0,layout=clustered",15.0,180.0,0.85,1.67,61,7/3,18,5.2,4.8,0,1
+c08,pairwise,elong_NS,mid,area_N,one_sided,"shape=135,launch=108,people=57,dist=100.0,bearing=0.0,layout=clustered",100.0,0.0,0.9,1.69,66,1/9,28,5.6,6.2,0,1
+c09,pairwise,elong_NS,far,area_E,uniform,"shape=407,launch=109,people=64,dist=250.0,bearing=90.0",250.0,90.0,0.86,1.68,-66,4/6,30,4.9,4.4,0,1
+c10,pairwise,lumpy,near,area_W,uniform,"shape=41,launch=110,people=72,dist=15.0,bearing=270.0,irr=1.3",15.0,270.0,0.59,1.22,-31,5/5,4,4.8,5.0,0,1
+c11,pairwise,lumpy,mid,area_W,clustered,"shape=62,launch=111,people=78,dist=100.0,bearing=270.0,layout=clustered,irr=1.3",100.0,270.0,0.57,1.38,60,3/7,16,5.0,5.9,0,1
+c12,pairwise,lumpy,far,area_W,one_sided,"shape=128,launch=112,people=85,dist=250.0,bearing=270.0,layout=clustered,irr=1.3",250.1,270.0,0.6,1.36,-74,1/9,30,4.8,6.1,0,1
+c13,pairwise,compact,near,area_W,uniform,"shape=8,launch=113,people=93,dist=15.0,bearing=270.0",15.0,270.0,0.85,1.24,14,4/6,4,4.4,3.3,0,1
+c14,pairwise,elong_EW,near,area_W,uniform,"shape=205,launch=114,people=99,dist=15.0,bearing=270.0",15.0,270.0,0.81,1.68,-25,6/4,4,4.9,4.8,0,1
+c15,pairwise,elong_NS,near,area_W,uniform,"shape=419,launch=115,people=106,dist=15.0,bearing=270.0",15.1,270.0,0.82,1.79,-67,4/6,4,4.6,4.2,0,1
+c16,pairwise,lumpy,near,area_N,uniform,"shape=140,launch=116,people=113,dist=15.0,bearing=0.0,irr=1.3",15.0,0.0,0.57,1.63,35,6/4,22,5.5,4.5,0,1
+c17,pairwise,lumpy,near,area_E,uniform,"shape=41,launch=117,people=120,dist=15.0,bearing=90.0,irr=1.3",15.1,90.0,0.59,1.22,-31,5/5,4,5.5,4.8,0,1
+c18,pairwise,lumpy,near,area_S,uniform,"shape=62,launch=118,people=127,dist=15.0,bearing=180.0,irr=1.3",15.1,180.0,0.57,1.38,60,6/4,17,5.8,5.6,0,1
+c19,worst,random,58 m,52 deg,clustered,"shape=3063,launch=287,people=701,dist=57.9,bearing=52.4,layout=clustered",58.0,52.4,0.68,1.2,9,7/3,17,6.0,7.3,0,1
+c20,worst,random,277 m,246 deg,clustered,"shape=1884,launch=1954,people=563,dist=276.9,bearing=245.8,layout=clustered",276.9,245.8,0.84,1.26,-58,0/10,34,6.4,7.1,0,1
+c21,worst,random,220 m,345 deg,clustered,"shape=2312,launch=2677,people=901,dist=220.4,bearing=345.0,layout=clustered",220.4,345.0,0.78,1.4,43,8/2,35,6.3,7.1,0,1

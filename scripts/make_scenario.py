@@ -58,7 +58,12 @@ def main():
     base_text = open(base).read()
     starts = [spawns['uav%d' % (i + 1)] for i in range(A.drones)]
     alts = [L.DEFAULT_ALTS.get('uav%d' % (i + 1), 20.0 + 5 * i) for i in range(A.drones)]
-    plans = L.plan_all(poly, A.drones, A.lane, L.OVERSHOOT_M, starts)
+    import gcs_core as G
+    legs = G.make_initial_legs(poly, starts, A.lane, planner='blocks', alts=alts) if A.drones == 2 else None
+    if legs:
+        plans = [dict(legs=legs['uav%d' % (i + 1)], lanes=len(legs['uav%d' % (i + 1)]), length_m=G.legs_length(legs['uav%d' % (i + 1)])) for i in range(2)]
+    else:
+        plans = L.plan_all(poly, A.drones, A.lane, L.OVERSHOOT_M, starts)
     cov = L.coverage(poly, plans, alts)
     outside = L.outside_fraction(poly, plans)
     ylane = [(y, i) for i, p in enumerate(plans) for _, _, y in p['legs']]

@@ -284,7 +284,15 @@ def load_scenario(A):
         pl = j.get('plan', {})
         count = pl.get('count', 2)
         starts = [spawns.get('uav%d' % (i + 1), (0.0, 0.0)) for i in range(count)]
-        plans = L.plan_all(poly, count, pl.get('lane_m', L.LANE_M), pl.get('overshoot_m', L.OVERSHOOT_M), starts)
+        try:                                                       # the same planner the mission flies (time-balanced, altitude-aware)
+            import gcs_core as G
+            alts_ = [pl.get('alts', {}).get('uav%d' % (i + 1), L.DEFAULT_ALTS.get('uav%d' % (i + 1), 20.0)) for i in range(count)]
+            lg = G.make_initial_legs(poly, starts, planner='blocks', alts=alts_) if count == 2 else None
+            plans = [dict(legs=lg['uav%d' % (i + 1)], lanes=len(lg['uav%d' % (i + 1)]), length_m=G.legs_length(lg['uav%d' % (i + 1)])) for i in range(2)] if lg else None
+        except Exception:
+            plans = None
+        if plans is None:
+            plans = L.plan_all(poly, count, pl.get('lane_m', L.LANE_M), pl.get('overshoot_m', L.OVERSHOOT_M), starts)
         sc.update(name=j['name'], polygon=poly, spawns=spawns, area_m2=j.get('area_m2'),
                   humans=[dict(name=h['name'], x=h['x'], y=h['y']) for h in j['humans']],
                   alts=pl.get('alts', sc['alts']),

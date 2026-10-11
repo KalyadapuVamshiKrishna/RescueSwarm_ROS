@@ -43,8 +43,12 @@ def make_scenario(seed, n=10, layout='uniform', area_ha=10.0, min_spacing=10.0, 
 
 
 class SimDrone:
-    def __init__(self, name, origin, alt, cfg, humans, rng, kill_at=None):
+    def __init__(self, name, origin, alt, cfg, humans, rng, kill_at=None, phantoms=None, verify=True, dalt=None, delay=0.0):
         self.name, self.origin, self.alt, self.cfg = name, tuple(origin), alt, cfg
+        self.dalt = dalt if dalt is not None else alt            # altitude flown between deliveries (survey altitude is self.alt)
+        self.cur_alt = alt                                       # altitude of the lane being flown (a lane carries its planned altitude)
+        self.phantoms, self.verify, self.rejects = list(phantoms or []), verify, 0
+        self.auto, self.reflex, self.resume = bool(cfg.get('interleave', False)), [], None
         self.truth = [(h['x'], h['y']) for h in humans]
         self.rng = rng
         self.pos = tuple(origin)
@@ -57,12 +61,13 @@ class SimDrone:
         self.dead = False
         self.kill_at = kill_at
         self.found = {}                  # truth index -> (x, y) estimate
+        self.local_id = {}               # truth index -> stable local id (issued in order of discovery)
         self.events = []
         self.releases = []               # (t, gid, x, y)
         self.dist = 0.0
         self.reloads = 0
         self.state = 'takeoff'
-        self.act = dict(kind='takeoff', t_end=cfg['takeoff_s'], a=self.pos, b=self.pos, t_start=0.0)
+        self.act = dict(kind='takeoff', t_end=cfg['takeoff_s'] + delay, a=self.pos, b=self.pos, t_start=0.0)      # delay = staggered start
         self.t_takeoff_done = None
         self.t_first_lane = None
 
@@ -80,11 +85,13 @@ class SimDrone:
         k = a['kind']
         if k == 'takeoff':
             return self.alt * min(1.0, (self.t - a['t_start']) / max(a['t_end'] - a['t_start'], 1e-6))
-        if k == 'serve':
-            return min(self.cfg['drop_alt'], self.cfg['refine_alt'])
+        if k in ('serve', 'reject'):
+            return min(self.cfg['drop_alt'], self.cfg['refine_alt']) if k == 'serve' else self.cfg['refine_alt']
         if k == 'reloading':
             return 0.0
-        return self.alt
+        if k in ('to_target', 'to_home', 'rtl'):
+            return self.dalt
+        return self.cur_alt
 
     # --- activity helpers --------------------------------------------------------------------
     def start(self, kind, a, b, dur, **kw):
@@ -109,6 +116,13 @@ class SimDrone:
             self.pos = new
             if a['kind'] == 'fly':
                 self._look()
+                if self.reflex and a['kind'] == 'fly':
+                    i = self.reflex.pop(0)
+                    e = self.found[i]
+                    self.resume = a
+                    detour = 2.0 * math.dist(self.pos, e) / self.cfg['cruise_ms']          # out to the survivor and back to the lane
+                    self.start('auto', self.pos, self.pos, G.deliver_time(self.cur_alt, self.cfg) + detour, item=dict(x=e[0], y=e[1], gid=None))
+                    return
             if t >= a['t_end']:
                 self.t = t
                 self._finish(a)
@@ -118,18 +132,27 @@ class SimDrone:
 
     # --- perception (stand-in for the camera + ai_node: usable footprint, 3 sightings) ------------
     def _look(self):
-        hx, hy = L.footprint_half(self.alt)
+        hx, hy = L.footprint_half(self.cur_alt)
         for i, (x, y) in enumerate(self.truth):
             if abs(x - self.pos[0]) <= hx and abs(y - self.pos[1]) <= hy:
                 self.sight[i] = self.sight.get(i, 0) + FRAME_HZ * DT
                 if self.sight[i] >= 3 and i not in self.found:
                     self.found[i] = (x + self.rng.gauss(0, 0.3), y + self.rng.gauss(0, 0.3))
+                    self.local_id[i] = len(self.local_id) + 1
+                    if self.auto and self.kits - len(self.reflex) - (1 if self.act and self.act['kind'] == 'auto' else 0) > 0 and self.act and \
+                            self.act['kind'] in ('fly', 'auto') and self.plan and \
+                            any(a <= self.found[i][1] <= b for a, b in self.plan.get('auto_zone', [])):
+                        self.reflex.append(i)
+                        self.ev(type='auto_serve', x=self.found[i][0], y=self.found[i][1])       # claim it NOW, deliver in turn
 
     sight = None
 
     def targets_local(self):
-        return [dict(id=k + 1, x=e[0] - self.origin[0], y=e[1] - self.origin[1], n=10)
-                for k, (i, e) in enumerate(sorted(self.found.items()))]
+        real = [dict(id=self.local_id[i], x=e[0] - self.origin[0], y=e[1] - self.origin[1], n=10)
+                for i, e in sorted(self.found.items(), key=lambda kv: self.local_id[kv[0]])]
+        # false detections (e.g. the other drone's red parts seen from above): confirmed by the detector, nothing there
+        fake = [dict(id=1000 + k, x=p[0] - self.origin[0], y=p[1] - self.origin[1], n=10) for k, p in enumerate(self.phantoms)]
+        return real + fake
 
     # --- the v4 loop: actions are atomic; the plan is re-read between them -----------------------------
     def _finish(self, a):
@@ -146,8 +169,30 @@ class SimDrone:
             self.flown.add(a['lane']['id'])
             self.ev(type='lane_done', id=a['lane']['id'])
         elif k == 'to_target':
-            self.ev(type='serve', gid=a['item']['gid'])
-            self.start('serve', self.pos, self.pos, G.deliver_time(self.alt, self.cfg), item=a['item'])
+            it = a['item']
+            real = any(math.dist((it['x'], it['y']), t) < 3.0 for t in self.truth)
+            if real or not self.verify:
+                self.start('serve', self.pos, self.pos, G.deliver_time(self.dalt, self.cfg), item=it)
+            else:                                           # look from the refine altitude, find nothing, refuse
+                self.start('reject', self.pos, self.pos, G.reject_time(self.dalt, self.cfg), item=it)
+        elif k == 'auto':
+            it = a['item']
+            self.kits -= 1
+            self.releases.append((self.t, None, it['x'], it['y'], self.name))               # released over the survivor
+            self.ev(type='release', x=it['x'], y=it['y'])
+            r = self.resume
+            if self.reflex:                                           # more claimed targets waiting: serve them before resuming the lane
+                i = self.reflex.pop(0)
+                e = self.found[i]
+                detour = 2.0 * math.dist(self.pos, e) / self.cfg['cruise_ms']
+                self.start('auto', self.pos, self.pos, G.deliver_time(self.cur_alt, self.cfg) + detour, item=dict(x=e[0], y=e[1], gid=None))
+                return
+            self.resume = None
+            self.start('fly', self.pos, r['b'], math.dist(self.pos, r['b']) / self.cfg['cruise_ms'], lane=r['lane'])
+        elif k == 'reject':
+            self.done_gids.add(a['item']['gid'])
+            self.rejects += 1
+            self.ev(type='rejected', gid=a['item']['gid'], why='nothing confirmed')
         elif k == 'serve':
             it = a['item']
             self.done_gids.add(it['gid'])
@@ -162,41 +207,45 @@ class SimDrone:
         elif k == 'rtl':
             self.state = 'done'
 
+    def next_item(self, p):
+        for q in p['queue']:
+            if q['type'] == 'deliver' and q['gid'] in self.done_gids:
+                continue
+            if q['type'] == 'reload' and self.kits > 0:           # only reload when the kits are really out
+                continue
+            return q
+        return None
+
     def _decide(self):
+        """Same loop as rescue_mission_v4.py: the plan's lanes first, then its delivery queue, then 'idle'."""
         if self.sight is None:
             self.sight = {}
         p = self.plan
         if p is None or self.state == 'done':
             return
         self.seq_seen = p['seq']
-        if p['mode'] == 'survey':
-            nxt = next((l for l in p['survey'] if l['id'] not in self.flown), None)
-            if nxt:
-                self.ev(type='lane', id=nxt['id'])
-                self.move('transit', (nxt['x0'], nxt['y']), lane=nxt)
-                return
-            if self.hold_sent != ('s', p['seq']):
-                self.hold_sent = ('s', p['seq'])
-                self.ev(type='survey_done', seq=p['seq'])
-        elif p['mode'] == 'deliver':
-            nxt = next((q for q in p['queue'] if q['type'] == 'reload' or q['gid'] not in self.done_gids), None)
-            # a reload item only counts if kits are really out (the drone-side interlock)
-            while nxt is not None and nxt['type'] == 'reload' and self.kits > 0:
-                idx = p['queue'].index(nxt)
-                nxt = next((q for q in p['queue'][idx + 1:] if q['type'] == 'reload' or q['gid'] not in self.done_gids), None)
-            if nxt is not None and nxt['type'] == 'deliver' and self.kits <= 0:
-                nxt = dict(type='reload')                            # interlock: never fly out without a kit
-            if nxt:
-                if nxt['type'] == 'reload':
-                    self.move('to_home', self.origin)
-                else:
-                    self.move('to_target', (nxt['x'], nxt['y']), item=nxt)
-                return
-            if self.hold_sent != ('d', p['seq']):
-                self.hold_sent = ('d', p['seq'])
-                self.ev(type='queue_done', seq=p['seq'])
-        elif p['mode'] == 'final':
+        if p['mode'] == 'final':
             self.move('rtl', self.origin)
+            return
+        nxt = next((l for l in p['survey'] if l['id'] not in self.flown), None)
+        if nxt:
+            self.cur_alt = nxt.get('alt', self.alt)
+            self.ev(type='lane', id=nxt['id'])
+            self.move('transit', (nxt['x0'], nxt['y']), lane=nxt)
+            return
+        q = self.next_item(p)
+        if q is not None and q['type'] == 'deliver' and self.kits <= 0:
+            q = dict(type='reload')                                # interlock: never fly out without a kit
+        if q is not None:
+            if q['type'] == 'reload':
+                self.move('to_home', self.origin)
+            else:
+                self.ev(type='serve', gid=q['gid'])                       # announced when the drone sets off, like the real mission
+                self.move('to_target', (q['x'], q['y']), item=q)
+            return
+        if self.hold_sent != p['seq']:
+            self.hold_sent = p['seq']
+            self.ev(type='idle', seq=p['seq'])
 
 
 class Independent:
@@ -228,7 +277,7 @@ class Independent:
     def on_status(self, *a): pass
 
     def on_event(self, n, ev, now):
-        if ev['type'] == 'survey_done' and n not in self.queued:
+        if ev['type'] == 'idle' and n not in self.queued:
             self.queued.add(n)
             todo, pos, q = list(self.targets.get(n, [])), self.pos[n], []
             while todo:
@@ -238,7 +287,7 @@ class Independent:
                 pos = t
             self.seq += 1
             self.out[n] = dict(seq=self.seq, mode='deliver', reload_s=0, queue=q, survey=[])
-        elif ev['type'] == 'queue_done':
+        elif ev['type'] == 'idle':
             self.done.add(n)
 
     def tick(self, now):
@@ -253,10 +302,10 @@ class Independent:
     take_plans = tick
 
 
-def run_spec(spec, coordinated=True, kill=None, cfg=None, max_t=3000.0, alts=(20.0, 25.0), lane_m=L.LANE_M):
+def run_spec(spec, coordinated=True, kill=None, cfg=None, max_t=3000.0, alts=(20.0, 25.0), lane_m=L.LANE_M, phantoms=None, verify=True, planner='blocks', dalts=None, stagger=5.0):
     """Fly one scenario built from the three axes (spec = scn.build keywords, e.g. dict(shape=3, launch=7, people=2))."""
     r = scn.build(**spec)
-    return _simulate(r['poly'], r['humans'], r['spawns'], r['meta'], coordinated, kill, cfg, max_t, alts, lane_m)
+    return _simulate(r['poly'], r['humans'], r['spawns'], r['meta'], coordinated, kill, cfg, max_t, alts, lane_m, phantoms, verify, planner, dalts, stagger)
 
 
 def run(seed, n=10, layout='uniform', coordinated=True, kill=None, cfg=None, max_t=3000.0, scn=None):
@@ -268,17 +317,20 @@ def run(seed, n=10, layout='uniform', coordinated=True, kill=None, cfg=None, max
     return _simulate(poly, humans, spawns, dict(seed=seed), coordinated, kill, cfg, max_t, (20.0, 25.0), L.LANE_M)
 
 
-def _simulate(poly, humans, spawns, meta, coordinated, kill, cfg, max_t, alts, lane_m):
+def _simulate(poly, humans, spawns, meta, coordinated, kill, cfg, max_t, alts, lane_m, phantoms=None, verify=True, planner='legacy', dalts=None, stagger=0.0):
     cfg = dict(G.CFG, **(cfg or {}))
     starts = [spawns['uav1'], spawns['uav2']]
-    legs = G.make_initial_legs(poly, starts, lane_m)
-    info = {'uav1': dict(origin=starts[0], alt=alts[0]), 'uav2': dict(origin=starts[1], alt=alts[1])}
+    legs = G.make_initial_legs(poly, starts, lane_m, planner=planner, alts=list(alts), v=cfg['cruise_ms'], survivors=cfg.get('survivors', None), dalts=list(dalts or alts))
+    dalts = dalts or alts
+    info = {'uav1': dict(origin=starts[0], alt=alts[0], dalt=dalts[0]), 'uav2': dict(origin=starts[1], alt=alts[1], dalt=dalts[1])}
     rng = random.Random(str(meta.get('spec', meta.get('seed'))))
     kill = kill or {}
-    drones = {u: SimDrone(u, info[u]['origin'], info[u]['alt'], cfg, humans, rng, kill.get(u)) for u in info}
+    phantoms = phantoms or {}
+    drones = {u: SimDrone(u, info[u]['origin'], info[u]['alt'], cfg, humans, rng, kill.get(u), phantoms.get(u), verify, info[u]['dalt'], stagger if u == 'uav2' else 0.0) for u in info}
     coord = G.Coordinator(info, legs, cfg) if coordinated else Independent(info, legs, cfg)
     t, next_tick = 0.0, 0.0
     last_release = 0.0
+    survey_end = 0.0
     barrier_t = None
     min_sep = (1e9, 0.0, 1e9)      # (3D distance, time, horizontal distance at that moment)
     while t < max_t:
@@ -295,6 +347,8 @@ def _simulate(poly, humans, spawns, meta, coordinated, kill, cfg, max_t, alts, l
                 ev = d.events.pop(0)
                 if ev['type'] == 'release':
                     last_release = t
+                if ev['type'] == 'lane_done':
+                    survey_end = t
                 coord.on_event(u, ev, t)
         d1, d2 = drones["uav1"], drones["uav2"]
         if d1.z >= 10.0 and d2.z >= 10.0:                      # both airborne (launch and landing are in one 12 ft square by design)
@@ -316,11 +370,16 @@ def _simulate(poly, humans, spawns, meta, coordinated, kill, cfg, max_t, alts, l
         if math.dist((x, y), (humans[j]['x'], humans[j]['y'])) < 1.5:
             got.setdefault(j, []).append(u)
     found = len({i for d in drones.values() for i in d.found})
+    to_nobody = len(rel) - sum(len(v) for v in got.values())
     live = [d for d in drones.values() if d.t_first_lane is not None and d.t_takeoff_done is not None]
     transit = sum(d.t_first_lane - d.t_takeoff_done for d in live) / len(live) if live else 0.0
     return dict(seed=meta.get('seed'), meta=meta, layout=meta.get('layout'), n=len(humans), found=found, delivered=len(got),
                 dup=sum(1 for v in got.values() if len(v) > 1), mission_s=last_release,
-                barrier_s=barrier_t, transit_in_s=transit, per_drone={u: len(d.releases) for u, d in drones.items()},
+                barrier_s=barrier_t if barrier_t is not None else survey_end, survey_end_s=survey_end, transit_in_s=transit, per_drone={u: len(d.releases) for u, d in drones.items()},
+                found_idx=sorted({i for d in drones.values() for i in d.found}), flown={u: sorted(d.flown) for u, d in drones.items()},
+                last_release={u: max([r[0] for r in d.releases], default=0.0) for u, d in drones.items()},
+                lanes_done={u: len(d.flown) for u, d in drones.items()},
+                to_nobody=to_nobody, rejects=sum(d.rejects for d in drones.values()), kits_used=len(rel),
                 reloads=sum(d.reloads for d in drones.values()), dead=[u for u, d in drones.items() if d.dead],
                 min_sep_m=min_sep[0], min_sep_t=min_sep[1], launch=spawns, poly=poly, humans=humans, legs=legs,
                 log=getattr(coord, 'log', []), end=t)
