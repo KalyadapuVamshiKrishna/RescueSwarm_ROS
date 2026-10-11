@@ -12,7 +12,7 @@ A newer plan is picked up between actions (a lane, a delivery, a reload).
 Immediate delivery (reflex): lanes are flown as a continuous carrot, so the drone reacts at once. When ITS OWN ai_node confirms a
 new survivor whose row lies inside the plan's 'auto_zone' (rows only this drone's camera covers), the drone claims it
 ('auto_serve' event, with position), leaves the lane, delivers, and resumes the lane. Everything outside the zone is left to
-the GCS, which assigns it (so two drones never deliver to the same survivor). Kits are counted: no claim without a spare kit.
+the GCS, which assigns it (so two drones never deliver to the same survivor). Kits are counted: no claim without a spare kit, and `reflex_reserve` (plan field, default 1) kits are kept back for the GCS to place.
 
 Delivery profile: transit altitude (--alt) -> re-observe at --refine-alt (2 s) -> release at --drop-alt (5 s hold, stand-in for the
 winch) -> back to where it came from. Defaults 15 m / 15 m (v3: 8 m / 5 m). The kit's drift and swing below the drone are NOT
@@ -178,7 +178,7 @@ class Mission(Node):
             if A.no_reflex or not zone:
                 continue
             wx, wy = t['x'] + OX, t['y'] + OY
-            if s.st['kits'] - len(s.claims) <= 0:                                 # no spare kit: leave it to the GCS
+            if s.st['kits'] - len(s.claims) <= p.get('reflex_reserve', 1):          # keep the reserve kit(s) for targets the GCS places
                 continue
             if any(a <= wy <= b for a, b in zone):
                 s.claims.append(dict(x=wx, y=wy))

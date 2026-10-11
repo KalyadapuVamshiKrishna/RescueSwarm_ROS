@@ -50,6 +50,12 @@ CFG = dict(
     interleave=True,         # a drone delivers at once to its own fresh detections inside the rows only it can see (plan 'auto_zone')
     zone_margin_m=3.0,       # [placeholder] exclusive rows stop this far inside the shared edge (altitude wobble widens the other camera's reach)
     claim_grace_s=2.5,       # [placeholder] a target inside its finder's own zone is not given to anyone else for this long, so the finder's claim can arrive
+    density=False,           # [experiment] expected deliveries per drone from the density of survivors it has found so far
+    steal_busy=False,        # [experiment] a BUSY drone may also take lanes when the other's predicted finish is later by steal_busy_margin_s
+    steal_busy_margin_s=25.0,
+    steal_front=False,       # [experiment] a stolen lane is flown before the receiver's own unflown lanes
+    gate_reflex=False,       # [experiment] a drone's zone is withdrawn while the other drone is idle (new finds go to the GCS)
+    reflex_reserve=1,        # a drone keeps this many kits out of immediate claims, so the GCS can place late finds (at most 5 claims with 6 kits)
     steal=True,              # an idle / lighter drone takes unstarted lanes from the busier one
     steal_margin_s=8.0,      # only move a lane if it improves the predicted finish by more than this
     stall_abort_s=90.0,      # [placeholder] ALL feeds stale this long = a GCS/sim-wide stall, not a drone loss: abort after this
@@ -363,7 +369,14 @@ class Coordinator:
 
     @staticmethod
     def _plan_sig(queue, survey):
-        return ([(q['type'], q.get('gid')) for q in queue], [l['id'] + '%.0f%.0f' % (l['x0'], l['x1']) for l in survey])
+        return ([(q['type'], q.get('gid') or q.get('pid')) for q in queue], [l['id'] + '%.0f%.0f' % (l['x0'], l['x1']) for l in survey])
+
+    def _gated(self, n):
+        """gate_reflex: while another drone has nothing left to do, drone n does not claim new finds: they go to the GCS, which gives them
+        to whoever can start them soonest (the idle drone)."""
+        if not self.cfg['gate_reflex']:
+            return False
+        return any(self.d[m]['alive'] and m != n and self.d[m]['st'] == 'hold' and not self._remaining(m) for m in self.d)
 
     def _publish(self, n, mode):
         d = self.d[n]
@@ -372,9 +385,9 @@ class Coordinator:
         d['_pub'] = self._plan_sig(d['queue'], d['survey'])
         if mode != 'final':
             d['st'] = 'run' if self.cfg['flow'] == 'run' else d['st']
-        plan = dict(seq=self.seq, mode=mode, reload_s=self.cfg['reload_s'],
+        plan = dict(seq=self.seq, mode=mode, reload_s=self.cfg['reload_s'], reflex_reserve=self.cfg['reflex_reserve'],
                     survey=[dict(l) for l in d['survey']], queue=[dict(q) for q in d['queue']],
-                    auto_zone=self.exclusive_rows(n) if (self.cfg['interleave'] and mode == 'run') else [])
+                    auto_zone=self.exclusive_rows(n) if (self.cfg['interleave'] and mode == 'run' and not self._gated(n)) else [])
         self.out[n] = plan
         self.note('plan', uav=n, seq=self.seq, mode=mode, lanes=len(d['survey']),
                   queue=[q.get('gid', 'reload') for q in d['queue']])
@@ -562,15 +575,31 @@ class Coordinator:
         return t, pos
 
     def _expected_deliveries(self, n):
-        """Survivors not yet found are assumed to lie evenly along the lanes nobody has flown yet. With the total known (the
-        competition always has 10), drone n is expected to find its share of them in its remaining lanes and to deliver them."""
-        total = self.cfg.get('foresight')
+        """Survivors not yet found are expected to lie in the lanes nobody has flown yet. With the total known (10), drone n is expected
+        to find its share. Uniform share by remaining lane length; with `density` the share is weighted by how many survivors each
+        drone's rows have produced per metre flown so far (a prior of one survey-lane keeps early estimates calm)."""
+        total = self.cfg.get('foresight') or (self.cfg['total_survivors'] if self.cfg.get('density') else None)
         if not total:
             return 0.0
-        unfound = max(0, total - len(self.fuse.tracks))
-        length = {m: sum(abs(l['x1'] - l['x0']) for l in self._remaining(m)) for m in self.alive()}
-        tot = sum(length.values())
-        return unfound * length.get(n, 0.0) / tot if tot > 0 else 0.0
+        unfound = max(0, total - sum(1 for t in self.fuse.tracks.values() if t['status'] != 'rejected'))
+        if unfound == 0:
+            return 0.0
+        rem = {m: sum(abs(l['x1'] - l['x0']) for l in self._remaining(m)) for m in self.alive()}
+        if not self.cfg.get('density'):
+            tot = sum(rem.values())
+            return unfound * rem.get(n, 0.0) / tot if tot > 0 else 0.0
+        lanes = [(l['y'], m) for m in self.d for l in self.d[m]['survey']]
+        found = {m: 0 for m in self.d}
+        for t in self.fuse.tracks.values():
+            if t['status'] != 'rejected' and lanes:
+                found[min(lanes, key=lambda p: abs(p[0] - t['y']))[1]] += 1
+        L0, d0 = 600.0, total / max(1.0, sum(abs(l['x1'] - l['x0']) for m in self.d for l in self.d[m]['survey']))
+        w = {}
+        for m in self.alive():
+            flown = sum(abs(l['x1'] - l['x0']) for l in self.d[m]['survey'] if l['id'] in self.d[m]['flown'])
+            w[m] = (found[m] + d0 * L0) / (flown + L0) * rem[m]
+        tot = sum(w.values())
+        return unfound * w.get(n, 0.0) / tot if tot > 0 else 0.0
 
     def _finish_estimate(self, n):
         """Predicted time until drone n has flown its lanes AND served its queue (known targets, plus the deliveries it is
@@ -625,7 +654,7 @@ class Coordinator:
             return False
         if now - t['first'] >= self.cfg['claim_grace_s']:
             return False
-        return any(self.d[u]['alive'] and any(a <= t['y'] <= b for a, b in zones.get(u, [])) and self.d[u]['kits'] > 0 for u in t['uavs'])
+        return any(self.d[u]['alive'] and any(a <= t['y'] <= b for a, b in zones.get(u, [])) and self.d[u]['kits'] > self.cfg['reflex_reserve'] for u in t['uavs'])
 
     def _signature(self):
         return (tuple(sorted((g, t['status']) for g, t in self.fuse.tracks.items())),
@@ -659,13 +688,15 @@ class Coordinator:
         c, v = self.cfg, self.cfg['cruise_ms']
         alive = self.alive()
         idle = [n for n in alive if self.d[n]['st'] == 'hold' and not self._remaining(n)]
-        if len(alive) < 2 or not idle:
+        if len(alive) < 2 or (not idle and not c['steal_busy']):
             return False
         moved = False
         for _ in range(8):
-            recv = idle[0]
-            donor = max((n for n in alive if n != recv), key=lambda n: self._finish_estimate(n))
-            W_d, W_r = self._finish_estimate(donor), self._finish_estimate(recv)
+            W_all = {n: self._finish_estimate(n) for n in alive}
+            recv = idle[0] if idle else min(alive, key=lambda n: W_all[n])
+            donor = max((n for n in alive if n != recv), key=lambda n: W_all[n])
+            W_d, W_r = W_all[donor], W_all[recv]
+            margin = c['steal_margin_s'] if idle else c['steal_busy_margin_s']
             dd, rd = self.d[donor], self.d[recv]
             rem = [l for l in self._remaining(donor) if l['id'] != dd['lane_id']]
             movable = [l for l in rem[1:] if not l.get('stolen')]
@@ -678,10 +709,16 @@ class Coordinator:
             if _d(pos_r, (b, cand['y'])) < _d(pos_r, (a, cand['y'])):
                 a, b = b, a
             add = _d(pos_r, (a, cand['y'])) / v + length / v + deliver_time(rd['dalt'], c) * 0.0
-            if W_r + add >= W_d - c['steal_margin_s']:
+            if W_r + add >= W_d - margin:
                 break                                           # it would not finish sooner: leave the lane where it is
             dd['survey'] = [l for l in dd['survey'] if l['id'] != cand['id']]
-            rd['survey'] = list(rd['survey']) + [dict(cand, x0=a, x1=b, stolen=True)]
+            newl = dict(cand, x0=a, x1=b, stolen=True)
+            if c['steal_front']:                                 # fly it next, before the receiver's own unflown lanes
+                lst = list(rd['survey'])
+                idx = next((i for i, l in enumerate(lst) if l['id'] not in rd['flown'] and l['id'] != rd['lane_id']), len(lst))
+                rd['survey'] = lst[:idx] + [newl] + lst[idx:]
+            else:
+                rd['survey'] = list(rd['survey']) + [newl]
             self.note('lane_stolen', by=recv, **{'from': donor, 'lane': cand['id'], 'donor_finish_s': round(W_d, 1), 'receiver_finish_s': round(W_r, 1)})
             moved = True
             break                                               # one lane per decision; the next tick re-evaluates with real progress

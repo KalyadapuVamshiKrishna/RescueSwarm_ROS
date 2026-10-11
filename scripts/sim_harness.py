@@ -144,7 +144,7 @@ class SimDrone:
                 if self.sight[i] >= 3 and i not in self.found:
                     self.found[i] = (x + self.rng.gauss(0, 0.3), y + self.rng.gauss(0, 0.3))
                     self.local_id[i] = len(self.local_id) + 1
-                    if self.auto and self.kits - len(self.reflex) - (1 if self.act and self.act['kind'] == 'auto' else 0) > 0 and self.act and \
+                    if self.auto and self.kits - len(self.reflex) - (1 if self.act and self.act['kind'] == 'auto' else 0) > self.plan.get('reflex_reserve', self.cfg.get('reflex_reserve', 0)) and (self.cfg.get('reflex_cap') is None or len(self.releases) + len(self.reflex) + (1 if self.act and self.act['kind'] == 'auto' else 0) < self.cfg['reflex_cap']) and self.act and \
                             self.act['kind'] in ('fly', 'auto') and self.plan and \
                             any(a <= self.found[i][1] <= b for a, b in self.plan.get('auto_zone', [])):
                         self.reflex.append(i)

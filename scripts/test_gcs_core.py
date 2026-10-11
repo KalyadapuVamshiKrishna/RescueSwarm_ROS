@@ -389,5 +389,23 @@ check('one of them is refused as false: the withdrawn lanes come back and are pu
       c.suspended is None and len(c.d['uav2']['survey']) == 4 and any(len(p['survey']) > 0 for p in out_.values()))
 check('the lane counter really restores every skipped lane', len(c.d['uav1']['survey']) == 1)
 
+# ---- kit reserve and the uneven-people set --------------------------------------------------------------------------------
+c = G.Coordinator(info2, legsR)
+pl = c.take_plans()
+check('every plan carries the kit reserve the drones must keep out of immediate claims', all(p['reflex_reserve'] == 1 for p in pl.values()))
+c = G.Coordinator(info2, legsR)
+c.take_plans()
+for t_ in range(1, 4):
+    c.on_status('uav1', {}, t_); c.on_status('uav2', {'kits': 1}, t_)
+c.on_targets('uav2', [dict(id=1, x=40 - 5, y=100, n=10)], 4)
+c.tick(5)
+check('a target is NOT held back for a claim when the finder is down to its reserve kit (the GCS places it at once)',
+      any(q['type'] == 'deliver' for p in c.take_plans().values() for q in p['queue']) or any(t['status'] == 'assigned' for t in c.fuse.tracks.values()))
+import uneven_test as UT
+cases_ = UT.build_set()
+check('uneven set: 28 cases covering 5/5, 7/3, 9/1, 10/0 and the mirrors, split measured on the blocks really flown', len(cases_) == 28 and {c_['target'] for c_ in cases_} == set(UT.SPLITS))
+res_ = [H_.run_spec(c_['kw']) for c_ in cases_[::3]]
+check('uneven set (every third case): all clean, no duplicate, no kit wasted', all(r['found'] == 10 and r['delivered'] == 10 and r['dup'] == 0 and r['to_nobody'] == 0 for r in res_))
+
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

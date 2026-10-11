@@ -1,0 +1,4 @@
+[gcs] [INFO] [1791725070.013193086] [gcs_coordinator]: lane planner: {'planner': 'blocks', 'split_y': 317.6, 'south_drone': 'uav2', 'predicted_s': {'uav2': 209.2, 'uav1': 234.3}}
+[gcs] [INFO] [1791725070.019206013] [gcs_coordinator]: plan -> uav1: seq 1 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791725070.019352127] [gcs_coordinator]: plan -> uav2: seq 2 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791725070.019473624] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 12 survey lanes planned

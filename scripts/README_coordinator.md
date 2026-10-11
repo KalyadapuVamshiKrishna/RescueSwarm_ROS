@@ -1,4 +1,4 @@
-# RescueSwarm: GCS coordinator, scenario controls, test tools (tools v7.1)
+# RescueSwarm: GCS coordinator, scenario controls, test tools (tools v7.2)
 
 ## Install, check, run
 
@@ -6,7 +6,7 @@
     tar xzf ~/Downloads/scenario_tools_v7*.tar.gz -C ~/rescueswarm_sim/scripts/
     chmod +x ~/rescueswarm_sim/scripts/*.sh ~/rescueswarm_sim/scripts/*.py
     cd ~/rescueswarm_sim/scripts
-    python3 test_gcs_core.py            # 74 checks, seconds, no ROS:  must end "0 failure(s)"
+    python3 test_gcs_core.py            # 78 checks, seconds, no ROS:  must end "0 failure(s)"
     python3 test_mission_sil.py         # real mission code, both drones, virtual time: about 2 min, "0 failure(s)"
     ./start_swarm.sh rescueswarm_12s.parm 20 mission "gen:shape=3,launch=7,people=2,dist=120,bearing=270"
 
@@ -36,6 +36,18 @@ Never run two `start_swarm.sh` at once (the script refuses). `STAGGER=5` (defaul
    they are on, and the remaining deliveries are re-balanced over both. If a target is then refused as false, the lanes come back. (`--total-survivors 0` turns it off)
 9. **Finish.** All targets delivered or refused, all lanes flown, all drones idle: `final`, everyone returns to launch.
 
+## Uneven people (survivors concentrated in one drone's rows)
+
+`uneven_test.py` builds 28 cases (5/5, 7/3, 9/1, 10/0 and the mirrors, across four shapes; the split is measured on the blocks the planner
+really flies) and flies them through the harness; `uneven_batch.sh` runs them in Gazebo. Model results with the current design:
+5/5 about 4.2 min, 7/3 about 5.1, 9/1 about 5.7, 10/0 about 6.1 (the real mission code in the end-to-end test: 10/0 5.66, 9/1 5.27).
+Why they are slower: the drone that finds everything also does the delivering, and with only 6 kits its late finds go to the other
+drone, which delivers them one after another. Adopted: a drone keeps 1 kit out of its immediate claims (`reflex_reserve`, at most 5 claims),
+so the GCS can place late finds: uneven mean 5.46 to 5.31, worst 6.66 to 6.28, random worst 6.65 to 6.08.
+Tried and rejected (measured worse or no better): serving GCS-assigned deliveries at lane boundaries, density-aware stealing by a busy drone
+(59 steals, 5.46 to 5.51 uneven and 4.86 to 5.59 random), withdrawing a drone's claims while the other is idle, and parking the idle drone near
+the busier one's next lane (5.30 to 5.29). The density / busy-steal / gate switches remain in `gcs_core.py` CFG, off, for further experiments.
+
 ## Measured and modelled results (kinematic harness, 60 random scenarios, launch outside, 10 survivors)
 
 | Design | Mean | Under 5 min |
@@ -61,7 +73,7 @@ cases and hurts the balanced ones, so it is off by default (`--survivors 10`).
 | `scn.py`, `make_scenario.py`, `sweep_scenarios.py`, `must_test.py` | Three independent scenario controls (shape, launch point, people; launch always OUTSIDE the area, 10 survivors) and the automatic must-test set |
 | `sim_harness.py` | Fast kinematic model (a scenario in about a second) used to compare designs |
 | `mission_sil.py`, `test_mission_sil.py`, `ros_stubs/` | Run the REAL mission programs and coordinator in virtual time without ROS or Gazebo |
-| `test_gcs_core.py` | 74 unit and model checks |
+| `test_gcs_core.py` | 78 unit and model checks |
 | `run_timeline.py` | Per-drone timeline from the mission logs (lanes, claims, drops, refusals), measured from the first plan and from each drone's first lane |
 | `coord_report.py` | Added to `score.txt`: releases per drone, immediate deliveries, steals, rejections, deaths |
 | `inject_fault.sh` | `uavN:mission@S` or `uavN:mavros@S` as the 5th argument of `start_swarm.sh` (not SITL: lockstep stalls both drones) |

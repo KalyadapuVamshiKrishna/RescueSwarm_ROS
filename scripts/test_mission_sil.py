@@ -50,5 +50,12 @@ check('a false track that is counted toward the ten and refused late: the survey
 r = M.run(SP)
 check('baseline: the survey is stopped as soon as all ten are found and a lane is withdrawn', 'search_stopped' in [x['kind'] for x in r['coord_log']] and r['events'].get('lane_aborted', 0) >= 1)
 
+# uneven people: nearly everyone in one drone's rows (the case that used to take 6-7 min)
+for label, spec in (('10/0', 'shape=2,launch=205,people=13,dist=100,bearing=90,layout=clustered'),
+                    ('9/1', 'shape=2,launch=203,people=11,dist=100,bearing=270,layout=clustered')):
+    r = M.run(M.scn.parse_spec(spec), max_t=1200.0)
+    check('uneven people %s (real mission code): 10/10, no duplicate, no kit wasted, clean finish' % label, clean(r),
+          'mission %.2f min, deliveries %s, reloads %d' % (r['mission_s'] / 60, r['per_drone'], r['events'].get('reload', 0)))
+
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)
