@@ -43,7 +43,8 @@ CFG = dict(
     start_timeout_s=240.0,   # [placeholder] a drone that never reports within this is declared dead
     verify_s=5.0,            # [= the drone's 2 s look + up to 3 s extra look] time spent at the refine altitude before refusing a target
     planner='blocks',        # lane planner: 'blocks' = time-balanced, altitude-aware, trimmed ends; 'legacy' = the v3 planner
-    survivors=None,          # total survivors in the area when known (the competition: always 10); lets the GCS foresee deliveries not yet found
+    foresight=None,          # [experiment, off] total survivors, to let the steal estimate foresee deliveries not yet found
+    total_survivors=10,      # survivors in the area (the competition: always 10). Once that many are found the survey is stopped; None = never stop early
     flow='run',              # 'run' = no barrier: each drone flies its lanes then goes straight on to its delivery queue;
                              # 'barrier' = the old search-then-deliver flow (kept for comparison)
     interleave=True,         # a drone delivers at once to its own fresh detections inside the rows only it can see (plan 'auto_zone')
@@ -322,6 +323,7 @@ class Coordinator:
         self.t0 = None
         self._sig = None
         self.claims = []
+        self.suspended = None            # {uav: [lanes]} while the survey is stopped because every survivor has been found
         if self.cfg['flow'] == 'run':
             self.phase = 'run'
         for n in self.d:
@@ -415,9 +417,12 @@ class Coordinator:
         if k == 'lane':
             d['lane_id'] = ev.get('id')
             d['st'] = 'survey'
+        elif k == 'lane_aborted':
+            d['lane_id'] = None
         elif k == 'lane_done':
             d['flown'].add(ev.get('id'))
             d['lane_id'] = None
+            self.note('lane_done', uav=n, id=ev.get('id'))
         elif k in ('idle', 'survey_done', 'queue_done') and ev.get('seq', 0) >= d['plan_seq']:
             d['st'] = 'hold'
         elif k == 'auto_serve':                                    # reflex: the drone is delivering to its own fresh detection
@@ -559,7 +564,7 @@ class Coordinator:
     def _expected_deliveries(self, n):
         """Survivors not yet found are assumed to lie evenly along the lanes nobody has flown yet. With the total known (the
         competition always has 10), drone n is expected to find its share of them in its remaining lanes and to deliver them."""
-        total = self.cfg.get('survivors')
+        total = self.cfg.get('foresight')
         if not total:
             return 0.0
         unfound = max(0, total - len(self.fuse.tracks))
@@ -579,6 +584,40 @@ class Coordinator:
         real = dict(name=n, pos=pos, t0=t, kits=d['kits'], home=d['origin'], deliver_s=deliver_time(d['dalt'], c))
         return schedule(real, order, pts, c)[0]
 
+    def _found_count(self):
+        """Survivors accounted for: every fused target that has not been refused as false."""
+        return sum(1 for t in self.fuse.tracks.values() if t['status'] != 'rejected')
+
+    def _update_search(self, now):
+        """With the number of survivors known, the survey stops the moment that many have been found: the drones abort the lane they
+        are on, skip the unflown ones and the GCS re-balances the remaining deliveries over both drones. If a target is then refused
+        as false (so a real survivor is still missing), the lanes come back."""
+        total = self.cfg['total_survivors']
+        if not total:
+            return False
+        found = self._found_count()
+        if self.suspended is None and found >= total:
+            self.suspended = {}
+            for n in self.alive():
+                d = self.d[n]
+                left = [l for l in d['survey'] if l['id'] not in d['flown']]
+                self.suspended[n] = left
+                d['survey'] = [l for l in d['survey'] if l['id'] in d['flown']]
+            self.note('search_stopped', found=found, lanes_skipped=sum(len(v) for v in self.suspended.values()))
+            return True
+        if self.suspended is not None and found < total:
+            for n, lanes in self.suspended.items():
+                if self.d[n]['alive']:
+                    self.d[n]['survey'] = self.d[n]['survey'] + lanes
+                else:                                           # a drone lost meanwhile: its skipped lanes go to the others
+                    for m in self.alive():
+                        self.d[m]['survey'] = self.d[m]['survey'] + lanes
+                        break
+            self.suspended = None
+            self.note('search_resumed', found=found)
+            return True
+        return False
+
     def _in_grace(self, t, now, zones):
         """A track is held back while a drone that saw it may still claim it: it is inside that drone's exclusive rows and the
         drone has been telling us about it for less than claim_grace_s."""
@@ -596,6 +635,8 @@ class Coordinator:
         alive = self.alive()
         if self.claims:
             self._apply_claims()
+        if self._update_search(now):
+            self._sig = None                                    # lanes changed: re-plan everything this tick
         sig = self._signature()
         zones = {n: self.exclusive_rows(n) for n in alive} if self.cfg['interleave'] else {}
         waiting = [t for t in self.fuse.tracks.values() if self._in_grace(t, now, zones)]
@@ -604,6 +645,7 @@ class Coordinator:
         if sig is None or sig != self._sig:                     # something changed: lanes, targets, drones
             self._sig = sig
             changed = self._steal_lanes(now) if self.cfg['steal'] else False
+            changed = changed or any(self.d[n].get('_pub') is not None and self.d[n]['_pub'][1] != self._plan_sig([], self.d[n]['survey'])[1] for n in alive)
             self._replan_run(now, publish_all=changed, hold={t['gid'] for t in waiting})
             self._sig = None if waiting else self._signature()
         if all(t['status'] in ('delivered', 'rejected') for t in self.fuse.tracks.values()) and \

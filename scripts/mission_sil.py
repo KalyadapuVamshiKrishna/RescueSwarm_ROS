@@ -294,7 +294,7 @@ def load_mission(u, home, alt, extra=()):
 
 
 def run(spec, cruise=8.9, alts=(20.0, 25.0), dalts=None, cfg=None, phantom=False, kits=None, mission_args=(), max_t=900.0, quiet=True,
-        kill=None, planner='blocks', stagger=5.0):
+        kill=None, planner='blocks', stagger=5.0, phantom_pos=None):
     """Fly one scenario with the real mission code. Returns a result dict."""
     r = scn.build(**spec)
     poly, humans, spawns = r['poly'], r['humans'], r['spawns']
@@ -304,6 +304,8 @@ def run(spec, cruise=8.9, alts=(20.0, 25.0), dalts=None, cfg=None, phantom=False
     dalts = dalts or alts
     info = {u: dict(origin=starts[i], alt=alts[i], dalt=dalts[i]) for i, u in enumerate(('uav1', 'uav2'))}
     ph = {'uav2': [(spawns['uav1'][0] + 12.0, spawns['uav1'][1] + 9.0)]} if phantom else None
+    if phantom_pos:
+        ph = {'uav2': list(phantom_pos)}
     # a phantom is a false track reported by uav2 about 15 m from the launch point
     world = World(humans, spawns, cruise, ph, random.Random(str(r['meta']['spec'])))
     world.coord = G.Coordinator(info, legs, cfg)

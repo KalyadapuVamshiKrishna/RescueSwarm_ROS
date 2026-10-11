@@ -1,0 +1,34 @@
+[uav1] [INFO] [1791723990.148153961] [rescue_mission_uav1]: waiting for FCU connection, local pose and a GCS plan...
+[uav1] [INFO] [1791723990.148775344] [rescue_mission_uav1]: plan seq 1: run, 6 lanes, 0 queue items
+[uav1] [INFO] [1791724017.593499713] [rescue_mission_uav1]: survey lane uav1-1 (1/6)  y=39 m  x -131 -> -519  at 20 m
+[uav1] [INFO] [1791724048.189317248] [rescue_mission_uav1]: plan seq 3: run, 6 lanes, 1 queue items
+[uav1] [INFO] [1791724074.037865802] [rescue_mission_uav1]: claimed own detection #2 at (-508.6, 55.3) for an immediate delivery
+[uav1] [INFO] [1791724083.189680409] [rescue_mission_uav1]: plan seq 4: run, 6 lanes, 0 queue items
+[uav1] [INFO] [1791724087.031253498] [rescue_mission_uav1]: target #A1: GCS (-509.3, 54.5) -> refined (-510.1, 54.1) [own track]
+[uav1] [INFO] [1791724094.750669442] [rescue_mission_uav1]: target #A1: payload released at (-510.04, 54.15, 15.0) | 0.02 m from estimate | hold spread 0.67 m
+[uav1] [INFO] [1791724098.650415275] [rescue_mission_uav1]: survey lane uav1-2 (2/6)  y=67 m  x -506 -> -129  at 20 m
+[uav1] [INFO] [1791724099.190021369] [rescue_mission_uav1]: plan seq 6: run, 6 lanes, 1 queue items
+[uav1] [INFO] [1791724147.345790309] [rescue_mission_uav1]: survey lane uav1-3 (3/6)  y=95 m  x -133 -> -490  at 20 m
+[uav1] [INFO] [1791724163.037463178] [rescue_mission_uav1]: claimed own detection #3 at (-211.5, 89.2) for an immediate delivery
+[uav1] [INFO] [1791724175.952820529] [rescue_mission_uav1]: target #A2: GCS (-212.2, 88.5) -> refined (-212.4, 88.6) [own track]
+[uav1] [INFO] [1791724183.640182123] [rescue_mission_uav1]: target #A2: payload released at (-212.37, 88.62, 15.0) | 0.02 m from estimate | hold spread 0.17 m
+[uav1] [INFO] [1791724213.189630174] [rescue_mission_uav1]: plan seq 8: run, 6 lanes, 2 queue items
+[uav1] [INFO] [1791724214.846814562] [rescue_mission_uav1]: survey lane uav1-4 (4/6)  y=123 m  x -337 -> -156  at 20 m
+[uav1] [INFO] [1791724255.412581574] [rescue_mission_uav1]: survey lane uav1-5 (5/6)  y=151 m  x -179 -> -335  at 20 m
+[uav1] [INFO] [1791724278.037864772] [rescue_mission_uav1]: claimed own detection #5 at (-309.4, 161.5) for an immediate delivery
+[uav1] [INFO] [1791724278.190628285] [rescue_mission_uav1]: plan seq 10: run, 4 lanes, 2 queue items
+[uav1] [INFO] [1791724291.965438525] [rescue_mission_uav1]: target #A3: GCS (-310.1, 160.7) -> refined (-310.4, 160.4) [own track]
+[uav1] [INFO] [1791724297.189932850] [rescue_mission_uav1]: plan seq 12: run, 4 lanes, 1 queue items
+[uav1] [INFO] [1791724299.666163463] [rescue_mission_uav1]: target #A3: payload released at (-310.46, 160.37, 15.0) | 0.02 m from estimate | hold spread 0.38 m
+[uav1] [INFO] [1791724299.666386591] [rescue_mission_uav1]: lane uav1-5 withdrawn by the GCS: leaving it
+[uav1] [INFO] [1791724300.189577307] [rescue_mission_uav1]: plan seq 14: run, 4 lanes, 2 queue items
+[uav1] [INFO] [1791724322.716201088] [rescue_mission_uav1]: target #1: GCS (-251.5, 25.1) -> refined (-252.2, 24.9) [own track]
+[uav1] [INFO] [1791724330.455776602] [rescue_mission_uav1]: target #1: payload released at (-252.28, 24.91, 15.0) | 0.03 m from estimate | hold spread 0.56 m
+[uav1] [INFO] [1791724331.189231612] [rescue_mission_uav1]: plan seq 17: run, 4 lanes, 1 queue items
+[uav1] [INFO] [1791724346.186156309] [rescue_mission_uav1]: target #4: GCS (-327.7, 20.4) -> refined (-328.4, 19.9) [own track]
+[uav1] [INFO] [1791724354.016965984] [rescue_mission_uav1]: target #4: payload released at (-328.48, 19.90, 15.0) | 0.04 m from estimate | hold spread 0.67 m
+[uav1] [INFO] [1791724354.017166800] [rescue_mission_uav1]: nothing left to do: holding for the next GCS plan
+[uav1] [INFO] [1791724354.189094711] [rescue_mission_uav1]: plan seq 18: run, 4 lanes, 0 queue items
+[uav1] [INFO] [1791724354.189335792] [rescue_mission_uav1]: nothing left to do: holding for the next GCS plan
+[uav1] [INFO] [1791724355.189161450] [rescue_mission_uav1]: plan seq 19: final, 4 lanes, 0 queue items
+[uav1] [INFO] [1791724355.190323826] [rescue_mission_uav1]: RTL

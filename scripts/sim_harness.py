@@ -109,6 +109,11 @@ class SimDrone:
             self.dead = True
             return
         a = self.act
+        if a and a['kind'] in ('fly', 'transit') and self.plan and a['lane']['id'] not in {l['id'] for l in self.plan['survey']}:
+            self.act, self.resume = None, None                     # the GCS took this lane out of the plan: stop flying it
+            self.t = t
+            self._decide()
+            return
         if a:
             f = min(1.0, (t - a['t_start']) / (a['t_end'] - a['t_start']))
             new = (a['a'][0] + (a['b'][0] - a['a'][0]) * f, a['a'][1] + (a['b'][1] - a['a'][1]) * f)
@@ -188,6 +193,8 @@ class SimDrone:
                 self.start('auto', self.pos, self.pos, G.deliver_time(self.cur_alt, self.cfg) + detour, item=dict(x=e[0], y=e[1], gid=None))
                 return
             self.resume = None
+            if self.plan and r['lane']['id'] not in {l['id'] for l in self.plan['survey']}:
+                return                                                # lane withdrawn while we were delivering
             self.start('fly', self.pos, r['b'], math.dist(self.pos, r['b']) / self.cfg['cruise_ms'], lane=r['lane'])
         elif k == 'reject':
             self.done_gids.add(a['item']['gid'])

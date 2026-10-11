@@ -370,5 +370,24 @@ check('harness, 12 scenarios: every one clean (10/10, no duplicates, no kit wast
 check('harness, 12 scenarios: new design is at least 1.5 min faster than the old flow on average',
       sum(r['mission_s'] for r in rows_old) / 12 - sum(r['mission_s'] for r in rows_) / 12 > 90)
 
+# ---- stop the survey when all survivors are found; bring it back if one of them turns out to be false ---------------------
+c = G.Coordinator(info2, legsR, dict(total_survivors=3))
+pl = c.take_plans()
+for t_ in range(1, 4):
+    c.on_status('uav1', {}, t_); c.on_status('uav2', {}, t_); c.on_pose('uav1', 0, 0, t_); c.on_pose('uav2', 0, 0, t_)
+c.on_targets('uav2', [dict(id=1, x=40, y=100, n=10), dict(id=2, x=-60, y=70, n=10)], 3)
+c.tick(4)
+check('two of three found: the survey carries on', c.suspended is None and len(c.d['uav2']['survey']) == 4)
+c.on_targets('uav1', [dict(id=1, x=10, y=-45, n=10)], 5)
+out_ = c.tick(6)
+check('the third survivor is found: unflown lanes are withdrawn from both drones', c.suspended is not None and all(not [l for l in c.d[u]['survey'] if l['id'] not in c.d[u]['flown']] for u in ('uav1', 'uav2')))
+check('the withdrawal is published (the drones drop the lane they are on)', all(len(p['survey']) == 0 for p in out_.values() if 'survey' in p) and len(out_) >= 1)
+gid_ = sorted(c.fuse.tracks)[0]
+c.on_event('uav2', dict(type='rejected', gid=gid_, why='nothing there'), 8)
+out_ = c.tick(9)
+check('one of them is refused as false: the withdrawn lanes come back and are published again',
+      c.suspended is None and len(c.d['uav2']['survey']) == 4 and any(len(p['survey']) > 0 for p in out_.values()))
+check('the lane counter really restores every skipped lane', len(c.d['uav1']['survey']) == 1)
+
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

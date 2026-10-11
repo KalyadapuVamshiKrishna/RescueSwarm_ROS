@@ -194,15 +194,23 @@ class Mission(Node):
         ly, x1 = lane['y'] - OY, lane['x1'] - OX
         s.goto(lane['x0'] - OX, ly, alt)                                           # transit to the lane start
         d = 1.0 if x1 >= lane['x0'] - OX else -1.0
+        withdrawn = False
         while rclpy.ok():
             px, py, pz = s.here()
             rem = (x1 - px) * d
             if rem <= ARRIVE_M:
                 break
+            if lane['id'] not in {l['id'] for l in s.plan['survey']}:               # the GCS withdrew this lane (everyone is found)
+                s.get_logger().info(f"lane {lane['id']} withdrawn by the GCS: leaving it")
+                withdrawn = True
+                break
             s.stream(px + d * min(CARROT_M, rem), ly, alt)                         # carrot: never stops, can react at once
             s.poll_reflex(s.plan)
             if s.claims:
                 s.deliver(s.claims.pop(0), from_alt=alt)                           # leave the lane, serve it, come back
+        if withdrawn:                                                              # not flown: if the lane comes back it must still be flown
+            s.ev(type='lane_aborted', id=lane['id'])
+            return
         s.flown.add(lane['id'])
         s.ev(type='lane_done', id=lane['id'])
 

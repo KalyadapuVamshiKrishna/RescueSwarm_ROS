@@ -1,4 +1,4 @@
-# RescueSwarm: GCS coordinator, scenario controls, test tools (tools v7)
+# RescueSwarm: GCS coordinator, scenario controls, test tools (tools v7.1)
 
 ## Install, check, run
 
@@ -6,7 +6,7 @@
     tar xzf ~/Downloads/scenario_tools_v7*.tar.gz -C ~/rescueswarm_sim/scripts/
     chmod +x ~/rescueswarm_sim/scripts/*.sh ~/rescueswarm_sim/scripts/*.py
     cd ~/rescueswarm_sim/scripts
-    python3 test_gcs_core.py            # 69 checks, seconds, no ROS:  must end "0 failure(s)"
+    python3 test_gcs_core.py            # 74 checks, seconds, no ROS:  must end "0 failure(s)"
     python3 test_mission_sil.py         # real mission code, both drones, virtual time: about 2 min, "0 failure(s)"
     ./start_swarm.sh rescueswarm_12s.parm 20 mission "gen:shape=3,launch=7,people=2,dist=120,bearing=270"
 
@@ -32,7 +32,9 @@ Never run two `start_swarm.sh` at once (the script refuses). `STAGGER=5` (defaul
    sighting count keeps rising. Otherwise it refuses (`rejected`), uses no kit, and the GCS drops the target.
 7. **Failure.** A drone silent while its peer is fresh is declared dead; its lanes and targets go to the survivor and the GCS sends
    RTL. If everyone goes stale at once it is treated as a stall (wait, abort after 90 s), not as two losses.
-8. **Finish.** All targets delivered or refused, all lanes flown, all drones idle: `final`, everyone returns to launch.
+8. **Stop early.** With the survivor count known (10), the survey stops the moment 10 are found: unflown lanes are withdrawn, the drones leave the lane
+   they are on, and the remaining deliveries are re-balanced over both. If a target is then refused as false, the lanes come back. (`--total-survivors 0` turns it off)
+9. **Finish.** All targets delivered or refused, all lanes flown, all drones idle: `final`, everyone returns to launch.
 
 ## Measured and modelled results (kinematic harness, 60 random scenarios, launch outside, 10 survivors)
 
@@ -59,7 +61,8 @@ cases and hurts the balanced ones, so it is off by default (`--survivors 10`).
 | `scn.py`, `make_scenario.py`, `sweep_scenarios.py`, `must_test.py` | Three independent scenario controls (shape, launch point, people; launch always OUTSIDE the area, 10 survivors) and the automatic must-test set |
 | `sim_harness.py` | Fast kinematic model (a scenario in about a second) used to compare designs |
 | `mission_sil.py`, `test_mission_sil.py`, `ros_stubs/` | Run the REAL mission programs and coordinator in virtual time without ROS or Gazebo |
-| `test_gcs_core.py` | 69 unit and model checks |
+| `test_gcs_core.py` | 74 unit and model checks |
+| `run_timeline.py` | Per-drone timeline from the mission logs (lanes, claims, drops, refusals), measured from the first plan and from each drone's first lane |
 | `coord_report.py` | Added to `score.txt`: releases per drone, immediate deliveries, steals, rejections, deaths |
 | `inject_fault.sh` | `uavN:mission@S` or `uavN:mavros@S` as the 5th argument of `start_swarm.sh` (not SITL: lockstep stalls both drones) |
 

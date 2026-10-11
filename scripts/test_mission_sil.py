@@ -42,5 +42,13 @@ check('the GCS declared the crashed drone dead and asked for RTL', any(x['kind']
 r = M.run(SP, cruise=10.0)
 check('at 10 m/s (not yet measured on the real aircraft) it is clean and under 5 min', clean(r) and r['mission_s'] < 300, '%.2f min' % (r['mission_s'] / 60))
 
+r = M.run(SP, phantom_pos=[(-300.0, 23.0)], max_t=1500.0)
+kinds = [x['kind'] for x in r['coord_log']]
+check('a false track that is counted toward the ten and refused late: the survey stops, resumes, and the run still delivers 10/10 with no wasted kit',
+      clean(r) and r['kits_used'] == 10 and 'search_stopped' in kinds and 'search_resumed' in kinds,
+      'kinds %s' % [k for k in kinds if k.startswith('search')])
+r = M.run(SP)
+check('baseline: the survey is stopped as soon as all ten are found and a lane is withdrawn', 'search_stopped' in [x['kind'] for x in r['coord_log']] and r['events'].get('lane_aborted', 0) >= 1)
+
 print('\n%d failure(s)' % fails)
 sys.exit(1 if fails else 0)

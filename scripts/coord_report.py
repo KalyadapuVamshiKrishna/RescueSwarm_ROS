@@ -24,14 +24,24 @@ if rel:
     print('mission (start -> last release): %s' % m(rel[-1]['t'] - t0))
     first = rel[0]['t'] - t0
     print('first release at +%.0f s wall; releases per drone: %s' % (first, ', '.join('%s %d' % (u, sum(1 for r in rel if r['uav'] == u)) for u in sorted({r['uav'] for r in rel}))))
-    per = {u: max(r['t'] for r in rel if r['uav'] == u) - t0 for u in {r['uav'] for r in rel}}
-    if len(per) == 2:
-        a, b = sorted(per.values())
-        print('last release of each drone: %s -> the earlier drone was idle for about %.0f s at the end' % (', '.join('%s +%.0f s' % (u, v) for u, v in sorted(per.items())), b - a))
+    lanes = [x for x in R if x['kind'] == 'lane_done']
+    busy = {}
+    for u in {x['uav'] for x in rel}:
+        last_rel = max(x['t'] for x in rel if x['uav'] == u)
+        last_lane = max([x['t'] for x in lanes if x['uav'] == u], default=0.0)
+        busy[u] = (last_rel - t0, last_lane - t0 if last_lane else None)
+    for u, (a, b) in sorted(busy.items()):
+        print('  %s: last release +%.0f s, last lane finished %s' % (u, a, ('+%.0f s' % b) if b else 'n/a'))
+    print('  (a drone is only idle once BOTH its lanes and its deliveries are finished: compare the two columns)')
 print('immediate deliveries (a drone claimed its own detection): %d of %d releases' % (len(claims), len(rel)))
 steals = [r for r in R if r['kind'] == 'lane_stolen']
 if steals:
     print('lane steals: %d  %s' % (len(steals), ', '.join('%s took %s from %s' % (r['by'], r['lane'], r['from']) for r in steals)))
+for x in R:
+    if x['kind'] == 'search_stopped':
+        print('SURVEY STOPPED at +%.0f s: all %d survivors found, %d unflown lane(s) skipped' % (x['t'] - t0, x['found'], x['lanes_skipped']))
+    elif x['kind'] == 'search_resumed':
+        print('SURVEY RESUMED at +%.0f s: a target was refused as false, only %d real survivors accounted for' % (x['t'] - t0, x['found']))
 n_re = sum(q == 'reload' for a in alloc[-1:] for v in a['routes'].values() for q in v)
 print('reload trips in the last allocation: %d | allocations made: %d | final state: %s' % (n_re, len(alloc), 'done' if any(r['kind'] == 'done' for r in R) else 'NOT done'))
 if bar and alloc and rel:

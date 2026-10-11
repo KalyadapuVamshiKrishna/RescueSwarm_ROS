@@ -34,9 +34,12 @@ for u in sorted(ev):
             n_rel += 1
             last_rel = t
             print('  %+6.0f s  DROP   %s' % (r, m.split('payload released')[0].strip()[:30] + ' released'))
-        elif 'REJECTED' in m or 'reloaded' in m or 'staggered' in m or 'nothing left' in m or m == 'RTL' or 'plan seq' in m and 'final' in m:
+        elif 'withdrawn' in m or 'REJECTED' in m or 'reloaded' in m or 'staggered' in m or 'nothing left' in m or m == 'RTL' or 'plan seq' in m and 'final' in m:
             print('  %+6.0f s  note   %s' % (r, m[:70]))
     ends[u] = last_rel
+    last_lane = [t for t, m in ev[u] if m.startswith('survey lane')]
+    if last_lane:
+        print('  (last lane started at +%.0f s from this drone\'s first lane)' % (last_lane[-1] - first_lane))
     print('  -> %d releases (%d immediate), last at +%.0f s from the first plan\n' % (n_rel, n_auto, (last_rel or plan0) - plan0))
 if len(ends) == 2 and all(ends.values()):
     a, b = sorted(ends.values())
