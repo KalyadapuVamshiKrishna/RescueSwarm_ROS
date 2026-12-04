@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# check_env.sh: health check for the RescueSwarm sim on the lab PC.
+# Read-only: it installs nothing and changes nothing.
+#
+# Each line starts with OK, WARN or FAIL, followed by a plain-words explanation.
+# Exit code = number of FAIL lines (0 means everything needed is in place).
+#
+# Expected versions come from docs/SIM_SPEC.md Section 3. Override with env vars
+# if the spec changes: RS_EXPECT_ROS, RS_EXPECT_GZ_MAJOR, ARDUPILOT_DIR,
+# ARDUPILOT_GAZEBO_DIR. Disk thresholds (GB) are RS_DISK_WARN_GB / RS_DISK_FAIL_GB.
+set -u
+
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="${RS_PROJECT_ROOT:-$(cd "$SKILL_DIR/../../.." && pwd)}"
+EXPECT_ROS="${RS_EXPECT_ROS:-jazzy}"
+EXPECT_GZ_MAJOR="${RS_EXPECT_GZ_MAJOR:-8}"
+AP_DIR="${ARDUPILOT_DIR:-$HOME/ardupilot}"
+APG_DIR="${ARDUPILOT_GAZEBO_DIR:-$HOME/ardupilot_gazebo}"
+DISK_WARN="${RS_DISK_WARN_GB:-20}"   # below this: be careful with builds/bags
+DISK_FAIL="${RS_DISK_FAIL_GB:-8}"    # below this: colcon/ArduPilot builds may fail
+FAILS=0
+
+ok()   { printf 'OK    %s\n' "$*"; }
+warn() { printf 'WARN  %s\n' "$*"; }
+fail() { printf 'FAIL  %s\n' "$*"; FAILS=$((FAILS+1)); }
+hdr()  { printf '\n== %s ==\n' "$*"; }
+
+echo "RescueSwarm environment check — $(date '+%Y-%m-%d %H:%M')"
+echo "Project folder: $ROOT"
+
+hdr "Operating system"
+os=$(lsb_release -ds 2>/dev/null || grep PRETTY_NAME /etc/os-release | cut -d= -f2 | tr -d '"')
+case "$os" in
+  *24.04*) ok "$os (matches the spec)";;
+  *) warn "$os — the spec assumes Ubuntu 24.04. ROS 2 Jazzy only installs from apt on 24.04.";;
+esac
+
+hdr "ROS 2"
+distros=$(ls /opt/ros 2>/dev/null | tr '\n' ' ')
+if [ -z "$distros" ]; then
+  fail "No ROS 2 found in /opt/ros. Nothing ROS-based can run yet."
+else
+  if [ -d "/opt/ros/$EXPECT_ROS" ]; then ok "ROS 2 $EXPECT_ROS installed (/opt/ros: $distros)"
+  else fail "ROS 2 $EXPECT_ROS (spec) is not installed. Found: $distros. Decide with Vamshi before Phase 1."; fi
+  if [ -n "${ROS_DISTRO:-}" ]; then ok "This shell has ROS sourced: ROS_DISTRO=$ROS_DISTRO"
+  else warn "ROS is not sourced in this shell. Run: source /opt/ros/<distro>/setup.bash"; fi
+  for d in /opt/ros/*; do
+    if [ -d "$d/share/mavros" ]; then ok "MAVROS present for $(basename "$d")"
+    else warn "MAVROS not installed for $(basename "$d") (needed from Phase 1: ros-$(basename "$d")-mavros)"; fi
+    if [ -d "$d/share/ros_gz_bridge" ]; then ok "ros_gz bridge present for $(basename "$d")"
+    else warn "ros_gz bridge not installed for $(basename "$d") (needed from Phase 4)"; fi
+  done
+  if ls /usr/share/GeographicLib/geoids/* >/dev/null 2>&1; then ok "GeographicLib geoid datasets present (MAVROS needs them)"
+  else warn "GeographicLib datasets missing: MAVROS will crash on start without them"; fi
+fi
+
+hdr "Gazebo"
+if command -v gz >/dev/null; then
+  gzv=$(timeout 15 gz sim --version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1)
+  if [ -z "$gzv" ]; then fail "'gz' exists but 'gz sim --version' gave no version (broken install?)"
+  elif [ "${gzv%%.*}" = "$EXPECT_GZ_MAJOR" ]; then ok "Gazebo Sim $gzv (Harmonic)"
+  else fail "Gazebo Sim $gzv — the spec expects $EXPECT_GZ_MAJOR.x (Harmonic)"; fi
+else
+  fail "'gz' command not found: Gazebo is not installed or not on PATH"
+fi
+if [ "${GZ_VERSION:-}" = "harmonic" ]; then ok "GZ_VERSION=harmonic in this shell"
+else warn "GZ_VERSION is '${GZ_VERSION:-unset}'. ros_gz builds need GZ_VERSION=harmonic"; fi
+grep -q 'GZ_VERSION=harmonic' "$HOME/.bashrc" 2>/dev/null \
+  && ok "~/.bashrc exports GZ_VERSION=harmonic" \
+  || warn "~/.bashrc does not export GZ_VERSION=harmonic (new terminals won't have it)"
+
+hdr "ArduPilot"
+if [ -d "$AP_DIR/.git" ]; then
+  tag=$(git -C "$AP_DIR" describe --tags 2>/dev/null)
+  ok "ArduPilot checkout at $AP_DIR: $tag"
+  case "$tag" in *beta*|*-g[0-9a-f]*) warn "That is not a clean Copter stable tag. Phase 0 records/chooses the tag matching the Pixhawk 6C firmware.";; esac
+  if ls "$AP_DIR"/build/sitl/bin/arducopter >/dev/null 2>&1; then ok "SITL binary built (build/sitl/bin/arducopter)"
+  else warn "SITL binary not built yet (./waf configure --board sitl && ./waf copter)"; fi
+else
+  fail "No ArduPilot checkout at $AP_DIR (set ARDUPILOT_DIR if it lives elsewhere)"
+fi
+command -v sim_vehicle.py >/dev/null && ok "sim_vehicle.py on PATH" || warn "sim_vehicle.py not on PATH (add \$AP_DIR/Tools/autotest)"
+command -v mavproxy.py >/dev/null && ok "MAVProxy on PATH" || warn "MAVProxy not on PATH"
+if [ -d "$APG_DIR" ]; then
+  if ls "$APG_DIR"/build/libArduPilotPlugin.so >/dev/null 2>&1; then ok "ardupilot_gazebo plugin built ($APG_DIR/build)"
+  else warn "ardupilot_gazebo found but libArduPilotPlugin.so not built"; fi
+  case ":${GZ_SIM_SYSTEM_PLUGIN_PATH:-}:" in *"$APG_DIR/build"*) ok "GZ_SIM_SYSTEM_PLUGIN_PATH includes the plugin";;
+    *) warn "GZ_SIM_SYSTEM_PLUGIN_PATH does not include $APG_DIR/build (Gazebo won't find the ArduPilot plugin)";; esac
+else
+  fail "No ardupilot_gazebo checkout at $APG_DIR"
+fi
+
+hdr "Python venv"
+VENV="$ROOT/.venv"
+if [ -x "$VENV/bin/python" ]; then
+  npv=$("$VENV/bin/python" -c 'import numpy; print(numpy.__version__)' 2>/dev/null)
+  if [ -z "$npv" ]; then fail "venv exists but numpy cannot be imported in it"
+  elif [ "${npv%%.*}" -ge 2 ]; then fail "venv numpy is $npv — must be <2 or cv_bridge crashes (the old ai_node bug)"
+  else ok "venv numpy $npv (<2, safe for cv_bridge)"; fi
+  grep -q 'include-system-site-packages = true' "$VENV/pyvenv.cfg" 2>/dev/null \
+    && ok "venv sees system packages (--system-site-packages), so ROS Python works" \
+    || fail "venv was made without --system-site-packages: ROS Python packages are invisible in it"
+  [ "${VIRTUAL_ENV:-}" = "$VENV" ] && ok "venv is active in this shell" || warn "venv not active. Run: source $VENV/bin/activate"
+else
+  warn "No project venv yet at $VENV (Phase 0 creates it)"
+fi
+
+hdr "Disk and GPU"
+free_gb=$(df -BG --output=avail "$ROOT" | tail -1 | tr -dc '0-9')
+used=$(df -h --output=pcent "$ROOT" | tail -1 | tr -d ' ')
+if [ "$free_gb" -lt "$DISK_FAIL" ]; then fail "Only ${free_gb} GB free ($used used). Clean results/ before building anything."
+elif [ "$free_gb" -lt "$DISK_WARN" ]; then warn "${free_gb} GB free ($used used). Low: keep rosbags off, clean old results/."
+else ok "${free_gb} GB free ($used used)"; fi
+if command -v nvidia-smi >/dev/null; then
+  g=$(nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv,noheader 2>/dev/null | head -1)
+  [ -n "$g" ] && ok "GPU: $g (shared with other teams)" || warn "nvidia-smi present but returned nothing"
+else
+  warn "nvidia-smi not found: camera rendering needs the NVIDIA GPU"
+fi
+
+hdr "Leftover sim processes"
+bash "$SKILL_DIR/scripts/cleanup.sh" --list | sed 's/^/      /'
+
+echo
+if [ "$FAILS" -eq 0 ]; then echo "Summary: no blocking problems."; else echo "Summary: $FAILS blocking problem(s) — see FAIL lines."; fi
+exit "$FAILS"

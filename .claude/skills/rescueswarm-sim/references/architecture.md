@@ -1,0 +1,72 @@
+# Architecture, layout, ports, topics (SIM_SPEC.md Sections 3–4)
+
+## Target environment (Section 3)
+
+| Component | Spec says |
+|---|---|
+| OS | Ubuntu 24.04 (Noble) |
+| ROS 2 | Jazzy, apt, `/opt/ros/jazzy`; don't switch to Lyrical |
+| Gazebo | Harmonic 8.x; `export GZ_VERSION=harmonic` in `~/.bashrc` |
+| ArduPilot | latest Copter stable tag = the version flashed on the Pixhawk 6C; Phase 0 records it |
+| ardupilot_gazebo | `main`, built for Harmonic |
+| Bridges | `ros-<distro>-ros-gz` (camera, clock); `ros-<distro>-mavros` + GeographicLib, one MAVROS per drone |
+| GPU | RTX 5060 Ti 16 GB, shared |
+
+Check what is actually installed with `scripts/check_env.sh`; record the
+difference in PROGRESS.md rather than silently adapting.
+
+## Runtime picture
+
+Each drone is a column: **SITL → MAVROS → detector → drone agent** (the same
+stack that will run on Pixhawk + Jetson). One **GCS coordinator** sits above
+both. Gazebo is the only part replaced by the real world later.
+
+```
+             rs_gcs (coordinator)  <- /gcs/operator_cmd (start, abort, recall)
+             /gcs/assignments  ^ /droneN/detections, /droneN/status
+        ┌───────────┴───────────┐
+   drone1 column           drone2 column
+   rs_drone agent          rs_drone agent
+   rs_detector             rs_detector
+   MAVROS /drone1          MAVROS /drone2
+   SITL -I0                SITL -I1
+        └──────── Gazebo world (only it + sim tools know truth) ────────┘
+```
+
+## Repository layout
+
+```
+config/drone.yaml, mission.yaml, scenarios/*.yaml
+tools/gen_model.py, gen_params.py, gen_world.py
+generated/                (gitignored, rebuilt)
+ros2_ws/src/rs_interfaces rs_bringup rs_detector rs_drone rs_gcs rs_sim_tools
+runner/run_scenario.py, batch.py, panel/
+results/<run_id>/         (gitignored)
+docs/SIM_SPEC.md, PROGRESS.md, TROUBLESHOOTING.md, learning/phase-N.md
+```
+
+Note: this folder also holds the **old** setup (`scripts/`, `sitl/`, `runs/`,
+`scenarios/`, `worlds/`, `models/`...). It is reference only. New work goes in
+the Section 4 layout; never copy numbers from the old files.
+
+## Instances and ports
+
+| Drone | SITL | SYSID_THISMAV | MAVLink | Gazebo JSON (`fdm_port_in`) | Namespace |
+|---|---|---|---|---|---|
+| drone1 | `-I0` | 1 | tcp 5760 | 9002 | `/drone1` |
+| drone2 | `-I1` | 2 | tcp 5770 | 9012 | `/drone2` |
+
+Each model's ArduPilot plugin must use its matching `fdm_port_in`. Parallel
+batch runs need their own port block per run.
+
+## Topics
+
+- `/droneN/camera/image_raw`, `/droneN/camera/camera_info`: Gazebo → `ros_gz_bridge`
+- `/droneN/detections`: geotagged detections (lat, lon, confidence, time)
+- `/droneN/status`: mode, battery, kits left, task state
+- `/gcs/assignments`: search polygon, delivery targets, reload, recall
+- `/gcs/operator_cmd`: start, abort, recall
+- `/droneN/mavros/...`: everything ArduPilot exposes
+
+GCS↔drone is a telemetry radio in real flight: `rs_gcs` only sends what fits
+on it. Never images, never ground truth.
