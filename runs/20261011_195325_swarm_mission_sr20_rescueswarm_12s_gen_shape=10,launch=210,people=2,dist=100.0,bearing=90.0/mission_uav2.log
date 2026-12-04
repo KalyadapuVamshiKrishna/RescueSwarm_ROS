@@ -1,0 +1,44 @@
+[uav2] [INFO] [1791728649.929809653] [rescue_mission_uav2]: waiting for FCU connection, local pose and a GCS plan...
+[uav2] [INFO] [1791728649.930392514] [rescue_mission_uav2]: plan seq 2: run, 4 lanes, 0 queue items
+[uav2] [INFO] [1791728662.776232684] [rescue_mission_uav2]: staggered start: waiting 5 s
+[uav2] [INFO] [1791728678.942579071] [rescue_mission_uav2]: plan seq 3: run, 4 lanes, 1 queue items
+[uav2] [INFO] [1791728683.596894119] [rescue_mission_uav2]: survey lane uav2-1 (1/4)  y=14 m  x 119 -> 523  at 25 m
+[uav2] [INFO] [1791728718.750586464] [rescue_mission_uav2]: claimed own detection #0 at (305.9, 14.2) for an immediate delivery
+[uav2] [INFO] [1791728728.916892990] [rescue_mission_uav2]: target #A1: GCS (306.8, 13.9) -> refined (307.0, 14.2) [own track]
+[uav2] [INFO] [1791728738.670361428] [rescue_mission_uav2]: target #A1: payload released at (307.05, 14.20, 15.0) | 0.03 m from estimate | hold spread 0.22 m
+[uav2] [INFO] [1791728743.750814707] [rescue_mission_uav2]: claimed own detection #2 at (351.3, 3.7) for an immediate delivery
+[uav2] [INFO] [1791728759.417822339] [rescue_mission_uav2]: target #A2: GCS (352.2, 3.4) -> refined (352.6, 3.6) [own track]
+[uav2] [INFO] [1791728769.097768073] [rescue_mission_uav2]: target #A2: payload released at (352.65, 3.62, 15.0) | 0.03 m from estimate | hold spread 0.40 m
+[uav2] [INFO] [1791728773.750577780] [rescue_mission_uav2]: claimed own detection #3 at (387.0, 18.2) for an immediate delivery
+[uav2] [INFO] [1791728789.265011001] [rescue_mission_uav2]: target #A3: GCS (387.9, 17.9) -> refined (388.0, 17.9) [own track]
+[uav2] [INFO] [1791728799.061856807] [rescue_mission_uav2]: target #A3: payload released at (388.00, 17.97, 15.0) | 0.02 m from estimate | hold spread 0.09 m
+[uav2] [INFO] [1791728799.942939591] [rescue_mission_uav2]: plan seq 5: run, 4 lanes, 0 queue items
+[uav2] [INFO] [1791728815.939627842] [rescue_mission_uav2]: survey lane uav2-2 (2/4)  y=51 m  x 518 -> 133  at 25 m
+[uav2] [INFO] [1791728815.942885705] [rescue_mission_uav2]: plan seq 7: run, 4 lanes, 1 queue items
+[uav2] [INFO] [1791728833.750665172] [rescue_mission_uav2]: claimed own detection #4 at (430.0, 66.2) for an immediate delivery
+[uav2] [INFO] [1791728847.942916538] [rescue_mission_uav2]: plan seq 9: run, 4 lanes, 0 queue items
+[uav2] [INFO] [1791728851.039047396] [rescue_mission_uav2]: target #A4: GCS (430.9, 65.9) -> refined (430.4, 65.5) [own track]
+[uav2] [INFO] [1791728860.752450723] [rescue_mission_uav2]: target #A4: payload released at (430.46, 65.51, 15.0) | 0.02 m from estimate | hold spread 0.44 m
+[uav2] [INFO] [1791728860.943143312] [rescue_mission_uav2]: plan seq 11: run, 4 lanes, 1 queue items
+[uav2] Traceback (most recent call last):
+[uav2]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 346, in <module>
+[uav2]     if __name__ == '__main__': main()
+[uav2]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 341, in main
+[uav2]     try: m.run()
+[uav2]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 322, in run
+[uav2]     s.fly_lane(lane, p)
+[uav2]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 207, in fly_lane
+[uav2]     s.stream(px + d * min(CARROT_M, rem), ly, alt)                         # carrot: never stops, can react at once
+[uav2]   File "/home/niat/rescueswarm_sim/scripts/rescue_mission_v4.py", line 133, in stream
+[uav2]     rclpy.spin_once(s, timeout_sec=0.1)
+[uav2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 208, in spin_once
+[uav2]     executor.spin_once(timeout_sec=timeout_sec)
+[uav2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[uav2]     self._spin_once_impl(timeout_sec)
+[uav2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[uav2]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[uav2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[uav2]     return next(self._cb_iter)
+[uav2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+[uav2]     wait_set = _rclpy.WaitSet(
+[uav2] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

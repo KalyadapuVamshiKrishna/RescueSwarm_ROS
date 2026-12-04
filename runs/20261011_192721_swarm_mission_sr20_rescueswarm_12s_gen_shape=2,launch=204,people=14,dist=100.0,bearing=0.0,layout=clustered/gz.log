@@ -1,0 +1,3 @@
+[1;31mError [Utils.cc:176][0m Missing element description for [joint_name]
+[1;31m[Err] [ApplyJointForce.cc:101] [0m[1;31mApplyJointForce found an empty jointName parameter. [0m[1;31mFailed to initialize.[0m[1;31mError [Utils.cc:176][0m Missing element description for [joint_name]
+[1;31m[Err] [ApplyJointForce.cc:101] [0m[1;31mApplyJointForce found an empty jointName parameter. [0m[1;31mFailed to initialize.[0m

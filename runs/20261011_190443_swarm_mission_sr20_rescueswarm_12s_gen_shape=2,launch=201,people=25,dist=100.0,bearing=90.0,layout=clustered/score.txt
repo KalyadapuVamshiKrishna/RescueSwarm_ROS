@@ -1,0 +1,45 @@
+scenario gen_shape_2_launch_201_people_25_dist_100_0_bearing_90_0_layout_clustered: 10 survivors, 10.0 ha, layout clustered
+== DETECTIONS (world frame)
+survivor   found by     best err m
+human_1    uav1               0.09
+human_2    uav2               0.04
+human_3    uav1+uav2          0.02
+human_4    uav2               0.04
+human_5    uav1               0.08
+human_6    uav1+uav2          0.07
+human_7    uav1               0.09
+human_8    uav1+uav2          0.06
+human_9    uav1+uav2          0.03
+human_10   uav1+uav2          0.04
+
+found 10/10 | seen by both drones: 5 | false positives: 0 
+geolocation (best per survivor): mean 0.06 m, max 0.09 m, within 1 m: 10/10
+  uav1: 8 survivors confirmed
+  uav2: 7 survivors confirmed
+
+== DELIVERIES (release point vs true position)
+human_1    uav1 0.12 m
+human_2    uav2 0.14 m
+human_3    uav2 0.04 m
+human_4    uav2 0.07 m
+human_5    uav1 0.07 m
+human_6    uav1 0.12 m
+human_7    uav1 0.10 m
+human_8    uav1 0.11 m
+human_9    uav1 0.06 m
+human_10   uav2 0.08 m
+
+delivered 10/10 | delivered more than once: 0 | deliveries to nobody: 0
+drop error: mean 0.09 m, max 0.14 m, within 1 m: 10/10
+  uav1: 6 deliveries
+  uav2: 4 deliveries
+== GCS COORDINATOR
+FLOW: no barrier (each drone goes on to deliveries when its own lanes are done; immediate delivery inside its own rows)
+mission (start -> last release): 5.6 min wall / 4.5 min sim
+first release at +77 s wall; releases per drone: uav1 6, uav2 4
+  uav1: last release +309 s, last lane finished +263 s
+  uav2: last release +336 s, last lane finished +272 s
+  (a drone is only idle once BOTH its lanes and its deliveries are finished: compare the two columns)
+immediate deliveries (a drone claimed its own detection): 8 of 10 releases
+SURVEY STOPPED at +288 s: all 10 survivors found, 5 unflown lane(s) skipped
+reload trips in the last allocation: 0 | allocations made: 10 | final state: done

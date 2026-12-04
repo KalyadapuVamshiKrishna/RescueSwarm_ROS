@@ -1,0 +1,44 @@
+[gcs] [INFO] [1791726630.741657658] [gcs_coordinator]: lane planner: {'planner': 'blocks', 'split_y': 27.5, 'south_drone': 'uav2', 'predicted_s': {'uav2': 206.0, 'uav1': 207.5}}
+[gcs] [INFO] [1791726630.748682956] [gcs_coordinator]: plan -> uav1: seq 1 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791726630.748860975] [gcs_coordinator]: plan -> uav2: seq 2 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791726630.748997455] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 12 survey lanes planned
+[gcs] [INFO] [1791726703.749418713] [gcs_coordinator]: {"kind": "claimed", "uav": "uav2", "gid": 1, "t": 1791726703.75}
+[gcs] [INFO] [1791726730.749333215] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 2, "t": 1791726730.75}
+[gcs] [INFO] [1791726740.749691977] [gcs_coordinator]: plan -> uav1: seq 3 run (6 lanes, 1 queue items)
+[gcs] [INFO] [1791726740.749869977] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 178.8, "updated": ["uav1"], "routes": {"uav1": [3], "uav2": []}, "t": 1791726740.75}
+[gcs] [INFO] [1791726751.749379046] [gcs_coordinator]: plan -> uav1: seq 4 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791726751.749549942] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 3, "t": 1791726751.75}
+[gcs] [INFO] [1791726751.749667437] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav1"], "routes": {"uav1": [], "uav2": []}, "t": 1791726751.75}
+[gcs] [INFO] [1791726815.749475014] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 4, "t": 1791726815.75}
+[gcs] [INFO] [1791726825.749606946] [gcs_coordinator]: plan -> uav1: seq 5 run (6 lanes, 1 queue items)
+[gcs] [INFO] [1791726825.749782111] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 135.8, "updated": ["uav1"], "routes": {"uav1": [5], "uav2": []}, "t": 1791726825.75}
+[gcs] [INFO] [1791726836.749585539] [gcs_coordinator]: plan -> uav1: seq 6 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791726836.749785061] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 5, "t": 1791726836.75}
+[gcs] [INFO] [1791726836.749925900] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav1"], "routes": {"uav1": [], "uav2": []}, "t": 1791726836.75}
+[gcs] [INFO] [1791726854.749329458] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 6, "t": 1791726854.75}
+[gcs] [INFO] [1791726921.749408101] [gcs_coordinator]: plan -> uav1: seq 7 run (5 lanes, 0 queue items)
+[gcs] [INFO] [1791726921.749578807] [gcs_coordinator]: plan -> uav2: seq 8 run (7 lanes, 0 queue items)
+[gcs] [INFO] [1791726921.749708275] [gcs_coordinator]: {"kind": "lane_stolen", "by": "uav2", "from": "uav1", "lane": "uav1-6", "donor_finish_s": 67.8, "receiver_finish_s": 0.0, "t": 1791726921.75}
+[gcs] [INFO] [1791726921.749823295] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav1", "uav2"], "routes": {"uav1": [], "uav2": []}, "t": 1791726921.75}
+[gcs] [INFO] [1791726927.749583211] [gcs_coordinator]: plan -> uav1: seq 9 run (5 lanes, 1 queue items)
+[gcs] [INFO] [1791726927.749761383] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 68.7, "updated": ["uav1"], "routes": {"uav1": [7], "uav2": []}, "t": 1791726927.75}
+[gcs] [INFO] [1791726930.750079186] [gcs_coordinator]: plan -> uav1: seq 10 run (5 lanes, 1 queue items)
+[gcs] [INFO] [1791726930.750420499] [gcs_coordinator]: plan -> uav2: seq 11 run (7 lanes, 1 queue items)
+[gcs] [INFO] [1791726930.750657613] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 79.9, "updated": ["uav1", "uav2"], "routes": {"uav1": [8], "uav2": [7]}, "t": 1791726930.75}
+[gcs] [INFO] [1791726931.750588984] [gcs_coordinator]: plan -> uav1: seq 12 run (5 lanes, 1 queue items)
+[gcs] [INFO] [1791726931.750831388] [gcs_coordinator]: plan -> uav2: seq 13 run (7 lanes, 2 queue items)
+[gcs] [INFO] [1791726931.751032924] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 103.5, "updated": ["uav1", "uav2"], "routes": {"uav1": [9], "uav2": [7, 8]}, "t": 1791726931.75}
+[gcs] [INFO] [1791726951.753471761] [gcs_coordinator]: plan -> uav1: seq 14 run (4 lanes, 1 queue items)
+[gcs] [INFO] [1791726951.753635594] [gcs_coordinator]: plan -> uav2: seq 15 run (6 lanes, 3 queue items)
+[gcs] [INFO] [1791726951.753778358] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 71.7, "updated": ["uav1", "uav2"], "routes": {"uav1": [7], "uav2": [8, 9, 10]}, "t": 1791726951.75}
+[gcs] [INFO] [1791726972.750022843] [gcs_coordinator]: plan -> uav1: seq 16 run (4 lanes, 0 queue items)
+[gcs] [INFO] [1791726972.750226964] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 56.8, "updated": ["uav1"], "routes": {"uav1": [], "uav2": [8, 9, 10]}, "t": 1791726972.75}
+[gcs] [INFO] [1791726988.750050935] [gcs_coordinator]: plan -> uav2: seq 17 run (6 lanes, 2 queue items)
+[gcs] [INFO] [1791726988.750271127] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 34.6, "updated": ["uav2"], "routes": {"uav1": [], "uav2": [9, 10]}, "t": 1791726988.75}
+[gcs] [INFO] [1791727010.749613972] [gcs_coordinator]: plan -> uav2: seq 18 run (6 lanes, 1 queue items)
+[gcs] [INFO] [1791727010.749806070] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav2"], "routes": {"uav1": [], "uav2": [10]}, "t": 1791727010.75}
+[gcs] [INFO] [1791727035.749423271] [gcs_coordinator]: plan -> uav2: seq 19 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791727035.749608145] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav2"], "routes": {"uav1": [], "uav2": []}, "t": 1791727035.75}
+[gcs] [INFO] [1791727036.749514695] [gcs_coordinator]: plan -> uav1: seq 20 final (4 lanes, 0 queue items)
+[gcs] [INFO] [1791727036.749679320] [gcs_coordinator]: plan -> uav2: seq 21 final (6 lanes, 0 queue items)
+[gcs] [INFO] [1791727036.749826793] [gcs_coordinator]: {"kind": "done", "t": 1791727036.75}

@@ -1,0 +1,472 @@
+{"kind": "plan", "uav": "uav1", "seq": 1, "mode": "run", "lanes": 6, "queue": [], "t": 1791728148.07}
+{"kind": "plan", "uav": "uav2", "seq": 2, "mode": "run", "lanes": 6, "queue": [], "t": 1791728148.07}
+{"kind": "fused", "n": 1, "t": 1791728179.07}
+{"kind": "plan", "uav": "uav2", "seq": 3, "mode": "run", "lanes": 6, "queue": [1], "t": 1791728179.07}
+{"kind": "allocated", "makespan_s": 275.4, "updated": ["uav2"], "routes": {"uav1": [], "uav2": [1]}, "t": 1791728179.07}
+{"kind": "fused", "n": 2, "t": 1791728180.07}
+{"kind": "plan", "uav": "uav1", "seq": 4, "mode": "run", "lanes": 6, "queue": [1], "t": 1791728180.07}
+{"kind": "plan", "uav": "uav2", "seq": 5, "mode": "run", "lanes": 6, "queue": [2], "t": 1791728180.07}
+{"kind": "allocated", "makespan_s": 290.2, "updated": ["uav1", "uav2"], "routes": {"uav1": [1], "uav2": [2]}, "t": 1791728180.07}
+{"kind": "fused", "n": 3, "t": 1791728194.07}
+{"kind": "plan", "uav": "uav1", "seq": 6, "mode": "run", "lanes": 6, "queue": [2], "t": 1791728194.07}
+{"kind": "plan", "uav": "uav2", "seq": 7, "mode": "run", "lanes": 6, "queue": [3, 1], "t": 1791728194.07}
+{"kind": "allocated", "makespan_s": 286.1, "updated": ["uav1", "uav2"], "routes": {"uav1": [2], "uav2": [3, 1]}, "t": 1791728194.07}
+{"kind": "fused", "n": 3, "t": 1791728195.07}
+{"kind": "fused", "n": 4, "t": 1791728196.07}
+{"kind": "plan", "uav": "uav1", "seq": 8, "mode": "run", "lanes": 6, "queue": [4, 3], "t": 1791728196.07}
+{"kind": "plan", "uav": "uav2", "seq": 9, "mode": "run", "lanes": 6, "queue": [1, 2], "t": 1791728196.07}
+{"kind": "allocated", "makespan_s": 284.4, "updated": ["uav1", "uav2"], "routes": {"uav1": [4, 3], "uav2": [1, 2]}, "t": 1791728196.07}
+{"kind": "fused", "n": 4, "t": 1791728197.07}
+{"kind": "lane_done", "uav": "uav2", "id": "uav2-1", "t": 1791728220.07}
+{"kind": "fused", "n": 5, "t": 1791728240.07}
+{"kind": "plan", "uav": "uav1", "seq": 10, "mode": "run", "lanes": 6, "queue": [5, 4, 3], "t": 1791728240.07}
+{"kind": "allocated", "makespan_s": 253.5, "updated": ["uav1"], "routes": {"uav1": [5, 4, 3], "uav2": [1, 2]}, "t": 1791728240.07}
+{"kind": "fused", "n": 5, "t": 1791728241.07}
+{"kind": "fused", "n": 5, "t": 1791728242.07}
+{"kind": "fused", "n": 5, "t": 1791728243.07}
+{"kind": "fused", "n": 5, "t": 1791728246.07}
+{"kind": "claimed", "uav": "uav2", "gid": 4, "t": 1791728246.07}
+{"kind": "plan", "uav": "uav1", "seq": 11, "mode": "run", "lanes": 6, "queue": [5, 3], "t": 1791728246.07}
+{"kind": "allocated", "makespan_s": 240.9, "updated": ["uav1"], "routes": {"uav1": [5, 3], "uav2": [1, 2]}, "t": 1791728246.07}
+{"kind": "fused", "n": 5, "t": 1791728247.07}
+{"kind": "lane_done", "uav": "uav1", "id": "uav1-1", "t": 1791728248.07}
+{"kind": "fused", "n": 5, "t": 1791728248.07}
+{"kind": "fused", "n": 5, "t": 1791728249.07}
+{"kind": "fused", "n": 5, "t": 1791728250.07}
+{"kind": "fused", "n": 5, "t": 1791728251.07}
+{"kind": "fused", "n": 5, "t": 1791728252.07}
+{"kind": "fused", "n": 5, "t": 1791728253.07}
+{"kind": "fused", "n": 5, "t": 1791728254.07}
+{"kind": "fused", "n": 5, "t": 1791728255.07}
+{"kind": "fused", "n": 5, "t": 1791728256.07}
+{"kind": "fused", "n": 5, "t": 1791728257.07}
+{"kind": "fused", "n": 5, "t": 1791728258.07}
+{"kind": "fused", "n": 5, "t": 1791728259.07}
+{"kind": "fused", "n": 5, "t": 1791728260.07}
+{"kind": "fused", "n": 5, "t": 1791728261.07}
+{"kind": "fused", "n": 5, "t": 1791728262.07}
+{"kind": "fused", "n": 5, "t": 1791728263.07}
+{"kind": "fused", "n": 5, "t": 1791728264.07}
+{"kind": "fused", "n": 5, "t": 1791728265.07}
+{"kind": "fused", "n": 5, "t": 1791728266.07}
+{"kind": "fused", "n": 5, "t": 1791728267.07}
+{"kind": "fused", "n": 5, "t": 1791728268.07}
+{"kind": "fused", "n": 5, "t": 1791728269.07}
+{"kind": "fused", "n": 5, "t": 1791728270.07}
+{"kind": "fused", "n": 5, "t": 1791728271.07}
+{"kind": "fused", "n": 5, "t": 1791728272.07}
+{"kind": "fused", "n": 5, "t": 1791728273.07}
+{"kind": "release", "uav": "uav2", "gid": 4, "t": 1791728274.07}
+{"kind": "claimed", "uav": "uav2", "gid": 3, "t": 1791728274.07}
+{"kind": "fused", "n": 5, "t": 1791728274.07}
+{"kind": "plan", "uav": "uav1", "seq": 12, "mode": "run", "lanes": 6, "queue": [5, 1, 2], "t": 1791728274.07}
+{"kind": "plan", "uav": "uav2", "seq": 13, "mode": "run", "lanes": 6, "queue": [], "t": 1791728274.07}
+{"kind": "allocated", "makespan_s": 237.2, "updated": ["uav1", "uav2"], "routes": {"uav1": [5, 1, 2], "uav2": []}, "t": 1791728274.07}
+{"kind": "fused", "n": 5, "t": 1791728275.07}
+{"kind": "fused", "n": 5, "t": 1791728276.07}
+{"kind": "fused", "n": 5, "t": 1791728277.07}
+{"kind": "fused", "n": 5, "t": 1791728278.07}
+{"kind": "fused", "n": 5, "t": 1791728279.07}
+{"kind": "fused", "n": 5, "t": 1791728280.07}
+{"kind": "fused", "n": 5, "t": 1791728281.07}
+{"kind": "fused", "n": 5, "t": 1791728282.07}
+{"kind": "fused", "n": 5, "t": 1791728283.07}
+{"kind": "fused", "n": 5, "t": 1791728284.07}
+{"kind": "lane_done", "uav": "uav1", "id": "uav1-2", "t": 1791728285.07}
+{"kind": "fused", "n": 5, "t": 1791728285.07}
+{"kind": "plan", "uav": "uav1", "seq": 14, "mode": "run", "lanes": 6, "queue": [1, 2], "t": 1791728285.07}
+{"kind": "plan", "uav": "uav2", "seq": 15, "mode": "run", "lanes": 6, "queue": [5], "t": 1791728285.07}
+{"kind": "allocated", "makespan_s": 204.7, "updated": ["uav1", "uav2"], "routes": {"uav1": [1, 2], "uav2": [5]}, "t": 1791728285.07}
+{"kind": "fused", "n": 5, "t": 1791728286.07}
+{"kind": "fused", "n": 5, "t": 1791728287.07}
+{"kind": "fused", "n": 5, "t": 1791728288.07}
+{"kind": "fused", "n": 5, "t": 1791728289.07}
+{"kind": "fused", "n": 5, "t": 1791728290.07}
+{"kind": "fused", "n": 5, "t": 1791728291.07}
+{"kind": "fused", "n": 5, "t": 1791728292.07}
+{"kind": "fused", "n": 5, "t": 1791728293.07}
+{"kind": "fused", "n": 5, "t": 1791728294.07}
+{"kind": "fused", "n": 5, "t": 1791728295.07}
+{"kind": "fused", "n": 5, "t": 1791728296.07}
+{"kind": "fused", "n": 5, "t": 1791728297.07}
+{"kind": "release", "uav": "uav2", "gid": 3, "t": 1791728298.07}
+{"kind": "fused", "n": 5, "t": 1791728298.07}
+{"kind": "fused", "n": 5, "t": 1791728299.07}
+{"kind": "fused", "n": 5, "t": 1791728300.07}
+{"kind": "fused", "n": 5, "t": 1791728301.07}
+{"kind": "fused", "n": 5, "t": 1791728302.07}
+{"kind": "lane_done", "uav": "uav2", "id": "uav2-2", "t": 1791728309.07}
+{"kind": "lane_done", "uav": "uav1", "id": "uav1-3", "t": 1791728321.07}
+{"kind": "fused", "n": 5, "t": 1791728331.07}
+{"kind": "fused", "n": 5, "t": 1791728332.07}
+{"kind": "fused", "n": 5, "t": 1791728333.07}
+{"kind": "fused", "n": 6, "t": 1791728334.07}
+{"kind": "claimed", "uav": "uav2", "gid": 6, "t": 1791728334.07}
+{"kind": "fused", "n": 6, "t": 1791728335.07}
+{"kind": "fused", "n": 6, "t": 1791728336.07}
+{"kind": "fused", "n": 6, "t": 1791728337.07}
+{"kind": "fused", "n": 6, "t": 1791728338.07}
+{"kind": "fused", "n": 6, "t": 1791728340.07}
+{"kind": "fused", "n": 6, "t": 1791728341.07}
+{"kind": "fused", "n": 6, "t": 1791728342.07}
+{"kind": "fused", "n": 6, "t": 1791728343.07}
+{"kind": "fused", "n": 6, "t": 1791728344.07}
+{"kind": "fused", "n": 6, "t": 1791728345.07}
+{"kind": "fused", "n": 6, "t": 1791728346.07}
+{"kind": "fused", "n": 6, "t": 1791728347.07}
+{"kind": "fused", "n": 6, "t": 1791728348.07}
+{"kind": "fused", "n": 6, "t": 1791728349.07}
+{"kind": "fused", "n": 6, "t": 1791728350.07}
+{"kind": "fused", "n": 6, "t": 1791728351.07}
+{"kind": "fused", "n": 6, "t": 1791728352.07}
+{"kind": "fused", "n": 6, "t": 1791728353.07}
+{"kind": "fused", "n": 6, "t": 1791728354.07}
+{"kind": "release", "uav": "uav2", "gid": 6, "t": 1791728354.07}
+{"kind": "plan", "uav": "uav1", "seq": 16, "mode": "run", "lanes": 6, "queue": [5, 1, 2], "t": 1791728354.07}
+{"kind": "plan", "uav": "uav2", "seq": 17, "mode": "run", "lanes": 6, "queue": [], "t": 1791728354.07}
+{"kind": "allocated", "makespan_s": 163.9, "updated": ["uav1", "uav2"], "routes": {"uav1": [5, 1, 2], "uav2": []}, "t": 1791728354.07}
+{"kind": "fused", "n": 6, "t": 1791728355.07}
+{"kind": "lane_done", "uav": "uav1", "id": "uav1-4", "t": 1791728355.07}
+{"kind": "fused", "n": 6, "t": 1791728356.07}
+{"kind": "fused", "n": 6, "t": 1791728357.07}
+{"kind": "fused", "n": 6, "t": 1791728358.07}
+{"kind": "fused", "n": 6, "t": 1791728359.07}
+{"kind": "fused", "n": 7, "t": 1791728366.07}
+{"kind": "claimed", "uav": "uav2", "gid": 7, "t": 1791728366.07}
+{"kind": "fused", "n": 7, "t": 1791728367.07}
+{"kind": "fused", "n": 7, "t": 1791728373.07}
+{"kind": "fused", "n": 8, "t": 1791728374.07}
+{"kind": "fused", "n": 8, "t": 1791728375.07}
+{"kind": "fused", "n": 8, "t": 1791728376.07}
+{"kind": "fused", "n": 8, "t": 1791728377.07}
+{"kind": "plan", "uav": "uav1", "seq": 18, "mode": "run", "lanes": 6, "queue": [5, 8, 1, 2], "t": 1791728377.07}
+{"kind": "allocated", "makespan_s": 161.9, "updated": ["uav1"], "routes": {"uav1": [5, 8, 1, 2], "uav2": []}, "t": 1791728377.07}
+{"kind": "fused", "n": 8, "t": 1791728378.07}
+{"kind": "fused", "n": 8, "t": 1791728379.07}
+{"kind": "fused", "n": 8, "t": 1791728380.07}
+{"kind": "fused", "n": 8, "t": 1791728381.07}
+{"kind": "fused", "n": 8, "t": 1791728382.07}
+{"kind": "fused", "n": 8, "t": 1791728383.07}
+{"kind": "fused", "n": 8, "t": 1791728384.07}
+{"kind": "fused", "n": 8, "t": 1791728385.07}
+{"kind": "fused", "n": 8, "t": 1791728386.07}
+{"kind": "lane_done", "uav": "uav1", "id": "uav1-5", "t": 1791728387.07}
+{"kind": "fused", "n": 8, "t": 1791728387.07}
+{"kind": "fused", "n": 8, "t": 1791728388.07}
+{"kind": "fused", "n": 8, "t": 1791728389.07}
+{"kind": "fused", "n": 8, "t": 1791728390.07}
+{"kind": "fused", "n": 8, "t": 1791728391.07}
+{"kind": "fused", "n": 8, "t": 1791728392.07}
+{"kind": "fused", "n": 8, "t": 1791728393.07}
+{"kind": "release", "uav": "uav2", "gid": 7, "t": 1791728394.07}
+{"kind": "claimed", "uav": "uav2", "gid": 8, "t": 1791728394.07}
+{"kind": "fused", "n": 8, "t": 1791728394.07}
+{"kind": "plan", "uav": "uav1", "seq": 19, "mode": "run", "lanes": 6, "queue": [5, 1, 2], "t": 1791728394.07}
+{"kind": "allocated", "makespan_s": 132.2, "updated": ["uav1"], "routes": {"uav1": [5, 1, 2], "uav2": []}, "t": 1791728394.07}
+{"kind": "fused", "n": 8, "t": 1791728395.07}
+{"kind": "fused", "n": 8, "t": 1791728396.07}
+{"kind": "fused", "n": 8, "t": 1791728397.07}
+{"kind": "fused", "n": 9, "t": 1791728398.07}
+{"kind": "fused", "n": 9, "t": 1791728399.07}
+{"kind": "fused", "n": 9, "t": 1791728400.07}
+{"kind": "fused", "n": 9, "t": 1791728401.07}
+{"kind": "plan", "uav": "uav1", "seq": 20, "mode": "run", "lanes": 6, "queue": [5, 9, 1, 2], "t": 1791728401.07}
+{"kind": "allocated", "makespan_s": 143.3, "updated": ["uav1"], "routes": {"uav1": [5, 9, 1, 2], "uav2": []}, "t": 1791728401.07}
+{"kind": "fused", "n": 9, "t": 1791728402.07}
+{"kind": "fused", "n": 9, "t": 1791728403.07}
+{"kind": "fused", "n": 9, "t": 1791728404.07}
+{"kind": "fused", "n": 9, "t": 1791728405.07}
+{"kind": "fused", "n": 9, "t": 1791728406.07}
+{"kind": "fused", "n": 9, "t": 1791728407.07}
+{"kind": "fused", "n": 9, "t": 1791728408.07}
+{"kind": "fused", "n": 9, "t": 1791728409.07}
+{"kind": "fused", "n": 9, "t": 1791728410.07}
+{"kind": "fused", "n": 9, "t": 1791728411.07}
+{"kind": "fused", "n": 9, "t": 1791728412.07}
+{"kind": "fused", "n": 9, "t": 1791728413.07}
+{"kind": "fused", "n": 9, "t": 1791728414.07}
+{"kind": "fused", "n": 9, "t": 1791728415.07}
+{"kind": "lane_done", "uav": "uav1", "id": "uav1-6", "t": 1791728416.07}
+{"kind": "fused", "n": 9, "t": 1791728416.07}
+{"kind": "fused", "n": 9, "t": 1791728417.07}
+{"kind": "release", "uav": "uav2", "gid": 8, "t": 1791728418.07}
+{"kind": "fused", "n": 9, "t": 1791728418.07}
+{"kind": "fused", "n": 9, "t": 1791728419.07}
+{"kind": "fused", "n": 9, "t": 1791728420.07}
+{"kind": "fused", "n": 9, "t": 1791728421.07}
+{"kind": "fused", "n": 10, "t": 1791728422.07}
+{"kind": "search_stopped", "found": 10, "lanes_skipped": 4, "t": 1791728422.07}
+{"kind": "plan", "uav": "uav1", "seq": 21, "mode": "run", "lanes": 6, "queue": [5, 9, 1, 2], "t": 1791728422.07}
+{"kind": "plan", "uav": "uav2", "seq": 22, "mode": "run", "lanes": 2, "queue": [10], "t": 1791728422.07}
+{"kind": "allocated", "makespan_s": 94.7, "updated": ["uav1", "uav2"], "routes": {"uav1": [5, 9, 1, 2], "uav2": [10]}, "t": 1791728422.07}
+{"kind": "fused", "n": 10, "t": 1791728423.07}
+{"kind": "fused", "n": 10, "t": 1791728431.07}
+{"kind": "fused", "n": 11, "t": 1791728432.07}
+{"kind": "plan", "uav": "uav1", "seq": 23, "mode": "run", "lanes": 6, "queue": [5, 11, 9, 1, 2], "t": 1791728432.07}
+{"kind": "allocated", "makespan_s": 116.6, "updated": ["uav1"], "routes": {"uav1": [5, 11, 9, 1, 2], "uav2": [10]}, "t": 1791728432.07}
+{"kind": "fused", "n": 11, "t": 1791728433.07}
+{"kind": "fused", "n": 11, "t": 1791728434.07}
+{"kind": "fused", "n": 11, "t": 1791728435.07}
+{"kind": "fused", "n": 11, "t": 1791728436.07}
+{"kind": "fused", "n": 11, "t": 1791728437.07}
+{"kind": "fused", "n": 11, "t": 1791728438.07}
+{"kind": "fused", "n": 11, "t": 1791728439.07}
+{"kind": "fused", "n": 11, "t": 1791728440.07}
+{"kind": "fused", "n": 11, "t": 1791728440.07}
+{"kind": "fused", "n": 11, "t": 1791728441.07}
+{"kind": "fused", "n": 11, "t": 1791728441.07}
+{"kind": "fused", "n": 11, "t": 1791728442.07}
+{"kind": "fused", "n": 11, "t": 1791728442.07}
+{"kind": "fused", "n": 11, "t": 1791728443.07}
+{"kind": "fused", "n": 11, "t": 1791728443.07}
+{"kind": "fused", "n": 11, "t": 1791728444.07}
+{"kind": "fused", "n": 11, "t": 1791728444.07}
+{"kind": "fused", "n": 11, "t": 1791728445.07}
+{"kind": "fused", "n": 11, "t": 1791728445.07}
+{"kind": "fused", "n": 11, "t": 1791728446.07}
+{"kind": "fused", "n": 11, "t": 1791728446.07}
+{"kind": "fused", "n": 11, "t": 1791728447.07}
+{"kind": "fused", "n": 11, "t": 1791728447.07}
+{"kind": "fused", "n": 11, "t": 1791728448.07}
+{"kind": "fused", "n": 11, "t": 1791728448.07}
+{"kind": "fused", "n": 11, "t": 1791728449.07}
+{"kind": "fused", "n": 11, "t": 1791728449.07}
+{"kind": "fused", "n": 11, "t": 1791728450.07}
+{"kind": "fused", "n": 11, "t": 1791728450.07}
+{"kind": "fused", "n": 11, "t": 1791728451.07}
+{"kind": "fused", "n": 11, "t": 1791728451.07}
+{"kind": "fused", "n": 11, "t": 1791728452.07}
+{"kind": "fused", "n": 11, "t": 1791728452.07}
+{"kind": "release", "uav": "uav2", "gid": 10, "t": 1791728452.07}
+{"kind": "plan", "uav": "uav2", "seq": 24, "mode": "run", "lanes": 2, "queue": [], "t": 1791728452.07}
+{"kind": "allocated", "makespan_s": 116.6, "updated": ["uav2"], "routes": {"uav1": [5, 11, 9, 1, 2], "uav2": []}, "t": 1791728452.07}
+{"kind": "fused", "n": 11, "t": 1791728453.07}
+{"kind": "fused", "n": 11, "t": 1791728453.07}
+{"kind": "fused", "n": 11, "t": 1791728454.07}
+{"kind": "fused", "n": 11, "t": 1791728454.07}
+{"kind": "fused", "n": 11, "t": 1791728455.07}
+{"kind": "fused", "n": 11, "t": 1791728455.07}
+{"kind": "release", "uav": "uav1", "gid": 5, "t": 1791728456.07}
+{"kind": "fused", "n": 11, "t": 1791728456.07}
+{"kind": "fused", "n": 11, "t": 1791728456.07}
+{"kind": "plan", "uav": "uav1", "seq": 25, "mode": "run", "lanes": 6, "queue": [11, 9, 1, 2], "t": 1791728456.07}
+{"kind": "allocated", "makespan_s": 91.1, "updated": ["uav1"], "routes": {"uav1": [11, 9, 1, 2], "uav2": []}, "t": 1791728456.07}
+{"kind": "fused", "n": 11, "t": 1791728457.07}
+{"kind": "fused", "n": 11, "t": 1791728457.07}
+{"kind": "fused", "n": 11, "t": 1791728458.07}
+{"kind": "fused", "n": 11, "t": 1791728458.07}
+{"kind": "fused", "n": 11, "t": 1791728459.07}
+{"kind": "fused", "n": 11, "t": 1791728459.07}
+{"kind": "fused", "n": 11, "t": 1791728460.07}
+{"kind": "fused", "n": 11, "t": 1791728460.07}
+{"kind": "fused", "n": 11, "t": 1791728461.07}
+{"kind": "fused", "n": 11, "t": 1791728462.07}
+{"kind": "fused", "n": 12, "t": 1791728462.07}
+{"kind": "plan", "uav": "uav1", "seq": 26, "mode": "run", "lanes": 6, "queue": [11, 12, 9, 1, 2], "t": 1791728462.07}
+{"kind": "allocated", "makespan_s": 111.0, "updated": ["uav1"], "routes": {"uav1": [11, 12, 9, 1, 2], "uav2": []}, "t": 1791728462.07}
+{"kind": "fused", "n": 12, "t": 1791728463.07}
+{"kind": "fused", "n": 12, "t": 1791728463.07}
+{"kind": "fused", "n": 12, "t": 1791728464.07}
+{"kind": "fused", "n": 12, "t": 1791728464.07}
+{"kind": "fused", "n": 12, "t": 1791728465.07}
+{"kind": "fused", "n": 12, "t": 1791728465.07}
+{"kind": "fused", "n": 12, "t": 1791728466.07}
+{"kind": "fused", "n": 12, "t": 1791728466.07}
+{"kind": "fused", "n": 12, "t": 1791728467.07}
+{"kind": "fused", "n": 12, "t": 1791728467.07}
+{"kind": "fused", "n": 12, "t": 1791728468.07}
+{"kind": "fused", "n": 12, "t": 1791728468.07}
+{"kind": "fused", "n": 12, "t": 1791728469.07}
+{"kind": "fused", "n": 12, "t": 1791728469.07}
+{"kind": "fused", "n": 12, "t": 1791728470.07}
+{"kind": "fused", "n": 12, "t": 1791728470.07}
+{"kind": "fused", "n": 12, "t": 1791728471.07}
+{"kind": "fused", "n": 12, "t": 1791728471.07}
+{"kind": "fused", "n": 12, "t": 1791728472.07}
+{"kind": "fused", "n": 12, "t": 1791728472.07}
+{"kind": "fused", "n": 12, "t": 1791728473.07}
+{"kind": "fused", "n": 12, "t": 1791728473.07}
+{"kind": "fused", "n": 12, "t": 1791728474.07}
+{"kind": "fused", "n": 12, "t": 1791728474.07}
+{"kind": "fused", "n": 12, "t": 1791728475.07}
+{"kind": "fused", "n": 12, "t": 1791728475.07}
+{"kind": "fused", "n": 12, "t": 1791728476.07}
+{"kind": "fused", "n": 12, "t": 1791728476.07}
+{"kind": "fused", "n": 12, "t": 1791728477.07}
+{"kind": "fused", "n": 12, "t": 1791728477.07}
+{"kind": "fused", "n": 12, "t": 1791728478.07}
+{"kind": "fused", "n": 12, "t": 1791728478.07}
+{"kind": "fused", "n": 12, "t": 1791728479.07}
+{"kind": "fused", "n": 12, "t": 1791728479.07}
+{"kind": "fused", "n": 12, "t": 1791728480.07}
+{"kind": "fused", "n": 12, "t": 1791728480.07}
+{"kind": "release", "uav": "uav1", "gid": 11, "t": 1791728480.07}
+{"kind": "plan", "uav": "uav1", "seq": 27, "mode": "run", "lanes": 6, "queue": [12, 9, 1, 2], "t": 1791728480.07}
+{"kind": "allocated", "makespan_s": 91.2, "updated": ["uav1"], "routes": {"uav1": [12, 9, 1, 2], "uav2": []}, "t": 1791728480.07}
+{"kind": "fused", "n": 12, "t": 1791728481.07}
+{"kind": "fused", "n": 12, "t": 1791728481.07}
+{"kind": "fused", "n": 12, "t": 1791728482.07}
+{"kind": "fused", "n": 12, "t": 1791728482.07}
+{"kind": "fused", "n": 12, "t": 1791728483.07}
+{"kind": "fused", "n": 12, "t": 1791728483.07}
+{"kind": "fused", "n": 12, "t": 1791728484.07}
+{"kind": "fused", "n": 12, "t": 1791728484.07}
+{"kind": "fused", "n": 12, "t": 1791728485.07}
+{"kind": "fused", "n": 12, "t": 1791728485.07}
+{"kind": "fused", "n": 12, "t": 1791728486.07}
+{"kind": "fused", "n": 12, "t": 1791728486.07}
+{"kind": "fused", "n": 12, "t": 1791728487.07}
+{"kind": "fused", "n": 12, "t": 1791728487.07}
+{"kind": "fused", "n": 12, "t": 1791728488.07}
+{"kind": "fused", "n": 12, "t": 1791728488.07}
+{"kind": "fused", "n": 12, "t": 1791728489.07}
+{"kind": "fused", "n": 12, "t": 1791728489.07}
+{"kind": "fused", "n": 12, "t": 1791728490.07}
+{"kind": "fused", "n": 12, "t": 1791728490.07}
+{"kind": "fused", "n": 12, "t": 1791728491.07}
+{"kind": "fused", "n": 12, "t": 1791728491.07}
+{"kind": "fused", "n": 12, "t": 1791728492.07}
+{"kind": "fused", "n": 12, "t": 1791728492.07}
+{"kind": "fused", "n": 12, "t": 1791728493.07}
+{"kind": "fused", "n": 12, "t": 1791728493.07}
+{"kind": "fused", "n": 12, "t": 1791728494.07}
+{"kind": "fused", "n": 12, "t": 1791728494.07}
+{"kind": "fused", "n": 12, "t": 1791728495.07}
+{"kind": "fused", "n": 12, "t": 1791728495.07}
+{"kind": "fused", "n": 12, "t": 1791728496.07}
+{"kind": "fused", "n": 12, "t": 1791728496.07}
+{"kind": "fused", "n": 12, "t": 1791728497.07}
+{"kind": "fused", "n": 12, "t": 1791728497.07}
+{"kind": "fused", "n": 12, "t": 1791728498.07}
+{"kind": "fused", "n": 12, "t": 1791728498.07}
+{"kind": "fused", "n": 12, "t": 1791728499.07}
+{"kind": "fused", "n": 12, "t": 1791728499.07}
+{"kind": "release", "uav": "uav1", "gid": 12, "t": 1791728500.07}
+{"kind": "fused", "n": 12, "t": 1791728500.07}
+{"kind": "fused", "n": 12, "t": 1791728500.07}
+{"kind": "plan", "uav": "uav1", "seq": 28, "mode": "run", "lanes": 6, "queue": [9, 1, 2], "t": 1791728500.07}
+{"kind": "allocated", "makespan_s": 71.3, "updated": ["uav1"], "routes": {"uav1": [9, 1, 2], "uav2": []}, "t": 1791728500.07}
+{"kind": "fused", "n": 12, "t": 1791728501.07}
+{"kind": "fused", "n": 12, "t": 1791728501.07}
+{"kind": "fused", "n": 12, "t": 1791728502.07}
+{"kind": "fused", "n": 12, "t": 1791728502.07}
+{"kind": "fused", "n": 12, "t": 1791728503.07}
+{"kind": "fused", "n": 12, "t": 1791728503.07}
+{"kind": "fused", "n": 12, "t": 1791728504.07}
+{"kind": "fused", "n": 12, "t": 1791728504.07}
+{"kind": "fused", "n": 12, "t": 1791728505.07}
+{"kind": "fused", "n": 12, "t": 1791728505.07}
+{"kind": "fused", "n": 12, "t": 1791728506.07}
+{"kind": "fused", "n": 12, "t": 1791728506.07}
+{"kind": "fused", "n": 12, "t": 1791728507.07}
+{"kind": "fused", "n": 12, "t": 1791728507.07}
+{"kind": "fused", "n": 12, "t": 1791728508.07}
+{"kind": "fused", "n": 12, "t": 1791728508.07}
+{"kind": "fused", "n": 12, "t": 1791728509.07}
+{"kind": "fused", "n": 12, "t": 1791728509.07}
+{"kind": "fused", "n": 12, "t": 1791728510.07}
+{"kind": "fused", "n": 12, "t": 1791728510.07}
+{"kind": "fused", "n": 12, "t": 1791728511.07}
+{"kind": "fused", "n": 12, "t": 1791728511.07}
+{"kind": "fused", "n": 12, "t": 1791728512.07}
+{"kind": "fused", "n": 12, "t": 1791728512.07}
+{"kind": "fused", "n": 12, "t": 1791728513.07}
+{"kind": "fused", "n": 12, "t": 1791728513.07}
+{"kind": "fused", "n": 12, "t": 1791728514.07}
+{"kind": "fused", "n": 12, "t": 1791728514.07}
+{"kind": "fused", "n": 12, "t": 1791728515.07}
+{"kind": "fused", "n": 12, "t": 1791728515.07}
+{"kind": "fused", "n": 12, "t": 1791728516.07}
+{"kind": "fused", "n": 12, "t": 1791728516.07}
+{"kind": "fused", "n": 12, "t": 1791728517.07}
+{"kind": "fused", "n": 12, "t": 1791728517.07}
+{"kind": "fused", "n": 12, "t": 1791728518.07}
+{"kind": "fused", "n": 12, "t": 1791728518.07}
+{"kind": "fused", "n": 12, "t": 1791728519.07}
+{"kind": "fused", "n": 12, "t": 1791728519.07}
+{"kind": "release", "uav": "uav1", "gid": 9, "t": 1791728520.07}
+{"kind": "fused", "n": 12, "t": 1791728520.07}
+{"kind": "fused", "n": 12, "t": 1791728520.07}
+{"kind": "plan", "uav": "uav1", "seq": 29, "mode": "run", "lanes": 6, "queue": [1, 2], "t": 1791728520.07}
+{"kind": "allocated", "makespan_s": 23.9, "updated": ["uav1"], "routes": {"uav1": [1, 2], "uav2": []}, "t": 1791728520.07}
+{"kind": "fused", "n": 12, "t": 1791728521.07}
+{"kind": "fused", "n": 12, "t": 1791728521.07}
+{"kind": "fused", "n": 12, "t": 1791728522.07}
+{"kind": "fused", "n": 12, "t": 1791728522.07}
+{"kind": "fused", "n": 12, "t": 1791728523.07}
+{"kind": "fused", "n": 12, "t": 1791728523.07}
+{"kind": "fused", "n": 12, "t": 1791728524.07}
+{"kind": "fused", "n": 12, "t": 1791728524.07}
+{"kind": "fused", "n": 12, "t": 1791728525.07}
+{"kind": "fused", "n": 12, "t": 1791728525.07}
+{"kind": "fused", "n": 12, "t": 1791728526.07}
+{"kind": "fused", "n": 12, "t": 1791728526.07}
+{"kind": "fused", "n": 12, "t": 1791728527.07}
+{"kind": "fused", "n": 12, "t": 1791728527.07}
+{"kind": "fused", "n": 12, "t": 1791728528.07}
+{"kind": "fused", "n": 12, "t": 1791728528.07}
+{"kind": "fused", "n": 12, "t": 1791728529.07}
+{"kind": "fused", "n": 12, "t": 1791728529.07}
+{"kind": "fused", "n": 12, "t": 1791728530.07}
+{"kind": "fused", "n": 12, "t": 1791728531.07}
+{"kind": "fused", "n": 12, "t": 1791728532.07}
+{"kind": "fused", "n": 12, "t": 1791728533.07}
+{"kind": "fused", "n": 12, "t": 1791728534.07}
+{"kind": "fused", "n": 12, "t": 1791728535.07}
+{"kind": "fused", "n": 12, "t": 1791728536.07}
+{"kind": "fused", "n": 12, "t": 1791728537.07}
+{"kind": "fused", "n": 12, "t": 1791728538.07}
+{"kind": "fused", "n": 12, "t": 1791728539.07}
+{"kind": "fused", "n": 12, "t": 1791728540.07}
+{"kind": "fused", "n": 12, "t": 1791728541.07}
+{"kind": "fused", "n": 12, "t": 1791728542.07}
+{"kind": "fused", "n": 12, "t": 1791728543.07}
+{"kind": "fused", "n": 12, "t": 1791728544.07}
+{"kind": "fused", "n": 12, "t": 1791728545.07}
+{"kind": "fused", "n": 12, "t": 1791728546.07}
+{"kind": "fused", "n": 12, "t": 1791728547.07}
+{"kind": "fused", "n": 12, "t": 1791728548.07}
+{"kind": "fused", "n": 12, "t": 1791728549.07}
+{"kind": "fused", "n": 12, "t": 1791728550.07}
+{"kind": "fused", "n": 12, "t": 1791728551.07}
+{"kind": "fused", "n": 12, "t": 1791728552.07}
+{"kind": "fused", "n": 12, "t": 1791728553.07}
+{"kind": "fused", "n": 12, "t": 1791728554.07}
+{"kind": "fused", "n": 12, "t": 1791728555.07}
+{"kind": "fused", "n": 12, "t": 1791728556.07}
+{"kind": "fused", "n": 12, "t": 1791728557.07}
+{"kind": "fused", "n": 12, "t": 1791728558.07}
+{"kind": "fused", "n": 12, "t": 1791728559.07}
+{"kind": "fused", "n": 12, "t": 1791728560.07}
+{"kind": "fused", "n": 12, "t": 1791728561.07}
+{"kind": "fused", "n": 12, "t": 1791728562.07}
+{"kind": "rejected", "uav": "uav1", "gid": 1, "why": "no confirmed track within 3 m at the refine altitude", "t": 1791728562.07}
+{"kind": "plan", "uav": "uav1", "seq": 30, "mode": "run", "lanes": 6, "queue": [2], "t": 1791728562.07}
+{"kind": "allocated", "makespan_s": 16.2, "updated": ["uav1"], "routes": {"uav1": [2], "uav2": []}, "t": 1791728562.07}
+{"kind": "fused", "n": 12, "t": 1791728563.07}
+{"kind": "fused", "n": 12, "t": 1791728564.07}
+{"kind": "fused", "n": 12, "t": 1791728565.07}
+{"kind": "fused", "n": 12, "t": 1791728566.07}
+{"kind": "fused", "n": 12, "t": 1791728567.07}
+{"kind": "fused", "n": 12, "t": 1791728568.07}
+{"kind": "fused", "n": 12, "t": 1791728569.07}
+{"kind": "fused", "n": 12, "t": 1791728570.07}
+{"kind": "fused", "n": 12, "t": 1791728571.07}
+{"kind": "fused", "n": 12, "t": 1791728572.07}
+{"kind": "fused", "n": 12, "t": 1791728573.07}
+{"kind": "fused", "n": 12, "t": 1791728574.07}
+{"kind": "rejected", "uav": "uav1", "gid": 1, "why": "no confirmed track within 3 m at the refine altitude", "t": 1791728575.07}
+{"kind": "fused", "n": 12, "t": 1791728575.07}
+{"kind": "fused", "n": 12, "t": 1791728576.07}
+{"kind": "fused", "n": 12, "t": 1791728577.07}
+{"kind": "fused", "n": 12, "t": 1791728578.07}
+{"kind": "fused", "n": 12, "t": 1791728579.07}
+{"kind": "fused", "n": 12, "t": 1791728580.07}
+{"kind": "fused", "n": 12, "t": 1791728581.07}
+{"kind": "dead", "uav": "uav2", "why": "mission program silent for 11 s", "phase": "run", "t": 1791728583.07}
+{"kind": "rejected", "uav": "uav1", "gid": 2, "why": "no confirmed track within 3 m at the refine altitude", "t": 1791728588.07}
+{"kind": "plan", "uav": "uav1", "seq": 31, "mode": "run", "lanes": 6, "queue": [], "t": 1791728588.07}
+{"kind": "allocated", "makespan_s": 0.0, "updated": ["uav1"], "routes": {"uav1": []}, "t": 1791728588.07}
+{"kind": "rejected", "uav": "uav1", "gid": 2, "why": "no confirmed track within 3 m at the refine altitude", "t": 1791728600.07}
+{"kind": "plan", "uav": "uav1", "seq": 32, "mode": "final", "lanes": 6, "queue": [], "t": 1791728600.07}
+{"kind": "done", "t": 1791728600.07}

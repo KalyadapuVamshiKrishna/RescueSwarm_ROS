@@ -1,0 +1,1 @@
+swarm_view: ROS topics /uav1, /uav2 | scenario rand_7 | http://localhost:8090 | recording /home/niat/rescueswarm_sim/runs/20261013_162328_swarm_mission_sr20_rescueswarm_12s_random_7/viz.jsonl

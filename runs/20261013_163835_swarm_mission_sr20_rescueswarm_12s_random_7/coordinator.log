@@ -1,0 +1,50 @@
+[gcs] [INFO] [1791889757.352735586] [gcs_coordinator]: lane planner: {'planner': 'blocks', 'split_y': 13.5, 'south_drone': 'uav2', 'predicted_s': {'uav2': 217.0, 'uav1': 220.8}}
+[gcs] [INFO] [1791889757.358307187] [gcs_coordinator]: plan -> uav1: seq 1 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791889757.358455141] [gcs_coordinator]: plan -> uav2: seq 2 run (5 lanes, 0 queue items)
+[gcs] [INFO] [1791889757.358575945] [gcs_coordinator]: GCS coordinator up: uav1, uav2, 11 survey lanes planned
+[gcs] [INFO] [1791889804.359190135] [gcs_coordinator]: plan -> uav2: seq 3 run (5 lanes, 1 queue items)
+[gcs] [INFO] [1791889804.359371271] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 239.5, "updated": ["uav2"], "routes": {"uav1": [], "uav2": [1]}, "t": 1791889804.36}
+[gcs] [INFO] [1791889808.359269251] [gcs_coordinator]: plan -> uav2: seq 4 run (5 lanes, 0 queue items)
+[gcs] [INFO] [1791889808.359485572] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 1, "t": 1791889808.36}
+[gcs] [INFO] [1791889808.359617046] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav2"], "routes": {"uav1": [], "uav2": []}, "t": 1791889808.36}
+[gcs] [INFO] [1791889814.359289491] [gcs_coordinator]: plan -> uav2: seq 5 run (5 lanes, 1 queue items)
+[gcs] [INFO] [1791889814.359492007] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 253.0, "updated": ["uav2"], "routes": {"uav1": [], "uav2": [2]}, "t": 1791889814.36}
+[gcs] [INFO] [1791889816.359019036] [gcs_coordinator]: plan -> uav2: seq 6 run (5 lanes, 0 queue items)
+[gcs] [INFO] [1791889816.359188741] [gcs_coordinator]: {"kind": "claimed", "uav": "uav2", "gid": 2, "t": 1791889816.36}
+[gcs] [INFO] [1791889816.359304776] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav2"], "routes": {"uav1": [], "uav2": []}, "t": 1791889816.36}
+[gcs] [INFO] [1791889848.359037449] [gcs_coordinator]: {"kind": "claimed", "uav": "uav2", "gid": 3, "t": 1791889848.36}
+[gcs] [INFO] [1791889905.358921970] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 4, "t": 1791889905.36}
+[gcs] [INFO] [1791889964.358916105] [gcs_coordinator]: {"kind": "claimed", "uav": "uav2", "gid": 5, "t": 1791889964.36}
+[gcs] [INFO] [1791889974.359412038] [gcs_coordinator]: plan -> uav1: seq 7 run (6 lanes, 1 queue items)
+[gcs] [INFO] [1791889974.359598825] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 144.5, "updated": ["uav1"], "routes": {"uav1": [6], "uav2": []}, "t": 1791889974.36}
+[gcs] [INFO] [1791889986.359201458] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 7, "t": 1791889986.36}
+[gcs] [INFO] [1791889989.359043726] [gcs_coordinator]: plan -> uav1: seq 8 run (6 lanes, 0 queue items)
+[gcs] [INFO] [1791889989.359218160] [gcs_coordinator]: {"kind": "claimed", "uav": "uav2", "gid": 6, "t": 1791889989.36}
+[gcs] [INFO] [1791889989.359338404] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav1"], "routes": {"uav1": [], "uav2": []}, "t": 1791889989.36}
+[gcs] [INFO] [1791890011.358971789] [gcs_coordinator]: {"kind": "rejected", "uav": "uav2", "gid": 6, "why": "no confirmed track within 3 m at the refine altitude", "t": 1791890011.36}
+[gcs] [INFO] [1791890044.358974094] [gcs_coordinator]: {"kind": "claimed", "uav": "uav2", "gid": 8, "t": 1791890044.36}
+[gcs] [INFO] [1791890080.358950929] [gcs_coordinator]: {"kind": "claimed", "uav": "uav1", "gid": 9, "t": 1791890080.36}
+[gcs] [INFO] [1791890097.359287794] [gcs_coordinator]: plan -> uav1: seq 9 run (5 lanes, 0 queue items)
+[gcs] [INFO] [1791890097.359564128] [gcs_coordinator]: plan -> uav2: seq 10 run (3 lanes, 1 queue items)
+[gcs] [INFO] [1791890097.359727282] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 23.1, "updated": ["uav1", "uav2"], "routes": {"uav1": [], "uav2": [10]}, "t": 1791890097.36}
+[gcs] [INFO] [1791890121.358976621] [gcs_coordinator]: plan -> uav2: seq 11 run (3 lanes, 0 queue items)
+[gcs] [INFO] [1791890121.359147329] [gcs_coordinator]: {"kind": "allocated", "makespan_s": 0.0, "updated": ["uav2"], "routes": {"uav1": [], "uav2": []}, "t": 1791890121.36}
+[gcs] [INFO] [1791890122.358977669] [gcs_coordinator]: plan -> uav1: seq 12 final (5 lanes, 0 queue items)
+[gcs] [INFO] [1791890122.359146393] [gcs_coordinator]: plan -> uav2: seq 13 final (3 lanes, 0 queue items)
+[gcs] [INFO] [1791890122.359287826] [gcs_coordinator]: {"kind": "done", "t": 1791890122.36}
+[gcs] Traceback (most recent call last):
+[gcs]   File "/home/niat/rescueswarm_sim/scripts/gcs_coordinator.py", line 144, in <module>
+[gcs]     main()
+[gcs]   File "/home/niat/rescueswarm_sim/scripts/gcs_coordinator.py", line 130, in main
+[gcs]     rclpy.spin(n)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[gcs]     executor.spin_once()
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 812, in spin_once
+[gcs]     self._spin_once_impl(timeout_sec)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 801, in _spin_once_impl
+[gcs]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 784, in wait_for_ready_callbacks
+[gcs]     return next(self._cb_iter)
+[gcs]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 657, in _wait_for_ready_callbacks
+[gcs]     wait_set = _rclpy.WaitSet(
+[gcs] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130

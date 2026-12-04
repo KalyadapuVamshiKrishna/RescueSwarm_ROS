@@ -1,0 +1,185 @@
+{
+ "name": "gen_shape_2_launch_203_people_11_dist_100_0_bearing_270_0_layout_clustered",
+ "created": "2026-10-11 19:19:49",
+ "axes": {
+  "shape": 2,
+  "launch": 203,
+  "people": 11,
+  "n": 10,
+  "layout": "clustered",
+  "area_ha": 10.0,
+  "irr": 0.67,
+  "stretch": 1.61,
+  "dist_req": 100.0,
+  "dist": 100.0,
+  "bearing": 270.0,
+  "min_spacing": 10.0,
+  "edge_margin": 3.0,
+  "spec": "shape=2,launch=203,people=11,dist=100.0,bearing=270.0,layout=clustered"
+ },
+ "home": {
+  "lat": -35.363262,
+  "lon": 149.165237
+ },
+ "spawns": {
+  "uav1": [
+   0.69,
+   -1.02
+  ],
+  "uav2": [
+   0.1,
+   0.93
+  ]
+ },
+ "launch": {
+  "grid_ft": 12.0,
+  "seed": "203",
+  "radius_m": 0.7925
+ },
+ "area_m2": 100000.7,
+ "polygon": [
+  [
+   -99.75,
+   -86.99
+  ],
+  [
+   -100.05,
+   12.0
+  ],
+  [
+   -114.86,
+   91.01
+  ],
+  [
+   -149.02,
+   191.78
+  ],
+  [
+   -253.39,
+   188.07
+  ],
+  [
+   -377.99,
+   133.91
+  ],
+  [
+   -434.01,
+   96.53
+  ],
+  [
+   -404.23,
+   -16.64
+  ],
+  [
+   -370.81,
+   -130.21
+  ],
+  [
+   -349.24,
+   -170.91
+  ],
+  [
+   -218.0,
+   -194.48
+  ],
+  [
+   -145.44,
+   -178.45
+  ]
+ ],
+ "humans": [
+  {
+   "name": "human_1",
+   "x": -262.96,
+   "y": 116.34,
+   "yaw": 1.661
+  },
+  {
+   "name": "human_2",
+   "x": -317.43,
+   "y": 100.49,
+   "yaw": 2.643
+  },
+  {
+   "name": "human_3",
+   "x": -170.27,
+   "y": 136.93,
+   "yaw": 2.637
+  },
+  {
+   "name": "human_4",
+   "x": -217.03,
+   "y": 124.36,
+   "yaw": 3.802
+  },
+  {
+   "name": "human_5",
+   "x": -291.36,
+   "y": 77.49,
+   "yaw": 1.695
+  },
+  {
+   "name": "human_6",
+   "x": -313.75,
+   "y": -11.32,
+   "yaw": 6.058
+  },
+  {
+   "name": "human_7",
+   "x": -199.55,
+   "y": 155.06,
+   "yaw": 3.118
+  },
+  {
+   "name": "human_8",
+   "x": -250.73,
+   "y": 107.24,
+   "yaw": 3.878
+  },
+  {
+   "name": "human_9",
+   "x": -180.22,
+   "y": 125.75,
+   "yaw": 1.16
+  },
+  {
+   "name": "human_10",
+   "x": -235.93,
+   "y": 140.84,
+   "yaw": 1.683
+  }
+ ],
+ "plan": {
+  "count": 2,
+  "lane_m": 30.0,
+  "overshoot_m": 6.0,
+  "alts": {
+   "uav1": 20.0,
+   "uav2": 25.0
+  }
+ },
+ "checks": {
+  "planned_coverage_pct": 100.0,
+  "path_outside_area_pct": 4.7,
+  "path_km": [
+   1.73,
+   1.72
+  ],
+  "survivors_per_drone": [
+   9,
+   1
+  ],
+  "launch_outside": true,
+  "launch_dist_m": 100.0,
+  "compactness": 0.895,
+  "aspect": 1.12,
+  "axis_deg": -84.2
+ },
+ "humans_params": {
+  "n": 10,
+  "layout": "clustered",
+  "min_spacing": 10.0,
+  "edge_margin": 3.0,
+  "home_clear": 0
+ }
+}

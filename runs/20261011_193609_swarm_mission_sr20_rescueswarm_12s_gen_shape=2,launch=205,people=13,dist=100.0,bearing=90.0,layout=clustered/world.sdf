@@ -1,0 +1,195 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="iris_runway">
+    <physics name="1ms" type="ignore">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"
+      name="gz::sim::systems::Physics">
+    </plugin>
+    <plugin
+      filename="gz-sim-sensors-system"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system"
+      name="gz::sim::systems::UserCommands">
+    </plugin>
+    <plugin filename="gz-sim-scene-broadcaster-system"
+      name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+    <plugin filename="gz-sim-imu-system"
+      name="gz::sim::systems::Imu">
+    </plugin>
+    <plugin filename="gz-sim-navsat-system"
+      name="gz::sim::systems::NavSat">
+    </plugin>
+
+    <scene>
+      <ambient>1.0 1.0 1.0</ambient>
+      <background>0.8 0.8 0.8</background>
+      <sky></sky>
+    </scene>
+
+    <spherical_coordinates>
+      <latitude_deg>-35.363262</latitude_deg>
+      <longitude_deg>149.165237</longitude_deg>
+      <elevation>584</elevation>
+      <heading_deg>0</heading_deg>
+      <surface_model>EARTH_WGS84</surface_model>
+    </spherical_coordinates>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.8 0.8 0.8 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="axes">
+      <static>1</static>
+      <link name="link">
+        <visual name="r">
+          <cast_shadows>0</cast_shadows>
+          <pose>5 0 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>10 0.01 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>1 0 0 0.8</ambient>
+            <diffuse>1 0 0 0.8</diffuse>
+            <emissive>1 0 0 0.8</emissive>
+            <specular>0.5 0.5 0.5 0.8</specular>
+          </material>
+        </visual>
+        <visual name="g">
+          <cast_shadows>0</cast_shadows>
+          <pose>0 5 0.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.01 10 0.01</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 1 0 0.8</ambient>
+            <diffuse>0 1 0 0.8</diffuse>
+            <emissive>0 1 0 0.8</emissive>
+            <specular>0.5 0.5 0.5 0.8</specular>
+          </material>
+        </visual>
+        <visual name="b">
+          <cast_shadows>0</cast_shadows>
+          <pose>0 0 5.1 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.01 0.01 10</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0 0 1 0.8</ambient>
+            <diffuse>0 0 1 0.8</diffuse>
+            <emissive>0 0 1 0.8</emissive>
+            <specular>0.5 0.5 0.5 0.8</specular>
+          </material>
+        </visual>
+        <sensor name="navsat_sensor" type="navsat">
+          <always_on>1</always_on>
+          <update_rate>1</update_rate>
+        </sensor>
+      </link>
+    </model>
+    
+<include>
+  <uri>model://rescueswarm_quad</uri>
+  <pose degrees="true">0.83 -0.41 0.32 0 0 90</pose>
+</include>
+
+<include>
+  <uri>model://rescueswarm_quad_2</uri>
+  <pose degrees="true">-0.99 -0.98 0.32 0 0 90</pose>
+</include>
+
+    <include>
+      <uri>model://runway</uri>
+      <pose degrees="true">-29 545 0 0 0 363</pose>
+    </include>
+
+    <!--
+    <include>
+      <uri>model://rescueswarm_quad</uri>
+      <pose degrees="true">0 0 0.32 0 0 90</pose>
+    </include>
+    -->
+
+    <!--
+    <include>
+      <uri>model://iris_with_gimbal_2</uri>
+      <pose degrees="true">5 0 0.195 0 0 90</pose>
+    </include>
+    -->
+      <!-- 10 Static Humans distributed across a ~316x316m (10 Hectare) area -->
+
+    <!-- SCENARIO: 10 static humans (shape=2,launch=205,people=13,dist=100.0,bearing=90.0,layout=clustered) -->
+  <include>
+    <name>human_1</name>
+    <uri>model://human_static</uri>
+    <pose>242.36 99.38 0 0 0 2.282</pose>
+  </include>
+  <include>
+    <name>human_2</name>
+    <uri>model://human_static</uri>
+    <pose>257.30 157.18 0 0 0 5.880</pose>
+  </include>
+  <include>
+    <name>human_3</name>
+    <uri>model://human_static</uri>
+    <pose>275.24 146.80 0 0 0 6.058</pose>
+  </include>
+  <include>
+    <name>human_4</name>
+    <uri>model://human_static</uri>
+    <pose>279.24 173.28 0 0 0 3.731</pose>
+  </include>
+  <include>
+    <name>human_5</name>
+    <uri>model://human_static</uri>
+    <pose>287.36 155.02 0 0 0 4.074</pose>
+  </include>
+  <include>
+    <name>human_6</name>
+    <uri>model://human_static</uri>
+    <pose>207.63 155.60 0 0 0 3.070</pose>
+  </include>
+  <include>
+    <name>human_7</name>
+    <uri>model://human_static</uri>
+    <pose>296.94 77.69 0 0 0 1.305</pose>
+  </include>
+  <include>
+    <name>human_8</name>
+    <uri>model://human_static</uri>
+    <pose>308.20 152.89 0 0 0 4.963</pose>
+  </include>
+  <include>
+    <name>human_9</name>
+    <uri>model://human_static</uri>
+    <pose>276.12 79.79 0 0 0 1.378</pose>
+  </include>
+  <include>
+    <name>human_10</name>
+    <uri>model://human_static</uri>
+    <pose>300.85 117.42 0 0 0 5.844</pose>
+  </include>
+</world>
+</sdf>

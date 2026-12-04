@@ -1,0 +1,50 @@
+scenario gen_shape_2_launch_205_people_13_dist_100_0_bearing_90_0_layout_clustered: 10 survivors, 10.0 ha, layout clustered
+== DETECTIONS (world frame)
+survivor   found by     best err m
+human_1    uav1+uav2          0.08
+human_2    uav1+uav2          0.09
+human_3    uav1+uav2          0.09
+human_4    uav1+uav2          0.16
+human_5    uav1+uav2          0.03
+human_6    uav1+uav2          0.09
+human_7    uav1               0.10
+human_8    uav1+uav2          0.04
+human_9    uav1               0.04
+human_10   uav1               0.11
+
+found 10/10 | seen by both drones: 7 | false positives: 2 [('uav2', 230.0, 118.8), ('uav2', 223.5, 122.2)]
+geolocation (best per survivor): mean 0.08 m, max 0.16 m, within 1 m: 10/10
+  uav1: 10 survivors confirmed
+  uav2: 7 survivors confirmed
+
+== DELIVERIES (release point vs true position)
+human_1    uav1 0.07 m
+human_2    uav2 0.08 m
+human_3    uav1 0.10 m
+human_4    uav2 0.04 m
+human_5    uav2 0.01 m
+human_6    uav1 0.12 m
+human_7    uav1 0.10 m
+human_8    uav2 0.04 m
+human_9    uav1 0.18 m
+human_10   uav1 0.12 m
+
+delivered 10/10 | delivered more than once: 0 | deliveries to nobody: 0
+drop error: mean 0.09 m, max 0.18 m, within 1 m: 10/10
+  uav1: 6 deliveries
+  uav2: 4 deliveries
+== GCS COORDINATOR
+FLOW: no barrier (each drone goes on to deliveries when its own lanes are done; immediate delivery inside its own rows)
+mission (start -> last release): 8.1 min wall / 6.4 min sim
+first release at +114 s wall; releases per drone: uav1 6, uav2 4
+  uav1: last release +352 s, last lane finished +292 s
+  uav2: last release +483 s, last lane finished +260 s
+  (a drone is only idle once BOTH its lanes and its deliveries are finished: compare the two columns)
+immediate deliveries (a drone claimed its own detection): 6 of 10 releases
+lane steals: 1  uav2 took uav1-6 from uav1
+SURVEY STOPPED at +319 s: all 10 survivors found, 2 unflown lane(s) skipped
+reload trips in the last allocation: 0 | allocations made: 17 | final state: done
+REJECTED  target 11 refused by uav2: no confirmed track within 3 m at the refine altitude
+REJECTED  target 11 refused by uav2: no confirmed track within 3 m at the refine altitude
+REJECTED  target 12 refused by uav2: no confirmed track within 3 m at the refine altitude
+REJECTED  target 12 refused by uav2: no confirmed track within 3 m at the refine altitude

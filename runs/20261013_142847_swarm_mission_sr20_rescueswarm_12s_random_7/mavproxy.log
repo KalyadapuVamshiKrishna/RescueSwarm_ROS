@@ -1,0 +1,64 @@
+Connect tcp:127.0.0.1:5760 source_system=255
+Connect tcp:127.0.0.1:5770 source_system=255
+Log Directory: /home/niat/rescueswarm_sim/runs/20261013_142847_swarm_mission_sr20_rescueswarm_12s_random_7
+Telemetry log: /home/niat/rescueswarm_sim/runs/20261013_142847_swarm_mission_sr20_rescueswarm_12s_random_7/flight.tlog
+Waiting for heartbeat from tcp:127.0.0.1:5760
+Detected vehicle 1:1 on link 0
+online system 1
+STABILIZE> Mode STABILIZE
+
+
+Init ArduCopter V4.8.0-dev (9165d224)
+
+Free RAM: 524288
+Booting 0/0
+Firmware change: erasing EEPROM...
+done.
+0 0 0 AP_Logger_File: buffer size=204800
+Detected vehicle 2:1 on link 1
+AP: RCInput: decoding UDP (Pulses)
+AP: Calibrating barometer
+AP: Initialising ArduPilot
+AP: ArduCopter V4.8.0-dev (9165d224)
+AP: e6e18bdfd0584fe8866b9c274d29953a
+AP: Frame: QUAD/X
+Received 1406 parameters (ftp)
+Saved 1406 parameters to /home/niat/rescueswarm_sim/runs/20261013_142847_swarm_mission_sr20_rescueswarm_12s_random_7/mav.parm
+Saved 1406 defaults to /home/niat/rescueswarm_sim/runs/20261013_142847_swarm_mission_sr20_rescueswarm_12s_random_7/defaults.parm
+AP: Barometer 1 calibration complete
+AP: Barometer 2 calibration complete
+fence present
+AP: ArduPilot Ready
+Flight battery 100 percent
+AP: RC7: SaveWaypoint LOW
+AP: EKF3 IMU0 initialised
+AP: EKF3 IMU1 initialised
+AP: AHRS: EKF3 active
+Detected vehicle 1:191 on link 0
+Detected vehicle 1:191 on link 1
+AP: EKF3 IMU1 tilt alignment complete
+AP: EKF3 IMU0 tilt alignment complete
+AP: EKF3 IMU1 MAG0 initial yaw alignment complete
+AP: EKF3 IMU0 MAG0 initial yaw alignment complete
+AP: GPS 1: probing for u-blox at 230400 baud
+AP: GPS 1: detected u-blox
+AP: EKF3 IMU0 origin set
+AP: Field Elevation Set: 584m
+AP: EKF3 IMU1 origin set
+AP: EKF3 IMU1 is using GPS
+AP: EKF3 IMU0 is using GPS
+GUIDED> Mode GUIDED
+AP: Arming motors
+ARMED
+Arming checks disabled
+AP: EKF3 IMU1 MAG0 in-flight yaw alignment complete
+AP: EKF3 IMU0 MAG0 in-flight yaw alignment complete
+height 15
+Flight battery 100 percent
+Flight battery 100 percent
+height 25
+Flight battery 100 percent
+Flight battery 100 percent
+Flight battery 100 percent
+Flight battery 100 percent
+RTL> Mode RTL
