@@ -57,6 +57,11 @@ propulsion:
   # the table's throttle % = (PWM - 1100) / (1940 - 1100) (not stated on the sheet).
   pwm_min_us: 1100
   pwm_max_us: 1940
+  # ArduPilot output range, fractions of the PWM range (default, 4.7.3):
+  # armed idle, lowest flying output, highest output used.
+  spin_arm: 0.10                      # MOT_SPIN_ARM
+  spin_min: 0.15                      # MOT_SPIN_MIN
+  spin_max: 0.95                      # MOT_SPIN_MAX
   # Rotation, ArduPilot quad X order: motor 1 front-right CCW, 2 rear-left CCW,
   # 3 front-left CW, 4 rear-right CW (ArduPilot standard, not a choice).
 
