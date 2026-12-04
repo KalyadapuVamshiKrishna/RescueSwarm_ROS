@@ -26,7 +26,7 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 4. [x] Drone spawned on the launch grid of a Phase 3 world, SITL home = world origin; SITL GPS vs Gazebo 9 mm
 5. [x] `rs_interfaces/Detection`; `rs_detector` geotag (pixel -> ground lat/lon) + oracle mode
 6. [x] Launch file: gz + SITL + MAVROS + bridge + detector for one drone
-7. [x] Acceptance (oracle): PASS x3, max 14.7-19.5 cm (`results/phase4/acceptance_20261204_184858/`); overlays OK
+7. [x] Acceptance (oracle): PASS x3, max 14.7-19.5 cm (`results/phase4/acceptance_20261204_184858/`); overlays OK. Regression with the camera on: Phase 2 PASS (`results/phase2/acceptance_20261204_185314/`), Phase 3 PASS (`results/phase3/acceptance_20261204_181710/`)
 8. [ ] YOLO mode (needs weights path), recall/precision on a scripted pass
 9. [~] Learning note (part 1 written), PROGRESS; stop for OK after YOLO
 
