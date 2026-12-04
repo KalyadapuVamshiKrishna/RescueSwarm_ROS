@@ -5,11 +5,11 @@
 | Component | Spec says |
 |---|---|
 | OS | Ubuntu 22.04 (Jammy) — lab PC |
-| ROS 2 | **Humble**, apt, `/opt/ros/humble` (decided 2026-12-04; the original spec said Jazzy/24.04) |
+| ROS 2 | **Humble**, apt, `/opt/ros/humble`. No Jazzy-only features (Humble also matches the Jetson: JetPack 6.2 = Ubuntu 22.04) |
 | Gazebo | Harmonic 8.x; `export GZ_VERSION=harmonic` in `~/.bashrc` |
-| ArduPilot | latest Copter stable tag = the version flashed on the Pixhawk 6C; Phase 0 records it |
+| ArduPilot | latest Copter stable tag matching the Pixhawk 6C firmware, as a **git worktree under `third_party/`** (gitignored). `~/ardupilot` is a dev build: leave it as is |
 | ardupilot_gazebo | `main`, built for Harmonic |
-| Bridges | ros_gz for Humble + Harmonic (camera, clock); `ros-humble-mavros` + GeographicLib, one MAVROS per drone |
+| Bridges | `ros-humble-ros-gzharmonic` from the Gazebo apt repo (camera, clock; Phase 0 verifies the name); `ros-humble-mavros` + `ros-humble-mavros-extras` + GeographicLib, one MAVROS per drone. apt installs need sudo: Vamshi runs them |
 | GPU | RTX 5060 Ti 16 GB, shared |
 
 Check what is actually installed with `scripts/check_env.sh`; record the

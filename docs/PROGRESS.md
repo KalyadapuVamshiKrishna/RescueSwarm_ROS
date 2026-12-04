@@ -4,23 +4,20 @@ Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project mo
 
 ## Current phase
 Phase 0 — Audit and fresh workspace. Status: not started
-Today's step: re-export the updated spec, then start Phase 0.
+Today's step: free disk space, then start Phase 0.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
 |---|---|---|---|
 | — | | | |
 
-Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 10),
+Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
 (planned at the start of Phase 0)
 
 ## Open blockers
-- **Spec update pending.** Vamshi is updating the spec doc for Humble. When
-  that's done, re-export it to `docs/SIM_SPEC.md`. Until then, the decisions
-  below override the spec's Section 3 (Jazzy/24.04) and Section 1 ("new empty folder").
 - **MAVROS not installed** for Humble (needed in Phase 1: `ros-humble-mavros`).
   Installing it needs `sudo apt install`, so ask before doing it.
 - **ArduPilot checkout is a dev build** (`ArduPilot-4.6.0-beta1-8629-g9165d22419`),

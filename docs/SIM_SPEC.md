@@ -1,4 +1,4 @@
-<!-- Exported from the Claude doc "RescueSwarm Simulation — Build Spec for Claude Code" (https://claude.ai/artifact/WMmLNM7e4hbafAgongWuTi), rev 10, 2026-12-04. The doc is the master copy; re-export this file when it changes. -->
+<!-- Exported from the Claude doc "RescueSwarm Simulation — Build Spec for Claude Code" (https://claude.ai/artifact/WMmLNM7e4hbafAgongWuTi), rev 21, 2026-12-04. The doc is the master copy; re-export this file when it changes. -->
 
 # RescueSwarm Simulation — Build Spec for Claude Code
 
@@ -87,26 +87,26 @@ These tables are the starting values for `config/drone.yaml` and `config/mission
 
 ## 3. Target environment
 
-Everything is built on the lab PC: Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic. This is the pairing ROS recommends for Jazzy and the Gazebo version ArduPilot's own guide recommends. Phase 0 checks what's already installed and reuses it if it's healthy.
+Everything is built on the lab PC: Ubuntu 22.04, ROS 2 Humble, Gazebo Harmonic 8.15. Decided 4 Dec 2026: stay on Humble. Jazzy can't be installed from apt on 22.04, and upgrading a shared lab PC would disrupt teammates' projects. Humble also matches the Jetson (JetPack 6.2 is Ubuntu 22.04), so code written here carries over. Phase 0 checks what's already installed and reuses it if it's healthy.
 
 | Component | Version / source | Note |
 |---|---|---|
-| OS | Ubuntu 24.04 (Noble) | Lab PC, Linux side of a dual boot |
-| ROS 2 | Jazzy (apt, `/opt/ros/jazzy`) | Don't switch to Lyrical; ArduPilot tooling targets Jazzy and Humble |
+| OS | Ubuntu 22.04 (Jammy) | Lab PC, Linux side of a dual boot |
+| ROS 2 | Humble (apt, `/opt/ros/humble`) | Don't switch to Lyrical; ArduPilot tooling supports Humble. Jazzy features are off limits. |
 | Gazebo | Harmonic (8.15.0 already installed) | `export GZ_VERSION=harmonic` in `~/.bashrc` |
-| ArduPilot | Latest Copter stable tag | Phase 0 records the exact tag. Use the copter version that will be flashed on the Pixhawk 6C. |
+| ArduPilot | Latest Copter stable tag | ~/ardupilot is a dev build. Leave it as is and check out the latest stable Copter tag in a separate git worktree under third_party/. Record the tag, and match the firmware flashed on the Pixhawk 6C. |
 | ardupilot_gazebo | `main`, built for Harmonic | Already built on the lab PC; Phase 0 verifies it |
-| ROS to Gazebo bridge | `ros-jazzy-ros-gz` | Camera images and clock into ROS |
-| ROS to ArduPilot | `ros-jazzy-mavros` + GeographicLib datasets | One MAVROS per drone, namespaced |
+| ROS to Gazebo bridge | `ros-humble-ros-gzharmonic` | Camera images and clock into ROS. Comes from the Gazebo apt repo, not packages.ros.org; Phase 0 verifies the package name. |
+| ROS to ArduPilot | `ros-humble-mavros` and `ros-humble-mavros-extras` + GeographicLib datasets | One MAVROS per drone, namespaced. Not installed yet; the apt install needs sudo, so Vamshi runs it. |
 | GPU | NVIDIA RTX 5060 Ti, 16 GB | Shared with other teams; camera rendering needs it |
 
 **Machine constraints**
 
 - The lab PC account is shared with teammates on unrelated projects (Isaac Sim, LeRobot, humanoid). Don't touch their folders, environments or running processes.
 
-- The Linux partition has very little free space. Keep logs out of git, cap rosbag recording (off by default), and add a cleanup command for `results/`.
+- The Linux partition was 94% full with 25 GB free on 4 Dec 2026. Report sizes before big builds and stop any build or batch if free space drops below 10 GB (proposed). Keep logs out of git, cap rosbag recording (off by default), and add a cleanup command for `results/`.
 
-- Vamshi's laptop (Windows 11, WSL2 Ubuntu 24.04) has no GPU rendering in WSL2. It can run SITL-only work and runs with cameras turned off. Anything with a camera runs on the lab PC.
+- Vamshi's laptop (Windows 11, WSL2 Ubuntu 24.04) has no GPU rendering in WSL2. It can run SITL-only work and runs with cameras turned off. Anything with a camera runs on the lab PC. All code targets Humble, so don't use features that only exist in Jazzy.
 
 ## 4. Architecture
 
@@ -354,13 +354,11 @@ Phase 2 can't start until the first five items are filled in. The rest are neede
 
 ## Sources
 
-- ROS 2 Jazzy release notes: recommended Gazebo is Harmonic
+- [ros_gz: ROS and Gazebo version pairings (Humble with Harmonic)](https://github.com/gazebosim/ros_gz)
 
-- ArduPilot: ROS 2 with Gazebo (Harmonic recommended)
+- [ArduPilot: ROS 2 with Gazebo](https://ardupilot.org/dev/docs/ros2-gazebo.html)
 
-- ArduPilot: Using SITL with Gazebo
+- [ArduPilot: Using SITL with Gazebo](https://ardupilot.org/dev/docs/sitl-with-gazebo.html)
 
-- ardupilot_gazebo plugin
-
-- ros_gz version pairings
+- [ardupilot_gazebo plugin (Harmonic on Ubuntu 22.04)](https://github.com/ArduPilot/ardupilot_gazebo)
 

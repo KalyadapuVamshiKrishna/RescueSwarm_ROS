@@ -100,10 +100,12 @@ so, and the change is logged in PROGRESS.md.
   850 mm, MN5008, Tattu) or anything from the old setup in `~/rescueswarm_old`
   (reference only; never edit it).
 - **Shared lab PC.** No `sudo apt upgrade`, no global `pip install`, nothing
-  changed outside `~/rescueswarm_sim`, `~/ardupilot`, `~/ardupilot_gazebo`
-  without asking. Never touch teammates' folders, environments or processes.
-  Check free disk before big builds; keep logs, rosbags, generated files and
-  weights out of git; rosbag off by default.
+  changed outside `~/rescueswarm_sim` without asking. `~/ardupilot` stays as
+  is; our ArduPilot is a stable-tag worktree in `third_party/`. Any
+  `sudo apt install` is a command for Vamshi to run. Never touch teammates'
+  folders, environments or processes. Report sizes before big builds and stop
+  if free disk drops below 10 GB (proposed); keep logs, rosbags, generated
+  files and weights out of git; rosbag off by default.
 - **Python.** Project venv at `.venv`, made with `--system-site-packages`,
   with `numpy<2` pinned (apt `cv_bridge` is built for NumPy 1.x).
 - **Headless-capable.** Every run must work with `gz sim -s` (no GUI) as well

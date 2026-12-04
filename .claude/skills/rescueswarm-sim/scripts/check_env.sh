@@ -14,10 +14,14 @@ SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ROOT="${RS_PROJECT_ROOT:-$(cd "$SKILL_DIR/../../.." && pwd)}"
 EXPECT_ROS="${RS_EXPECT_ROS:-humble}"   # decided 2026-12-04: build on Humble
 EXPECT_GZ_MAJOR="${RS_EXPECT_GZ_MAJOR:-8}"
-AP_DIR="${ARDUPILOT_DIR:-$HOME/ardupilot}"
+AP_DIR="${ARDUPILOT_DIR:-}"
+if [ -z "$AP_DIR" ]; then   # spec: stable-tag worktree under third_party/, else the dev checkout
+  AP_DIR=$(ls -d "$ROOT"/third_party/ardupilot* 2>/dev/null | head -1)
+  [ -z "$AP_DIR" ] && AP_DIR="$HOME/ardupilot"
+fi
 APG_DIR="${ARDUPILOT_GAZEBO_DIR:-$HOME/ardupilot_gazebo}"
 DISK_WARN="${RS_DISK_WARN_GB:-20}"   # below this: be careful with builds/bags
-DISK_FAIL="${RS_DISK_FAIL_GB:-8}"    # below this: colcon/ArduPilot builds may fail
+DISK_FAIL="${RS_DISK_FAIL_GB:-10}"   # spec Section 3: stop builds/batches below 10 GB (proposed)
 FAILS=0
 
 ok()   { printf 'OK    %s\n' "$*"; }
@@ -46,7 +50,7 @@ else
   else warn "ROS is not sourced in this shell. Run: source /opt/ros/<distro>/setup.bash"; fi
   for d in /opt/ros/*; do
     if [ -d "$d/share/mavros" ]; then ok "MAVROS present for $(basename "$d")"
-    else warn "MAVROS not installed for $(basename "$d") (needed from Phase 1: ros-$(basename "$d")-mavros)"; fi
+    else warn "MAVROS not installed for $(basename "$d") (needed from Phase 1; Vamshi runs: sudo apt install ros-$(basename "$d")-mavros ros-$(basename "$d")-mavros-extras)"; fi
     if [ -d "$d/share/ros_gz_bridge" ]; then ok "ros_gz bridge present for $(basename "$d")"
     else warn "ros_gz bridge not installed for $(basename "$d") (needed from Phase 4)"; fi
   done
@@ -70,10 +74,10 @@ grep -q 'GZ_VERSION=harmonic' "$HOME/.bashrc" 2>/dev/null \
   || warn "~/.bashrc does not export GZ_VERSION=harmonic (new terminals won't have it)"
 
 hdr "ArduPilot"
-if [ -d "$AP_DIR/.git" ]; then
+if [ -e "$AP_DIR/.git" ]; then
   tag=$(git -C "$AP_DIR" describe --tags 2>/dev/null)
   ok "ArduPilot checkout at $AP_DIR: $tag"
-  case "$tag" in *beta*|*-g[0-9a-f]*) warn "That is not a clean Copter stable tag. Phase 0 records/chooses the tag matching the Pixhawk 6C firmware.";; esac
+  case "$tag" in *beta*|*-g[0-9a-f]*) warn "That is not a clean Copter stable tag. The project should use a stable-tag worktree in third_party/ (Phase 0).";; esac
   if ls "$AP_DIR"/build/sitl/bin/arducopter >/dev/null 2>&1; then ok "SITL binary built (build/sitl/bin/arducopter)"
   else warn "SITL binary not built yet (./waf configure --board sitl && ./waf copter)"; fi
 else
