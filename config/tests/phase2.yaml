@@ -1,0 +1,20 @@
+# Phase 2 acceptance test (SIM_SPEC Section 5, Phase 2 "Done when").
+# Thresholds marked (proposed) come from the spec, which marks them proposed.
+drone: drone1
+hover_alt_m: 20.0              # (proposed) same height as Phase 1
+hover_check_s: 60              # spec: "Hover holds 60 s"
+hover_settle_s: 10             # (proposed) wait after reaching altitude before measuring
+max_hover_drift_m: 1.0         # spec (proposed): under 1 m drift, no wind
+max_hover_throttle_error_pp: 5 # spec (proposed): within 5 percentage points of datasheet prediction
+step_m: 5.0                    # spec: 5 m step in position
+step_direction: north          # (proposed)
+step_record_s: 20              # (proposed) record this long after the step command
+# "Settles without oscillation" made measurable (proposed):
+step_max_overshoot_m: 0.25     #   overshoot under 5 % of the step
+step_settle_band_m: 0.25       #   settled = stays within this of the target
+step_max_error_sign_changes: 1 #   error crosses zero at most once (no ringing)
+timeouts_s:
+  gazebo_start: 60
+  ready_to_arm: 120
+  climb: 60
+  land: 120

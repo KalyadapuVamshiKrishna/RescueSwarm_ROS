@@ -1,0 +1,107 @@
+# RescueSwarm drone: the single source of truth for physical numbers
+# (SIM_SPEC Section 2, "Drone" table). Both aircraft are identical.
+#
+# tools/gen_model.py  -> Gazebo model   (generated/models/rs_quad_<drone>/)
+# tools/gen_params.py -> ArduPilot params (generated/params/<drone>.parm)
+# Change the drone = edit this file, regenerate. Never edit generated files.
+#
+# Status words used below:
+#   confirmed    spec Section 2 says Confirmed
+#   given        Vamshi gave it (date), not yet measured on the built drone
+#   provisional  a stand-in Vamshi chose until the real value is measured
+#   datasheet    copied from a manufacturer datasheet
+#   default      ArduPilot 4.7.3 default, kept on purpose
+#   proposed     Claude's suggestion; Vamshi may change it (listed in PROGRESS.md)
+#   derived      computed by tools/drone_model.py from the values here (not stored)
+
+airframe:
+  frame: quad_x                       # confirmed (X quadcopter)
+  # Motor-to-motor diagonal. given: Vamshi 2026-12-04, "arm to arm diagonal
+  # length is 471.127 mm", confirmed as motor-to-motor.
+  # RE-CHECK: adjacent motors are then 471.127/sqrt(2) = 333 mm apart, less
+  # than the 559 mm prop diameter, so real props would overlap.
+  motor_diagonal_m: 0.471127
+  centre_plate_m: [0.22, 0.22]        # confirmed: 220 x 220 mm carbon plate
+  # Ground to the underside of the rest box. proposed until measured; sets
+  # the 4 landing-leg contacts at the plate corners.
+  landing_gear_height_m: 0.25
+
+mass:
+  # All-up weight used by the sim. provisional (Vamshi 2026-12-04): the
+  # Hobbywing recommended takeoff weight, 2.2 kg per axis x 4 = 8.8 kg, so the
+  # sim flies at the motors' recommended limit. Expected real AUW ~8 kg;
+  # weigh the built drone with and without kits and replace this.
+  auw_kg: 8.8
+  battery_kg: 1.5                     # given: Vamshi 2026-12-04
+  # Where the battery sits relative to the centre plate, metres (x fwd, y left,
+  # z up). Pack dimensions are not known yet, so it is a point mass.
+  battery_position_m: [0.0, 0.0, 0.0] # proposed: centred under the plate
+  # Everything that is not battery or motor+prop (frame, arms, avionics,
+  # Jetson, GNSS, camera, pod, landing gear) is lumped into one box on the
+  # centre plate: mass = auw - battery - 4 x motor_with_prop (derived).
+  rest_box_height_m: 0.10             # proposed: box is centre_plate x this height
+
+propulsion:
+  motor: Hobbywing X6 SE-280KV (integrated motor + ESC, DroneCAN)   # confirmed
+  prop: MFP 22x7.0 (the "2270")                                      # confirmed
+  prop_diameter_m: 0.5588             # datasheet: 22 in x 0.0254
+  prop_mass_kg: 0.066                 # datasheet
+  motor_with_prop_kg: 0.373           # datasheet: "weight with cable and prop 373 +/- 5 g"
+  blades_per_prop: 2                  # datasheet (MFP 22x7.0 is two-blade)
+  # Thrust/RPM/torque vs throttle, one motor, 23 V. datasheet (pasted 2026-12-04).
+  thrust_table: config/datasheets/hobbywing_x6se_280kv_mfp2207_23v.csv
+  table_voltage_v: 23.0               # datasheet test voltage
+  recommended_takeoff_kg_per_axis: 2.2  # datasheet
+  max_thrust_kg: 6.0                  # datasheet headline (table: 6.058 kg at 100 %)
+  # ESC pulse range: datasheet "operating pulse width 1100-1940 us". We assume
+  # the table's throttle % = (PWM - 1100) / (1940 - 1100) (not stated on the sheet).
+  pwm_min_us: 1100
+  pwm_max_us: 1940
+  # Rotation, ArduPilot quad X order: motor 1 front-right CCW, 2 rear-left CCW,
+  # 3 front-left CW, 4 rear-right CW (ArduPilot standard, not a choice).
+
+battery:
+  chemistry: solid-state Li-ion       # confirmed (Revogreen)
+  cells: 6                            # confirmed (6S)
+  nominal_v: 22.8                     # confirmed
+  capacity_mah: 22000                 # confirmed
+  # Failsafe and voltage-compensation voltages for this pack: To confirm.
+  # Until then gen_params leaves battery failsafe off and compensation off.
+
+flight_limits:
+  # default (Vamshi 2026-12-04: "ArduPilot defaults for now"). 4.7.3 names,
+  # in m/s and m/s^2 (4.7 renamed WPNAV_SPEED -> WPNAV_SPD etc.).
+  wp_speed_ms: 10.0                   # WPNAV_SPD
+  climb_speed_ms: 2.5                 # WPNAV_SPD_UP
+  descent_speed_ms: 1.5               # WPNAV_SPD_DN
+  wp_accel_mss: 2.5                   # WPNAV_ACC
+
+avionics:
+  # Pixhawk IMU position relative to the centre plate. proposed: at the centre.
+  imu_position_m: [0.0, 0.0, 0.0]
+
+# Settings that exist only in the simulator (how Gazebo turns rotor speed into
+# thrust). They do not describe the real aircraft; see docs/learning/phase-2.md.
+sim_model:
+  air_density_kg_m3: 1.184            # derived by hand: datasheet conditions "25 C, sea level": 101325 / (287.05 x 298.15)
+  # Each blade is a LiftDrag surface; its force acts at this fraction of the
+  # prop radius. proposed: 0.75 is the usual "representative blade station".
+  blade_cp_radius_fraction: 0.75
+  # LiftDrag shape constants kept from the ardupilot_gazebo iris (template).
+  # Only their product with the blade area matters; gen_model sizes the area
+  # so static thrust matches the datasheet.
+  liftdrag_a0_rad: 0.3
+  liftdrag_cla: 4.25
+  liftdrag_alpha_stall_rad: 1.4
+  liftdrag_cla_stall: -0.025
+  # Rotor speed controller in the ArduPilotPlugin (stands in for the ESC).
+  rotor_p_gain: 1.0                   # proposed: tracks the commanded speed within ~0.2 % at hover
+  # Largest torque the "ESC" may apply. proposed: 2 x the datasheet torque at
+  # 100 % throttle (the motor's peak torque is not on the sheet).
+  rotor_torque_limit_factor: 2.0
+  rotor_joint_damping: 0.0            # proposed: friction unknown; aerodynamic drag is modelled
+  model_spawn_yaw_deg: 90             # model +x (nose) points north, as in the iris worlds
+
+visual:
+  # Looks only; no effect on physics.
+  arm_radius_m: 0.015
