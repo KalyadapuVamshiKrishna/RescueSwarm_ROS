@@ -84,6 +84,39 @@ First moves for any problem:
 
 ## MAVROS
 
+### MAVROS keeps losing the link: `CON: Lost connection, HEARTBEAT timed out` every ~20-30 s
+- **Symptom:** connects, then 10-20 s later `WP:`/`RP:` timeouts and lost
+  heartbeat, reconnects 15-25 s later, repeats. Commands sent in the gap get
+  no answer (ack timeouts).
+- **Cause (found by measurement, 2026-12-04):** not SITL and not the link.
+  SITL kept sending (bytes kept flowing; a second listener on SITL port 5762
+  saw a heartbeat every second) and UDP failed the same way as TCP. MAVROS
+  2.17 with its default ~56 ArduPilot plugins stops handling incoming
+  messages for a while. No single plugin causes it (a plugin bisection was
+  stable for every half); with up to ~30 plugins it stays connected. Most
+  likely its 4 worker threads get tied up by plugins waiting on replies
+  (inference, not proven).
+- **Fix:** load only the plugins we need: `config/mavros_plugins.yaml`
+  (used by `sitl_mavros.launch.py`). 3-minute check and the Phase 1 test: 0 dropouts.
+  When adding a plugin, re-run `python tools/phase1_acceptance.py`.
+- **Seen:** 2026-12-04, Phase 1.
+
+### `mavros/global_position/rel_alt` (or other telemetry) never publishes
+- **Cause:** ArduPilot streams telemetry only when a client asks for it.
+  MAVProxy asks automatically; MAVROS doesn't.
+- **Fix:** call `mavros/set_stream_rate` (stream_id 0 = all) after connecting,
+  rate from `config/sim.yaml` (`mavros.stream_rate_hz`). Check with
+  `ros2 topic hz /drone1/mavros/global_position/rel_alt`.
+- **Seen:** 2026-12-04, Phase 1 (drone reached 20 m but the node never saw it).
+
+### Takeoff command refused right after arming
+- **Cause:** the vehicle was armed in STABILIZE. ArduPilot switches itself to
+  STABILIZE when it finishes booting, undoing an early GUIDED request.
+  Takeoff is only accepted in GUIDED.
+- **Fix:** set GUIDED right before each arm attempt and check it before
+  takeoff (done in `rs_drone/takeoff_land.py`).
+- **Seen:** 2026-12-04, Phase 1.
+
 ### `/droneN/mavros/state` doesn't exist; topics are `/drone1/state`, `/drone1/sys` ...
 - **Cause:** in MAVROS 2 the launch `namespace` is the whole topic prefix.
   `namespace:=drone1` puts the plugins straight under `/drone1`.

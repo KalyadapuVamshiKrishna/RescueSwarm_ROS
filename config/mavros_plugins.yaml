@@ -1,0 +1,31 @@
+# MAVROS plugins RescueSwarm loads (ROS 2 parameter file, used by
+# rs_bringup/sitl_mavros.launch.py). Everything else is switched off.
+#
+# Why a short list (found 2026-12-04, Phase 1, see TROUBLESHOOTING.md):
+# with MAVROS 2.17's default ~56 ArduPilot plugins, MAVROS stops handling
+# incoming messages ~10-20 s after connecting and drops the link for
+# ~15-25 s, repeatedly (TCP and UDP alike). No single plugin causes it; with
+# up to ~30 plugins it stays connected. Fewer plugins also means less traffic
+# on the telemetry radio later.
+#
+# Add a plugin here only when a phase needs it, then re-run the Phase 1 test.
+/**:
+  ros__parameters:
+    plugin_denylist: ['*']
+    plugin_allowlist:
+      - sys_status       # /state, /battery, set_mode service (Phase 1+)
+      - sys_time         # time sync with the flight controller
+      - command          # arming, takeoff, land commands (Phase 1+)
+      - global_position  # lat/lon, rel_alt (Phase 1+, geotagging Phase 4)
+      - local_position   # local pose and velocity (Phase 1+)
+      - home_position    # home point for RTL and reload (Phase 5)
+      - imu              # attitude for geotagging (Phase 4)
+      - param            # read/set ArduPilot parameters (Phase 2, 7)
+      - setpoint_position  # GUIDED position targets (Phase 5)
+      - setpoint_raw       # GUIDED velocity/yaw targets (Phase 5)
+      - setpoint_velocity  # GUIDED velocity targets (Phase 5)
+      - rc_io            # RC channels, manual override awareness (Phase 6)
+      - vfr_hud          # speed, heading, throttle (metrics, Phase 8)
+      - gps_status       # fix type: the RTK Fixed drop gate (Phase 5, 7)
+      - waypoint         # mission protocol, if used for search legs (Phase 5)
+      - geofence         # keep-out/keep-in areas (Phase 5)

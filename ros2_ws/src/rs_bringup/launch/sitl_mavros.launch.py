@@ -49,9 +49,15 @@ def setup(context):
         additional_env={"RS_PROJECT_ROOT": str(project.root())},
         sigterm_timeout="5", sigkill_timeout="5",
     )
+    # MAVROS's node.launch with ArduPilot's config but OUR plugin list
+    # (config/mavros_plugins.yaml): the default list makes MAVROS drop the link.
     mavros = IncludeLaunchDescription(
-        AnyLaunchDescriptionSource([FindPackageShare("mavros"), "/launch/apm.launch"]),
+        AnyLaunchDescriptionSource([FindPackageShare("mavros"), "/launch/node.launch"]),
         launch_arguments={
+            "gcs_url": "''",
+            "tgt_component": "1",
+            "pluginlists_yaml": str(project.root() / "config" / "mavros_plugins.yaml"),
+            "config_yaml": [FindPackageShare("mavros"), "/launch/apm_config.yaml"],
             "fcu_url": f"tcp://127.0.0.1:{d['mavlink_tcp_port']}",
             "tgt_system": str(d["sysid"]),
             # MAVROS 2: "namespace" is the whole topic prefix, so add "/mavros" ourselves

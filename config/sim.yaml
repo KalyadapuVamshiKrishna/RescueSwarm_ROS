@@ -5,6 +5,11 @@
 # Physical drone numbers live in drone.yaml, mission numbers in mission.yaml
 # (both created in Phase 2, when the To-confirm values arrive).
 
+mavros:
+  # ArduPilot only streams telemetry (position, attitude ...) when asked.
+  # Companion code asks for all streams at this rate after connecting.
+  stream_rate_hz: 10          # (proposed) enough for 20 m-level checks; revisit for the radio link
+
 ardupilot:
   # Copter-4.7.3, decided 2026-12-04 (PROGRESS.md). Pixhawks are flashed to match.
   dir: third_party/ardupilot-Copter-4.7.3
