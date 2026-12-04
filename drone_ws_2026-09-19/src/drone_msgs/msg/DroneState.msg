@@ -1,0 +1,17 @@
+std_msgs/Header header
+uint8 IDLE=0
+uint8 TAKEOFF=1
+uint8 NAVIGATING=2
+uint8 RETURN_HOME=3
+uint8 LANDING=4
+uint8 EMERGENCY=5
+uint8 state
+string state_name
+float64 x
+float64 y
+float64 z
+float64 yaw
+int32 current_waypoint_index
+int32 total_waypoints
+float64 distance_to_waypoint
+bool is_armed

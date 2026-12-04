@@ -1,0 +1,189 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+  <model name="drone">
+    <pose>0 0 0.15 0 0 0</pose>
+
+    <!-- ── BASE LINK ── -->
+    <link name="base_link">
+      <inertial>
+        <mass>1.5</mass>
+        <inertia>
+          <ixx>0.0082</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.0082</iyy><iyz>0</iyz>
+          <izz>0.0149</izz>
+        </inertia>
+      </inertial>
+      <visual name="body_visual">
+        <geometry>
+          <box><size>0.20 0.20 0.08</size></box>
+        </geometry>
+        <material>
+          <ambient>0.2 0.2 0.2 1</ambient>
+          <diffuse>0.2 0.2 0.2 1</diffuse>
+        </material>
+      </visual>
+      <collision name="body_collision">
+        <geometry>
+          <box><size>0.20 0.20 0.08</size></box>
+        </geometry>
+      </collision>
+
+      <!-- IMU Sensor -->
+      <sensor name="imu_sensor" type="imu">
+        <always_on>true</always_on>
+        <update_rate>100</update_rate>
+        <topic>/imu</topic>
+        <imu>
+          <angular_velocity>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></z>
+          </angular_velocity>
+          <linear_acceleration>
+            <x><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></x>
+            <y><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></y>
+            <z><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></z>
+          </linear_acceleration>
+        </imu>
+      </sensor>
+    </link>
+
+    <!-- ── ARMS + ROTORS macro (4x) ── -->
+
+    <!-- Front-Left arm -->
+    <link name="arm_front_left">
+      <pose>0.065 0.065 0 0 0 0.785</pose>
+      <inertial><mass>0.05</mass>
+        <inertia><ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry></collision>
+    </link>
+    <joint name="arm_front_left_joint" type="fixed">
+      <parent>base_link</parent><child>arm_front_left</child>
+    </joint>
+
+    <link name="rotor_front_left">
+      <pose>0.13 0.13 0.02 0 0 0</pose>
+      <inertial><mass>0.02</mass>
+        <inertia><ixx>0.00001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.00001</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_front_left_joint" type="revolute">
+      <parent>arm_front_left</parent><child>rotor_front_left</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- Front-Right arm -->
+    <link name="arm_front_right">
+      <pose>0.065 -0.065 0 0 0 -0.785</pose>
+      <inertial><mass>0.05</mass>
+        <inertia><ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry></collision>
+    </link>
+    <joint name="arm_front_right_joint" type="fixed">
+      <parent>base_link</parent><child>arm_front_right</child>
+    </joint>
+
+    <link name="rotor_front_right">
+      <pose>0.13 -0.13 0.02 0 0 0</pose>
+      <inertial><mass>0.02</mass>
+        <inertia><ixx>0.00001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.00001</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.8 0.1 0.1 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_front_right_joint" type="revolute">
+      <parent>arm_front_right</parent><child>rotor_front_right</child>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- Rear-Left arm -->
+    <link name="arm_rear_left">
+      <pose>-0.065 0.065 0 0 0 2.356</pose>
+      <inertial><mass>0.05</mass>
+        <inertia><ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry></collision>
+    </link>
+    <joint name="arm_rear_left_joint" type="fixed">
+      <parent>base_link</parent><child>arm_rear_left</child>
+    </joint>
+
+    <link name="rotor_rear_left">
+      <pose>-0.13 0.13 0.02 0 0 0</pose>
+      <inertial><mass>0.02</mass>
+        <inertia><ixx>0.00001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.00001</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.8 0.1 0.1 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_rear_left_joint" type="revolute">
+      <parent>arm_rear_left</parent><child>rotor_rear_left</child>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- Rear-Right arm -->
+    <link name="arm_rear_right">
+      <pose>-0.065 -0.065 0 0 0 -2.356</pose>
+      <inertial><mass>0.05</mass>
+        <inertia><ixx>0.0001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.0001</iyy><iyz>0</iyz><izz>0.0001</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry>
+        <material><ambient>0.2 0.2 0.2 1</ambient></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.01</radius><length>0.13</length></cylinder></geometry></collision>
+    </link>
+    <joint name="arm_rear_right_joint" type="fixed">
+      <parent>base_link</parent><child>arm_rear_right</child>
+    </joint>
+
+    <link name="rotor_rear_right">
+      <pose>-0.13 -0.13 0.02 0 0 0</pose>
+      <inertial><mass>0.02</mass>
+        <inertia><ixx>0.00001</ixx><ixy>0</ixy><ixz>0</ixz>
+                 <iyy>0.00001</iyy><iyz>0</iyz><izz>0.00002</izz></inertia>
+      </inertial>
+      <visual name="v"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry>
+        <material><ambient>0.1 0.1 0.8 1</ambient><diffuse>0.1 0.1 0.8 1</diffuse></material></visual>
+      <collision name="c"><geometry><cylinder><radius>0.10</radius><length>0.005</length></cylinder></geometry></collision>
+    </link>
+    <joint name="rotor_rear_right_joint" type="revolute">
+      <parent>arm_rear_right</parent><child>rotor_rear_right</child>
+      <axis><xyz>0 0 1</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis>
+    </joint>
+
+    <!-- ── POSE PUBLISHER PLUGIN (publishes /model/drone/pose) ── -->
+    <plugin filename="ignition-gazebo-pose-publisher-system"
+            name="ignition::gazebo::systems::PosePublisher">
+      <publish_link_pose>true</publish_link_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose>
+      <update_frequency>50</update_frequency>
+    </plugin>
+
+    <!-- ── VELOCITY CONTROL PLUGIN (subscribes to /model/drone/cmd_vel) ── -->
+    <plugin filename="ignition-gazebo-velocity-control-system"
+            name="ignition::gazebo::systems::VelocityControl">
+      <initial_linear>0 0 0</initial_linear>
+      <initial_angular>0 0 0</initial_angular>
+    </plugin>
+
+  </model>
+</sdf>

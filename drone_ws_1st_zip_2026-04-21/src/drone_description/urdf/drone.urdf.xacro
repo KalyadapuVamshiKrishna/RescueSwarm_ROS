@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<robot name="drone" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- =========================================================
+       PROPERTIES — change these to tune the drone's dimensions
+       ========================================================= -->
+  <xacro:property name="body_mass"   value="1.5"/>   <!-- kg -->
+  <xacro:property name="body_length" value="0.20"/>  <!-- m -->
+  <xacro:property name="body_width"  value="0.20"/>  <!-- m -->
+  <xacro:property name="body_height" value="0.08"/>  <!-- m -->
+
+  <xacro:property name="arm_mass"    value="0.05"/>
+  <xacro:property name="arm_length"  value="0.13"/>
+  <xacro:property name="arm_radius"  value="0.01"/>
+
+  <xacro:property name="rotor_mass"   value="0.02"/>
+  <xacro:property name="rotor_radius" value="0.10"/>
+  <xacro:property name="rotor_height" value="0.005"/>
+
+  <xacro:property name="imu_mass"   value="0.01"/>
+  <xacro:property name="imu_size"   value="0.02"/>
+
+  <!-- =========================================================
+       MATERIALS
+       ========================================================= -->
+  <material name="dark_grey">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+  <material name="orange">
+    <color rgba="1.0 0.5 0.0 1.0"/>
+  </material>
+  <material name="red">
+    <color rgba="0.8 0.1 0.1 1.0"/>
+  </material>
+  <material name="blue">
+    <color rgba="0.1 0.1 0.8 1.0"/>
+  </material>
+  <material name="white">
+    <color rgba="1.0 1.0 1.0 1.0"/>
+  </material>
+
+  <!-- =========================================================
+       MACRO: ARM + ROTOR
+       Reusable macro for each of the 4 arms.
+       Parameters:
+         prefix   — name prefix (e.g. front_left)
+         x, y     — arm tip position relative to body center
+         reflect  — +1 or -1 to mirror rotor spin direction
+       ========================================================= -->
+  <xacro:macro name="arm_rotor" params="prefix x y reflect">
+
+    <!-- ARM LINK -->
+    <link name="arm_${prefix}">
+      <inertial>
+        <mass value="${arm_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0"
+                 iyy="0.0001" iyz="0"
+                 izz="0.0001"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+        <geometry>
+          <cylinder radius="${arm_radius}" length="${arm_length}"/>
+        </geometry>
+        <material name="dark_grey"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+        <geometry>
+          <cylinder radius="${arm_radius}" length="${arm_length}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ARM JOINT — connects arm to body -->
+    <joint name="joint_arm_${prefix}" type="fixed">
+      <parent link="base_link"/>
+      <child  link="arm_${prefix}"/>
+      <!-- arm tip is at (x,y), arm center is halfway -->
+      <origin xyz="${x * arm_length / 2} ${y * arm_length / 2} 0"
+              rpy="0 0 ${atan2(y,x)}"/>
+    </joint>
+
+    <!-- ROTOR LINK -->
+    <link name="rotor_${prefix}">
+      <inertial>
+        <mass value="${rotor_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="0.00001" ixy="0" ixz="0"
+                 iyy="0.00001" iyz="0"
+                 izz="0.00002"/>
+      </inertial>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${rotor_radius}" length="${rotor_height}"/>
+        </geometry>
+        <!-- Front rotors = blue, Rear rotors = red (easy to identify) -->
+        <material name="${'blue' if reflect > 0 else 'red'}"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="${rotor_radius}" length="${rotor_height}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- ROTOR JOINT — connects rotor to arm tip -->
+    <joint name="joint_rotor_${prefix}" type="continuous">
+      <parent link="arm_${prefix}"/>
+      <child  link="rotor_${prefix}"/>
+      <origin xyz="${x * arm_length / 2} ${y * arm_length / 2} 0.02"
+              rpy="0 0 0"/>
+      <axis xyz="0 0 ${reflect}"/>
+      <!-- Spin axis: +Z or -Z depending on reflect -->
+    </joint>
+
+  </xacro:macro>
+
+  <!-- =========================================================
+       BASE LINK — drone body (center of mass)
+       ========================================================= -->
+  <link name="base_link">
+    <inertial>
+      <mass value="${body_mass}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <!-- Inertia tensor for a solid box: I = m/12 * (a^2 + b^2) -->
+      <inertia
+        ixx="${body_mass/12.0 * (body_width*body_width + body_height*body_height)}"
+        ixy="0" ixz="0"
+        iyy="${body_mass/12.0 * (body_length*body_length + body_height*body_height)}"
+        iyz="0"
+        izz="${body_mass/12.0 * (body_length*body_length + body_width*body_width)}"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${body_length} ${body_width} ${body_height}"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${body_length} ${body_width} ${body_height}"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- =========================================================
+       INSTANTIATE 4 ARMS + ROTORS
+       X+/Y+ = front-left quadrant, etc.
+       reflect: +1 = CCW spin, -1 = CW spin
+       Quadcopter pattern: FL=CCW, FR=CW, RL=CW, RR=CCW
+       ========================================================= -->
+  <xacro:arm_rotor prefix="front_left"  x=" 1" y=" 1" reflect=" 1"/>
+  <xacro:arm_rotor prefix="front_right" x=" 1" y="-1" reflect="-1"/>
+  <xacro:arm_rotor prefix="rear_left"   x="-1" y=" 1" reflect="-1"/>
+  <xacro:arm_rotor prefix="rear_right"  x="-1" y="-1" reflect=" 1"/>
+
+  <!-- =========================================================
+       IMU LINK — sensor mounted on top of body
+       ========================================================= -->
+  <link name="imu_link">
+    <inertial>
+      <mass value="${imu_mass}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0"
+               iyy="0.000001" iyz="0"
+               izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="${imu_size} ${imu_size} ${imu_size}"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child  link="imu_link"/>
+    <origin xyz="0 0 ${body_height/2 + imu_size/2}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- =========================================================
+       GAZEBO PLUGINS
+       ========================================================= -->
+
+  <!-- Differential drive / velocity plugin — lets us send cmd_vel -->
+  <gazebo>
+    <plugin filename="ignition-gazebo-pose-publisher-system"
+            name="ignition::gazebo::systems::PosePublisher">
+      <publish_link_pose>true</publish_link_pose>
+      <publish_sensor_pose>false</publish_sensor_pose>
+      <publish_collision_pose>false</publish_collision_pose>
+      <publish_visual_pose>false</publish_visual_pose>
+      <publish_nested_model_pose>true</publish_nested_model_pose>
+      <update_frequency>50</update_frequency>
+    </plugin>
+  </gazebo>
+
+  <!-- IMU sensor plugin -->
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <visualize>true</visualize>
+      <topic>/imu</topic>
+      <plugin filename="ignition-gazebo-imu-system"
+              name="ignition::gazebo::systems::Imu">
+      </plugin>
+      <imu>
+        <angular_velocity>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.009</stddev></noise></z>
+        </angular_velocity>
+        <linear_acceleration>
+          <x><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></x>
+          <y><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></y>
+          <z><noise type="gaussian"><mean>0</mean><stddev>0.021</stddev></noise></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+</robot>

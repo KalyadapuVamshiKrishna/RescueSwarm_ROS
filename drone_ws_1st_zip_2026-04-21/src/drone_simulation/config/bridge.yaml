@@ -1,0 +1,25 @@
+# Gazebo → ROS2 bridges
+- ros_topic_name: /odometry
+  gz_topic_name: /model/drone/odometry
+  ros_type_name: nav_msgs/msg/Odometry
+  gz_type_name: ignition.msgs.Odometry
+  direction: GZ_TO_ROS
+
+- ros_topic_name: /imu
+  gz_topic_name: /imu
+  ros_type_name: sensor_msgs/msg/Imu
+  gz_type_name: ignition.msgs.IMU
+  direction: GZ_TO_ROS
+
+- ros_topic_name: /model/drone/pose
+  gz_topic_name: /model/drone/pose
+  ros_type_name: geometry_msgs/msg/PoseArray
+  gz_type_name: ignition.msgs.Pose_V
+  direction: GZ_TO_ROS
+
+# ROS2 → Gazebo bridge
+- ros_topic_name: /cmd_vel
+  gz_topic_name: /model/drone/cmd_vel
+  ros_type_name: geometry_msgs/msg/Twist
+  gz_type_name: ignition.msgs.Twist
+  direction: ROS_TO_GZ
