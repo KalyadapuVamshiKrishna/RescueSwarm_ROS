@@ -14,4 +14,7 @@ source /opt/ros/humble/setup.bash
 [ -f "$RS_PROJECT_ROOT/.venv/bin/activate" ] && source "$RS_PROJECT_ROOT/.venv/bin/activate"
 
 export GZ_VERSION=harmonic
+# Gazebo finds our generated models (drone, people) and the ArduPilot plugin.
+export GZ_SIM_RESOURCE_PATH="$RS_PROJECT_ROOT/generated/models${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
+export GZ_SIM_SYSTEM_PLUGIN_PATH="$(python3 -c "import os,yaml;print(os.path.expanduser(yaml.safe_load(open('$RS_PROJECT_ROOT/config/sim.yaml'))['ardupilot_gazebo']['plugin_dir']))")${GZ_SIM_SYSTEM_PLUGIN_PATH:+:$GZ_SIM_SYSTEM_PLUGIN_PATH}"
 echo "RescueSwarm env: ROS_DISTRO=$ROS_DISTRO, venv=$(basename "${VIRTUAL_ENV:-none}"), root=$RS_PROJECT_ROOT"

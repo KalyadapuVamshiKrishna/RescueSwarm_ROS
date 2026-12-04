@@ -1,39 +1,38 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-04 (Phase 2 done, awaiting OK)
+Last updated: 2026-12-04 (Phase 2 OK'd + sim tuning; Phase 3 done, awaiting OK)
 
 ## Current phase
-Phase 2 — Vehicle model generated from config. Status: done, acceptance PASS — **waiting for Vamshi's OK**
-Today's step: 8 — learning note written; next is Phase 3 (world generator) after OK.
+Phase 3 — World generator. Status: done, acceptance PASS — **waiting for Vamshi's OK**
+Today's step: 5 — learning note written; next is Phase 4 (camera and detection) after OK.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
 |---|---|---|---|
 | 0 | 2026-12-04 (OK'd by Vamshi) | ros2 doctor 5/5; gz 8.15.0; quick test PASS (`results/phase0/sitl_gazebo_20261204_151113/`) | [phase-0.md](learning/phase-0.md) |
 | 1 | 2026-12-04 (OK'd by Vamshi) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
-| 2 | 2026-12-04 (awaiting OK) | hover throttle 47.7 % vs 47.6 % datasheet; 60 s drift < 1.1 cm; 5 m step overshoot 0.165 m, undershoot 0.247 m (`results/phase2/acceptance_20261204_171300/`) | [phase-2.md](learning/phase-2.md) |
+| 2 | 2026-12-04 (OK'd by Vamshi, then tuned in sim) | hover throttle 47.7 % vs 47.6 %; 60 s drift < 1.1 cm; 5 m step after tuning: overshoot 0.154 m, undershoot 0.202 m (`results/phase2/acceptance_20261204_175048/`, tune `results/tuning/autotune_20261204_174228/`) | [phase-2.md](learning/phase-2.md) |
+| 3 | 2026-12-04 (awaiting OK) | 104 worlds: identical per seed, 10.000 ha, 1040/1040 people inside, grid outside 23.7-149.0 m, KML 0.7 mm; base worlds load in Gazebo (`results/phase3/acceptance_20261204_175410/`); people render (`results/phase3/people_render_20261204_175014/`) | [phase-3.md](learning/phase-3.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-1. [x] Save Hobbywing datasheet table (`config/datasheets/`), log Vamshi's Phase 2 answers
-2. [x] `config/drone.yaml` (+ `config/tests/phase2.yaml`) with sources and statuses
-3. [x] `tools/drone_model.py`: shared derived numbers (hover point, thrust fit, inertia)
-4. [x] `tools/gen_model.py` → `generated/models/rs_quad_<drone>/`
-5. [x] `tools/gen_params.py` → `generated/params/rs_quad.parm` + `sim_<drone>.parm`
-6. [x] First Gazebo flight of the generated drone (hover sanity check)
-7. [x] `tools/phase2_acceptance.py`: hover throttle, 60 s drift, 5 m step + plot
-8. [x] Learning note, PROGRESS, stop for OK
+Phase 3 (Phase 2 steps 1-8 done; sim tuning A-C done 2026-12-04):
+1. [x] `config/mission.yaml`, people models (Fuel) + `tools/fetch_assets.sh`
+2. [x] `tools/geo.py`, `tools/gen_world.py`, four base scenarios
+3. [x] `tools/render_people.py` (models render; Rescue Randy laid down; footprints)
+4. [x] `tools/phase3_acceptance.py` PASS (104 worlds)
+5. [x] Learning note, PROGRESS, stop for OK
 
 ## Open blockers
 - **Two orphaned MAVROS processes** (PIDs 128007/128008 and 129893/129894, `ros2 launch
   mavros ... results/phase1/bisect_*`) were started by mistake on 2026-12-04 (see
   phase-2.md, "What went wrong" 1). Stopping them was not permitted in auto mode:
   Vamshi, run `bash .claude/skills/rescueswarm-sim/scripts/cleanup.sh --yes` or allow it.
-- **Step response is only just inside the band** (undershoot 0.247 m of 0.25 m) with
-  ArduPilot's default gains on an 8.8 kg / 22" airframe. Decide: accept, or add
-  ArduPilot "initial parameters" for 22" props (+ AutoTune in sim) before Phase 5.
+- **Sim airframe is more agile than a real 22" drone** (AutoTune ACC_*_MAX 4-18x the
+  docs' values): the sim motors have no spin-up lag. AutoTune gains are kept sim-only.
+  Consider a motor time constant in drone.yaml once a real value is known (To confirm).
 - **Diagonal vs prop size (re-measure):** 471.127 mm motor-to-motor (Vamshi) puts
   adjacent motors 333 mm apart, but 22" props are 559 mm wide → they would overlap
   by ~226 mm. Props clear only from a ~790 mm diagonal (older notes: 1000 mm).
@@ -61,7 +60,7 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 - [ ] Reload procedure and reload time (Phase 5)
 - [ ] May drones fly outside the polygon while searching? (Phase 5)
 - [ ] Minimum separation between drones (Phase 6)
-- [ ] Venue location (sim origin) and expected wind (Phases 3, 7)
+- [ ] Venue location (sim origin; CMAC placeholder in mission.yaml) and expected wind (Phase 7)
 - [ ] Sample KML areas, if any (Phase 3)
 
 ## Decisions made
@@ -104,6 +103,14 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
   ~8 kg, unknown until assembled), so the sim tests the motors at their
   recommended limit; battery 1.5 kg; speed limits = ArduPilot defaults for now.
 
+- 2026-12-04: Tune in sim before Phase 3 (Vamshi). ArduPilot's initial parameters for
+  22" props go in rs_quad.parm (also for the real drones); AutoTune gains found in the
+  sim go only in sim_<drone>.parm (config/tuning_sim.yaml). AUTOTUNE_AGGR 0.10.
+- 2026-12-04: Phase 3 inputs (Vamshi): origin = CMAC placeholder; launch grid 20-150 m
+  from the area; people = Gazebo Fuel models (OpenRobotics), downloaded to third_party/fuel.
+- 2026-12-04: Test tools talk to SITL SERIAL1 (`gcs_tcp_port`), MAVROS keeps SERIAL0;
+  SITL starts with `--serial0 tcp:0` (no wait).
+
 ## Changed thresholds
 - (none yet)
 
@@ -117,3 +124,8 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 - `config/tests/phase2.yaml`: hover at 20 m, 10 s settle, step thresholds (0.25 m
   overshoot, ±0.25 m band, must stay in band)
 - Assumption: datasheet throttle % = (PWM − 1100)/(1940 − 1100)
+- `config/tests/autotune.yaml`: 20 m, throttle 1100 to land, timeouts; AUTOTUNE_AGGR 0.10
+- `config/mission.yaml`: shape ranges (rectangle 1-2, strip 6-10, L arm 0.35-0.55,
+  irregular 6-10 corners +-35 %), launch 20-150 m, person edge margin 0.5 m
+- `config/sim.yaml` people footprints 0.35 / 0.65 / 1.14 m (checked on the render)
+- `config/tests/phase3.yaml`: 25 extra seeds per shape, 15 s Gazebo load
