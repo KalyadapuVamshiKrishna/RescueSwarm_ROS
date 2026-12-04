@@ -3,28 +3,28 @@
 Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project moved; no phase started)
 
 ## Current phase
-Phase 0 — Audit and fresh workspace. Status: awaiting Vamshi's OK
-Today's step: Vamshi reviews `docs/learning/phase-0.md` and re-runs the acceptance test.
+Phase 1 — ArduPilot SITL alone (no Gazebo). Status: awaiting Vamshi's OK
+Today's step: Vamshi reviews `docs/learning/phase-1.md`, re-runs the acceptance test and tries the MAVProxy exercise by hand.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
 |---|---|---|---|
-| 0 | 2026-12-04 (awaiting OK) | ros2 doctor 5/5; gz 8.15.0; quick test PASS (`results/phase0/sitl_gazebo_20261204_151113/`) | [phase-0.md](learning/phase-0.md) |
+| 0 | 2026-12-04 (OK'd by Vamshi) | ros2 doctor 5/5; gz 8.15.0; quick test PASS (`results/phase0/sitl_gazebo_20261204_151113/`) | [phase-0.md](learning/phase-0.md) |
+| 1 | 2026-12-04 (awaiting OK) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-- [x] 1. Audit: Ubuntu, ROS 2, Gazebo, ros_gz package, ArduPilot, ardupilot_gazebo, GPU, disk, `ros2 doctor`
-- [x] 2. Workspace skeleton: `.gitignore`, Section 4 folder tree, `CLAUDE.md`
-- [x] 3. Python venv (`--system-site-packages`, `numpy<2`)
-- [x] 4. ArduPilot stable Copter tag as a worktree in `third_party/`, SITL built
-- [x] 5. Quick test: SITL + ardupilot_gazebo, headless
-- [x] 6. Acceptance test, `docs/learning/phase-0.md`, stop for Vamshi's OK
+- [x] 1. Check MAVROS install; `config/sim.yaml` with the Section 4 instance table
+- [x] 2. SITL + MAVProxy by hand (scripted check): arm, 20 m, GUIDED to a point, RTL, land
+- [x] 3. MAVROS against SITL: `connected: true` on `/drone1/mavros/state`
+- [x] 4. Minimal ROS 2 node: arm, take off, hover 10 s, land (via MAVROS)
+- [x] 5. Acceptance: node 3 times in a row, no manual input, ArduPilot logs in `results/`
+- [x] 6. Fault demo: GPS off mid-hover, explain EKF + failsafe
+- [x] 7. `docs/learning/phase-1.md`, stop for Vamshi's OK
 
 ## Open blockers
-- **MAVROS not installed** for Humble (needed in Phase 1: `ros-humble-mavros`).
-  Installing it needs `sudo apt install`, so ask before doing it.
 - **Pixhawk firmware:** flash both Pixhawk 6Cs with ArduCopter **4.7.3** so the
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
@@ -78,6 +78,17 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 - 2026-12-04: ROS↔Gazebo bridge: build ros_gz from source in `ros2_ws` with
   `GZ_VERSION=harmonic` (Phase 4), because the system package is for Fortress and
   the apt Harmonic package would remove 7 packages teammates may use. (Vamshi)
+- 2026-12-04: MAVROS loads only the plugins in `config/mavros_plugins.yaml`. With
+  the default list MAVROS 2.17 drops the link every 20-30 s (TCP and UDP). The
+  spec's TCP 5760 link stays; UDP was tested and is no better. (Vamshi approved the tests)
+- 2026-12-04: `config/sim.yaml` added for the Section 4 instance table (ports,
+  SYSID, namespaces) so no tool hard-codes them; physical/mission numbers still
+  go only in drone.yaml / mission.yaml (Phase 2).
 
 ## Changed thresholds
 - (none yet)
+
+## Values marked (proposed) that Vamshi may change
+- `config/sim.yaml` mavros.stream_rate_hz = 10
+- `config/tests/phase1.yaml` alt_tolerance_m = 1.0 and the timeouts
+- MAVROS start delay after SITL = 3 s (`sitl_mavros.launch.py`)
