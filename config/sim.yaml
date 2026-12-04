@@ -23,11 +23,13 @@ drones:
     sitl_instance: 0          # sim_vehicle.py -I0
     sysid: 1                  # SYSID_THISMAV
     mavlink_tcp_port: 5760    # SITL SERIAL0; MAVROS connects here
+    gcs_tcp_port: 5762        # SITL SERIAL1; test tools / MAVProxy connect here
     gazebo_json_port: 9002    # ArduPilotPlugin fdm_port_in (Phase 2+)
     ros_namespace: /drone1
   drone2:
     sitl_instance: 1
     sysid: 2
     mavlink_tcp_port: 5770
+    gcs_tcp_port: 5772
     gazebo_json_port: 9012
     ros_namespace: /drone2

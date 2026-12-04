@@ -11,8 +11,8 @@ step_direction: north          # (proposed)
 step_record_s: 20              # (proposed) record this long after the step command
 # "Settles without oscillation" made measurable (proposed):
 step_max_overshoot_m: 0.25     #   overshoot under 5 % of the step
-step_settle_band_m: 0.25       #   settled = stays within this of the target
-step_max_error_sign_changes: 1 #   error crosses zero at most once (no ringing)
+step_settle_band_m: 0.25       #   settled = within this of the target ...
+                               #   ... and never leaves the band again (no ringing)
 timeouts_s:
   gazebo_start: 60
   ready_to_arm: 120

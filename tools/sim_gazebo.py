@@ -57,6 +57,10 @@ def start(drone: str, out: Path, gui: bool = False):
     defaults = ",".join(str(p) for p in (ap / "Tools/autotest/default_params/copter.parm", air, simparm))
     launch("sitl", [str(ap / "build/sitl/bin/arducopter"), "--model", "JSON", "--speedup", "1", "--slave", "0",
                     "--defaults", defaults, "--sysid", str(d["sysid"]), "--sim-address=127.0.0.1",
+                    # SITL's default SERIAL0 is "tcp:0:wait": it blocks at boot until a
+                    # client connects to the MAVROS port. "tcp:0" = same port, no wait,
+                    # so tools on gcs_tcp_port (SERIAL1) work with or without MAVROS.
+                    "--serial0", "tcp:0",
                     "-I", str(d["sitl_instance"])], out / "sitl")
     return procs
 
