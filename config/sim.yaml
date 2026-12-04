@@ -33,3 +33,20 @@ drones:
     gcs_tcp_port: 5772
     gazebo_json_port: 9012
     ros_namespace: /drone2
+
+people_models:
+  # Gazebo Fuel models, chosen 2026-12-04 (Vamshi: "Gazebo Fuel human models").
+  # tools/fetch_assets.sh downloads them into fuel_cache (gitignored);
+  # gen_world.py copies them into generated/models/rs_person_<pose>/ without
+  # their SubT plugins and nested includes.
+  fuel_cache: third_party/fuel
+  # footprint_radius_m: (proposed) circle that contains the person seen from
+  # above, conservative from the mesh bounds; checked on the Phase 3 render.
+  standing: {owner: OpenRobotics, name: Standing person, version: 3, licence: CC0-1.0, footprint_radius_m: 0.35}
+  sitting: {owner: OpenRobotics, name: Rescue Randy Sitting, version: 8, licence: CC0-1.0, footprint_radius_m: 0.65}
+  # "Rescue Randy" stands in an A-pose (render 2026-12-04; mesh 1.36 x 0.36 x 1.82 m).
+  # link_pose lays it on its back: roll +90 deg turns height (z 0..1.82) into
+  # -y; lift by half its depth (0.18 m); shift +0.91 m in y to centre it.
+  # Footprint: sqrt((1.82 / 2)^2 + (1.36 / 2)^2) = 1.14 m.
+  lying: {owner: OpenRobotics, name: Rescue Randy, version: 3, licence: CC-BY-4.0 (credit Open Robotics),
+          footprint_radius_m: 1.14, link_pose: [0, 0.91, 0.18, 1.5707963, 0, 0]}

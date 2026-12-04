@@ -1,0 +1,42 @@
+# RescueSwarm mission: the single source of truth for mission numbers
+# (SIM_SPEC Section 2, "Mission" table, NIDAR 2027 Track 1 PS1).
+# Status words as in drone.yaml: confirmed / given / provisional / proposed.
+# Per-test choices (shape, seed, faults) live in config/scenarios/*.yaml;
+# a scenario may override the defaults below, never the confirmed rules.
+
+origin:
+  # Geographic point that local (east, north, up) = (0, 0, 0) maps to.
+  # provisional (Vamshi 2026-12-04): venue not known yet, so ArduPilot SITL's
+  # default home (CMAC test field, Canberra), as in Phases 1-2.
+  lat_deg: -35.363262
+  lon_deg: 149.165237
+  alt_m: 584.0
+
+search_area:
+  area_ha: 10                 # confirmed: 10 ha, shape not known in advance
+  area_tolerance_pct: 1       # spec Phase 3: area 10 ha +- 1 %
+  shapes: [rectangle, strip, l_shape, irregular]   # spec Phase 3
+  # Shape families (proposed; they only make the test areas varied):
+  rectangle_aspect: [1.0, 2.0]   # long side / short side, random in range
+  strip_aspect: [6.0, 10.0]      # long narrow strip
+  l_shape_arm_fraction: [0.35, 0.55]  # width of the L's arms / bounding box side
+  irregular_vertices: [6, 10]    # random star-shaped polygon, vertex count range
+  irregular_radius_jitter: 0.35  # vertex radius varies +-35 % around the mean
+
+launch:
+  grid_side_m: 3.6576         # confirmed: 12 ft x 0.3048 m/ft
+  # Distance from the search-area edge to the nearest point of the grid.
+  # proposed (Vamshi 2026-12-04: "20-150 m"; spec example values).
+  min_dist_m: 20
+  max_dist_m: 150
+
+survivors:
+  count: 10                   # confirmed: exactly 10 people
+  poses: [standing, sitting, lying]  # spec Phase 3: mixed poses
+  edge_margin_m: 0.5          # proposed: whole person inside the area by default
+
+rules:
+  time_cap_s: 1800            # confirmed: rules cap 30 min
+  time_target_s: 300          # confirmed: team target under 5 min
+  delivery_accuracy_m: 1.0    # confirmed
+  min_search_alt_m: 30        # confirmed: search at 30 m or higher
