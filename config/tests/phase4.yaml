@@ -9,6 +9,7 @@ max_geotag_error_m: 0.3       # spec (proposed)
 # tool only), hold, then move on. proposed values.
 people_to_visit: 4
 hold_s: 8
-speed_ms: 5                   # transit speed between people (GUIDED)
+# Transit speed: ArduPilot's WPNAV_SPD (drone.yaml flight_limits, 10 m/s).
+# GUIDED position targets ignore MAV_CMD_DO_CHANGE_SPEED in Copter 4.7 (tried 2026-12-04).
 settle_s: 3                   # ignore detections for this long after arriving
 timeouts: {ready_s: 120, takeoff_s: 90, leg_s: 120}

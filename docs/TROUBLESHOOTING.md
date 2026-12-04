@@ -10,6 +10,16 @@ First moves for any problem:
 
 ## Python / venv
 
+### `TypeError: Descriptors cannot be created directly` importing `gz.msgs10` / `gz.transport13`
+- **Cause:** a venv made with `--system-site-packages` also reads `~/.local`
+  (the shared account's pip --user folder). It had protobuf 4.25, but the apt
+  Gazebo Python bindings were generated for protobuf 3.x. The same leak meant our
+  tools had quietly used `~/.local` matplotlib, yaml and cv2.
+- **Fix:** `env.sh` sets `PYTHONNOUSERSITE=1`: project Python = `.venv` + apt
+  packages only. Check: `python -c "import google.protobuf as p; print(p.__file__)"`
+  must show `/usr/lib/python3/dist-packages`.
+- **Seen:** 2026-12-04, Phase 4.
+
 ### `AttributeError: _ARRAY_API not found` or a crash importing `cv_bridge`
 - **Cause:** NumPy 2 is installed in the environment, but the apt `cv_bridge`
   was compiled against NumPy 1.x. This is what broke the old `ai_node`.
@@ -114,6 +124,31 @@ First moves for any problem:
 
 ## ArduPilot SITL
 
+### SITL's GPS lat/lon is off by 0.34 % of the distance from the world origin
+- **Cause:** SITL makes the GPS position as `--home` + the metres Gazebo reports,
+  using ArduPilot's spherical-Earth formula (R = 6 378 100 m,
+  `Location::offset_latlng`), not WGS84. Our world/KML used WGS84: 0.49 m off at
+  144 m north.
+- **Fix:** `tools/geo.py` uses ArduPilot's formula, so the KML, truth and judge
+  agree with the simulated GPS (now 9 mm). `--home` must be the world origin
+  (mission.yaml), not the spawn point.
+- **Seen:** 2026-12-04, Phase 4.
+
+### `MAV_CMD_DO_CHANGE_SPEED` has no effect in GUIDED with position targets
+- **Cause:** Copter 4.7 flies `SET_POSITION_TARGET_LOCAL_NED` targets at
+  `WPNAV_SPD` (10 m/s default); the change-speed command was ignored (drone flew 9 m/s).
+- **Fix:** not needed for Phase 4 (the test flies at the default). For Phase 5,
+  set `WPNAV_SPD` from drone.yaml, or send velocity setpoints.
+- **Seen:** 2026-12-04, Phase 4.
+
+### Drone falls over after LAND
+- **Cause:** LAND lands straight down where the drone is. The test's last hover
+  was over a standing person, so it landed on the person's head and tipped over
+  (camera 0.11 m up, 90 deg tilt = lying on its side).
+- **Fix:** end test flights with RTL (back to the launch grid). Phase 5 must pick
+  landing spots clear of people.
+- **Seen:** 2026-12-04, Phase 4.
+
 ### SITL log ends with `SERIAL0 on TCP port 5760` / `Waiting for connection ....`, other ports refuse
 - **Cause:** SITL's default SERIAL0 is `tcp:0:wait`: it does not finish booting
   (or open SERIAL1, 5762) until a client connects to 5760.
@@ -142,6 +177,18 @@ First moves for any problem:
 - **Seen:** 2026-12-04, Phase 1.
 
 ## MAVROS
+
+### MAVROS pose stream stops for ~2 s right after start ("TM: RTT too high for timesync: 2174 ms")
+- **Cause:** while ArduPilot SITL boots (GPS configuring, EKF starting) and
+  MAVROS downloads ~1000 parameters, MAVROS handles no messages for 1.5-2.8 s.
+  Seen twice per run at sim time ~11 s and ~13 s, always before takeoff.
+- **Effect:** anything interpolating the pose across that gap is wrong. An
+  unexplained in-flight geotag error of 1.4 m (run 20261204_182839, before gaps
+  were logged) had the same smooth shape.
+- **Fix:** `rs_detector` does not geotag a frame whose two surrounding pose samples
+  are more than `geotag_max_pose_gap_periods` (mission.yaml, 2.5) apart; the
+  Phase 4 test lists every gap > 150 ms with its flight phase.
+- **Seen:** 2026-12-04, Phase 4.
 
 ### MAVROS keeps losing the link: `CON: Lost connection, HEARTBEAT timed out` every ~20-30 s
 - **Symptom:** connects, then 10-20 s later `WP:`/`RP:` timeouts and lost
@@ -189,6 +236,22 @@ First moves for any problem:
 - **Seen:** 2026-12-04, Phase 1.
 
 ## Build (colcon, waf)
+
+### ros_gz `humble` branch: `Could not find a package configuration file provided by "marine_acoustic_msgs"`
+- **Cause:** the newest commit on the branch (DVL bridge backport) needs a message
+  package that isn't installed here.
+- **Fix:** build the release tag that matches the apt version, 0.244.26:
+  `git clone --depth 1 -b 0.244.26 https://github.com/gazebosim/ros_gz.git` into
+  `third_party/ros_gz_ws/src`, then `GZ_VERSION=harmonic colcon build
+  --packages-up-to ros_gz_bridge ros_gz_image`. env.sh sources it.
+- **Seen:** 2026-12-04, Phase 4.
+
+### Python node dies in `super().__init__`: `AttributeError: __enter__` at `with self.handle:`
+- **Cause:** the node class defined a method called `handle`, which replaces
+  rclpy `Node.handle` (its link to the C library).
+- **Fix:** don't name methods or attributes `handle`, `context`, `executor` in a
+  Node subclass (renamed to `process_frame`).
+- **Seen:** 2026-12-04, Phase 4.
 
 ### waf: `source not found: 'modules/littlefs/lfs.c'` (or another `modules/...` file)
 - **Cause:** a fresh ArduPilot worktree has empty submodule folders; waf only

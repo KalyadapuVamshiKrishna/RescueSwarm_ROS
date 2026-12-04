@@ -3,8 +3,9 @@
 Last updated: 2026-12-04 (Phase 3 OK'd; Phase 4 started, oracle detector first)
 
 ## Current phase
-Phase 4 — Camera and detection. Status: in progress (oracle mode first; YOLO mode later)
-Today's step: 1 — camera config + ros_gz bridge build.
+Phase 4 — Camera and detection. Status: part 1 (camera + oracle + geotagging) done, acceptance PASS;
+part 2 (YOLO mode) **waiting for the YOLO26s-P2 weights path**.
+Today's step: 8 — YOLO mode, blocked on the weights path. Note: [phase-4.md](learning/phase-4.md).
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
@@ -19,17 +20,24 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
 Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
-1. [ ] Camera in `config/drone.yaml` (IMX477 + 6 mm, 1920x1080@30 provisional, centre mount); detector defaults in mission.yaml
-2. [ ] ros_gz (0.244.26) built from source in `third_party/ros_gz_ws` for Harmonic; env.sh sources it
-3. [ ] `gen_model.py` adds the camera; camera image + camera_info reach ROS; intrinsics match config
-4. [ ] Drone spawned on the launch grid of a Phase 3 world, SITL home = grid lat/lon; check SITL vs Gazebo position
-5. [ ] `rs_interfaces/Detection`; `rs_detector` geotag (pixel -> ground lat/lon) + oracle mode
-6. [ ] Launch file: gz + SITL + MAVROS + bridge + detector for one drone
-7. [ ] Acceptance (oracle): zero noise, 30 m pass, geotag error < 0.3 m; overlay images
+1. [x] Camera in `config/drone.yaml` (IMX477 + 6 mm, 1920x1080@30 provisional, centre mount); detector defaults in mission.yaml
+2. [x] ros_gz (0.244.26) built from source in `third_party/ros_gz_ws` for Harmonic; env.sh sources it
+3. [x] `gen_model.py` adds the camera; camera image + camera_info reach ROS; intrinsics match config
+4. [x] Drone spawned on the launch grid of a Phase 3 world, SITL home = world origin; SITL GPS vs Gazebo 9 mm
+5. [x] `rs_interfaces/Detection`; `rs_detector` geotag (pixel -> ground lat/lon) + oracle mode
+6. [x] Launch file: gz + SITL + MAVROS + bridge + detector for one drone
+7. [x] Acceptance (oracle): PASS x3, max 14.7-19.5 cm (`results/phase4/acceptance_20261204_184858/`); overlays OK
 8. [ ] YOLO mode (needs weights path), recall/precision on a scripted pass
-9. [ ] Learning note, PROGRESS, stop for OK
+9. [~] Learning note (part 1 written), PROGRESS; stop for OK after YOLO
 
 ## Open blockers
+- **YOLO mode needs the weights path** (Section 7). Torch must go into `.venv`
+  (~2.5 GB download; `~/.local` torch is no longer visible, see PYTHONNOUSERSITE).
+- **Landing gear dimensions (To confirm before Phase 5):** with the proposed 0.22 m
+  stance (plate corners) and 0.25 m legs the model tips over easily (it fell over
+  after landing on a person, 2026-12-04).
+- **MAVROS stalls 1.6-2.8 s during SITL boot** (pose stream gap, before takeoff
+  in every run). Harmless so far; the detector skips frames across pose gaps.
 - **Sim airframe is more agile than a real 22" drone** (AutoTune ACC_*_MAX 4-18x the
   docs' values): the sim motors have no spin-up lag. AutoTune gains are kept sim-only.
   Consider a motor time constant in drone.yaml once a real value is known (To confirm).
@@ -48,6 +56,7 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 
 ## To confirm (SIM_SPEC Section 7) — still missing
 - [ ] All-up weight per drone, with 6 kits and without — sim uses 8.8 kg provisional (motor limit) until weighed
+- [ ] Landing gear: stance (leg spacing) and height (model tips easily with the proposed 0.22 m / 0.25 m) (Phase 5)
 - [ ] Arm length; re-check the 471.127 mm diagonal against the 22" props (see blockers)
 - [x] Hobbywing X6-SE thrust table — 280KV + MFP 22x7.0 at 23 V, `config/datasheets/` (2026-12-04)
 - [x] Battery pack mass — 1.5 kg (Vamshi 2026-12-04); pack dimensions and position still unknown
@@ -117,6 +126,11 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 - 2026-12-04: ros_gz built from tag 0.244.26 (not the `humble` branch head): the head
   needs `marine_acoustic_msgs` (DVL bridge), which is not installed. Underlay
   workspace `third_party/ros_gz_ws`, only ros_gz_bridge/ros_gz_image/ros_gz_interfaces.
+- 2026-12-04: Sim lat/lon map = ArduPilot's spherical formula (tools/geo.py), because
+  SITL makes the GPS with it; WGS84 put the GPS 0.49 m off at 144 m. SITL `--home` =
+  world origin. Phase 3 acceptance re-run PASS. (Claude; explained in phase-4.md)
+- 2026-12-04: `env.sh` sets `PYTHONNOUSERSITE=1`: project Python = .venv + apt, not
+  `~/.local` (its protobuf 4.x broke Gazebo's Python bindings). Matplotlib is now apt 3.5.1.
 - 2026-12-04: Test tools talk to SITL SERIAL1 (`gcs_tcp_port`), MAVROS keeps SERIAL0;
   SITL starts with `--serial0 tcp:0` (no wait).
 
@@ -138,3 +152,8 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
   irregular 6-10 corners +-35 %), launch 20-150 m, person edge margin 0.5 m
 - `config/sim.yaml` people footprints 0.35 / 0.65 / 1.14 m (checked on the render)
 - `config/tests/phase3.yaml`: 25 extra seeds per shape, 15 s Gazebo load
+- `config/drone.yaml` camera: mount at centre, 0.05 m below the plate, straight down;
+  1920x1080 @ 30 fps provisional; HFOV datasheet-derived (re-measure)
+- `config/mission.yaml` detector: perfect oracle by default, edge margin 20 px,
+  geotag limits tilt 20 deg / height 5 m / pose gap 2.5 periods; drones 0.5 x grid side apart
+- `config/tests/phase4.yaml`: base_rect, 4 people, hold 8 s, settle 3 s, threshold 0.3 m (spec, proposed)

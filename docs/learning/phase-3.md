@@ -83,6 +83,11 @@ At our latitude, the simple "111 320 m per degree" would be 0.34% off, which is 
 at 500 m. That's too much when deliveries must be within 1 m. The KML read back matches
 the polygon to **0.7 mm**.
 
+**Corrected in Phase 4:** WGS84 is right for the real Earth, but in the sim SITL makes
+the GPS from Gazebo's metres with ArduPilot's spherical formula, so the sim's
+KML/truth must use that same formula (phase-4.md, "One map for the whole sim").
+`tools/geo.py` now does. Phase 3 acceptance re-run: PASS.
+
 ### KML
 KML is the XML format Google Earth uses. A `Polygon` is a list of `lon,lat,alt` points,
 with the first point repeated at the end. The competition gives the search area this way.

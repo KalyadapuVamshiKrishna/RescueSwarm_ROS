@@ -95,3 +95,42 @@ class Flight:
             except TimeoutError:
                 pass
         raise TimeoutError(f"mode {name} refused")
+
+    def takeoff(self, alt, arm_timeout, climb_timeout, log):
+        """GUIDED, arm, MAV_CMD_NAV_TAKEOFF to alt (m above home); retries when
+        ArduPilot refuses or auto-disarms (same steps as the Phase 2 test)."""
+        end = time.time() + arm_timeout
+        while not self.armed():
+            if time.time() > end:
+                raise TimeoutError("could not arm")
+            self.m.set_mode("GUIDED")
+            self.m.arducopter_arm()
+            try:
+                self.wait(self.armed, 3, "armed")
+            except TimeoutError:
+                pass
+            if self.armed():
+                self.last.pop("COMMAND_ACK", None)
+                self.m.mav.command_long_send(self.m.target_system, self.m.target_component,
+                                             mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, 0, alt)
+                try:
+                    self.wait(lambda: "COMMAND_ACK" in self.last and self.last["COMMAND_ACK"].command ==
+                              mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 3, "takeoff ack")
+                    if self.last["COMMAND_ACK"].result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
+                        log(f"takeoff refused (result {self.last['COMMAND_ACK'].result}), retrying")
+                        self.wait(lambda: not self.armed(), 15, "auto-disarm")
+                except TimeoutError:
+                    pass
+        log("armed in GUIDED, takeoff accepted")
+        self.wait(lambda: self.rel_alt() >= alt - 0.5, climb_timeout, f"{alt} m")
+
+    def goto_local(self, north, east, alt):
+        """GUIDED position target in the EKF's local NED frame (z down)."""
+        self.m.mav.set_position_target_local_ned_send(
+            0, self.m.target_system, self.m.target_component, mavutil.mavlink.MAV_FRAME_LOCAL_NED,
+            0b0000111111111000, north, east, -alt, 0, 0, 0, 0, 0, 0, 0, 0)
+
+    def set_speed(self, ms):
+        """MAV_CMD_DO_CHANGE_SPEED (ground speed) for GUIDED/AUTO legs."""
+        self.m.mav.command_long_send(self.m.target_system, self.m.target_component,
+                                     mavutil.mavlink.MAV_CMD_DO_CHANGE_SPEED, 0, 1, ms, -1, 0, 0, 0, 0)

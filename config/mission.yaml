@@ -57,3 +57,13 @@ detector:
   # inside the image border. proposed: half the standing footprint seen at
   # 30 m is ~20 px, so 20 px keeps half-cut people out.
   edge_margin_px: 20
+  # Geotagging assumes a downward camera over flat ground; frames taken while
+  # the camera is tilted far or close to the ground give wrong positions, so
+  # the detector publishes no detections for them (all modes). proposed:
+  # the Phase 4 run saw up to 15 deg tilt in turns with geotag errors <= 0.19 m.
+  geotag_max_tilt_deg: 20
+  geotag_min_height_m: 5
+  # Longest gap between the two MAVROS pose samples a frame falls between,
+  # in sample periods (1 / mavros.stream_rate_hz). proposed: 2.5 = up to one
+  # missing sample is tolerated.
+  geotag_max_pose_gap_periods: 2.5

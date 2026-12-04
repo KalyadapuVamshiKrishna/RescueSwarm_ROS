@@ -111,6 +111,14 @@ class PoseBuffer:
     def newest(self):
         return self.t[-1] if self.t else None
 
+    def gap_at(self, t):
+        """Time between the two samples around t (0 if t is exactly a sample)."""
+        import bisect
+        i = bisect.bisect_left(self.t, t)
+        if i >= len(self.t) or self.t[i] == t or i == 0:
+            return 0.0
+        return self.t[i] - self.t[i - 1]
+
     def at(self, t):
         """(pos, quat) at time t, or None if t is outside the buffer."""
         import bisect
