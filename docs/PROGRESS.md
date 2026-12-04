@@ -55,6 +55,13 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
   (renamed whole, git history and uncommitted changes kept). New
   `~/rescueswarm_sim` started as a fresh git repo on branch `main` holding only
   the skill and docs. The old folder is read-only reference. (Vamshi)
+- 2026-12-04: GitHub repo `KalyadapuVamshiKrishna/RescueSwarm_ROS` (SSH remote,
+  key `~/.ssh/id_ed25519_vamshi` set for this repo only via `core.sshCommand`).
+  `main` = new build. `old-setup` = old project with full history, authors set
+  to Vamshi (Vamshi wrote it; the shared PC's git identity showed a teammate).
+  Commits in this repo use `KalyadapuVamshiKrishna <curiuskrish@gmail.com>`.
+  Pushing needs Vamshi's key passphrase, so Vamshi runs `git push`; Claude
+  commits locally and doesn't push.
 
 ## Changed thresholds
 - (none yet)
