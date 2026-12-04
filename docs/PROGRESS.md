@@ -1,0 +1,60 @@
+# RescueSwarm sim — progress
+
+Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project moved; no phase started)
+
+## Current phase
+Phase 0 — Audit and fresh workspace. Status: not started
+Today's step: re-export the updated spec, then start Phase 0.
+
+## Done
+| Phase | Finished | Acceptance evidence | Learning note |
+|---|---|---|---|
+| — | | | |
+
+Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 10),
+project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
+
+## Steps in the current phase
+(planned at the start of Phase 0)
+
+## Open blockers
+- **Spec update pending.** Vamshi is updating the spec doc for Humble. When
+  that's done, re-export it to `docs/SIM_SPEC.md`. Until then, the decisions
+  below override the spec's Section 3 (Jazzy/24.04) and Section 1 ("new empty folder").
+- **MAVROS not installed** for Humble (needed in Phase 1: `ros-humble-mavros`).
+  Installing it needs `sudo apt install`, so ask before doing it.
+- **ArduPilot checkout is a dev build** (`ArduPilot-4.6.0-beta1-8629-g9165d22419`),
+  not a Copter stable tag. Phase 0 picks the tag that matches the Pixhawk 6C firmware.
+- **No project venv yet** (Phase 0 creates it).
+- **Disk:** 25 GB free, 94% used. Enough for now; watch it during builds.
+- **Laptop (open question, not blocking):** Humble has no apt packages for
+  Ubuntu 24.04, so SITL work on the WSL2 24.04 laptop would need a 22.04 WSL
+  distro. Decide only if laptop work is wanted.
+
+## To confirm (SIM_SPEC Section 7) — still missing
+- [ ] All-up weight per drone, with 6 kits and without (blocks Phase 2)
+- [ ] Motor-to-motor diagonal and arm length (blocks Phase 2)
+- [ ] Hobbywing X6-SE thrust vs throttle table, 6S, 2270 prop (blocks Phase 2)
+- [ ] Battery pack mass (blocks Phase 2)
+- [ ] Speed limits for this quad (blocks Phase 2)
+- [ ] Camera resolution, frame rate, measured FOV, mount position (Phase 4)
+- [ ] Path to YOLO26s-P2 weights on the lab PC (Phase 4)
+- [ ] Search altitude and delivery height (Phase 5)
+- [ ] Kit mass, release/lowering method, timing (Phase 5)
+- [ ] Reload procedure and reload time (Phase 5)
+- [ ] May drones fly outside the polygon while searching? (Phase 5)
+- [ ] Minimum separation between drones (Phase 6)
+- [ ] Venue location (sim origin) and expected wind (Phases 3, 7)
+- [ ] Sample KML areas, if any (Phase 3)
+
+## Decisions made
+- 2026-12-04: Build on **Ubuntu 22.04 + ROS 2 Humble** + Gazebo Harmonic (the
+  lab PC as installed) instead of 24.04 + Jazzy, because that is what the lab PC
+  already runs. (Vamshi)
+- 2026-12-04: Old setup moved from `~/rescueswarm_sim` to `~/rescueswarm_old`
+  (renamed whole, git history and uncommitted changes kept). New
+  `~/rescueswarm_sim` started as a fresh git repo on branch `main` holding only
+  the skill and docs. The old folder is read-only reference. (Vamshi)
+
+## Changed thresholds
+- (none yet)
