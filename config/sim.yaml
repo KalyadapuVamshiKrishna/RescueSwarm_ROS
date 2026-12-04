@@ -2,8 +2,7 @@
 # "Instances and names"). Launch files and tools read these values; nothing
 # else may hard-code a port, SYSID or namespace.
 #
-# Physical drone numbers live in drone.yaml, mission numbers in mission.yaml
-# (both created in Phase 2, when the To-confirm values arrive).
+# Physical drone numbers live in drone.yaml, mission numbers in mission.yaml.
 
 mavros:
   # ArduPilot only streams telemetry (position, attitude ...) when asked.
@@ -13,6 +12,11 @@ mavros:
 ardupilot:
   # Copter-4.7.3, decided 2026-12-04 (PROGRESS.md). Pixhawks are flashed to match.
   dir: third_party/ardupilot-Copter-4.7.3
+
+ardupilot_gazebo:
+  # Only the built ArduPilotPlugin is used from this checkout (it has local
+  # edits; its models are not used). ~ is expanded.
+  plugin_dir: ~/ardupilot_gazebo/build
 
 drones:
   drone1:
