@@ -116,3 +116,23 @@ sim_model:
 visual:
   # Looks only; no effect on physics.
   arm_radius_m: 0.015
+
+tuning:
+  # ArduPilot "Setting the Aircraft Up for Tuning", PID Controller Initial Setup
+  # (ardupilot.org/copter/docs/setting-up-for-tuning.html, read 2026-12-04).
+  # Doc values by prop size in inches; gen_params interpolates linearly for
+  # our prop and holds the end value beyond the table ("20 inch (or larger)").
+  doc_by_prop_in:
+    gyro_filter_hz: {5: 80, 10: 40, 20: 20}         # INS_GYRO_FILTER
+    acc_rp_max_degss: {10: 1100, 20: 500, 30: 200}  # ATC_ACC_R_MAX, ATC_ACC_P_MAX
+    acc_y_max_degss: {10: 200, 20: 100, 30: 90}     # ATC_ACC_Y_MAX
+  accel_filter_hz: 10        # INS_ACCEL_FILTER (doc)
+  rate_yaw_flte_hz: 2        # ATC_RAT_YAW_FLTE (doc)
+  # Roll/pitch FLTD + FLTT and yaw FLTT = gyro filter / 2 (doc; also the
+  # AutoTune page: "10hz" for props of 13 in or more).
+  # MOT_THST_EXPO: the doc suggests 0.75 for 20 in+, "or" thrust-stand data;
+  # we use the fit to the Hobbywing lab table (see propulsion).
+  autotune_axes: 7           # AUTOTUNE_AXES default: roll, pitch, yaw
+  autotune_aggressiveness: 0.075  # AUTOTUNE_AGGR default ("normally start with the default")
+  # Gains AutoTune found for this model live in config/tuning_sim.yaml,
+  # written by tools/autotune_sim.py --save. Re-run it when the drone changes.
