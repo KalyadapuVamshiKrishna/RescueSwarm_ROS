@@ -100,6 +100,12 @@ sim_model:
   # 100 % throttle (the motor's peak torque is not on the sheet).
   rotor_torque_limit_factor: 2.0
   rotor_joint_damping: 0.0            # proposed: friction unknown; aerodynamic drag is modelled
+  # The IMU needs its own small link in Gazebo. numerical: its mass is taken
+  # out of the rest box, so the model's total stays the AUW.
+  imu_link_mass_kg: 0.01
+  # A thin rod has ~0 inertia about its own long axis; the physics engine needs
+  # a positive number. numerical: 1 % of the rod's m*D^2/12.
+  prop_axial_inertia_fraction: 0.01
   model_spawn_yaw_deg: 90             # model +x (nose) points north, as in the iris worlds
 
 visual:
