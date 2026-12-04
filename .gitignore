@@ -1,0 +1,40 @@
+# Generated from config/*.yaml by tools/ (spec: rebuilt, never edited by hand)
+generated/
+
+# Run outputs: one folder per run, can be large (spec Section 3: disk is short)
+results/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# ROS 2 workspace build products (colcon regenerates them)
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Our ArduPilot stable-tag worktree and other external checkouts
+third_party/
+
+# Logs, rosbags, telemetry and SITL state
+*.log
+*.BIN
+*.bin
+*.tlog
+*.tlog.raw
+*.db3
+*.mcap
+rosbag*/
+logs/
+eeprom.bin
+
+# Model weights (path goes in config, file stays outside git)
+*.pt
+*.onnx
+*.engine
+
+# Editor and OS noise
+.vscode/
+*.swp
+.DS_Store
