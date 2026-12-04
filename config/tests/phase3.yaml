@@ -1,0 +1,5 @@
+# Phase 3 acceptance test (SIM_SPEC Section 5, Phase 3 "Done when").
+base_glob: base_*.yaml          # the four base scenarios (one per shape)
+extra_seeds_per_shape: 25       # (proposed) more random worlds per shape, same checks
+extra_seed_start: 1000          # (proposed) seeds 1000.. so they differ from the base ones
+gazebo_load_s: 15               # (proposed) run each base world headless this long
