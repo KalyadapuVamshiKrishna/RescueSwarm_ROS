@@ -32,6 +32,14 @@ First moves for any problem:
   copy in `.venv`. Check with `python -c "import numpy; print(numpy.__file__)"`.
 - **Seen:** 2026-12-04, Phase 0 (numpy).
 
+### A script runs some other file of ours when it imports a standard module
+- **Cause:** Python looks in the script's own folder before the standard
+  library. A file there named like a standard module (`bisect.py`, `random.py`,
+  `json.py` ...) is imported instead, e.g. when numpy imports `bisect`.
+- **Fix:** never name a script after a standard module; run throwaway scripts
+  with `python -I` (leaves the script's folder out of the search path).
+- **Seen:** 2026-12-04, Phase 2 (an old MAVROS-bisect script ran instead of the probe).
+
 ## Processes and ports
 
 ### Ctrl-C / `kill -INT` doesn't stop a launch that a script started in the background
@@ -74,6 +82,26 @@ First moves for any problem:
 - **Seen:** 2026-12-04, Phase 0.
 
 ## ArduPilot SITL
+
+### SITL log ends with `SERIAL0 on TCP port 5760` / `Waiting for connection ....`, other ports refuse
+- **Cause:** SITL's default SERIAL0 is `tcp:0:wait`: it does not finish booting
+  (or open SERIAL1, 5762) until a client connects to 5760.
+- **Fix:** start it with `--serial0 tcp:0` (same port, no wait), as
+  `tools/sim_gazebo.py` does. Test tools then use SERIAL1 (`gcs_tcp_port`).
+- **Seen:** 2026-12-04, Phase 2.
+
+### A pymavlink tool sees "armed" or wrong modes that the autopilot never reported
+- **Cause:** SITL forwards MAVLink between its ports, so heartbeats from other
+  clients (MAVROS, MAVProxy) arrive too.
+- **Fix:** keep only messages whose source is (target system, component 1).
+- **Seen:** 2026-12-04, Phase 2.
+
+### No `SIM_STATE` messages (true position) although streams are requested
+- **Cause:** `SIM_STATE` is not in any standard stream (only the older
+  `SIMSTATE`, whose float lat/lon resolve only ~0.4 m).
+- **Fix:** request it by id: `MAV_CMD_SET_MESSAGE_INTERVAL` with message 108;
+  use its `lat_int`/`lon_int` fields (~1 cm).
+- **Seen:** 2026-12-04, Phase 2.
 
 ### MAVProxy prints "Arming checks disabled" after arming
 - **Cause:** false alarm. Copter 4.7 replaced `ARMING_CHECK` with

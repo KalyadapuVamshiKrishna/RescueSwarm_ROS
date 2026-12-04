@@ -1,31 +1,39 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project moved; no phase started)
+Last updated: 2026-12-04 (Phase 2 done, awaiting OK)
 
 ## Current phase
-Phase 2 — Vehicle model generated from config. Status: in progress (started 2026-12-04)
-Today's step: 1 — datasheet saved, decisions logged.
+Phase 2 — Vehicle model generated from config. Status: done, acceptance PASS — **waiting for Vamshi's OK**
+Today's step: 8 — learning note written; next is Phase 3 (world generator) after OK.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
 |---|---|---|---|
 | 0 | 2026-12-04 (OK'd by Vamshi) | ros2 doctor 5/5; gz 8.15.0; quick test PASS (`results/phase0/sitl_gazebo_20261204_151113/`) | [phase-0.md](learning/phase-0.md) |
 | 1 | 2026-12-04 (OK'd by Vamshi) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
+| 2 | 2026-12-04 (awaiting OK) | hover throttle 47.7 % vs 47.6 % datasheet; 60 s drift < 1.1 cm; 5 m step overshoot 0.165 m, undershoot 0.247 m (`results/phase2/acceptance_20261204_171300/`) | [phase-2.md](learning/phase-2.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
 1. [x] Save Hobbywing datasheet table (`config/datasheets/`), log Vamshi's Phase 2 answers
-2. [ ] `config/drone.yaml` (+ `config/tests/phase2.yaml`) with sources and statuses
-3. [ ] `tools/drone_model.py`: shared derived numbers (hover point, thrust fit, inertia)
-4. [ ] `tools/gen_model.py` → `generated/models/rs_quad_<drone>/`
-5. [ ] `tools/gen_params.py` → `generated/params/<drone>.parm`
-6. [ ] First Gazebo flight of the generated drone (hover sanity check)
-7. [ ] `tools/phase2_acceptance.py`: hover throttle, 60 s drift, 5 m step + plot
-8. [ ] Learning note, PROGRESS, stop for OK
+2. [x] `config/drone.yaml` (+ `config/tests/phase2.yaml`) with sources and statuses
+3. [x] `tools/drone_model.py`: shared derived numbers (hover point, thrust fit, inertia)
+4. [x] `tools/gen_model.py` → `generated/models/rs_quad_<drone>/`
+5. [x] `tools/gen_params.py` → `generated/params/rs_quad.parm` + `sim_<drone>.parm`
+6. [x] First Gazebo flight of the generated drone (hover sanity check)
+7. [x] `tools/phase2_acceptance.py`: hover throttle, 60 s drift, 5 m step + plot
+8. [x] Learning note, PROGRESS, stop for OK
 
 ## Open blockers
+- **Two orphaned MAVROS processes** (PIDs 128007/128008 and 129893/129894, `ros2 launch
+  mavros ... results/phase1/bisect_*`) were started by mistake on 2026-12-04 (see
+  phase-2.md, "What went wrong" 1). Stopping them was not permitted in auto mode:
+  Vamshi, run `bash .claude/skills/rescueswarm-sim/scripts/cleanup.sh --yes` or allow it.
+- **Step response is only just inside the band** (undershoot 0.247 m of 0.25 m) with
+  ArduPilot's default gains on an 8.8 kg / 22" airframe. Decide: accept, or add
+  ArduPilot "initial parameters" for 22" props (+ AutoTune in sim) before Phase 5.
 - **Diagonal vs prop size (re-measure):** 471.127 mm motor-to-motor (Vamshi) puts
   adjacent motors 333 mm apart, but 22" props are 559 mm wide → they would overlap
   by ~226 mm. Props clear only from a ~790 mm diagonal (older notes: 1000 mm).
@@ -103,3 +111,9 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 - `config/sim.yaml` mavros.stream_rate_hz = 10
 - `config/tests/phase1.yaml` alt_tolerance_m = 1.0 and the timeouts
 - MAVROS start delay after SITL = 3 s (`sitl_mavros.launch.py`)
+- `config/drone.yaml`: battery position (centre), rest-box height 0.10 m, landing gear
+  0.25 m, IMU at centre, blade cp at 0.75 R, rotor p-gain 1.0, torque limit 2 × max
+  datasheet torque, joint damping 0, `MOT_SAFE_DISARM 1` (gen_params)
+- `config/tests/phase2.yaml`: hover at 20 m, 10 s settle, step thresholds (0.25 m
+  overshoot, ±0.25 m band, must stay in band)
+- Assumption: datasheet throttle % = (PWM − 1100)/(1940 − 1100)

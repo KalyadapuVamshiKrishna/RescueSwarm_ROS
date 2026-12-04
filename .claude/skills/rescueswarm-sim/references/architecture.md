@@ -56,6 +56,11 @@ never edit it.
 | drone1 | `-I0` | 1 | tcp 5760 | 9002 | `/drone1` |
 | drone2 | `-I1` | 2 | tcp 5770 | 9012 | `/drone2` |
 
+Test tools and MAVProxy use SITL SERIAL1 (`gcs_tcp_port` in `config/sim.yaml`:
+5762 / 5772); MAVROS keeps SERIAL0. SITL is started with `--serial0 tcp:0` so
+it boots without waiting for a client. Only use messages from component 1:
+SITL forwards other clients' traffic between ports.
+
 Each model's ArduPilot plugin must use its matching `fdm_port_in`. Parallel
 batch runs need their own port block per run.
 
