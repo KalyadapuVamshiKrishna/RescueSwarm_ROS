@@ -3,8 +3,8 @@
 Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project moved; no phase started)
 
 ## Current phase
-Phase 0 — Audit and fresh workspace. Status: not started
-Today's step: free disk space, then start Phase 0.
+Phase 0 — Audit and fresh workspace. Status: in progress
+Today's step: Phase 0 audit and workspace setup.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
@@ -15,7 +15,12 @@ Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-(planned at the start of Phase 0)
+- [ ] 1. Audit: Ubuntu, ROS 2, Gazebo, ros_gz package, ArduPilot, ardupilot_gazebo, GPU, disk, `ros2 doctor`
+- [ ] 2. Workspace skeleton: `.gitignore`, Section 4 folder tree, `CLAUDE.md`
+- [ ] 3. Python venv (`--system-site-packages`, `numpy<2`)
+- [ ] 4. ArduPilot stable Copter tag as a worktree in `third_party/`, SITL built
+- [ ] 5. Quick test: SITL + ardupilot_gazebo, headless
+- [ ] 6. Acceptance test, `docs/learning/phase-0.md`, stop for Vamshi's OK
 
 ## Open blockers
 - **MAVROS not installed** for Humble (needed in Phase 1: `ros-humble-mavros`).
@@ -23,7 +28,7 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 - **ArduPilot checkout is a dev build** (`ArduPilot-4.6.0-beta1-8629-g9165d22419`),
   not a Copter stable tag. Phase 0 picks the tag that matches the Pixhawk 6C firmware.
 - **No project venv yet** (Phase 0 creates it).
-- **Disk:** 25 GB free, 94% used. Enough for now; watch it during builds.
+- **Disk:** 31 GB free, 93% used, after the 2026-12-04 cleanup. Stop builds below 10 GB.
 - **Laptop (open question, not blocking):** Humble has no apt packages for
   Ubuntu 24.04, so SITL work on the WSL2 24.04 laptop would need a 22.04 WSL
   distro. Decide only if laptop work is wanted.
@@ -59,6 +64,14 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
   Commits in this repo use `KalyadapuVamshiKrishna <curiuskrish@gmail.com>`.
   Pushing needs Vamshi's key passphrase, so Vamshi runs `git push`; Claude
   commits locally and doesn't push.
+- 2026-12-04: Disk cleanup (23 GB → 31 GB free). Archived to GitHub, then deleted
+  locally: the old project (branch `old-setup`, its final uncommitted work
+  included, plus tags `baseline-10of10`, `rev11-phase3-passed`,
+  `single-drone-validated`, `two-drone-independent`), `~/nidar_ws` (branch
+  `nidar-ws`), `~/drone_ws` + `drone_ws_complete` + both zips (branch
+  `drone-ws`). Build outputs and unmodified third-party clones were left out and
+  are listed in each branch's `ARCHIVE_README.md`. Deleted the 1.3 GB audit
+  `.txt`; its `.gz` copy stays in `~`. This repo fetches only `main`, no tags. (Vamshi)
 
 ## Changed thresholds
 - (none yet)
