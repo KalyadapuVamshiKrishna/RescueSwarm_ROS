@@ -26,10 +26,6 @@ Phase 3 (Phase 2 steps 1-8 done; sim tuning A-C done 2026-12-04):
 5. [x] Learning note, PROGRESS, stop for OK
 
 ## Open blockers
-- **Two orphaned MAVROS processes** (PIDs 128007/128008 and 129893/129894, `ros2 launch
-  mavros ... results/phase1/bisect_*`) were started by mistake on 2026-12-04 (see
-  phase-2.md, "What went wrong" 1). Stopping them was not permitted in auto mode:
-  Vamshi, run `bash .claude/skills/rescueswarm-sim/scripts/cleanup.sh --yes` or allow it.
 - **Sim airframe is more agile than a real 22" drone** (AutoTune ACC_*_MAX 4-18x the
   docs' values): the sim motors have no spin-up lag. AutoTune gains are kept sim-only.
   Consider a motor time constant in drone.yaml once a real value is known (To confirm).
@@ -78,6 +74,8 @@ Phase 3 (Phase 2 steps 1-8 done; sim tuning A-C done 2026-12-04):
   Commits in this repo use `KalyadapuVamshiKrishna <curiuskrish@gmail.com>`.
   Pushing needs Vamshi's key passphrase, so Vamshi runs `git push`; Claude
   commits locally and doesn't push.
+- 2026-12-04: Vamshi ran cleanup.sh: the two orphaned MAVROS processes (from the
+  bisect.py mistake) are stopped; none left running.
 - 2026-12-04: Disk cleanup (23 GB → 31 GB free). Archived to GitHub, then deleted
   locally: the old project (branch `old-setup`, its final uncommitted work
   included, plus tags `baseline-10of10`, `rev11-phase3-passed`,
