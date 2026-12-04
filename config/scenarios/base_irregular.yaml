@@ -1,0 +1,11 @@
+# Phase 3 base world: irregular, no faults. Format: SIM_SPEC Section 6.
+# Fields left out use the defaults in config/mission.yaml.
+id: base_irregular
+seed: 14
+area: {shape: irregular, area_ha: 10}
+launch: {placement: random_outside, min_dist_m: 20, max_dist_m: 150}
+survivors: {count: 10, poses: [standing, sitting, lying]}
+drones: {count: 2, kits_per_drone: 6}
+detector: {mode: oracle, miss_rate: 0.0, false_pos_per_ha: 0.0, geo_noise_m: 0.0}
+faults: {}
+limits: {timeout_s: 1800}
