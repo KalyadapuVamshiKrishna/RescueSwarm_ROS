@@ -3,8 +3,8 @@
 Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project moved; no phase started)
 
 ## Current phase
-Phase 2 — Vehicle model generated from config. Status: blocked — waiting for the five Section 7 values below
-Today's step: Vamshi measures/sends items 1-5 of the To-confirm list; then Phase 2 starts.
+Phase 2 — Vehicle model generated from config. Status: in progress (started 2026-12-04)
+Today's step: 1 — datasheet saved, decisions logged.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
@@ -16,11 +16,20 @@ Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-(planned when Phase 2 starts)
+1. [x] Save Hobbywing datasheet table (`config/datasheets/`), log Vamshi's Phase 2 answers
+2. [ ] `config/drone.yaml` (+ `config/tests/phase2.yaml`) with sources and statuses
+3. [ ] `tools/drone_model.py`: shared derived numbers (hover point, thrust fit, inertia)
+4. [ ] `tools/gen_model.py` → `generated/models/rs_quad_<drone>/`
+5. [ ] `tools/gen_params.py` → `generated/params/<drone>.parm`
+6. [ ] First Gazebo flight of the generated drone (hover sanity check)
+7. [ ] `tools/phase2_acceptance.py`: hover throttle, 60 s drift, 5 m step + plot
+8. [ ] Learning note, PROGRESS, stop for OK
 
 ## Open blockers
-- **Phase 2 needs To-confirm items 1-5** (all-up weight, diagonal + arm length,
-  thrust table, battery mass, speed limits). Spec doc rev 21 still has them open (checked 2026-12-04).
+- **Diagonal vs prop size (re-measure):** 471.127 mm motor-to-motor (Vamshi) puts
+  adjacent motors 333 mm apart, but 22" props are 559 mm wide → they would overlap
+  by ~226 mm. Props clear only from a ~790 mm diagonal (older notes: 1000 mm).
+  Sim uses 471.127 mm as given; Gazebo does not model prop interference.
 - **Pixhawk firmware:** flash both Pixhawk 6Cs with ArduCopter **4.7.3** so the
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
@@ -31,11 +40,12 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
   distro. Decide only if laptop work is wanted.
 
 ## To confirm (SIM_SPEC Section 7) — still missing
-- [ ] All-up weight per drone, with 6 kits and without (blocks Phase 2)
-- [ ] Motor-to-motor diagonal and arm length (blocks Phase 2)
-- [ ] Hobbywing X6-SE thrust vs throttle table, 6S, 2270 prop (blocks Phase 2)
-- [ ] Battery pack mass (blocks Phase 2)
-- [ ] Speed limits for this quad (blocks Phase 2)
+- [ ] All-up weight per drone, with 6 kits and without — sim uses 8.8 kg provisional (motor limit) until weighed
+- [ ] Arm length; re-check the 471.127 mm diagonal against the 22" props (see blockers)
+- [x] Hobbywing X6-SE thrust table — 280KV + MFP 22x7.0 at 23 V, `config/datasheets/` (2026-12-04)
+- [x] Battery pack mass — 1.5 kg (Vamshi 2026-12-04); pack dimensions and position still unknown
+- [ ] Speed limits for this quad — ArduPilot 4.7.3 defaults for now (Vamshi 2026-12-04)
+- [ ] Battery failsafe voltages and voltage-compensation range for the 6S Li-ion pack
 - [ ] Camera resolution, frame rate, measured FOV, mount position (Phase 4)
 - [ ] Path to YOLO26s-P2 weights on the lab PC (Phase 4)
 - [ ] Search altitude and delivery height (Phase 5)
@@ -80,6 +90,11 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 - 2026-12-04: `config/sim.yaml` added for the Section 4 instance table (ports,
   SYSID, namespaces) so no tool hard-codes them; physical/mission numbers still
   go only in drone.yaml / mission.yaml (Phase 2).
+
+- 2026-12-04: Phase 2 inputs (Vamshi): motor-to-motor diagonal 471.127 mm;
+  sim AUW = 8.8 kg = Hobbywing recommended 2.2 kg/axis × 4 (expected real AUW
+  ~8 kg, unknown until assembled), so the sim tests the motors at their
+  recommended limit; battery 1.5 kg; speed limits = ArduPilot defaults for now.
 
 ## Changed thresholds
 - (none yet)
