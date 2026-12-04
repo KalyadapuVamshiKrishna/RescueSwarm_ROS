@@ -133,6 +133,10 @@ tuning:
   # MOT_THST_EXPO: the doc suggests 0.75 for 20 in+, "or" thrust-stand data;
   # we use the fit to the Hobbywing lab table (see propulsion).
   autotune_axes: 7           # AUTOTUNE_AXES default: roll, pitch, yaw
-  autotune_aggressiveness: 0.075  # AUTOTUNE_AGGR default ("normally start with the default")
+  # AUTOTUNE_AGGR: bounce-back allowed per twitch. Default 0.075 failed on 2026-12-04
+  # (roll bounced 7-8 % in one twitch direction even at minimum D; log
+  # results/tuning/autotune_20261204_173753). 0.10 is the top of the documented
+  # 0.05-0.10 range ("aggressive"); the Phase 2 step test judges the result.
+  autotune_aggressiveness: 0.10
   # Gains AutoTune found for this model live in config/tuning_sim.yaml,
   # written by tools/autotune_sim.py --save. Re-run it when the drone changes.

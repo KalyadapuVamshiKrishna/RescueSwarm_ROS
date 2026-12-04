@@ -33,71 +33,9 @@ from pymavlink import mavutil  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sim_gazebo  # noqa: E402
 from drone_model import ROOT, Drone  # noqa: E402
+from mav_flight import Flight  # noqa: E402
 
 M_PER_DEG_LAT = 111320.0  # metres per degree of latitude (spherical Earth, used for small offsets)
-
-
-class Flight:
-    """Thin pymavlink wrapper that keeps the latest of each message we use."""
-
-    def __init__(self, url, rate_hz, log):
-        self.m = mavutil.mavlink_connection(url, source_system=250)
-        self.log = log
-        self.m.wait_heartbeat(timeout=60)
-        self.m.mav.request_data_stream_send(self.m.target_system, self.m.target_component,
-                                            mavutil.mavlink.MAV_DATA_STREAM_ALL, rate_hz, 1)
-        # SIM_STATE (true pose, ~1 cm resolution) is not in any standard
-        # stream; it is only sent when asked for by message id.
-        self.m.mav.command_long_send(self.m.target_system, self.m.target_component,
-                                     mavutil.mavlink.MAV_CMD_SET_MESSAGE_INTERVAL, 0,
-                                     mavutil.mavlink.MAVLINK_MSG_ID_SIM_STATE, 1e6 / rate_hz, 0, 0, 0, 0, 0)
-        self.last = {}
-
-    def pump(self, timeout=0.2, on_msg=None):
-        msg = self.m.recv_match(blocking=True, timeout=timeout)
-        while msg is not None:
-            ty = msg.get_type()
-            # SITL forwards traffic between its ports, so other clients' messages
-            # (e.g. a MAVROS heartbeat) arrive here too: keep the autopilot's only.
-            if (msg.get_srcSystem(), msg.get_srcComponent()) != (self.m.target_system, 1):
-                msg = self.m.recv_match(blocking=False)
-                continue
-            self.last[ty] = msg
-            if ty == "STATUSTEXT":
-                self.log(f"  ArduPilot: {msg.text}")
-            if on_msg:
-                on_msg(ty, msg)
-            msg = self.m.recv_match(blocking=False)
-
-    def wait(self, cond, timeout, what, on_msg=None):
-        end = time.time() + timeout
-        while time.time() < end:
-            self.pump(on_msg=on_msg)
-            if cond():
-                return True
-        raise TimeoutError(f"timed out after {timeout} s waiting for {what}")
-
-    def run_for(self, seconds, on_msg):
-        end = time.time() + seconds
-        while time.time() < end:
-            self.pump(on_msg=on_msg)
-
-    def armed(self):
-        hb = self.last.get("HEARTBEAT")
-        return bool(hb and hb.base_mode & mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
-
-    def rel_alt(self):
-        g = self.last.get("GLOBAL_POSITION_INT")
-        return g.relative_alt / 1000 if g else None
-
-    def get_param(self, name):
-        self.m.mav.param_request_read_send(self.m.target_system, self.m.target_component, name.encode(), -1)
-        end = time.time() + 5
-        while time.time() < end:
-            msg = self.m.recv_match(type="PARAM_VALUE", blocking=True, timeout=1)
-            if msg and msg.param_id == name:
-                return msg.param_value
-        return None
 
 
 def main():

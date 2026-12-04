@@ -1,0 +1,12 @@
+# tools/autotune_sim.py settings (ArduPilot AutoTune on the sim drone).
+drone: drone1
+alt_m: 20.0                 # (proposed) same as the Phase 2 hover
+rc_centre_us: 1500          # sticks centred (RC1-4); AltHold holds height at mid throttle
+rc_throttle_arm_us: 1000    # RC3_MIN (copter.parm): arming needs throttle low
+rc_throttle_land_us: 1100   # (proposed) throttle low in AutoTune to descend and land
+rc_override_period_s: 0.5   # resend overrides well inside RC_OVERRIDE_TIME (3 s default)
+timeouts_s:
+  ready_to_arm: 120
+  climb: 60
+  autotune: 2400            # (proposed) 3 axes; ArduPilot docs: "a few minutes" per axis
+  land: 180
