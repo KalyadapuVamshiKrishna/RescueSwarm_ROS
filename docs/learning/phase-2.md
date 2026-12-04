@@ -205,3 +205,59 @@ weather. Wind and noise come in Phase 7.
 5. **Summary file crash.** numpy's `True` is not plain Python `True`; converted with `bool()`.
 
 All are in `docs/TROUBLESHOOTING.md`.
+
+## Addendum: tuning in the sim (2026-12-04, after Vamshi's "tune it in sim first")
+
+**Gains** are the numbers in ArduPilot's controllers that decide how hard it reacts to an
+error (P: proportional to the error; I: to the error built up over time; D: to how fast the error changes).
+ArduPilot's defaults are made for a ~1.5 kg quad. Ours weighs 8.8 kg with ~8× the inertia.
+
+**Step A: recommended starting values** (ardupilot.org, "Setting the Aircraft Up for
+Tuning"). The page gives values by prop size. For our 22" props:
+
+| Parameter | Doc rule | Ours |
+|---|---|---|
+| INS_GYRO_FILTER | 20 Hz "for 20 inch props (or larger)" | 20 Hz |
+| ATC_ACC_R_MAX / P_MAX | 500 at 20", 200 at 30" | 500 − (22 − 20)/(30 − 20) × 300 = **440** °/s² |
+| ATC_ACC_Y_MAX | 100 at 20", 90 at 30" | **98** °/s² |
+| Rate filters FLTD/FLTT | INS_GYRO_FILTER / 2 | 10 Hz |
+| ATC_RAT_YAW_FLTE, INS_ACCEL_FILTER | 2 Hz, 10 Hz | same |
+
+These go in `rs_quad.parm`. They're a good start for the real drones too.
+
+**Step B: AutoTune** (`python tools/autotune_sim.py --save`, ~8 min). ArduPilot "twitches"
+the drone on each axis and raises P and D until the response starts to bounce back. The
+tool does what the docs say: hover in AltHold with the sticks centred (sent as RC
+override), switch to AUTOTUNE, then land and disarm *in* AUTOTUNE to save.
+
+- With the default `AUTOTUNE_AGGR` 0.075, roll **failed**. The roll rate bounced back 7–8% in one
+  twitch direction, more than the 7.5% allowed, even with D at its minimum. That points at the
+  sim airframe's response, not at the gains.
+- With `AUTOTUNE_AGGR` 0.10 (top of the documented 0.05–0.10 range), roll, pitch and yaw all
+  succeeded: rate P ≈ 0.17 / 0.16 / 0.97.
+
+**Why the AutoTune gains are sim-only.** AutoTune found acceleration limits of
+~1690 °/s² (roll/pitch) and ~1750 °/s² (yaw), 4–18× the docs' values for 22" props.
+The sim's motors change speed almost instantly (only a torque limit slows them), while
+real 22" props spin up slowly. So the sim drone is more agile than the real one. These
+gains live in `config/tuning_sim.yaml` → `sim_drone1.parm` and must not go on the
+Pixhawks. The real drones get their own AutoTune in flight.
+
+**Step C: result** (5 m step, same test):
+
+| | Overshoot | Swing back | Inside ±0.25 m band |
+|---|---|---|---|
+| Defaults | 0.165 m | 0.247 m | 3 mm margin |
+| + starting values | 0.132 m | 0.213 m | 37 mm |
+| + AutoTune | 0.154 m | 0.202 m | 48 mm |
+
+AutoTune barely changes the step response because it tunes the *attitude* loop (how
+the drone tilts). Moving 5 m is shaped by the *position* controller (`PSC_*`), which
+ArduPilot can't auto-tune and the docs give no formula for. We stopped there.
+Evidence: `results/tuning/autotune_20261204_174228/`, `results/phase2/acceptance_20261204_175048/`.
+
+**What went wrong while tuning**
+1. "Arm: Throttle (RC3) is not neutral": the tool centred the throttle stick before
+   arming. ArduPilot only arms with the throttle low. Fixed: low until airborne, centred for AltHold.
+2. After a failed axis, AutoTune just hovers. A multicopter AutoTune never says
+   "AutoTune: Failed", only "...Determination Failed". The tool now stops on that.

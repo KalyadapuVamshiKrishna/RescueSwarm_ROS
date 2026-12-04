@@ -40,6 +40,22 @@ First moves for any problem:
   with `python -I` (leaves the script's folder out of the search path).
 - **Seen:** 2026-12-04, Phase 2 (an old MAVROS-bisect script ran instead of the probe).
 
+### "Arm: Throttle (RC3) is not neutral" when a tool sends RC override
+- **Cause:** the override holds the throttle stick at mid (1500); ArduPilot only
+  arms with the throttle low.
+- **Fix:** throttle at RC3_MIN (1000) until airborne in GUIDED, centre it just
+  before AltHold/AutoTune (`tools/autotune_sim.py`).
+- **Seen:** 2026-12-04, sim tuning.
+
+### AutoTune hovers forever after "AutoTune: Rate D Gain Determination Failed"
+- **Cause:** a multicopter AutoTune that gives up goes quiet; it never sends
+  "AutoTune: Failed". The vehicle's response bounced back more than
+  AUTOTUNE_AGGR allows even at minimum D.
+- **Fix:** treat "...Determination Failed" as the end; look at the ATUN log
+  (Min/Max per twitch); raise AUTOTUNE_AGGR within 0.05-0.10 if the bounce is
+  just above the limit.
+- **Seen:** 2026-12-04, sim tuning (bounce 7-8 % vs 7.5 %).
+
 ## Processes and ports
 
 ### Ctrl-C / `kill -INT` doesn't stop a launch that a script started in the background
@@ -63,6 +79,21 @@ First moves for any problem:
 - **Seen:** expected; add the real date when it first happens.
 
 ## Gazebo
+
+### A camera sensor with `<save enabled="true">` writes no images (headless)
+- **Cause:** Gazebo only renders a camera while something subscribes to its
+  image topic.
+- **Fix:** subscribe, e.g. `gz topic -e -n 1 -t /world/<w>/model/<m>/link/<l>/sensor/<s>/image`
+  (`tools/render_people.py` does this).
+- **Seen:** 2026-12-04, Phase 3.
+
+### `setsid cmd &` then `kill -- -$!` misses the process
+- **Cause:** from an interactive/background job, setsid forks; `$!` is the
+  setsid parent, which exits at once, so the real process keeps running.
+- **Fix:** start long-running processes from Python with
+  `subprocess.Popen(..., start_new_session=True)` and `os.killpg(p.pid, ...)`;
+  never `pkill -f` with a pattern that also appears in your own command line.
+- **Seen:** 2026-12-04, Phase 3.
 
 ### ROS gets no camera images / `parameter_bridge` sees no Gazebo topics
 - **Cause:** the system `ros-humble-ros-gz` is built for Gazebo Fortress
