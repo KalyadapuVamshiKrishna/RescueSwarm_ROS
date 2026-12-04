@@ -61,6 +61,13 @@ First moves for any problem:
 
 ## ArduPilot SITL
 
+### MAVProxy prints "Arming checks disabled" after arming
+- **Cause:** false alarm. Copter 4.7 replaced `ARMING_CHECK` with
+  `ARMING_SKIPCHK` (0 = skip nothing = all checks on). The MAVProxy on PATH
+  still looks for the old name and misreads its absence.
+- **Fix:** none needed. Confirm with `param show ARMING_SKIPCHK` → `0`.
+- **Seen:** 2026-12-04, Phase 1.
+
 ## MAVROS
 
 ## Build (colcon, waf)
