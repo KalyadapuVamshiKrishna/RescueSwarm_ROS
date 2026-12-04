@@ -51,8 +51,11 @@ else
   for d in /opt/ros/*; do
     if [ -d "$d/share/mavros" ]; then ok "MAVROS present for $(basename "$d")"
     else warn "MAVROS not installed for $(basename "$d") (needed from Phase 1; Vamshi runs: sudo apt install ros-$(basename "$d")-mavros ros-$(basename "$d")-mavros-extras)"; fi
-    if [ -d "$d/share/ros_gz_bridge" ]; then ok "ros_gz bridge present for $(basename "$d")"
-    else warn "ros_gz bridge not installed for $(basename "$d") (needed from Phase 4)"; fi
+    pb="$d/lib/ros_gz_bridge/parameter_bridge"
+    if [ -x "$pb" ]; then
+      if ldd "$pb" 2>/dev/null | grep -q 'gz-transport13'; then ok "system ros_gz bridge for $(basename "$d") is built for Harmonic"
+      else warn "system ros_gz bridge for $(basename "$d") is built for Gazebo Fortress, not Harmonic: it can't talk to our sim. We build ros_gz from source in ros2_ws (Phase 4)."; fi
+    else warn "no system ros_gz bridge for $(basename "$d") (we build it in ros2_ws in Phase 4)"; fi
   done
   if ls /usr/share/GeographicLib/geoids/* >/dev/null 2>&1; then ok "GeographicLib geoid datasets present (MAVROS needs them)"
   else warn "GeographicLib datasets missing: MAVROS will crash on start without them"; fi
@@ -83,9 +86,15 @@ if [ -e "$AP_DIR/.git" ]; then
 else
   fail "No ArduPilot checkout at $AP_DIR (set ARDUPILOT_DIR if it lives elsewhere)"
 fi
-command -v sim_vehicle.py >/dev/null && ok "sim_vehicle.py on PATH" || warn "sim_vehicle.py not on PATH (add \$AP_DIR/Tools/autotest)"
+sv=$(command -v sim_vehicle.py || true)
+case "$sv" in
+  "$AP_DIR"/*) ok "sim_vehicle.py on PATH is ours ($sv)";;
+  "") warn "sim_vehicle.py not on PATH. Use $AP_DIR/Tools/autotest/sim_vehicle.py";;
+  *) warn "sim_vehicle.py on PATH is $sv, not ours. Call $AP_DIR/Tools/autotest/sim_vehicle.py by full path";;
+esac
 command -v mavproxy.py >/dev/null && ok "MAVProxy on PATH" || warn "MAVProxy not on PATH"
 if [ -d "$APG_DIR" ]; then
+  [ -n "$(git -C "$APG_DIR" status --porcelain 2>/dev/null)" ] && warn "~/ardupilot_gazebo has local edits (not ours). We only use its plugin; models come from its git HEAD."
   if ls "$APG_DIR"/build/libArduPilotPlugin.so >/dev/null 2>&1; then ok "ardupilot_gazebo plugin built ($APG_DIR/build)"
   else warn "ardupilot_gazebo found but libArduPilotPlugin.so not built"; fi
   case ":${GZ_SIM_SYSTEM_PLUGIN_PATH:-}:" in *"$APG_DIR/build"*) ok "GZ_SIM_SYSTEM_PLUGIN_PATH includes the plugin";;
