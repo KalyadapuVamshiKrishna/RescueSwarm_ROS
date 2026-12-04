@@ -1,9 +1,13 @@
-# PyTorch for rs_detector YOLO mode (Phase 4), installed into .venv only.
+# PyTorch + Ultralytics for rs_detector YOLO mode (Phase 4), installed into .venv only.
 # The lab PC's RTX 5060 Ti is Blackwell (compute capability 12.0 = sm_120):
 # only CUDA 12.8+ builds have kernels for it (cu118 builds do not run on it).
 # ~6.5 GB installed (NVIDIA libraries included). Install with numpy kept < 2:
-#   printf 'numpy<2\n' > /tmp/c.txt
+#   printf 'numpy<2\nopencv-python<4.12\n' > /tmp/c.txt
 #   .venv/bin/pip install --no-cache-dir -c /tmp/c.txt -r requirements-gpu.txt
+#   .venv/bin/pip install --no-cache-dir -c /tmp/c.txt ultralytics==8.4.226
+# opencv-python < 4.12: 4.12+ needs NumPy 2, which breaks apt cv_bridge.
+# env.sh puts Ultralytics settings in .venv/ultralytics_config; run once:
+#   yolo settings sync=False     (no usage data sent to Ultralytics)
 --index-url https://download.pytorch.org/whl/cu128
 torch==2.11.0+cu128
 torchvision==0.26.0+cu128

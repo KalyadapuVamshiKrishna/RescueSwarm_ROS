@@ -21,6 +21,10 @@ source /opt/ros/humble/setup.bash
 # Gazebo's Python bindings (Phase 4). Project Python = .venv + apt packages.
 export PYTHONNOUSERSITE=1
 
+# Ultralytics (YOLO mode) keeps its settings file here, not in ~/.config.
+export YOLO_CONFIG_DIR="$RS_PROJECT_ROOT/.venv/ultralytics_config"
+mkdir -p "$YOLO_CONFIG_DIR"
+
 export GZ_VERSION=harmonic
 # Gazebo finds our generated models (drone, people) and the ArduPilot plugin.
 export GZ_SIM_RESOURCE_PATH="$RS_PROJECT_ROOT/generated/models${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"

@@ -48,7 +48,7 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
   the decision below replaces it with a source build in `ros2_ws`.
-- **Disk:** 23 GB free, 95% used, after the torch install (2026-12-04). Stop builds below 10 GB.
+- **Disk:** 22 GB free, 95% used, after the torch + ultralytics install (2026-12-04). Stop builds below 10 GB.
 - **Laptop (open question, not blocking):** Humble has no apt packages for
   Ubuntu 24.04, so SITL work on the WSL2 24.04 laptop would need a 22.04 WSL
   distro. Decide only if laptop work is wanted.
@@ -133,6 +133,10 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 - 2026-12-04: torch 2.11.0+cu128 and torchvision 0.26.0+cu128 installed in `.venv`
   (Vamshi OK'd). CUDA 12.8 build because the RTX 5060 Ti (sm_120) needs it; ~6.5 GB;
   numpy kept at 1.26.4. GPU test OK. Pins in `requirements-gpu.txt`.
+- 2026-12-04: ultralytics 8.4.226 in `.venv` (Vamshi OK'd), with opencv-python 4.11
+  (4.12+ needs NumPy 2). YOLO26s-P2 (random weights) runs at 28 ms per 1920 px frame
+  on the GPU. Settings in `.venv/ultralytics_config` (env.sh YOLO_CONFIG_DIR),
+  usage-data sync off.
 - 2026-12-04: Test tools talk to SITL SERIAL1 (`gcs_tcp_port`), MAVROS keeps SERIAL0;
   SITL starts with `--serial0 tcp:0` (no wait).
 
