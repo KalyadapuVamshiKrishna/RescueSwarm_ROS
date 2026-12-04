@@ -174,7 +174,10 @@ def world_sdf(sc_id, origin, poly, launch, people, models, ground_half, show_out
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
     <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
     <spherical_coordinates>
+      <!-- Used only by Gazebo's own NavSat sensors (none); ArduPilot makes the GPS from
+           --home + metres with its spherical formula (tools/geo.py). -->
       <surface_model>EARTH_WGS84</surface_model>
       <world_frame_orientation>ENU</world_frame_orientation>
       <latitude_deg>{origin['lat_deg']}</latitude_deg>
@@ -207,6 +210,32 @@ def world_sdf(sc_id, origin, poly, launch, people, models, ground_half, show_out
   </world>
 </sdf>
 """
+
+
+def drone_spawns(truth, names, spacing_fraction):
+    """Where each drone stands on the launch grid (local ENU metres).
+    Drones sit on the grid's centre line along its own x axis, spacing_fraction
+    x grid side apart, centred on the grid (mission.yaml launch.drone_spacing_fraction).
+    One drone stands in the middle."""
+    la = truth["launch"]
+    side, yaw = la["side_m"], la["yaw_rad"]
+    u = np.array([math.cos(yaw), math.sin(yaw)])
+    n = len(names)
+    return {name: (np.asarray(la["centre"]) + (i - (n - 1) / 2) * spacing_fraction * side * u).tolist()
+            for i, name in enumerate(names)}
+
+
+def add_drones(world_sdf_text, placements):
+    """Insert <include>s for generated drone models before </world>.
+    placements: [(model_name, x, y, z, yaw_rad)]."""
+    inc = "\n".join(f"""    <include>
+      <uri>model://{m}</uri>
+      <name>{m}</name>
+      <pose>{x:.4f} {y:.4f} {z:.4f} 0 0 {yaw:.6f}</pose>
+    </include>""" for m, x, y, z, yaw in placements)
+    if world_sdf_text.count("</world>") != 1:
+        raise ValueError("expected one </world> in the world file")
+    return world_sdf_text.replace("  </world>", inc + "\n  </world>")
 
 
 def kml(sc_id, poly, origin):

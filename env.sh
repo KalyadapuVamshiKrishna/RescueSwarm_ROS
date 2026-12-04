@@ -10,8 +10,16 @@ export RS_PROJECT_ROOT
 if [ -n "${CONDA_PREFIX:-}" ] && command -v conda >/dev/null; then conda deactivate 2>/dev/null || true; fi
 
 source /opt/ros/humble/setup.bash
+# ros_gz bridge built for Gazebo Harmonic (Phase 4); it overrides the apt
+# ros-humble-ros-gz packages, which are built for Gazebo Fortress.
+[ -f "$RS_PROJECT_ROOT/third_party/ros_gz_ws/install/setup.bash" ] && source "$RS_PROJECT_ROOT/third_party/ros_gz_ws/install/setup.bash"
 [ -f "$RS_PROJECT_ROOT/ros2_ws/install/setup.bash" ] && source "$RS_PROJECT_ROOT/ros2_ws/install/setup.bash"
 [ -f "$RS_PROJECT_ROOT/.venv/bin/activate" ] && source "$RS_PROJECT_ROOT/.venv/bin/activate"
+
+# Ignore ~/.local (pip --user installs on this shared account): a venv made
+# with --system-site-packages reads it too, and its newer protobuf breaks
+# Gazebo's Python bindings (Phase 4). Project Python = .venv + apt packages.
+export PYTHONNOUSERSITE=1
 
 export GZ_VERSION=harmonic
 # Gazebo finds our generated models (drone, people) and the ArduPilot plugin.

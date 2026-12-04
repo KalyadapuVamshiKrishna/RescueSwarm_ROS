@@ -202,6 +202,44 @@ class Drone:
         return {"expo": e, "hover": hover, "max_fit_error": resid, "rows": int(keep.sum())}
 
 
+class Camera:
+    """Downward camera numbers derived from drone.yaml `camera` (Phase 4).
+
+    Pinhole model with square pixels and the optical centre in the middle:
+        sensor width  w_s = sensor_px[0] * pixel_size        (datasheet)
+        HFOV          = 2 atan(w_s / (2 f))                  (unless hfov_deg is set)
+        fx = fy       = W / (2 tan(HFOV / 2))   pixels, W = image width
+        VFOV          = 2 atan(H / (2 fy))
+        ground footprint at height h: 2 h tan(HFOV/2) x 2 h tan(VFOV/2)
+    """
+
+    def __init__(self, cfg=None):
+        c = (cfg or load_yaml("config/drone.yaml"))["camera"]
+        self.sensor_width_m = c["sensor_px"][0] * c["pixel_size_um"] * 1e-6
+        self.focal_m = c["focal_length_mm"] * 1e-3
+        if c.get("hfov_deg") is not None:
+            self.hfov = math.radians(float(c["hfov_deg"]))
+            self.hfov_source = "measured (drone.yaml hfov_deg)"
+        else:
+            self.hfov = 2 * math.atan(self.sensor_width_m / (2 * self.focal_m))
+            self.hfov_source = "datasheet-derived"
+        self.width, self.height = (int(v) for v in c["image_px"])
+        self.fps = float(c["fps"])
+        self.fx = self.width / (2 * math.tan(self.hfov / 2))
+        self.fy = self.fx
+        self.cx, self.cy = self.width / 2, self.height / 2
+        self.vfov = 2 * math.atan(self.height / (2 * self.fy))
+        self.mount = tuple(float(v) for v in c["mount_position_m"])
+        self.pitch_down = math.radians(float(c["mount_pitch_down_deg"]))
+
+    def footprint(self, h):
+        return 2 * h * math.tan(self.hfov / 2), 2 * h * math.tan(self.vfov / 2)
+
+    def gsd(self, h):
+        """Ground sample distance at height h: metres of ground per pixel = h / fx."""
+        return h / self.fx
+
+
 def main():
     d = Drone()
     g = lambda n: n / G * 1000  # N -> grams-force
@@ -227,6 +265,11 @@ def main():
     for t, T in zip(d.t, d.thrust_n):
         print(f"  {t * 100:5.0f} %  datasheet {g(T):6.0f}  sim {g(d.sim_thrust_n(t)):6.0f}  "
               f"({(d.sim_thrust_n(t) - T) / T * 100:+5.1f} %)")
+    cam = Camera()
+    fw, fh = cam.footprint(30)
+    print(f"Camera: {cam.width}x{cam.height} @ {cam.fps:g} fps, HFOV {math.degrees(cam.hfov):.2f} deg "
+          f"({cam.hfov_source}), VFOV {math.degrees(cam.vfov):.2f} deg, fx {cam.fx:.1f} px")
+    print(f"  at 30 m: footprint {fw:.1f} x {fh:.1f} m, {cam.gsd(30) * 100:.2f} cm/pixel")
 
 
 if __name__ == "__main__":

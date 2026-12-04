@@ -1,40 +1,41 @@
 """Plane geometry and local <-> geographic conversion for worlds and judges.
 
 Local frame: metres, x = east, y = north (Gazebo's ENU), origin = the mission
-origin (config/mission.yaml). Every formula is in docs/learning/phase-3.md.
+origin (config/mission.yaml). Formulas: docs/learning/phase-3.md (polygons) and
+phase-4.md (lat/lon map).
 """
 import math
 
 import numpy as np
 
-# WGS84 ellipsoid (the model GPS, ArduPilot and Gazebo use)
-WGS84_A = 6378137.0                 # semi-major axis, m
-WGS84_F = 1 / 298.257223563         # flattening
-WGS84_E2 = WGS84_F * (2 - WGS84_F)  # first eccentricity squared
-
-
-def radii(lat_deg):
-    """Meridian radius M (north-south) and prime-vertical radius N (east-west), m.
-        M = a (1 - e^2) / (1 - e^2 sin^2 phi)^1.5,   N = a / sqrt(1 - e^2 sin^2 phi)
-    """
-    s2 = math.sin(math.radians(lat_deg)) ** 2
-    w = 1 - WGS84_E2 * s2
-    return WGS84_A * (1 - WGS84_E2) / w ** 1.5, WGS84_A / math.sqrt(w)
+# The sim's map between Gazebo metres and latitude/longitude.
+#
+# SITL makes the simulated GPS position by offsetting its home (= our world
+# origin) by the metres Gazebo reports, with ArduPilot's own formula
+# (AP_Common/Location.cpp, Location::offset_latlng; AP_Math/definitions.h):
+# a sphere of radius 6 378 100 m, longitude scaled by cos(mean latitude).
+# Every lat/lon in the sim (KML, truth, judge) must use the same formula,
+# or the simulated GPS disagrees with the world by 0.34 % of the distance
+# from the origin (measured 2026-12-04: 0.49 m at 144 m north). In real
+# flight the KML and the GPS are both true WGS84, so this does not matter
+# there. See docs/learning/phase-4.md, "One map for the whole sim".
+AP_RADIUS_OF_EARTH = 6378100.0      # m, ArduPilot RADIUS_OF_EARTH
 
 
 def enu_to_geo(x, y, origin):
-    """Local east/north metres -> (lat, lon) degrees. Tangent-plane approximation:
-    lat = lat0 + y / M,  lon = lon0 + x / (N cos lat0)  (radians); error < 1 cm within 1 km."""
-    M, N = radii(origin["lat_deg"])
-    lat = origin["lat_deg"] + math.degrees(y / M)
-    lon = origin["lon_deg"] + math.degrees(x / (N * math.cos(math.radians(origin["lat_deg"]))))
-    return lat, lon
+    """Local east/north metres -> (lat, lon) degrees, as SITL does it:
+        lat = lat0 + y / R,   lon = lon0 + x / (R cos((lat0 + lat) / 2))   (radians)"""
+    lat0 = math.radians(origin["lat_deg"])
+    lat = lat0 + y / AP_RADIUS_OF_EARTH
+    lon = math.radians(origin["lon_deg"]) + x / (AP_RADIUS_OF_EARTH * math.cos((lat0 + lat) / 2))
+    return math.degrees(lat), math.degrees(lon)
 
 
 def geo_to_enu(lat, lon, origin):
-    M, N = radii(origin["lat_deg"])
-    y = math.radians(lat - origin["lat_deg"]) * M
-    x = math.radians(lon - origin["lon_deg"]) * N * math.cos(math.radians(origin["lat_deg"]))
+    """Inverse of enu_to_geo (ArduPilot Location::get_distance_NE)."""
+    lat0, lat1 = math.radians(origin["lat_deg"]), math.radians(lat)
+    y = (lat1 - lat0) * AP_RADIUS_OF_EARTH
+    x = math.radians(lon - origin["lon_deg"]) * AP_RADIUS_OF_EARTH * math.cos((lat0 + lat1) / 2)
     return x, y
 
 

@@ -1,0 +1,14 @@
+# Phase 4 acceptance test (oracle mode), read by tools/phase4_acceptance.py.
+# SIM_SPEC Phase 4: "in oracle mode with zero noise at 30 m, geotag error is
+# under 0.3 m (proposed; this tests the geometry)".
+scenario: config/scenarios/base_rect.yaml   # world with people; drone on its launch grid
+drone: drone1
+alt_m: 30                     # spec: 30 m
+max_geotag_error_m: 0.3       # spec (proposed)
+# Scripted pass: fly over each of the first N people (true positions, test
+# tool only), hold, then move on. proposed values.
+people_to_visit: 4
+hold_s: 8
+speed_ms: 5                   # transit speed between people (GUIDED)
+settle_s: 3                   # ignore detections for this long after arriving
+timeouts: {ready_s: 120, takeoff_s: 90, leg_s: 120}

@@ -17,7 +17,7 @@ import sys
 
 import yaml
 
-from drone_model import ROOT, Drone
+from drone_model import ROOT, Camera, Drone
 
 OUT_MODELS = ROOT / "generated" / "models"
 OUT_WORLDS = ROOT / "generated" / "worlds"
@@ -51,7 +51,29 @@ def box_visual(name, pose, size, rgba):
       </visual>"""
 
 
-def build_model(d: Drone, name: str, json_port: int) -> str:
+def camera_sensor(cam: Camera, sm: dict, ns: str) -> str:
+    """Downward camera on base_link (Phase 4). Gazebo's camera looks along its
+    own +x; pitching it +90 deg about y points +x down and puts the top of the
+    image towards the nose. Gazebo builds the pinhole intrinsics from the
+    horizontal FOV and image size: fx = W / (2 tan(HFOV/2)) (drone_model.Camera).
+    Images go to <ns>/camera/image_raw, intrinsics to <ns>/camera/camera_info."""
+    near, far = sm["camera_clip_m"]
+    return f"""      <sensor name="camera" type="camera">
+        <pose>{vec(*cam.mount)} 0 {f(cam.pitch_down)} 0</pose>
+        <topic>{ns}/camera/image_raw</topic>
+        <gz_frame_id>{ns.strip('/')}_camera</gz_frame_id>
+        <update_rate>{f(cam.fps)}</update_rate>
+        <always_on>1</always_on>
+        <camera>
+          <horizontal_fov>{f(cam.hfov)}</horizontal_fov>
+          <image><width>{cam.width}</width><height>{cam.height}</height><format>R8G8B8</format></image>
+          <clip><near>{f(near)}</near><far>{f(far)}</far></clip>
+          <camera_info_topic>{ns}/camera/camera_info</camera_info_topic>
+        </camera>
+      </sensor>"""
+
+
+def build_model(d: Drone, name: str, json_port: int, ns: str = "/drone1") -> str:
     c = d.cfg
     w, dd, h = d.rest_box
     gear = float(c["airframe"]["landing_gear_height_m"])
@@ -83,6 +105,7 @@ def build_model(d: Drone, name: str, json_port: int) -> str:
     for i, (sx, sy) in enumerate([(1, 1), (1, -1), (-1, 1), (-1, -1)]):
         body.append(box_visual(f"leg_{i}", (sx * w / 2, sy * dd / 2, -(h / 2 + gear / 2), 0, 0, 0),
                                (2 * arm_r, 2 * arm_r, gear), "0.3 0.3 0.3 1"))
+    body.append(camera_sensor(Camera(c), sm, ns))
     body.append("    </link>")
 
     # --- IMU link (same layout as the iris: sensor rotated 180 deg about x) ---
@@ -168,7 +191,17 @@ def build_model(d: Drone, name: str, json_port: int) -> str:
         <controlVelocitySlowdownSim>1</controlVelocitySlowdownSim>
       </control>""")
 
-    plugin = f"""    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
+    # Ground-truth pose for sim tools only (oracle detector, judge): the model's
+    # world pose in Gazebo's ENU frame. Drone code must never subscribe to it.
+    truth = f"""    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>{name}</robot_base_frame>
+      <odom_topic>/sim{ns}/odometry</odom_topic>
+      <odom_publish_frequency>{f(sm['truth_pose_rate_hz'])}</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>"""
+    plugin = truth + f"""
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher"/>
 {chr(10).join(liftdrag)}
     <plugin filename="ArduPilotPlugin" name="ArduPilotPlugin">
       <fdm_addr>127.0.0.1</fdm_addr>
@@ -213,6 +246,7 @@ def build_world(d: Drone, name: str, model_name: str) -> str:
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
     <scene><ambient>1 1 1</ambient><background>0.8 0.8 0.8</background><sky/></scene>
     <light type="directional" name="sun">
       <cast_shadows>true</cast_shadows>
@@ -246,7 +280,8 @@ def generate(drone_name: str):
     model_name = f"rs_quad_{drone_name}"
     mdir = OUT_MODELS / model_name
     mdir.mkdir(parents=True, exist_ok=True)
-    (mdir / "model.sdf").write_text(build_model(d, model_name, sim["drones"][drone_name]["gazebo_json_port"]))
+    dd = sim["drones"][drone_name]
+    (mdir / "model.sdf").write_text(build_model(d, model_name, dd["gazebo_json_port"], dd["ros_namespace"]))
     (mdir / "model.config").write_text(f"""<?xml version="1.0"?>
 <model>
   <name>{model_name}</name>

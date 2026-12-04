@@ -1,10 +1,10 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-04 (Phase 2 OK'd + sim tuning; Phase 3 done, awaiting OK)
+Last updated: 2026-12-04 (Phase 3 OK'd; Phase 4 started, oracle detector first)
 
 ## Current phase
-Phase 3 — World generator. Status: done, acceptance PASS — **waiting for Vamshi's OK**
-Today's step: 5 — learning note written; next is Phase 4 (camera and detection) after OK.
+Phase 4 — Camera and detection. Status: in progress (oracle mode first; YOLO mode later)
+Today's step: 1 — camera config + ros_gz bridge build.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
@@ -12,18 +12,22 @@ Today's step: 5 — learning note written; next is Phase 4 (camera and detection
 | 0 | 2026-12-04 (OK'd by Vamshi) | ros2 doctor 5/5; gz 8.15.0; quick test PASS (`results/phase0/sitl_gazebo_20261204_151113/`) | [phase-0.md](learning/phase-0.md) |
 | 1 | 2026-12-04 (OK'd by Vamshi) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
 | 2 | 2026-12-04 (OK'd by Vamshi, then tuned in sim) | hover throttle 47.7 % vs 47.6 %; 60 s drift < 1.1 cm; 5 m step after tuning: overshoot 0.154 m, undershoot 0.202 m (`results/phase2/acceptance_20261204_175048/`, tune `results/tuning/autotune_20261204_174228/`) | [phase-2.md](learning/phase-2.md) |
-| 3 | 2026-12-04 (awaiting OK) | 104 worlds: identical per seed, 10.000 ha, 1040/1040 people inside, grid outside 23.7-149.0 m, KML 0.7 mm; base worlds load in Gazebo (`results/phase3/acceptance_20261204_175410/`); people render (`results/phase3/people_render_20261204_175014/`) | [phase-3.md](learning/phase-3.md) |
+| 3 | 2026-12-04 (OK'd by Vamshi) | 104 worlds: identical per seed, 10.000 ha, 1040/1040 people inside, grid outside 23.7-149.0 m, KML 0.7 mm; base worlds load in Gazebo (`results/phase3/acceptance_20261204_175410/`); people render (`results/phase3/people_render_20261204_175014/`) | [phase-3.md](learning/phase-3.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-Phase 3 (Phase 2 steps 1-8 done; sim tuning A-C done 2026-12-04):
-1. [x] `config/mission.yaml`, people models (Fuel) + `tools/fetch_assets.sh`
-2. [x] `tools/geo.py`, `tools/gen_world.py`, four base scenarios
-3. [x] `tools/render_people.py` (models render; Rescue Randy laid down; footprints)
-4. [x] `tools/phase3_acceptance.py` PASS (104 worlds)
-5. [x] Learning note, PROGRESS, stop for OK
+Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
+1. [ ] Camera in `config/drone.yaml` (IMX477 + 6 mm, 1920x1080@30 provisional, centre mount); detector defaults in mission.yaml
+2. [ ] ros_gz (0.244.26) built from source in `third_party/ros_gz_ws` for Harmonic; env.sh sources it
+3. [ ] `gen_model.py` adds the camera; camera image + camera_info reach ROS; intrinsics match config
+4. [ ] Drone spawned on the launch grid of a Phase 3 world, SITL home = grid lat/lon; check SITL vs Gazebo position
+5. [ ] `rs_interfaces/Detection`; `rs_detector` geotag (pixel -> ground lat/lon) + oracle mode
+6. [ ] Launch file: gz + SITL + MAVROS + bridge + detector for one drone
+7. [ ] Acceptance (oracle): zero noise, 30 m pass, geotag error < 0.3 m; overlay images
+8. [ ] YOLO mode (needs weights path), recall/precision on a scripted pass
+9. [ ] Learning note, PROGRESS, stop for OK
 
 ## Open blockers
 - **Sim airframe is more agile than a real 22" drone** (AutoTune ACC_*_MAX 4-18x the
@@ -49,7 +53,7 @@ Phase 3 (Phase 2 steps 1-8 done; sim tuning A-C done 2026-12-04):
 - [x] Battery pack mass — 1.5 kg (Vamshi 2026-12-04); pack dimensions and position still unknown
 - [ ] Speed limits for this quad — ArduPilot 4.7.3 defaults for now (Vamshi 2026-12-04)
 - [ ] Battery failsafe voltages and voltage-compensation range for the 6S Li-ion pack
-- [ ] Camera resolution, frame rate, measured FOV, mount position (Phase 4)
+- [ ] Camera resolution + frame rate (1920x1080@30 provisional), measured FOV (55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
 - [ ] Path to YOLO26s-P2 weights on the lab PC (Phase 4)
 - [ ] Search altitude and delivery height (Phase 5)
 - [ ] Kit mass, release/lowering method, timing (Phase 5)
@@ -106,6 +110,13 @@ Phase 3 (Phase 2 steps 1-8 done; sim tuning A-C done 2026-12-04):
   sim go only in sim_<drone>.parm (config/tuning_sim.yaml). AUTOTUNE_AGGR 0.10.
 - 2026-12-04: Phase 3 inputs (Vamshi): origin = CMAC placeholder; launch grid 20-150 m
   from the area; people = Gazebo Fuel models (OpenRobotics), downloaded to third_party/fuel.
+- 2026-12-04: Phase 4 inputs (Vamshi): camera FOV from the datasheets for now
+  (IMX477 4056 px x 1.55 um = 6.287 mm wide, 6 mm lens -> HFOV 55.3 deg; re-measure);
+  resolution/fps not known yet -> 1920x1080 @ 30 fps provisional; camera at the frame
+  centre pointing straight down (proposed). Oracle detector first, YOLO later.
+- 2026-12-04: ros_gz built from tag 0.244.26 (not the `humble` branch head): the head
+  needs `marine_acoustic_msgs` (DVL bridge), which is not installed. Underlay
+  workspace `third_party/ros_gz_ws`, only ros_gz_bridge/ros_gz_image/ros_gz_interfaces.
 - 2026-12-04: Test tools talk to SITL SERIAL1 (`gcs_tcp_port`), MAVROS keeps SERIAL0;
   SITL starts with `--serial0 tcp:0` (no wait).
 

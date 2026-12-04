@@ -29,6 +29,10 @@ launch:
   # proposed (Vamshi 2026-12-04: "20-150 m"; spec example values).
   min_dist_m: 20
   max_dist_m: 150
+  # Drones stand on the grid's centre line, this fraction of the grid side
+  # apart (2 drones: 1.83 m between centres, ~0.8 m clear with 0.47 m frames
+  # + 0.56 m props). proposed.
+  drone_spacing_fraction: 0.5
 
 survivors:
   count: 10                   # confirmed: exactly 10 people
@@ -40,3 +44,16 @@ rules:
   time_target_s: 300          # confirmed: team target under 5 min
   delivery_accuracy_m: 1.0    # confirmed
   min_search_alt_m: 30        # confirmed: search at 30 m or higher
+
+detector:
+  # Defaults for rs_detector; a scenario's `detector:` block overrides them
+  # (SIM_SPEC Section 6). proposed: a perfect oracle unless the test says otherwise.
+  mode: oracle                # oracle | yolo
+  # Oracle mode (sim only): projects the true people into each camera frame.
+  miss_rate: 0.0              # chance a visible person is not reported, drawn per person per frame
+  false_pos_per_ha: 0.0       # phantom "people" placed once per run over the search area (seeded)
+  geo_noise_m: 0.0            # std dev of the reported ground position, per axis, per frame
+  # A person counts as visible when its ground point lands at least this far
+  # inside the image border. proposed: half the standing footprint seen at
+  # 30 m is ~20 px, so 20 px keeps half-cut people out.
+  edge_margin_px: 20

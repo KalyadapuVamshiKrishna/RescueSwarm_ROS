@@ -85,6 +85,28 @@ avionics:
   # Pixhawk IMU position relative to the centre plate. proposed: at the centre.
   imu_position_m: [0.0, 0.0, 0.0]
 
+camera:
+  # Downward camera: used for search (detection) and to guide the kit drop.
+  model: Arducam IMX477, 6 mm CS lens   # confirmed
+  sensor_px: [4056, 3040]             # datasheet (Sony IMX477 effective pixels)
+  pixel_size_um: 1.55                 # datasheet
+  focal_length_mm: 6.0                # confirmed (lens)
+  # Horizontal field of view. Vamshi 2026-12-04: use the datasheet value until
+  # the real lens is measured. derived (tools/drone_model.py):
+  #   sensor width = 4056 x 1.55 um = 6.287 mm, HFOV = 2 atan(6.287 / (2 x 6)) = 55.3 deg
+  # Set hfov_deg to a number to override it with a measured value.
+  hfov_deg: null                      # null = derive from the datasheet; RE-MEASURE
+  # Image size and frame rate the Jetson uses. provisional (Vamshi 2026-12-04:
+  # "not sure yet"). Assumes the 16:9 mode keeps the full sensor width (so HFOV
+  # stays 55.3 deg and the vertical FOV shrinks to 2 atan(tan(27.65 deg) x 1080/1920)).
+  image_px: [1920, 1080]
+  fps: 30
+  # Lens position relative to the centre plate, metres (x fwd, y left, z up).
+  # proposed: frame centre, at the underside of the rest box (-rest_box_height / 2).
+  mount_position_m: [0.0, 0.0, -0.05]
+  # Pointing straight down, top of the image towards the nose. proposed.
+  mount_pitch_down_deg: 90
+
 # Settings that exist only in the simulator (how Gazebo turns rotor speed into
 # thrust). They do not describe the real aircraft; see docs/learning/phase-2.md.
 sim_model:
@@ -112,6 +134,8 @@ sim_model:
   # a positive number. numerical: 1 % of the rod's m*D^2/12.
   prop_axial_inertia_fraction: 0.01
   model_spawn_yaw_deg: 90             # model +x (nose) points north, as in the iris worlds
+  camera_clip_m: [0.1, 500]           # numerical: render range of the sim camera (near, far)
+  truth_pose_rate_hz: 100             # numerical: ground-truth pose rate for sim tools (oracle, judge)
 
 visual:
   # Looks only; no effect on physics.
