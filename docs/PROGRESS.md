@@ -31,8 +31,7 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 9. [~] Learning note (part 1 written), PROGRESS; stop for OK after YOLO
 
 ## Open blockers
-- **YOLO mode needs the weights path** (Section 7). Torch must go into `.venv`
-  (~2.5 GB download; `~/.local` torch is no longer visible, see PYTHONNOUSERSITE).
+- **YOLO mode needs the weights path** (Section 7). Torch is installed (below).
 - **Landing gear dimensions (To confirm before Phase 5):** with the proposed 0.22 m
   stance (plate corners) and 0.25 m legs the model tips over easily (it fell over
   after landing on a person, 2026-12-04).
@@ -49,7 +48,7 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
   the decision below replaces it with a source build in `ros2_ws`.
-- **Disk:** 30 GB free, 93% used, after Phase 0. Stop builds below 10 GB.
+- **Disk:** 23 GB free, 95% used, after the torch install (2026-12-04). Stop builds below 10 GB.
 - **Laptop (open question, not blocking):** Humble has no apt packages for
   Ubuntu 24.04, so SITL work on the WSL2 24.04 laptop would need a 22.04 WSL
   distro. Decide only if laptop work is wanted.
@@ -131,6 +130,9 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
   world origin. Phase 3 acceptance re-run PASS. (Claude; explained in phase-4.md)
 - 2026-12-04: `env.sh` sets `PYTHONNOUSERSITE=1`: project Python = .venv + apt, not
   `~/.local` (its protobuf 4.x broke Gazebo's Python bindings). Matplotlib is now apt 3.5.1.
+- 2026-12-04: torch 2.11.0+cu128 and torchvision 0.26.0+cu128 installed in `.venv`
+  (Vamshi OK'd). CUDA 12.8 build because the RTX 5060 Ti (sm_120) needs it; ~6.5 GB;
+  numpy kept at 1.26.4. GPU test OK. Pins in `requirements-gpu.txt`.
 - 2026-12-04: Test tools talk to SITL SERIAL1 (`gcs_tcp_port`), MAVROS keeps SERIAL0;
   SITL starts with `--serial0 tcp:0` (no wait).
 

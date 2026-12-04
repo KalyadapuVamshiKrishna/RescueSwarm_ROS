@@ -1,0 +1,9 @@
+# PyTorch for rs_detector YOLO mode (Phase 4), installed into .venv only.
+# The lab PC's RTX 5060 Ti is Blackwell (compute capability 12.0 = sm_120):
+# only CUDA 12.8+ builds have kernels for it (cu118 builds do not run on it).
+# ~6.5 GB installed (NVIDIA libraries included). Install with numpy kept < 2:
+#   printf 'numpy<2\n' > /tmp/c.txt
+#   .venv/bin/pip install --no-cache-dir -c /tmp/c.txt -r requirements-gpu.txt
+--index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
