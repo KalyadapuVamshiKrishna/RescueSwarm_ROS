@@ -1,3 +1,5 @@
 # Project Python packages (installed into .venv only).
 # numpy<2: apt cv_bridge is built against NumPy 1.x (SIM_SPEC working agreement).
 numpy<2
+# MAVLink library for test tools and scripts (Phase 0 quick test, later runners).
+pymavlink==2.4.50
