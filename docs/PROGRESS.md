@@ -3,28 +3,24 @@
 Last updated: 2026-12-04 (session 1: skill set up, Humble chosen, old project moved; no phase started)
 
 ## Current phase
-Phase 1 — ArduPilot SITL alone (no Gazebo). Status: awaiting Vamshi's OK
-Today's step: Vamshi reviews `docs/learning/phase-1.md`, re-runs the acceptance test and tries the MAVProxy exercise by hand.
+Phase 2 — Vehicle model generated from config. Status: blocked — waiting for the five Section 7 values below
+Today's step: Vamshi measures/sends items 1-5 of the To-confirm list; then Phase 2 starts.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
 |---|---|---|---|
 | 0 | 2026-12-04 (OK'd by Vamshi) | ros2 doctor 5/5; gz 8.15.0; quick test PASS (`results/phase0/sitl_gazebo_20261204_151113/`) | [phase-0.md](learning/phase-0.md) |
-| 1 | 2026-12-04 (awaiting OK) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
+| 1 | 2026-12-04 (OK'd by Vamshi) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-- [x] 1. Check MAVROS install; `config/sim.yaml` with the Section 4 instance table
-- [x] 2. SITL + MAVProxy by hand (scripted check): arm, 20 m, GUIDED to a point, RTL, land
-- [x] 3. MAVROS against SITL: `connected: true` on `/drone1/mavros/state`
-- [x] 4. Minimal ROS 2 node: arm, take off, hover 10 s, land (via MAVROS)
-- [x] 5. Acceptance: node 3 times in a row, no manual input, ArduPilot logs in `results/`
-- [x] 6. Fault demo: GPS off mid-hover, explain EKF + failsafe
-- [x] 7. `docs/learning/phase-1.md`, stop for Vamshi's OK
+(planned when Phase 2 starts)
 
 ## Open blockers
+- **Phase 2 needs To-confirm items 1-5** (all-up weight, diagonal + arm length,
+  thrust table, battery mass, speed limits). Spec doc rev 21 still has them open (checked 2026-12-04).
 - **Pixhawk firmware:** flash both Pixhawk 6Cs with ArduCopter **4.7.3** so the
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
