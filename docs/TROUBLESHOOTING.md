@@ -34,6 +34,20 @@ First moves for any problem:
 
 ## Processes and ports
 
+### Ctrl-C / `kill -INT` doesn't stop a launch that a script started in the background
+- **Cause:** Linux makes background jobs of a non-interactive shell ignore
+  SIGINT (check: `grep SigIgn /proc/<pid>/status`, bit 0x2 set).
+- **Fix:** stop it with `kill -TERM <pid>`, or start it in its own session
+  (`setsid`, or `start_new_session=True` in Python). In your own terminal,
+  Ctrl-C works as usual.
+- **Seen:** 2026-12-04, Phase 1.
+
+### SITL opens in an `xterm` window and survives shutdown
+- **Cause:** `sim_vehicle.py` runs SITL in an xterm whenever a display exists.
+- **Fix:** for automated runs, start `build/sitl/bin/arducopter` directly
+  (`rs_bringup/sitl_mavros.launch.py` does). Keep sim_vehicle.py for hand flying.
+- **Seen:** 2026-12-04, Phase 1.
+
 ### SITL or Gazebo says the port is in use / second drone won't connect
 - **Cause:** a previous run left `gz sim`, `arducopter` or MAVROS running and
   holding ports 5760/5770 or 9002/9012.
@@ -69,6 +83,18 @@ First moves for any problem:
 - **Seen:** 2026-12-04, Phase 1.
 
 ## MAVROS
+
+### `/droneN/mavros/state` doesn't exist; topics are `/drone1/state`, `/drone1/sys` ...
+- **Cause:** in MAVROS 2 the launch `namespace` is the whole topic prefix.
+  `namespace:=drone1` puts the plugins straight under `/drone1`.
+- **Fix:** pass `drone1/mavros` (our `sitl_mavros.launch.py` does this).
+- **Seen:** 2026-12-04, Phase 1.
+
+### MAVROS: `link[1000] open failed: DeviceError:tcp:connect: Connection refused`, `connected: false` for ~30 s
+- **Cause:** MAVROS started before SITL opened its TCP port, and it only
+  retries every 30 s.
+- **Fix:** start MAVROS a few seconds after SITL (`TimerAction` in our launch).
+- **Seen:** 2026-12-04, Phase 1.
 
 ## Build (colcon, waf)
 

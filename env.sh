@@ -1,0 +1,17 @@
+# Source this in every terminal before working on the sim:
+#     source ~/rescueswarm_sim/env.sh
+# It sets up ROS 2 Humble, our colcon workspace, the project venv and the
+# variables our scripts expect. It changes only this terminal.
+
+RS_PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export RS_PROJECT_ROOT
+
+# conda's Python 3.13 must not shadow the system Python 3.10 that Humble uses.
+if [ -n "${CONDA_PREFIX:-}" ] && command -v conda >/dev/null; then conda deactivate 2>/dev/null || true; fi
+
+source /opt/ros/humble/setup.bash
+[ -f "$RS_PROJECT_ROOT/ros2_ws/install/setup.bash" ] && source "$RS_PROJECT_ROOT/ros2_ws/install/setup.bash"
+[ -f "$RS_PROJECT_ROOT/.venv/bin/activate" ] && source "$RS_PROJECT_ROOT/.venv/bin/activate"
+
+export GZ_VERSION=harmonic
+echo "RescueSwarm env: ROS_DISTRO=$ROS_DISTRO, venv=$(basename "${VIRTUAL_ENV:-none}"), root=$RS_PROJECT_ROOT"
