@@ -1,0 +1,12 @@
+# Phase 1 acceptance test settings (SIM_SPEC Section 5, Phase 1).
+# These are test values from the spec, not mission values.
+drone: drone1                 # which config/sim.yaml instance to fly
+takeoff_alt_m: 20.0           # spec: "take off to 20 m" (MAVProxy exercise); reused for the node
+hover_s: 10.0                 # spec: "hovers 10 s"
+repeats: 3                    # spec: "three times in a row with no manual input"
+alt_tolerance_m: 1.0          # "reached altitude" = within this of takeoff_alt_m (proposed)
+timeouts_s:                   # generous limits so a stuck step fails instead of hanging (proposed)
+  connect: 60
+  ready_to_arm: 120
+  climb: 60
+  land: 120

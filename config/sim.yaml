@@ -1,0 +1,24 @@
+# Simulation plumbing: one entry per drone instance (SIM_SPEC Section 4,
+# "Instances and names"). Launch files and tools read these values; nothing
+# else may hard-code a port, SYSID or namespace.
+#
+# Physical drone numbers live in drone.yaml, mission numbers in mission.yaml
+# (both created in Phase 2, when the To-confirm values arrive).
+
+ardupilot:
+  # Copter-4.7.3, decided 2026-12-04 (PROGRESS.md). Pixhawks are flashed to match.
+  dir: third_party/ardupilot-Copter-4.7.3
+
+drones:
+  drone1:
+    sitl_instance: 0          # sim_vehicle.py -I0
+    sysid: 1                  # SYSID_THISMAV
+    mavlink_tcp_port: 5760    # SITL SERIAL0; MAVROS connects here
+    gazebo_json_port: 9002    # ArduPilotPlugin fdm_port_in (Phase 2+)
+    ros_namespace: /drone1
+  drone2:
+    sitl_instance: 1
+    sysid: 2
+    mavlink_tcp_port: 5770
+    gazebo_json_port: 9012
+    ros_namespace: /drone2
