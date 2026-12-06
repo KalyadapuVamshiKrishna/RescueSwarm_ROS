@@ -155,6 +155,14 @@ sim_model:
   model_spawn_yaw_deg: 90             # model +x (nose) points north, as in the iris worlds
   camera_clip_m: [0.1, 500]           # numerical: render range of the sim camera (near, far)
   truth_pose_rate_hz: 100             # numerical: ground-truth pose rate for sim tools (oracle, judge)
+  # Soft kit (mission.yaml kit.soft): Gazebo has only rigid bodies, so a soft pouch
+  # is a "bean bag": kit_segments boxes in a row, joined by floppy damped
+  # universal joints (bend and twist). Kit-drop sweep 2026-12-06 (24 directions x
+  # 3 poses, 0.5 m beside the person): rigid box 9/72 drops > 1 m away, this 2/72.
+  # proposed numerical values (no real material data).
+  kit_segments: 5                     # odd, so the middle segment is the kit's centre
+  kit_joint_damping: 0.005            # N m s/rad per joint axis
+  kit_joint_limit_rad: 1.2            # bend/twist limit per joint
 
 visual:
   # Looks only; no effect on physics.

@@ -104,6 +104,7 @@ class Mission(Node):
         self.targets = TargetList(float(s["dedupe_radius_m"]), int(s["min_frames_per_target"]))
         self.drop_h = dl["drop_height_m"]                 # may be null (TO CONFIRM): checked when needed
         self.deliver_arrive = float(dl["arrive_radius_m"])
+        self.aim_offset = float(dl["aim_offset_m"])
         self.align_tol = float(dl["align_tolerance_m"])
         self.align_settle = float(dl["align_settle_s"])
         self.align_timeout = float(dl["align_timeout_s"])
@@ -367,11 +368,16 @@ class Mission(Node):
         za, zd = gz + self.alt, gz + float(self.drop_h)
         label = f"target {tg.id} at ({tg.xy[0]:.1f}, {tg.xy[1]:.1f}), {len(tg.frames)} frames"
         self.set_task("deliver", label)
-        self.fly_to(tg.xy, za, self.deliver_arrive, self.leg_timeout(tg.xy, za), f"above {label}")
+        # Drop beside the person, on the side we come from (no extra flying).
+        come_from = self.pos[:2] - tg.xy
+        n = float(np.linalg.norm(come_from))
+        self.aim_dir = come_from / n if n > 1e-3 else np.array([1.0, 0.0])
+        aim = tg.xy + self.aim_offset * self.aim_dir
+        self.fly_to(aim, za, self.deliver_arrive, self.leg_timeout(aim, za), f"above {label}")
         self.target_setpoint, self.recent, self.last_lock_t = tg, [], None
         try:
             self.set_task("descend", label)
-            self.fly_to(tg.xy, zd, self.deliver_arrive, self.leg_timeout(tg.xy, zd), f"drop height over {label}")
+            self.fly_to(aim, zd, self.deliver_arrive, self.leg_timeout(aim, zd), f"drop height beside {label}")
             self.set_task("align", label)
             ok, err = self.align(tg, zd)
             if not ok:
@@ -386,10 +392,11 @@ class Mission(Node):
             self.wait_until(lambda: self.pos[2] >= za - 1.0, 60, "climb back")
 
     def align(self, tg, zd):
-        """Centre over the person the camera sees now (visual lock), not only the
-        stored target position. Estimate = mean of the last ~0.5 s of detections
-        of this target; aligned = estimate within align_tolerance_m of the drone
-        for align_settle_s with a fresh lock. Never release blind."""
+        """Line up on the person the camera sees now (visual lock), not only the
+        stored target position. Person estimate = mean of the last ~0.5 s of
+        detections of this target; aim point = estimate + aim_offset_m beside it;
+        aligned = drone within align_tolerance_m of the aim point for
+        align_settle_s with a fresh lock. Never release blind."""
         start = self.now()
         settled_since = None
         err = float("inf")
@@ -402,8 +409,9 @@ class Mission(Node):
                 continue
             pts = [xy for ts, xy in self.recent[-15:]]
             est = np.mean(pts, axis=0)
-            self.setpoint(est, zd)
-            err = float(np.linalg.norm(self.pos[:2] - est))
+            aim = est + self.aim_offset * self.aim_dir
+            self.setpoint(aim, zd)
+            err = float(np.linalg.norm(self.pos[:2] - aim))
             if err <= self.align_tol:
                 settled_since = settled_since or t
                 if t - settled_since >= self.align_settle:

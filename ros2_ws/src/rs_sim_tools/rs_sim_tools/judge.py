@@ -114,7 +114,10 @@ class Judge(Node):
             "kits_landed": len(kit_rows),
             "kits_wasted": sum(k["verdict"] == "wasted" for k in kit_rows),
             "kits_extra": sum(k["verdict"] == "extra" for k in kit_rows),
-            "reloads": sum(e["type"] == "reload" for e in self.events),
+            # A reload counts when a kit is released after it (refilling after the
+            # final landing is not a mission reload).
+            "reloads": sum(e["type"] == "reload" and any(f["type"] == "release" and f["t"] > e["t"]
+                                                          for f in self.events) for e in self.events),
             "mission_start_t": self.t_start,
             "mission_end_t": self.t_last_disarm if all_landed else None,
             "mission_time_s": round(mission_time, 2) if mission_time is not None else None,

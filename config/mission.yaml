@@ -106,6 +106,13 @@ delivery:
   # Visual alignment: before release the drone centres the person in the camera
   # image (oracle/YOLO pixel), not only the geotag. proposed values:
   arrive_radius_m: 1.0        # reaching the point above a target before descending (proposed)
+  # Aim at open ground this far from the person's centre, on the side the drone
+  # comes from (Vamshi 2026-12-06: "beside the person"). Kits dropped onto a
+  # standing/sitting person glance off the head and shoulders and land 0.5-2.7 m
+  # away; on open ground they rest where dropped (Gazebo test 2026-12-06).
+  # proposed: 0.5 m clears a standing person (0.35 m footprint) and keeps
+  # 0.5 + align_tolerance 0.3 + slot offset ~0.05 = 0.85 m under the 1 m rule.
+  aim_offset_m: 0.5
   align_tolerance_m: 0.3      # horizontal error, estimated from the image, at which the latch may open
   align_settle_s: 1.0         # must stay within tolerance this long
   align_timeout_s: 20         # give up aligning and report; never release blind
@@ -116,6 +123,7 @@ kit:
   count_per_drone: 6
   size_m: [0.20, 0.10, 0.05]
   mass_kg: 0.200              # given: Vamshi 2026-12-06 ("200 g each")
+  soft: true                  # given: Vamshi 2026-12-06 ("soft kit"): a pouch, not a rigid box
 
 reload:
   time_s: 120                 # provisional (Vamshi 2026-12-06: "120 s reload for now") - landed on the grid until take-off
