@@ -69,7 +69,7 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - [ ] Speed limits for this quad — ArduPilot 4.7.3 defaults for now (Vamshi 2026-12-04)
 - [ ] Battery failsafe voltages and voltage-compensation range for the 6S Li-ion pack
 - [ ] Camera resolution + frame rate (1920x1080@30 provisional), measured FOV (55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
-- [ ] Path to YOLO26s-P2 weights on the lab PC (deferred: after Phase 9, model still in training)
+- [x] YOLO26s-P2 weights: `/home/niat/finetuned_best.pt` (fine-tuned on public data; retraining on own data planned). YOLO mode still deferred to after Phase 9
 - [x] Search altitude 30 m (Vamshi 2026-12-06)
 - [~] Drop height 5 m provisional (Vamshi 2026-12-06); real value still to confirm
 - [x] Kit mass 200 g, release = drop from a low hover (Vamshi 2026-12-06)
@@ -151,6 +151,9 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
   (latch, free fall); kit 200 g; flying outside the polygon while searching is allowed,
   inside a geofence of any shape. Drop height, reload time and geofence margin not known yet:
   stored as null (TO CONFIRM); the parts that need them wait.
+- 2026-12-06: YOLO weights path (Vamshi): `/home/niat/finetuned_best.pt` = final YOLO26s-P2,
+  fine-tuned on public data (`/home/niat/best.pt` is an earlier one). Stored in mission.yaml
+  `detector.yolo_weights`. YOLO mode stays deferred to after Phase 9.
 - 2026-12-06: Drop height 5 m and reload time 120 s, provisional (Vamshi: "for now").
   Because of that, `detector.geotag_min_height_m` (Claude's proposal) lowered 5 -> 2 m: the camera
   is at 4.95 m at the drop height and alignment needs detections there.

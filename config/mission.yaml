@@ -49,6 +49,10 @@ detector:
   # Defaults for rs_detector; a scenario's `detector:` block overrides them
   # (SIM_SPEC Section 6). proposed: a perfect oracle unless the test says otherwise.
   mode: oracle                # oracle | yolo
+  # YOLO mode weights (Vamshi 2026-12-06): YOLO26s-P2 fine-tuned on public data;
+  # to be retrained on our own data. Outside the repo (weights stay out of git).
+  # Not used until YOLO mode is built (deferred to after Phase 9).
+  yolo_weights: /home/niat/finetuned_best.pt
   # Oracle mode (sim only): projects the true people into each camera frame.
   miss_rate: 0.0              # chance a visible person is not reported, drawn per person per frame
   false_pos_per_ha: 0.0       # phantom "people" placed once per run over the search area (seeded)
