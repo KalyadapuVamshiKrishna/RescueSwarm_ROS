@@ -67,3 +67,52 @@ detector:
   # in sample periods (1 / mavros.stream_rate_hz). proposed: 2.5 = up to one
   # missing sample is tolerated.
   geotag_max_pose_gap_periods: 2.5
+
+search:
+  # Phase 5 inputs (Vamshi 2026-12-06).
+  altitude_m: 30              # given: search altitude (rules: >= 30 m; detector trained 15-40 m)
+  # Lawnmower lines. Spacing = usable image width on the ground x (1 - overlap), derived:
+  #   usable width = (image width - 2 x detector.edge_margin_px) / fx x altitude
+  #   = (1920 - 40) / 1832.4 x 30 = 30.8 m -> spacing 24.6 m at 20 % overlap.
+  # proposed: 20 % side overlap leaves room for wind drift and turns.
+  line_overlap: 0.20
+  # Line direction: the one that needs the fewest lines, i.e. lines stacked across
+  # the polygon's narrowest width, running along its length. proposed.
+  # Each line ends where the drone is over the polygon's edge; the camera then
+  # still sees half its ground patch beyond it. Turns between lines happen outside
+  # the polygon: Vamshi 2026-12-06, flying outside while searching is allowed,
+  # inside a geofence (below).
+  # Detections closer than this (m) are the same person (dedupe). proposed:
+  # 2 x largest footprint radius (lying, 1.14 m) rounded up.
+  dedupe_radius_m: 2.5
+  # A target needs at least this many frames before a kit is spent on it. proposed:
+  # at 10 m/s and 30 fps a person stays ~1.8 s (53 frames) in view on one pass.
+  min_frames_per_target: 5
+
+delivery:
+  # Vamshi 2026-12-06: the kit is dropped from a low hover (latch opens, free fall).
+  method: drop
+  drop_height_m: null         # TO CONFIRM (Vamshi: not known yet) - hover height above the person at release
+  # Visual alignment: before release the drone centres the person in the camera
+  # image (oracle/YOLO pixel), not only the geotag. proposed values:
+  align_tolerance_m: 0.3      # horizontal error, estimated from the image, at which the latch may open
+  align_settle_s: 1.0         # must stay within tolerance this long
+  align_timeout_s: 20         # give up aligning and report; never release blind
+  climb_after_release: true   # climb back to search altitude before the next target
+
+kit:
+  # confirmed: 6 kits per drone, 20 x 10 x 5 cm each; pod 2.5 kg or less.
+  count_per_drone: 6
+  size_m: [0.20, 0.10, 0.05]
+  mass_kg: 0.200              # given: Vamshi 2026-12-06 ("200 g each")
+
+reload:
+  time_s: null                # TO CONFIRM (Vamshi: not known yet) - on the grid, landed, kits swapped
+  battery_swap: null          # TO CONFIRM - is the battery swapped at each reload?
+
+geofence:
+  # Vamshi 2026-12-06: "there should be a geofence, but there is no restriction on
+  # how it should [be]". Built as an ArduPilot inclusion polygon around the search
+  # area and the launch grid; off until the margin is known.
+  enabled: true
+  margin_m: null              # TO CONFIRM - how far outside the search polygon the fence sits

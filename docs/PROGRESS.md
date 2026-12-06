@@ -3,8 +3,8 @@
 Last updated: 2026-12-06 (Phase 4 OK'd; Phase 5 waiting for its To-confirm values)
 
 ## Current phase
-Phase 5 — One drone, full mission. Status: **not started; waiting for its To-confirm values**
-(search altitude, delivery height, kit mass/release, reload, fly-outside-polygon rule, landing gear).
+Phase 5 — One drone, full mission. Status: **in progress** (started 2026-12-06).
+Blocked for the full test on: drop height, reload time, geofence margin (all "not known yet").
 Phase 4 OK'd by Vamshi 2026-12-06 ("proceed"); YOLO mode deferred to after Phase 9.
 
 ## Done
@@ -20,16 +20,18 @@ Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
-Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
-1. [x] Camera in `config/drone.yaml` (IMX477 + 6 mm, 1920x1080@30 provisional, centre mount); detector defaults in mission.yaml
-2. [x] ros_gz (0.244.26) built from source in `third_party/ros_gz_ws` for Harmonic; env.sh sources it
-3. [x] `gen_model.py` adds the camera; camera image + camera_info reach ROS; intrinsics match config
-4. [x] Drone spawned on the launch grid of a Phase 3 world, SITL home = world origin; SITL GPS vs Gazebo 9 mm
-5. [x] `rs_interfaces/Detection`; `rs_detector` geotag (pixel -> ground lat/lon) + oracle mode
-6. [x] Launch file: gz + SITL + MAVROS + bridge + detector for one drone
-7. [x] Acceptance (oracle): PASS x3, max 14.7-19.5 cm (`results/phase4/acceptance_20261204_184858/`); overlays OK. Regression with the camera on: Phase 2 PASS (`results/phase2/acceptance_20261204_185314/`), Phase 3 PASS (`results/phase3/acceptance_20261204_181710/`)
-8. [deferred] YOLO mode + recall/precision on a scripted pass: after Phase 9 (Vamshi 2026-12-06)
-9. [x] Learning note, PROGRESS; stop for OK
+Phase 5 (Vamshi 2026-12-06: search 30 m, drop from a low hover, kit 200 g, flying outside the
+polygon allowed inside a geofence; drop height, reload time, geofence margin, landing gear not known yet):
+1. [x] Phase 5 inputs in `config/mission.yaml` (`search`, `delivery`, `kit`, `reload`, `geofence`)
+2. [x] Search planner `rs_drone/coverage.py`: 100 % coverage on 104 generated areas, 3.9-6.4 km per search
+3. [x] Dedupe `rs_drone/targets.py` (one target per person, confirmed after N frames)
+4. [ ] Kits on the drone model (DetachableJoint), release from the autopilot's servo output; kit falls in Gazebo
+5. [ ] Delivery judge (`rs_sim_tools`): kit rest position vs person, mission time
+6. [ ] `rs_drone` mission node, search part: take off, fly the lines, collect targets, return
+7. [ ] Deliveries: fly to target, descend, visual alignment, release, climb (needs drop height)
+8. [ ] Reload: return, land, wait, relaunch, no operator input (needs reload time)
+9. [ ] Geofence upload (needs margin)
+10. [ ] Acceptance (spec P5) + learning note; stop for OK
 
 ## Open blockers
 - **YOLO mode (deferred to after Phase 9):** needs the finished YOLO26s-P2 weights and their path. torch + ultralytics are installed.
@@ -64,10 +66,12 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 - [ ] Battery failsafe voltages and voltage-compensation range for the 6S Li-ion pack
 - [ ] Camera resolution + frame rate (1920x1080@30 provisional), measured FOV (55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
 - [ ] Path to YOLO26s-P2 weights on the lab PC (deferred: after Phase 9, model still in training)
-- [ ] Search altitude and delivery height (Phase 5)
-- [ ] Kit mass, release/lowering method, timing (Phase 5)
-- [ ] Reload procedure and reload time (Phase 5)
-- [ ] May drones fly outside the polygon while searching? (Phase 5)
+- [x] Search altitude 30 m (Vamshi 2026-12-06)
+- [ ] Drop (delivery) height (Phase 5; method = drop from a low hover)
+- [x] Kit mass 200 g, release = drop from a low hover (Vamshi 2026-12-06)
+- [ ] Reload procedure and reload time; battery swapped or not (Phase 5)
+- [x] Flying outside the polygon while searching: allowed, inside a geofence (Vamshi 2026-12-06)
+- [ ] Geofence margin outside the search polygon (Phase 5)
 - [ ] Minimum separation between drones (Phase 6)
 - [ ] Venue location (sim origin; CMAC placeholder in mission.yaml) and expected wind (Phase 7)
 - [ ] Sample KML areas, if any (Phase 3)
@@ -138,6 +142,10 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
   (4.12+ needs NumPy 2). YOLO26s-P2 (random weights) runs at 28 ms per 1920 px frame
   on the GPU. Settings in `.venv/ultralytics_config` (env.sh YOLO_CONFIG_DIR),
   usage-data sync off.
+- 2026-12-06: Phase 5 inputs (Vamshi): search altitude 30 m; kit dropped from a low hover
+  (latch, free fall); kit 200 g; flying outside the polygon while searching is allowed,
+  inside a geofence of any shape. Drop height, reload time and geofence margin not known yet:
+  stored as null (TO CONFIRM); the parts that need them wait.
 - 2026-12-06: **YOLO mode deferred to the end of the simulation** (after Phase 9), because
   the YOLO26s-P2 model isn't finished (Vamshi). Phase 4 closes on the oracle detector; this
   replaces the spec's Phase 4 YOLO "done when" until then. Phases 5-9 use the oracle
@@ -168,3 +176,5 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 - `config/mission.yaml` detector: perfect oracle by default, edge margin 20 px,
   geotag limits tilt 20 deg / height 5 m / pose gap 2.5 periods; drones 0.5 x grid side apart
 - `config/tests/phase4.yaml`: base_rect, 4 people, hold 8 s, settle 3 s, threshold 0.3 m (spec, proposed)
+- `config/mission.yaml` search: 20 % line overlap, dedupe radius 2.5 m, 5 frames to confirm;
+  delivery alignment 0.3 m / 1 s settle / 20 s timeout
