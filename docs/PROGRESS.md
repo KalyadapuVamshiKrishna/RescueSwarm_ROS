@@ -1,11 +1,11 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-06 (Phase 4 oracle part done; YOLO mode deferred to the end of the sim)
+Last updated: 2026-12-06 (Phase 4 OK'd; Phase 5 waiting for its To-confirm values)
 
 ## Current phase
-Phase 4 — Camera and detection. Status: **awaiting Vamshi's OK** (camera + oracle + geotagging,
-acceptance PASS). YOLO mode deferred to after Phase 9 (Vamshi 2026-12-06: the model isn't finished).
-Next: Phase 5, only after Vamshi's OK. Note: [phase-4.md](learning/phase-4.md).
+Phase 5 — One drone, full mission. Status: **not started; waiting for its To-confirm values**
+(search altitude, delivery height, kit mass/release, reload, fly-outside-polygon rule, landing gear).
+Phase 4 OK'd by Vamshi 2026-12-06 ("proceed"); YOLO mode deferred to after Phase 9.
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
@@ -14,6 +14,7 @@ Next: Phase 5, only after Vamshi's OK. Note: [phase-4.md](learning/phase-4.md).
 | 1 | 2026-12-04 (OK'd by Vamshi) | 3/3 cycles, 0 dropouts, logs saved (`results/phase1/acceptance_20261204_160459/`); MAVProxy flight; GPS-loss demo | [phase-1.md](learning/phase-1.md) |
 | 2 | 2026-12-04 (OK'd by Vamshi, then tuned in sim) | hover throttle 47.7 % vs 47.6 %; 60 s drift < 1.1 cm; 5 m step after tuning: overshoot 0.154 m, undershoot 0.202 m (`results/phase2/acceptance_20261204_175048/`, tune `results/tuning/autotune_20261204_174228/`) | [phase-2.md](learning/phase-2.md) |
 | 3 | 2026-12-04 (OK'd by Vamshi) | 104 worlds: identical per seed, 10.000 ha, 1040/1040 people inside, grid outside 23.7-149.0 m, KML 0.7 mm; base worlds load in Gazebo (`results/phase3/acceptance_20261204_175410/`); people render (`results/phase3/people_render_20261204_175014/`) | [phase-3.md](learning/phase-3.md) |
+| 4 | 2026-12-06 (OK'd by Vamshi; YOLO mode deferred to after Phase 9) | oracle geotag error max 14.7-19.5 cm < 0.3 m over 3 runs, 4/4 people, 0 false (`results/phase4/acceptance_20261204_184858/`); Phase 2/3 regression PASS | [phase-4.md](learning/phase-4.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
