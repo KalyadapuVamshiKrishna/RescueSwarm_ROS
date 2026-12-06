@@ -1,0 +1,122 @@
+# Phase 5: One drone, full mission
+
+Status: in progress (started 2026-12-06). The search, kits, judge and mission node are
+built. Deliveries and the reload wait for two numbers: **drop height** and **reload time**.
+
+## What we built
+
+| File | What it does |
+|---|---|
+| `config/mission.yaml` → `search`, `delivery`, `kit`, `reload`, `geofence` | Phase 5 mission numbers |
+| `config/drone.yaml` → `payload` | Where the kit pod sits; which servo opens which kit |
+| `ros2_ws/src/rs_drone/rs_drone/coverage.py` | Lawnmower search lines over any polygon |
+| `ros2_ws/src/rs_drone/rs_drone/targets.py` | Many detections → one target per person |
+| `ros2_ws/src/rs_drone/rs_drone/mission.py` | The mission node: search, deliver, reload, land |
+| `ros2_ws/src/rs_interfaces/msg/DroneStatus.msg` | `/drone1/status`: task, kits left, lines, targets |
+| `tools/gen_model.py` | Kit model + 6 detachable joints under the drone |
+| `ros2_ws/src/rs_sim_tools/` | Sim only: `kit_manager` (latch + reload stand-in), `judge` |
+| `tools/phase5_acceptance.py` | Runs the whole mission and checks it against truth |
+
+    source env.sh
+    cd ros2_ws && colcon build --symlink-install && cd ..
+    python tools/phase5_acceptance.py --search-only      # search part, ~12 min
+    python tools/phase5_acceptance.py                    # full mission (needs drop height + reload time)
+
+## Decisions (Vamshi, 2026-12-06)
+- **Search altitude 30 m** (the rules' minimum, inside the detector's 15-40 m training range).
+- **Kit delivery: drop from a low hover**, latch opens, kit free-falls. Drop height: not known yet.
+- **Kit mass 200 g** (6 per drone = 1.2 kg).
+- **Flying outside the search polygon is allowed**, inside a geofence of any shape. Margin: not known yet.
+- Reload time, landing gear: not known yet.
+
+## New concepts, in plain words
+
+### Lawnmower search ("boustrophedon")
+The drone flies parallel lines over the area, like mowing a lawn, turning at the
+ends. Two numbers decide everything:
+- **How wide a strip the camera sees**, minus the edge margin where the detector
+  ignores half-visible people: `(1920 − 2 × 20 px) / 1832.4 px × 30 m = 30.8 m`.
+- **Overlap between strips**: 20 % (proposed), so lines are `30.8 × 0.8 = 24.6 m` apart.
+  Overlap covers wind drift and the drone not being exactly on the line.
+
+**Which way should the lines run?** Fewest lines = fewest turns. The planner
+measures the area's width in every direction that matters (one per edge of its
+outline) and stacks the lines across the narrowest one, so each line runs along the area's length.
+
+**The nose must point along the line.** The camera image is 1920 wide and 1080
+tall, and its wide side is across the drone. Flying sideways would shrink the strip
+from 30.8 m to 17 m and leave gaps. The drone keeps one heading for the whole search
+and flies every second line backwards, so it never has to turn round 180°.
+
+Checked on 104 generated areas (4 shapes × 26 seeds): **100 % covered**, 4-16 lines,
+3.9-6.4 km of flying per search. At 10 m/s that's 7-11 minutes for one drone,
+longer than the 5-minute team target. That's why Phase 6 splits the area between two drones.
+
+### Dedupe: one person, one target
+A person stays in view for about 1.8 s per pass (17 m of image at 10 m/s): ~50
+frames, so ~50 geotags a few cm apart, and again from the next line. Rule
+(`targets.py`): a detection within 2.5 m (proposed) of a known target joins it,
+otherwise it starts a new one. The target's position is the mean of all its detections.
+A target needs 5 frames (proposed) before a kit is spent on it.
+
+Limitation: two people closer than 2.5 m become one target. Must-test case M5
+(people < 3 m apart) is there to catch this.
+
+### Kits in Gazebo: detachable joints
+Each kit is its own Gazebo model, held under the drone by a **detachable joint**
+(a fixed joint that a message can break, and another message can re-make). The 6 kits'
+1.2 kg is part of the 8.8 kg AUW, taken out of the "rest of aircraft" box. So dropping
+kits really makes the drone lighter.
+
+How a kit is released, as on the real drone:
+1. `rs_drone` sends `MAV_CMD_DO_SET_SERVO` (servo 9 + kit number, 1900 µs) through MAVROS.
+2. The autopilot moves that servo output. On the real drone it opens a latch.
+3. In the sim, `kit_manager` sees the output change on `/drone1/mavros/rc/out`
+   and breaks the kit's joint. Gravity does the rest.
+
+`kit_manager` and `judge` are **sim-only** (they read Gazebo's true positions).
+The drone code never talks to them.
+
+See it yourself (with the sim running):
+
+    ros2 topic echo /drone1/mavros/rc/out --field channels     # index 8 = SERVO9
+    ros2 topic echo /sim/kit_events                            # release / landed / reload
+
+### The judge
+For every kit that has stopped moving, the judge measures the horizontal distance to the
+nearest true person. Within 1 m (the rules) = served. The first kit to serve a person counts;
+more kits for the same person are "extra", and kits far from everyone are "wasted". Mission time
+= first arming to the last landing (SIM_SPEC metrics). Output: `judge.json`.
+
+First live test: two kits dropped from 30 m over people landed 0.09 m and 0.29 m away.
+One landed on a standing person's head (1.9 m up), which is fine: it's within 1 m.
+
+### Visual alignment before release
+The target's position comes from the search, but the drone doesn't release on that alone.
+At the drop height it keeps re-centring on where the camera sees the person *now*
+(mean of the last ~0.5 s of detections of that target). It releases only when:
+- the person was seen in the last 0.5 s (a "visual lock"), and
+- the drone has been within 0.3 m of them for 1 s (proposed values).
+
+After 20 s without that, it gives up on this target and reports it. It never releases blind.
+
+## Results so far
+
+Search only (`python tools/phase5_acceptance.py --search-only`, base_rect, perfect oracle):
+
+| Check | Target | Measured | Pass |
+|---|---|---|---|
+| All search lines flown | 12/12 | 12/12 | yes |
+| Every person found (confirmed target within 1 m) | 10/10 | 10/10, max 0.13 m, mean 0.035 m | yes |
+| Each person counted once | 0 duplicates | 0 | yes |
+| No false targets | 0 | 0 | yes |
+| (info) search time / distance | | 527 s, 4.67 km (plan 4.61 km) | |
+| (info) all 10 found | | 452 s after takeoff | |
+
+Evidence: `results/phase5/search_20261206_173623/` (mission_map.png, summary.json, mission_drone1.json).
+
+## Not done yet
+- Deliveries need `delivery.drop_height_m`; the reload needs `reload.time_s`.
+- Geofence needs its margin.
+- Watch out: the detector stops geotagging below 5 m (`detector.geotag_min_height_m`,
+  proposed). If the drop height is lower, alignment would need a different rule.

@@ -82,6 +82,10 @@ search:
   # still sees half its ground patch beyond it. Turns between lines happen outside
   # the polygon: Vamshi 2026-12-06, flying outside while searching is allowed,
   # inside a geofence (below).
+  # A search waypoint counts as reached within this distance (m); the drone then
+  # heads for the next one without stopping dead. proposed: the camera patch
+  # reaches 8.5 m along-track, so 2 m short of a line end loses nothing.
+  arrive_radius_m: 2.0
   # Detections closer than this (m) are the same person (dedupe). proposed:
   # 2 x largest footprint radius (lying, 1.14 m) rounded up.
   dedupe_radius_m: 2.5
@@ -95,6 +99,7 @@ delivery:
   drop_height_m: null         # TO CONFIRM (Vamshi: not known yet) - hover height above the person at release
   # Visual alignment: before release the drone centres the person in the camera
   # image (oracle/YOLO pixel), not only the geotag. proposed values:
+  arrive_radius_m: 1.0        # reaching the point above a target before descending (proposed)
   align_tolerance_m: 0.3      # horizontal error, estimated from the image, at which the latch may open
   align_settle_s: 1.0         # must stay within tolerance this long
   align_timeout_s: 20         # give up aligning and report; never release blind

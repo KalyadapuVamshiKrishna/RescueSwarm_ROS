@@ -1,0 +1,11 @@
+# Phase 5 acceptance test (one drone, full mission), read by tools/phase5_acceptance.py.
+# SIM_SPEC Phase 5: "in a no-fault scenario, all 10 people get a kit within 1 m,
+# the reload happens without operator input, and mission time is logged".
+scenario: config/scenarios/base_rect.yaml   # no faults, perfect oracle
+drone: drone1
+# A confirmed target counts as a found person when it is within this distance
+# of a true person (the delivery accuracy, mission.yaml rules). Targets farther
+# from everyone are false targets.
+target_match_m: 1.0
+# Hard stop for the whole run, wall-clock seconds (the sim runs at ~real time).
+wall_timeout_s: 2400

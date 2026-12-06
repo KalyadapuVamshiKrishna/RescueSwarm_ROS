@@ -27,7 +27,7 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 3. [x] Dedupe `rs_drone/targets.py` (one target per person, confirmed after N frames)
 4. [x] Kits on the drone model (DetachableJoint, 2x3 pod), release from SERVO9-14 via DO_SET_SERVO; kit falls; reload re-attaches on the grid (`rs_sim_tools/kit_manager`)
 5. [x] Delivery judge (`rs_sim_tools/judge`): kit rest position vs person, mission time; live test 0.085-0.29 m from 30 m (`results/dev/kit_flow_*`)
-6. [ ] `rs_drone` mission node, search part: take off, fly the lines, collect targets, return
+6. [x] `rs_drone` mission node, search part: PASS on base_rect: 12 lines, 4.67 km, 527 s; 10/10 people found once, max 0.13 m, 0 false (`results/phase5/search_20261206_173623/`)
 7. [ ] Deliveries: fly to target, descend, visual alignment, release, climb (needs drop height)
 8. [ ] Reload: return, land, wait, relaunch, no operator input (needs reload time)
 9. [ ] Geofence upload (needs margin)

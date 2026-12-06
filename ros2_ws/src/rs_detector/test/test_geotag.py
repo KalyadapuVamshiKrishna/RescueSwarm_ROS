@@ -62,3 +62,11 @@ def test_quat_identity_and_buffer_interp():
 def test_enu_to_geo_ardupilot_scale():
     lat, lon = enu_to_geo(0, 1000, -35.0, 149.0)
     assert abs((lat + 35.0) - math.degrees(1000 / 6378100.0)) < 1e-12
+
+
+def test_geo_to_enu_inverts_enu_to_geo():
+    from rs_detector.geotag import enu_to_geo, geo_to_enu
+    for x, y in [(0.0, 0.0), (150.0, -300.0), (-420.5, 77.25)]:
+        lat, lon = enu_to_geo(x, y, -35.363262, 149.165237)
+        bx, by = geo_to_enu(lat, lon, -35.363262, 149.165237)
+        assert abs(bx - x) < 1e-6 and abs(by - y) < 1e-6

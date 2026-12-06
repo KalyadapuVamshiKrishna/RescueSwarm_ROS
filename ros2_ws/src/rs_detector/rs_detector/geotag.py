@@ -91,6 +91,14 @@ def enu_to_geo(x, y, lat0_deg, lon0_deg):
     return math.degrees(lat), math.degrees(lon)
 
 
+def geo_to_enu(lat_deg, lon_deg, lat0_deg, lon0_deg):
+    """Exact inverse of enu_to_geo: (lat, lon) degrees -> local east/north metres."""
+    lat0, lat = math.radians(lat0_deg), math.radians(lat_deg)
+    y = (lat - lat0) * AP_RADIUS_OF_EARTH
+    x = (math.radians(lon_deg) - math.radians(lon0_deg)) * AP_RADIUS_OF_EARTH * math.cos((lat0 + lat) / 2)
+    return x, y
+
+
 class PoseBuffer:
     """Timed poses; pose at any time inside the buffer by interpolation
     (position linear, attitude normalised-linear between neighbours)."""

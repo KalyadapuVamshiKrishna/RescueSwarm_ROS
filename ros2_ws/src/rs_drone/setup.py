@@ -10,5 +10,7 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
-    entry_points={"console_scripts": ["takeoff_land = rs_drone.takeoff_land:main"]},
+    tests_require=["pytest"],
+    entry_points={"console_scripts": ["takeoff_land = rs_drone.takeoff_land:main",
+                                      "mission = rs_drone.mission:main"]},
 )
