@@ -54,7 +54,7 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - **Pixhawk firmware:** flash both Pixhawk 6Cs with ArduCopter **4.7.3** so the
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
-  the decision below replaces it with a source build in `ros2_ws`.
+  the decision below replaces it with a source build in `third_party/ros_gz_ws`.
 - **Disk:** 22 GB free, 95% used, after the torch + ultralytics install (2026-12-04). Stop builds below 10 GB.
 - **Laptop (open question, not blocking):** Humble has no apt packages for
   Ubuntu 24.04, so SITL work on the WSL2 24.04 laptop would need a 22.04 WSL

@@ -2,7 +2,7 @@
 # (SIM_SPEC Section 2, "Drone" table). Both aircraft are identical.
 #
 # tools/gen_model.py  -> Gazebo model   (generated/models/rs_quad_<drone>/)
-# tools/gen_params.py -> ArduPilot params (generated/params/<drone>.parm)
+# tools/gen_params.py -> ArduPilot params (generated/params/rs_quad.parm + sim_<drone>.parm)
 # Change the drone = edit this file, regenerate. Never edit generated files.
 #
 # Status words used below:

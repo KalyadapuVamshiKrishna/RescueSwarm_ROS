@@ -111,7 +111,7 @@ First moves for any problem:
   `libignition-transport11`). Our Gazebo is Harmonic (`gz-transport13`); the
   two can't talk. `apt install ros-humble-ros-gzharmonic` would remove 7
   system packages teammates may use.
-- **Fix:** build ros_gz (humble branch) from source in `ros2_ws` with
+- **Fix:** build ros_gz from source (tag 0.244.26, see the marine_acoustic_msgs entry) in `third_party/ros_gz_ws` with
   `GZ_VERSION=harmonic` (Phase 4). `check_env.sh` reports which one is found.
 - **Seen:** 2026-12-04, Phase 0 audit.
 

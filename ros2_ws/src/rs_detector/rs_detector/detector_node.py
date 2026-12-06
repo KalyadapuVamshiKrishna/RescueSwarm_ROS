@@ -11,7 +11,8 @@ processes. Geotagging uses only what the real drone has:
   * ground height        <- <ns>/mavros/home_position/home minus the body height
                             on its landing gear (drone.yaml), flat ground
   * camera mount         <- drone.yaml camera
-Modes: oracle (sim only, see oracle.py) and yolo (not yet: needs the weights).
+Modes: oracle (sim only, see oracle.py) and yolo (not built yet: deferred to after Phase 9;
+weights path in mission.yaml detector.yolo_weights).
 """
 import json
 import math
@@ -106,7 +107,7 @@ class Detector(Node):
             self.get_logger().info(f"oracle mode: {self.oracle.n_people} people, "
                                    f"{len(self.oracle.points) - self.oracle.n_people} phantoms, settings {det}")
         elif self.mode == "yolo":
-            raise NotImplementedError("YOLO mode comes after the oracle (needs the YOLO26s-P2 weights path)")
+            raise NotImplementedError("YOLO mode is not built yet (deferred to after Phase 9)")
         else:
             raise ValueError(f"unknown detector mode {self.mode!r}")
         self.stats = {"frames": 0, "published": 0, "dropped_no_pose": 0, "not_geotagged_tilt_or_height": 0,

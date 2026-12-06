@@ -11,7 +11,7 @@
 
     python tools/sim_gazebo.py --drone drone1 [--gui] [--scenario config/scenarios/base_rect.yaml]
                                                            # Ctrl-C stops both
-    then e.g.  mavproxy.py --master tcp:127.0.0.1:5760
+    then e.g.  mavproxy.py --master tcp:127.0.0.1:5762   (SITL SERIAL1; 5760 is MAVROS's)
 
 Other tools import start()/stop() (the Phase 2 acceptance test does).
 """
