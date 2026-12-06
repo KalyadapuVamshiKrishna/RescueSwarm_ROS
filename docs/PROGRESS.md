@@ -29,8 +29,11 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 5. [x] Delivery judge (`rs_sim_tools/judge`): kit rest position vs person, mission time; live test 0.085-0.29 m from 30 m (`results/dev/kit_flow_*`)
 6. [x] `rs_drone` mission node, search part: PASS on base_rect: 12 lines, 4.67 km, 527 s; 10/10 people found once, max 0.13 m, 0 false (`results/phase5/search_20261206_173623/`)
    Regression with kits on the model: Phase 2 PASS, hover 47.7 % vs 47.6 %, overshoot 0.154 m (`results/phase2/acceptance_20261206_174713/`)
-7. [ ] Deliveries: fly to target, descend, visual alignment, release, climb (needs drop height)
-8. [ ] Reload: return, land, wait, relaunch, no operator input (needs reload time)
+7. [~] Deliveries: flow works (10 releases, drone within ~5 cm of each target at release), but
+   first full run FAIL: 6/10 served, 4 wasted. Kits aimed at standing/sitting people hit the
+   head/shoulders and bounce 1.4-4.7 m away (`results/phase5/acceptance_20261206_175258/`).
+   Waiting for Vamshi: where to aim the kit relative to the person.
+8. [x] Reload: out of kits -> home, land, 120 s, relaunch, no operator input (same run)
 9. [ ] Geofence upload (needs margin)
 10. [ ] Acceptance (spec P5) + learning note; stop for OK
 
@@ -68,9 +71,9 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - [ ] Camera resolution + frame rate (1920x1080@30 provisional), measured FOV (55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
 - [ ] Path to YOLO26s-P2 weights on the lab PC (deferred: after Phase 9, model still in training)
 - [x] Search altitude 30 m (Vamshi 2026-12-06)
-- [ ] Drop (delivery) height (Phase 5; method = drop from a low hover)
+- [~] Drop height 5 m provisional (Vamshi 2026-12-06); real value still to confirm
 - [x] Kit mass 200 g, release = drop from a low hover (Vamshi 2026-12-06)
-- [ ] Reload procedure and reload time; battery swapped or not (Phase 5)
+- [~] Reload time 120 s provisional (Vamshi 2026-12-06); procedure and battery swap still to confirm
 - [x] Flying outside the polygon while searching: allowed, inside a geofence (Vamshi 2026-12-06)
 - [ ] Geofence margin outside the search polygon (Phase 5)
 - [ ] Pod design: where the pod sits, release mechanism (sim: one servo per kit), and that it doesn't block the camera (Phase 5)
@@ -148,6 +151,9 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
   (latch, free fall); kit 200 g; flying outside the polygon while searching is allowed,
   inside a geofence of any shape. Drop height, reload time and geofence margin not known yet:
   stored as null (TO CONFIRM); the parts that need them wait.
+- 2026-12-06: Drop height 5 m and reload time 120 s, provisional (Vamshi: "for now").
+  Because of that, `detector.geotag_min_height_m` (Claude's proposal) lowered 5 -> 2 m: the camera
+  is at 4.95 m at the drop height and alignment needs detections there.
 - 2026-12-06: **YOLO mode deferred to the end of the simulation** (after Phase 9), because
   the YOLO26s-P2 model isn't finished (Vamshi). Phase 4 closes on the oracle detector; this
   replaces the spec's Phase 4 YOLO "done when" until then. Phases 5-9 use the oracle
@@ -156,7 +162,7 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
   SITL starts with `--serial0 tcp:0` (no wait).
 
 ## Changed thresholds
-- (none yet)
+- 2026-12-06: `detector.geotag_min_height_m` 5 -> 2 m (proposed value; needed for the 5 m drop height)
 
 ## Values marked (proposed) that Vamshi may change
 - `config/sim.yaml` mavros.stream_rate_hz = 10

@@ -62,7 +62,10 @@ detector:
   # the detector publishes no detections for them (all modes). proposed:
   # the Phase 4 run saw up to 15 deg tilt in turns with geotag errors <= 0.19 m.
   geotag_max_tilt_deg: 20
-  geotag_min_height_m: 5
+  # proposed; was 5 m, lowered 2026-12-06 because the 5 m drop height puts the
+  # camera at 4.95 m and visual alignment needs detections there. 2 m still
+  # rejects a landed or tipped-over drone (camera ~0.3 m up).
+  geotag_min_height_m: 2
   # Longest gap between the two MAVROS pose samples a frame falls between,
   # in sample periods (1 / mavros.stream_rate_hz). proposed: 2.5 = up to one
   # missing sample is tolerated.
@@ -96,7 +99,10 @@ search:
 delivery:
   # Vamshi 2026-12-06: the kit is dropped from a low hover (latch opens, free fall).
   method: drop
-  drop_height_m: null         # TO CONFIRM (Vamshi: not known yet) - hover height above the person at release
+  # Drone body height above the ground when the latch opens. provisional
+  # (Vamshi 2026-12-06: "use 5 m drop height for now"). Gazebo does not model
+  # prop downwash on the falling kit.
+  drop_height_m: 5.0
   # Visual alignment: before release the drone centres the person in the camera
   # image (oracle/YOLO pixel), not only the geotag. proposed values:
   arrive_radius_m: 1.0        # reaching the point above a target before descending (proposed)
@@ -112,7 +118,7 @@ kit:
   mass_kg: 0.200              # given: Vamshi 2026-12-06 ("200 g each")
 
 reload:
-  time_s: null                # TO CONFIRM (Vamshi: not known yet) - on the grid, landed, kits swapped
+  time_s: 120                 # provisional (Vamshi 2026-12-06: "120 s reload for now") - landed on the grid until take-off
   battery_swap: null          # TO CONFIRM - is the battery swapped at each reload?
 
 geofence:
