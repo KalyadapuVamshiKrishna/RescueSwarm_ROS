@@ -120,3 +120,67 @@ Evidence: `results/phase5/search_20261206_173623/` (mission_map.png, summary.jso
 - Geofence needs its margin.
 - Watch out: the detector stops geotagging below 5 m (`detector.geotag_min_height_m`,
   proposed). If the drop height is lower, alignment would need a different rule.
+
+## Watching a run
+
+Two windows let you watch a run while it happens: the Gazebo world itself, and a
+live dashboard in your web browser.
+
+```bash
+source ~/rescueswarm_sim/env.sh
+python tools/phase5_acceptance.py --search-only --gui   # Gazebo window + dashboard
+python tools/phase5_acceptance.py                       # headless: dashboard only
+python tools/phase5_acceptance.py --no-dashboard        # exactly as before
+```
+
+At the start the script prints `LIVE DASHBOARD: open http://127.0.0.1:8765/`.
+Open that address in Firefox or Chrome on the lab PC. It only works on this PC
+(the server listens on 127.0.0.1, so nobody else on the network can reach it).
+The port is `dashboard.port` in `config/sim.yaml`. The dashboard stops when the
+run ends; the run folder keeps `mission_map.png` and the JSON files.
+
+**Gazebo window (`--gui`).** The same world the drone flies in, in 3D. The script
+asks the window's camera to follow the drone (`/gui/follow` service). Scroll to
+zoom; right-click the drone and pick Follow if the view gets lost. Without a
+desktop (e.g. over SSH) the script says so and runs headless. The GUI costs GPU
+time, so batch runs stay headless.
+
+**Dashboard panels** (refreshed every second):
+- *Tiles across the top*: the drone's task and detail (from `/drone1/status`),
+  flight mode and armed state, altitude above the ground, ground speed, battery,
+  kits left, search lines flown, targets served / confirmed, and mission time
+  against the 5 min target and the 30 min cap.
+- *Map*: the search area, the planned lawnmower lines (grey once flown), the launch
+  grid, the drone (arrow = heading) and its flown path, the targets the drone has
+  confirmed, the true people (dashed circles; sim only, can be switched off) and
+  the landed kits coloured by the judge: green served, yellow extra, red wasted.
+  Scroll to zoom, drag to pan, double-click to reset, hover anything for details.
+- *Drone camera*: the latest frame from the downward camera, shrunk, once a
+  second, with the detector's detections circled.
+- *Altitude and speed charts*: the last 5 minutes.
+- *Judge*: people served, delivery error max / mean, kits wasted / extra, reloads,
+  mission time.
+- *Event log*: task changes, flight mode changes, arm / disarm, kit release,
+  landing and reload, new confirmed targets, judge updates.
+- *Mission parameters in effect*: the numbers from `config/mission.yaml` and
+  `config/drone.yaml` with their status word (proposed, provisional, confirmed ...).
+
+How it works: `rs_sim_tools dashboard` is a ROS node that only *listens* (it never
+sends anything to the drone) and serves a small web page with Python's built-in
+web server. It is a sim tool because it shows truth (true people, kit verdicts).
+The planned lines are recomputed from the same KML and config with the same code
+the drone uses (`rs_drone.coverage`); the map's targets are rebuilt from the
+drone's detections with the drone's dedupe code, so they appear only for frames
+seen after the dashboard started.
+
+Against a sim you started by hand (`tools/sim_gazebo.py --scenario ...` and
+`ros2 launch rs_bringup sim_drone.launch.py ... truth_file:=<run>/truth.json`), the
+launch file starts the dashboard by itself (`dashboard:=false` to skip). Or start
+it alone:
+
+```bash
+ros2 run rs_sim_tools dashboard --ros-args -p use_sim_time:=true \
+    -p drone:=drone1 -p truth_file:=<run folder>/truth.json
+```
+
+You can also read the raw data: `curl http://127.0.0.1:8765/state.json`.

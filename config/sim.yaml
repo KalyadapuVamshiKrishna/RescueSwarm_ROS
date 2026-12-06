@@ -50,3 +50,8 @@ people_models:
   # Footprint: sqrt((1.82 / 2)^2 + (1.36 / 2)^2) = 1.14 m.
   lying: {owner: OpenRobotics, name: Rescue Randy, version: 3, licence: CC-BY-4.0 (credit Open Robotics),
           footprint_radius_m: 1.14, link_pose: [0, 0.91, 0.18, 1.5707963, 0, 0]}
+
+dashboard:
+  # Live web dashboard (rs_sim_tools dashboard, sim only, read-only). Serves on
+  # 127.0.0.1 only, so nobody else on the lab network can reach it.
+  port: 8765                  # (proposed) any free local port

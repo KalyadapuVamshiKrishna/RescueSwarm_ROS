@@ -1,10 +1,13 @@
 """ROS side of one simulated drone: bridge + MAVROS + detector (Phase 4), plus the
-sim-only kit manager and delivery judge (Phase 5, need truth_file).
+sim-only kit manager, delivery judge and live web dashboard (Phase 5, need truth_file).
 
 Start Gazebo and SITL first (tools/sim_gazebo.py --scenario ... does both),
 then:
     ros2 launch rs_bringup sim_drone.launch.py drone:=drone1 \\
         truth_file:=<run>/truth.json scenario_file:=config/scenarios/base_rect.yaml
+
+With truth_file the dashboard starts too (dashboard:=false to skip it): open
+http://127.0.0.1:<dashboard.port in config/sim.yaml>/ in a browser.
 
 Everything here uses the simulation clock (/clock from Gazebo), so image
 times, MAVROS times and detection times are on the same clock.
@@ -60,6 +63,12 @@ def setup(context):
         if LaunchConfiguration("judge").perform(context).lower() == "true":
             nodes.append(Node(package="rs_sim_tools", executable="judge", name="judge", output="log",
                               parameters=[{"drones": [name], "truth_file": truth_file, "out_dir": str(out)}]))
+    dash = LaunchConfiguration("dashboard").perform(context).lower()
+    if dash == "true" or (dash == "auto" and truth_file):
+        # Read-only live view (sim only: it shows truth); serves on 127.0.0.1.
+        nodes.append(Node(package="rs_sim_tools", executable="dashboard", name=f"dashboard_{name}", output="log",
+                          parameters=[{"drone": name, "truth_file": truth_file,
+                                       "scenario_file": LaunchConfiguration("scenario_file").perform(context)}]))
     return [GroupAction([SetParameter("use_sim_time", True), *nodes])]
 
 
@@ -71,5 +80,7 @@ def generate_launch_description():
         DeclareLaunchArgument("scenario_file", default_value="", description="scenario YAML (detector overrides)"),
         DeclareLaunchArgument("out_dir", default_value="", description="where the bridge config, kit events and judge.json are written"),
         DeclareLaunchArgument("judge", default_value="true", description="start the delivery judge (one per world)"),
+        DeclareLaunchArgument("dashboard", default_value="auto",
+                              description="live web dashboard: true | false | auto (= on when truth_file is given)"),
         OpaqueFunction(function=setup),
     ])

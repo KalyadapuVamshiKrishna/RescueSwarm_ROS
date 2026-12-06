@@ -12,6 +12,10 @@ the whole mission on a no-fault scenario with no operator input.
 
     source env.sh && python tools/phase5_acceptance.py               # full mission
     python tools/phase5_acceptance.py --search-only                  # search part only
+    python tools/phase5_acceptance.py --gui                          # also open the Gazebo window
+                                                                     # (camera follows the drone)
+While it runs, a live dashboard is at http://127.0.0.1:<dashboard.port in
+config/sim.yaml>/ (rs_sim_tools dashboard; --no-dashboard to skip it).
 Output: results/phase5/<acceptance|search>_<time>/ (summary.json, report.txt,
 mission_drone1.json, judge.json, kit_events_drone1.jsonl, mission_map.png, logs)
 """
@@ -72,6 +76,28 @@ class Listener:
         self.rclpy.try_shutdown()
 
 
+def gui_follow(model, log, timeout_s=120):
+    """Make the Gazebo window's camera follow the drone. The GUI's CameraTracking
+    plugin offers /gui/follow once the window is up; retry until then."""
+    def run():
+        end = time.time() + timeout_s
+        while time.time() < end:
+            r = subprocess.run(["gz", "service", "-s", "/gui/follow", "--reqtype", "gz.msgs.StringMsg",
+                                "--reptype", "gz.msgs.Boolean", "--timeout", "2000", "--req", f'data: "{model}"'],
+                               capture_output=True, text=True)
+            if "data: true" in r.stdout:
+                # Camera 12 m behind, 12 m to the side and 10 m above the drone (world axes).
+                subprocess.run(["gz", "service", "-s", "/gui/follow/offset", "--reqtype", "gz.msgs.Vector3d",
+                                "--reptype", "gz.msgs.Boolean", "--timeout", "2000", "--req",
+                                "x: -12, y: -12, z: 10"], capture_output=True, text=True)
+                log(f"Gazebo window: camera follows {model} (right-click the model in the window to change view)")
+                return
+            time.sleep(3)
+        log("Gazebo window: could not make the camera follow the drone (no /gui/follow service); "
+            "right-click the drone in the window and choose Follow")
+    threading.Thread(target=run, daemon=True).start()
+
+
 def plot(out, truth, mission, judge, path):
     fig, ax = plt.subplots(figsize=(9, 8))
     poly = np.array(truth["area"]["polygon"] + truth["area"]["polygon"][:1])
@@ -107,6 +133,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--search-only", action="store_true", help="search, then return and land (no deliveries)")
     ap.add_argument("--scenario", help="override the scenario in config/tests/phase5.yaml")
+    ap.add_argument("--gui", action="store_true", help="open the Gazebo window too (needs a desktop); camera follows the drone")
+    ap.add_argument("--no-dashboard", action="store_true", help="do not start the live web dashboard")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config/tests/phase5.yaml"))
     sim = yaml.safe_load(open(ROOT / "config/sim.yaml"))
@@ -132,13 +160,22 @@ def main():
         rep.write(line + "\n")
 
     log(f"Phase 5 {kind}: {drone}, {scenario.name} -> {out}")
-    procs = sim_gazebo.start(drone, out, scenario=scenario)
+    gui = args.gui
+    if gui and not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+        log("--gui: no desktop display here (DISPLAY not set), running headless")
+        gui = False
+    procs = sim_gazebo.start(drone, out, gui=gui, scenario=scenario)
+    if gui:
+        gui_follow(f"rs_quad_{drone}", log)
     truth = json.load(open(out / "truth.json"))
     kml = out / "area.kml"
     shutil.copy(ROOT / "generated/worlds" / truth["scenario"] / "area.kml", kml)
     la = subprocess.Popen(["ros2", "launch", "rs_bringup", "sim_drone.launch.py", f"drone:={drone}",
-                           f"truth_file:={out / 'truth.json'}", f"scenario_file:={scenario}", f"out_dir:={out}"],
+                           f"truth_file:={out / 'truth.json'}", f"scenario_file:={scenario}", f"out_dir:={out}",
+                           f"dashboard:={'false' if args.no_dashboard else 'true'}"],
                           stdout=open(out / "ros_launch.log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
+    if not args.no_dashboard:
+        log(f"LIVE DASHBOARD: open http://127.0.0.1:{sim['dashboard']['port']}/ in a browser on this PC")
     ros = Listener(ns)
     mission_cmd = ["ros2", "run", "rs_drone", "mission", "--ros-args", "-r", f"__node:=mission_{drone}",
                    "-p", "use_sim_time:=true", "-p", f"drone:={drone}", "-p", f"kml_file:={kml}",
@@ -238,7 +275,7 @@ def main():
     log(f"\n{'criterion':62} result")
     for k, v in checks.items():
         log(f"{k:62} {'PASS' if v else 'FAIL'}")
-    left_over = subprocess.run(["pgrep", "-af", r"^(\S*/)?(arducopter|mavros_node|parameter_bridge|detector|kit_manager|judge|mission) |^gz sim"],
+    left_over = subprocess.run(["pgrep", "-af", r"^(\S*/)?(arducopter|mavros_node|parameter_bridge|detector|kit_manager|judge|dashboard|mission) |^gz sim"],
                                capture_output=True, text=True).stdout.strip()
     log(f"processes left: {left_over or 'none'}")
     log(f"RESULT: {'PASS' if passed else 'FAIL'}  ({out})")
