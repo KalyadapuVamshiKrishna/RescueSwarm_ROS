@@ -1,7 +1,7 @@
 # Phase 5: One drone, full mission
 
-Status: in progress (started 2026-12-06). The search, kits, judge and mission node are
-built. Deliveries and the reload wait for two numbers: **drop height** and **reload time**.
+Status: in progress (started 2026-12-06). Search, kits, judge, mission node, reload and the
+live dashboard work. Full mission: 9/10 people served (one lying person missed); see "Results".
 
 ## What we built
 
@@ -115,11 +115,43 @@ Search only (`python tools/phase5_acceptance.py --search-only`, base_rect, perfe
 
 Evidence: `results/phase5/search_20261206_173623/` (mission_map.png, summary.json, mission_drone1.json).
 
+### Where to aim the kit (what the drop tests showed)
+Drop height 5 m and reload 120 s are provisional values from Vamshi. Results of drop tests in an
+empty Gazebo world (kits dropped from 4.8 m, distance where the kit came to rest):
+- **Aimed at the person's centre:** standing people 0.7-2.7 m, sitting 0.2-1.5 m (the kit hits the
+  head or shoulders and is thrown sideways), lying people 0.0-0.1 m.
+- **Aimed 0.5 m beside the person** (Vamshi: "beside the person"): on open ground the kit
+  rests exactly where it was dropped. It only goes wrong when it hits an arm or leg.
+- **Soft kit** (Vamshi: the kit is soft): Gazebo has only rigid bodies, so the kit is a
+  "bean bag" of 5 small boxes joined by floppy hinges. In 72 drops 0.5 m beside the person
+  in every direction, 2 landed more than 1 m away; with the rigid box it was 9.
+- Changing friction or bounce does nothing: Gazebo's physics engine (DART) takes the lower
+  friction of the two surfaces and ignores those settings here.
+
+The drone takes the 0.5 m offset on the side it approaches from (`delivery.aim_offset_m`).
+Because the 5 m drop puts the camera at 4.95 m, the detector's minimum height for
+geotagging was lowered from 5 m to 2 m.
+
+### Full mission runs (base_rect, perfect oracle)
+
+| Run | Aim | Kit | Served | Wasted | Mission time |
+|---|---|---|---|---|---|
+| 1 | person's centre | rigid | 6/10 | 4 | 1253 s |
+| 2 | 0.5 m beside | rigid | 9/10 | 1 | 1252 s |
+| 3 | 0.5 m beside | soft | 9/10 (mean 0.53 m) | 1 | 1253 s |
+
+In all three runs: search 528 s, all 10 people found once (position error ≤ 1 cm by delivery
+time), reload after 6 kits with no input, mission time logged. Mission time is 21 min:
+under the 30 min cap, far over the 5 min target (one drone; Phase 6 adds the second).
+The miss in runs 2 and 3 is the same lying person: the drone always comes from the same
+side, and 0.5 m from a lying person's centre is on their arm or head.
+
+Evidence: `results/phase5/acceptance_20261206_175258/`, `..._193926/`, `..._201530/`.
+
 ## Not done yet
-- Deliveries need `delivery.drop_height_m`; the reload needs `reload.time_s`.
+- Lying people: how to aim (see "Full mission runs").
 - Geofence needs its margin.
-- Watch out: the detector stops geotagging below 5 m (`detector.geotag_min_height_m`,
-  proposed). If the drop height is lower, alignment would need a different rule.
+- Drop height (5 m) and reload time (120 s) are provisional; battery swap at reload is unknown.
 
 ## Watching a run
 

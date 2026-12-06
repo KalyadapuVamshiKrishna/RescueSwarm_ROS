@@ -29,10 +29,12 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 5. [x] Delivery judge (`rs_sim_tools/judge`): kit rest position vs person, mission time; live test 0.085-0.29 m from 30 m (`results/dev/kit_flow_*`)
 6. [x] `rs_drone` mission node, search part: PASS on base_rect: 12 lines, 4.67 km, 527 s; 10/10 people found once, max 0.13 m, 0 false (`results/phase5/search_20261206_173623/`)
    Regression with kits on the model: Phase 2 PASS, hover 47.7 % vs 47.6 %, overshoot 0.154 m (`results/phase2/acceptance_20261206_174713/`)
-7. [~] Deliveries: flow works (10 releases, drone within ~5 cm of each target at release), but
-   first full run FAIL: 6/10 served, 4 wasted. Kits aimed at standing/sitting people hit the
-   head/shoulders and bounce 1.4-4.7 m away (`results/phase5/acceptance_20261206_175258/`).
-   Waiting for Vamshi: where to aim the kit relative to the person.
+7. [~] Deliveries: flow works (drone within ~5 cm of its aim point at every release). Runs on base_rect:
+   - run 1, aim at centre, rigid kit: 6/10 (kits glance off standing/sitting people) `acceptance_20261206_175258`
+   - run 2, aim 0.5 m beside, rigid kit: 9/10 `acceptance_20261206_193926`
+   - run 3, aim 0.5 m beside, soft kit: 9/10, mean 0.53 m `acceptance_20261206_201530`
+   The one miss both times: lying person_02 (kit lands on an arm/head and rolls 2-3.6 m).
+   Waiting for Vamshi: how to aim at lying people.
 8. [x] Reload: out of kits -> home, land, 120 s, relaunch, no operator input (same run)
 9. [ ] Geofence upload (needs margin)
 10. [ ] Acceptance (spec P5) + learning note; stop for OK
