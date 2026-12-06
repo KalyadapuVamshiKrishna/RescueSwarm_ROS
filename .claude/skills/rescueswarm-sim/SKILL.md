@@ -67,6 +67,15 @@ are in `references/phases.md`.
   propose and make the fix. Add the fix to `docs/TROUBLESHOOTING.md`.
 - Keep a running list of new concepts and every derived number with its
   formula; it becomes the learning note.
+- **User manual (Vamshi 2026-12-06):** whenever a tool, node, launch option or
+  script is added or changed, or a repetitive task is streamlined into a
+  command, update `docs/USER_MANUAL.md` in the same commit (recipe in Ch. 2 if
+  it is an everyday task, entry in Ch. 3 tool reference, line in the manual
+  changelog). Keep `docs/README.md` (chapter = phase, with its steps) in step
+  with PROGRESS.md.
+- **Push (Vamshi 2026-12-06: "push to git"):** after committing a finished step,
+  try `git push`; it needs Vamshi's key passphrase, so if it can't run
+  unattended, ask Vamshi to run `! git push`.
 
 **End of the phase**
 1. Run the phase's acceptance test from `references/phases.md`.
@@ -77,6 +86,7 @@ are in `references/phases.md`.
    what was built, each new concept in plain words, the commands to run it, and
    how to tell it works.
 4. Update PROGRESS.md: phase status "awaiting Vamshi's OK", evidence, note link.
+   Update `docs/README.md` (phase status, steps) and `docs/USER_MANUAL.md`.
 5. Commit.
 6. **Stop.** Ask Vamshi to read the note and run the acceptance test
    themselves. Do not start the next phase, even partly, until they say OK.
