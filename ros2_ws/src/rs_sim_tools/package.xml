@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rs_sim_tools</name>
+  <version>0.1.0</version>
+  <description>RescueSwarm simulation-only tools: kit release/reload in Gazebo, delivery judge. These read Gazebo ground truth; drone code must never depend on them.</description>
+  <maintainer email="curiuskrish@gmail.com">KalyadapuVamshiKrishna</maintainer>
+  <license>Proprietary</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>mavros_msgs</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

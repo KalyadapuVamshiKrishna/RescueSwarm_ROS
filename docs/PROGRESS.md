@@ -25,8 +25,8 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 1. [x] Phase 5 inputs in `config/mission.yaml` (`search`, `delivery`, `kit`, `reload`, `geofence`)
 2. [x] Search planner `rs_drone/coverage.py`: 100 % coverage on 104 generated areas, 3.9-6.4 km per search
 3. [x] Dedupe `rs_drone/targets.py` (one target per person, confirmed after N frames)
-4. [ ] Kits on the drone model (DetachableJoint), release from the autopilot's servo output; kit falls in Gazebo
-5. [ ] Delivery judge (`rs_sim_tools`): kit rest position vs person, mission time
+4. [x] Kits on the drone model (DetachableJoint, 2x3 pod), release from SERVO9-14 via DO_SET_SERVO; kit falls; reload re-attaches on the grid (`rs_sim_tools/kit_manager`)
+5. [x] Delivery judge (`rs_sim_tools/judge`): kit rest position vs person, mission time; live test 0.085-0.29 m from 30 m (`results/dev/kit_flow_*`)
 6. [ ] `rs_drone` mission node, search part: take off, fly the lines, collect targets, return
 7. [ ] Deliveries: fly to target, descend, visual alignment, release, climb (needs drop height)
 8. [ ] Reload: return, land, wait, relaunch, no operator input (needs reload time)
@@ -72,6 +72,7 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - [ ] Reload procedure and reload time; battery swapped or not (Phase 5)
 - [x] Flying outside the polygon while searching: allowed, inside a geofence (Vamshi 2026-12-06)
 - [ ] Geofence margin outside the search polygon (Phase 5)
+- [ ] Pod design: where the pod sits, release mechanism (sim: one servo per kit), and that it doesn't block the camera (Phase 5)
 - [ ] Minimum separation between drones (Phase 6)
 - [ ] Venue location (sim origin; CMAC placeholder in mission.yaml) and expected wind (Phase 7)
 - [ ] Sample KML areas, if any (Phase 3)
@@ -178,3 +179,5 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - `config/tests/phase4.yaml`: base_rect, 4 people, hold 8 s, settle 3 s, threshold 0.3 m (spec, proposed)
 - `config/mission.yaml` search: 20 % line overlap, dedupe radius 2.5 m, 5 frames to confirm;
   delivery alignment 0.3 m / 1 s settle / 20 s timeout
+- `config/drone.yaml` payload: pod 1x2x3 under the plate, top 0.06 m below the plate centre;
+  release = one servo per kit (SERVO9-14, 1100 closed / 1900 open); sim AUW read as *with* kits

@@ -133,9 +133,13 @@ class Drone:
         self.motor_wo_prop = float(p["motor_with_prop_kg"]) - self.prop_mass
         self.battery = float(c["mass"]["battery_kg"])
         self.imu_link_mass = float(sm["imu_link_mass_kg"])
-        self.rest = self.auw - self.battery - self.n_motors * float(p["motor_with_prop_kg"])
+        # The kits are separate Gazebo models held by detachable joints (Phase 5),
+        # so their mass comes out of the rest box: total with all kits = AUW.
+        self.payload = Payload(c)
+        self.rest = (self.auw - self.battery - self.n_motors * float(p["motor_with_prop_kg"])
+                     - self.payload.total_mass)
         if self.rest <= 0:
-            raise ValueError("AUW is less than battery + motors")
+            raise ValueError("AUW is less than battery + motors + kits")
         w, d = c["airframe"]["centre_plate_m"]
         h = float(c["mass"]["rest_box_height_m"])
         self.rest_box = (float(w), float(d), h)
@@ -202,6 +206,43 @@ class Drone:
         return {"expo": e, "hover": hover, "max_fit_error": resid, "rows": int(keep.sum())}
 
 
+class Payload:
+    """Kit pod (Phase 5): kit slots under the drone, from drone.yaml `payload`
+    and mission.yaml `kit`. Slot k's centre, in the body frame (x fwd, y left, z up):
+        layers stack downward from pod_top; within a layer kits sit side by side;
+        each step = kit size + pod_gap. Slot 0 is in the bottom layer (released first).
+    """
+
+    def __init__(self, cfg=None, mission=None):
+        c = (cfg or load_yaml("config/drone.yaml"))["payload"]
+        k = (mission or load_yaml("config/mission.yaml"))["kit"]
+        self.count = int(k["count_per_drone"])
+        self.size = tuple(float(v) for v in k["size_m"])
+        self.kit_mass = float(k["mass_kg"])
+        self.total_mass = self.count * self.kit_mass
+        nx, ny, nz = (int(v) for v in c["pod_layout"])
+        if nx * ny * nz != self.count:
+            raise ValueError(f"pod_layout {c['pod_layout']} holds {nx * ny * nz} kits, kit.count_per_drone is {self.count}")
+        gap = float(c["pod_gap_m"])
+        top = np.array(c["pod_top_m"], float)
+        sx, sy, sz = self.size
+        slots = []
+        for layer in reversed(range(nz)):            # bottom layer first
+            z = top[2] - gap - sz / 2 - layer * (sz + gap)
+            for ix in range(nx):
+                for iy in range(ny):
+                    x = top[0] + (ix - (nx - 1) / 2) * (sx + gap)
+                    y = top[1] + (iy - (ny - 1) / 2) * (sy + gap)
+                    slots.append((float(x), float(y), float(z)))
+        self.slots = slots
+        self.first_servo = int(c["first_servo"])
+        self.closed_pwm = int(c["closed_pwm"])
+        self.release_pwm = int(c["release_pwm"])
+
+    def servo(self, k):
+        return self.first_servo + k
+
+
 class Camera:
     """Downward camera numbers derived from drone.yaml `camera` (Phase 4).
 
@@ -265,6 +306,10 @@ def main():
     for t, T in zip(d.t, d.thrust_n):
         print(f"  {t * 100:5.0f} %  datasheet {g(T):6.0f}  sim {g(d.sim_thrust_n(t)):6.0f}  "
               f"({(d.sim_thrust_n(t) - T) / T * 100:+5.1f} %)")
+    pl = d.payload
+    print(f"Payload: {pl.count} kits x {pl.kit_mass} kg = {pl.total_mass:.2f} kg (in the AUW); "
+          f"lowest kit centre z = {min(z for _, _, z in pl.slots):.3f} m; servos "
+          f"SERVO{pl.servo(0)}-SERVO{pl.servo(pl.count - 1)}")
     cam = Camera()
     fw, fh = cam.footprint(30)
     print(f"Camera: {cam.width}x{cam.height} @ {cam.fps:g} fps, HFOV {math.degrees(cam.hfov):.2f} deg "

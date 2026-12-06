@@ -41,7 +41,10 @@ def scenario_world(drone: str, scenario: Path, out: Path):
     d = Drone()
     yaw = math.radians(float(d.cfg["sim_model"]["model_spawn_yaw_deg"]))
     z = gen_model.spawn_height(d)
-    text = gen_world.add_drones((wdir / "world.sdf").read_text(), [(f"rs_quad_{drone}", spot[0], spot[1], z, yaw)])
+    model = f"rs_quad_{drone}"
+    text = gen_world.add_drones((wdir / "world.sdf").read_text(), [(model, spot[0], spot[1], z, yaw)])
+    # The drone's kits, held under it by its detachable joints (Phase 5).
+    text = text.replace("  </world>", gen_model.kit_includes(model, d.payload, spot[0], spot[1], z, yaw) + "\n  </world>")
     (out / "world.sdf").write_text(text)
     truth["drones"] = {drone: {"x": spot[0], "y": spot[1], "z": z, "yaw_rad": yaw}}
     (out / "truth.json").write_text(json.dumps(truth, indent=1))

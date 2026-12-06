@@ -107,6 +107,25 @@ camera:
   # Pointing straight down, top of the image towards the nose. proposed.
   mount_pitch_down_deg: 90
 
+payload:
+  # The kit pod (Phase 5). Kit count, size and mass are mission numbers
+  # (config/mission.yaml `kit:`); this is where the pod sits on the drone.
+  # The sim AUW (mass.auw_kg) is taken as the weight WITH all kits on board
+  # (proposed reading of "Hobbywing recommended takeoff weight"); the kits' mass
+  # comes out of the rest box, so dropping kits makes the drone lighter.
+  # Pod layout: 2 kits side by side (across, y) x 3 layers, kits' long side along x.
+  # proposed: real pod layout and position not known yet (TO CONFIRM with the pod design).
+  pod_layout: [1, 2, 3]               # kits along x, along y, layers (z)
+  pod_top_m: [0.0, 0.0, -0.06]        # top-centre of the pod, metres from the plate centre (x fwd, y left, z up)
+  pod_gap_m: 0.005                    # gap between neighbouring kits (sim: kits must not start in contact)
+  # Release: one autopilot servo output per kit slot; rs_drone sends
+  # MAV_CMD_DO_SET_SERVO, the latch opens at release_pwm. proposed (real release
+  # mechanism not known yet). Kit k (0 = bottom layer first) uses servo first_servo + k.
+  first_servo: 9                      # SERVO9..SERVO14
+  closed_pwm: 1100
+  release_pwm: 1900
+  # Release order: bottom layer first, so upper kits never fall onto a kit below.
+
 # Settings that exist only in the simulator (how Gazebo turns rotor speed into
 # thrust). They do not describe the real aircraft; see docs/learning/phase-2.md.
 sim_model:

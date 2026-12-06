@@ -1,4 +1,5 @@
-"""ROS side of one simulated drone (Phase 4): bridge + MAVROS + detector.
+"""ROS side of one simulated drone: bridge + MAVROS + detector (Phase 4), plus the
+sim-only kit manager and delivery judge (Phase 5, need truth_file).
 
 Start Gazebo and SITL first (tools/sim_gazebo.py --scenario ... does both),
 then:
@@ -50,7 +51,16 @@ def setup(context):
                                  "mode": LaunchConfiguration("mode").perform(context),
                                  "truth_file": LaunchConfiguration("truth_file").perform(context),
                                  "scenario_file": LaunchConfiguration("scenario_file").perform(context)}])
-    return [GroupAction([SetParameter("use_sim_time", True), bridge, mavros, detector])]
+    nodes = [bridge, mavros, detector]
+    truth_file = LaunchConfiguration("truth_file").perform(context)
+    if truth_file:
+        # Sim-only tools (rs_sim_tools): they read Gazebo ground truth.
+        nodes.append(Node(package="rs_sim_tools", executable="kit_manager", name=f"kit_manager_{name}", output="log",
+                          parameters=[{"drone": name, "truth_file": truth_file, "out_dir": str(out)}]))
+        if LaunchConfiguration("judge").perform(context).lower() == "true":
+            nodes.append(Node(package="rs_sim_tools", executable="judge", name="judge", output="log",
+                              parameters=[{"drones": [name], "truth_file": truth_file, "out_dir": str(out)}]))
+    return [GroupAction([SetParameter("use_sim_time", True), *nodes])]
 
 
 def generate_launch_description():
@@ -59,6 +69,7 @@ def generate_launch_description():
         DeclareLaunchArgument("mode", default_value="", description="oracle | yolo; empty = mission.yaml/scenario"),
         DeclareLaunchArgument("truth_file", default_value="", description="the run's truth.json (oracle mode)"),
         DeclareLaunchArgument("scenario_file", default_value="", description="scenario YAML (detector overrides)"),
-        DeclareLaunchArgument("out_dir", default_value="", description="where the bridge config is written"),
+        DeclareLaunchArgument("out_dir", default_value="", description="where the bridge config, kit events and judge.json are written"),
+        DeclareLaunchArgument("judge", default_value="true", description="start the delivery judge (one per world)"),
         OpaqueFunction(function=setup),
     ])
