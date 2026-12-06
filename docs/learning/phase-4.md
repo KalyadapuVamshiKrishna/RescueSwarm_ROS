@@ -1,7 +1,8 @@
 # Phase 4: Camera and detection
 
-Part 1 (camera + oracle detector + geotagging) finished 2026-12-04. Acceptance PASS.
-Part 2 (YOLO mode) waits for the YOLO26s-P2 weights path.
+Camera + oracle detector + geotagging finished 2026-12-04. Acceptance PASS.
+YOLO mode is deferred to the end of the simulation, after Phase 9 (Vamshi 2026-12-06:
+the YOLO26s-P2 model isn't finished yet). Until then every phase uses the oracle.
 
 ## What we built
 
@@ -167,7 +168,8 @@ Evidence: `results/phase4/acceptance_20261204_184043/`, `..._184502/`,
 8. **`DO_CHANGE_SPEED` ignored in GUIDED:** the test flies at the default 10 m/s instead.
 
 ## Not done yet
-- **YOLO mode** (needs the weights path; torch goes into the venv, about 2.5 GB).
+- **YOLO mode:** deferred until after Phase 9. torch 2.11 (CUDA 12.8) and ultralytics 8.4.226
+  are already in the venv; a random-weights YOLO26s-P2 runs at 28 ms per 1920 px frame.
 - **Measured values:** FOV of the real lens, image size/fps the Jetson uses, mount offset.
 - **Landing gear:** with the proposed 0.22 m stance and 0.25 m legs, the model tips
   easily. Real gear dimensions are needed before Phase 5 landings.

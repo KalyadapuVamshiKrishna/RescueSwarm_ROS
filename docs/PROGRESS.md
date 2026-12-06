@@ -1,11 +1,11 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-04 (Phase 3 OK'd; Phase 4 started, oracle detector first)
+Last updated: 2026-12-06 (Phase 4 oracle part done; YOLO mode deferred to the end of the sim)
 
 ## Current phase
-Phase 4 — Camera and detection. Status: part 1 (camera + oracle + geotagging) done, acceptance PASS;
-part 2 (YOLO mode) **waiting for the YOLO26s-P2 weights path**.
-Today's step: 8 — YOLO mode, blocked on the weights path. Note: [phase-4.md](learning/phase-4.md).
+Phase 4 — Camera and detection. Status: **awaiting Vamshi's OK** (camera + oracle + geotagging,
+acceptance PASS). YOLO mode deferred to after Phase 9 (Vamshi 2026-12-06: the model isn't finished).
+Next: Phase 5, only after Vamshi's OK. Note: [phase-4.md](learning/phase-4.md).
 
 ## Done
 | Phase | Finished | Acceptance evidence | Learning note |
@@ -27,11 +27,11 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 5. [x] `rs_interfaces/Detection`; `rs_detector` geotag (pixel -> ground lat/lon) + oracle mode
 6. [x] Launch file: gz + SITL + MAVROS + bridge + detector for one drone
 7. [x] Acceptance (oracle): PASS x3, max 14.7-19.5 cm (`results/phase4/acceptance_20261204_184858/`); overlays OK. Regression with the camera on: Phase 2 PASS (`results/phase2/acceptance_20261204_185314/`), Phase 3 PASS (`results/phase3/acceptance_20261204_181710/`)
-8. [ ] YOLO mode (needs weights path), recall/precision on a scripted pass
-9. [~] Learning note (part 1 written), PROGRESS; stop for OK after YOLO
+8. [deferred] YOLO mode + recall/precision on a scripted pass: after Phase 9 (Vamshi 2026-12-06)
+9. [x] Learning note, PROGRESS; stop for OK
 
 ## Open blockers
-- **YOLO mode needs the weights path** (Section 7). Torch is installed (below).
+- **YOLO mode (deferred to after Phase 9):** needs the finished YOLO26s-P2 weights and their path. torch + ultralytics are installed.
 - **Landing gear dimensions (To confirm before Phase 5):** with the proposed 0.22 m
   stance (plate corners) and 0.25 m legs the model tips over easily (it fell over
   after landing on a person, 2026-12-04).
@@ -62,7 +62,7 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
 - [ ] Speed limits for this quad — ArduPilot 4.7.3 defaults for now (Vamshi 2026-12-04)
 - [ ] Battery failsafe voltages and voltage-compensation range for the 6S Li-ion pack
 - [ ] Camera resolution + frame rate (1920x1080@30 provisional), measured FOV (55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
-- [ ] Path to YOLO26s-P2 weights on the lab PC (Phase 4)
+- [ ] Path to YOLO26s-P2 weights on the lab PC (deferred: after Phase 9, model still in training)
 - [ ] Search altitude and delivery height (Phase 5)
 - [ ] Kit mass, release/lowering method, timing (Phase 5)
 - [ ] Reload procedure and reload time (Phase 5)
@@ -137,6 +137,10 @@ Phase 4 (oracle first, Vamshi 2026-12-04; YOLO mode needs the weights path):
   (4.12+ needs NumPy 2). YOLO26s-P2 (random weights) runs at 28 ms per 1920 px frame
   on the GPU. Settings in `.venv/ultralytics_config` (env.sh YOLO_CONFIG_DIR),
   usage-data sync off.
+- 2026-12-06: **YOLO mode deferred to the end of the simulation** (after Phase 9), because
+  the YOLO26s-P2 model isn't finished (Vamshi). Phase 4 closes on the oracle detector; this
+  replaces the spec's Phase 4 YOLO "done when" until then. Phases 5-9 use the oracle
+  (with its miss/false-positive/noise settings for the failure cases).
 - 2026-12-04: Test tools talk to SITL SERIAL1 (`gcs_tcp_port`), MAVROS keeps SERIAL0;
   SITL starts with `--serial0 tcp:0` (no wait).
 
