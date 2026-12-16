@@ -47,3 +47,11 @@ def test_served_targets_drop_out_of_unserved():
 def test_bad_settings_are_refused():
     with pytest.raises(ValueError):
         TargetList(radius=0, min_frames=1)
+
+
+def test_size_is_the_mean_of_known_sizes():
+    tl = TargetList(radius=2.5, min_frames=1)
+    tl.add([0, 0], 0, 2.2)
+    tl.add([0.1, 0], 1, 2.4)
+    tg = tl.add([0, 0.1], 2)          # size unknown: not averaged in
+    assert tg.size_m == pytest.approx(2.3)

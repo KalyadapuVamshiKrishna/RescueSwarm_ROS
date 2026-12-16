@@ -105,6 +105,7 @@ class Mission(Node):
         self.drop_h = dl["drop_height_m"]                 # may be null (TO CONFIRM): checked when needed
         self.deliver_arrive = float(dl["arrive_radius_m"])
         self.aim_offset = float(dl["aim_offset_m"])
+        self.lying_size = float(dl["lying_min_size_m"])
         self.align_tol = float(dl["align_tolerance_m"])
         self.align_settle = float(dl["align_settle_s"])
         self.align_timeout = float(dl["align_timeout_s"])
@@ -190,7 +191,7 @@ class Mission(Node):
         t = m.header.stamp.sec + m.header.stamp.nanosec * 1e-9
         for d in m.detections:
             xy = geo_to_enu(d.lat, d.lon, *self.origin)
-            tg = self.targets.add(xy, t)
+            tg = self.targets.add(xy, t, d.size_m)
             if self.target_setpoint is not None and tg is self.target_setpoint:
                 self.recent.append((t, np.array(xy)))
                 self.last_lock_t = self.now()
@@ -368,11 +369,14 @@ class Mission(Node):
         za, zd = gz + self.alt, gz + float(self.drop_h)
         label = f"target {tg.id} at ({tg.xy[0]:.1f}, {tg.xy[1]:.1f}), {len(tg.frames)} frames"
         self.set_task("deliver", label)
-        # Drop beside the person, on the side we come from (no extra flying).
+        # Lying person (long on the ground): aim at the torso. Anyone else: drop
+        # beside them, on the side we come from (no extra flying). Vamshi 2026-12-06.
         come_from = self.pos[:2] - tg.xy
         n = float(np.linalg.norm(come_from))
         self.aim_dir = come_from / n if n > 1e-3 else np.array([1.0, 0.0])
-        aim = tg.xy + self.aim_offset * self.aim_dir
+        self.cur_offset = 0.0 if tg.size_m >= self.lying_size else self.aim_offset
+        aim = tg.xy + self.cur_offset * self.aim_dir
+        label += f", size {tg.size_m:.2f} m -> {'torso' if self.cur_offset == 0 else f'{self.cur_offset} m beside'}"
         self.fly_to(aim, za, self.deliver_arrive, self.leg_timeout(aim, za), f"above {label}")
         self.target_setpoint, self.recent, self.last_lock_t = tg, [], None
         try:
@@ -409,7 +413,7 @@ class Mission(Node):
                 continue
             pts = [xy for ts, xy in self.recent[-15:]]
             est = np.mean(pts, axis=0)
-            aim = est + self.aim_offset * self.aim_dir
+            aim = est + self.cur_offset * self.aim_dir
             self.setpoint(aim, zd)
             err = float(np.linalg.norm(self.pos[:2] - aim))
             if err <= self.align_tol:
@@ -487,7 +491,8 @@ class Mission(Node):
             "t_takeoff": self.t0, "t_search_done": getattr(self, "t_search_done", None), "t_end": self.now(),
             "targets": [{"id": t.id, "xy": t.xy.round(3).tolist(), "frames": len(t.frames),
                          "confirmed": len(t.frames) >= self.targets.min_frames, "served": t.served,
-                         "failed": getattr(t, "failed", False), "first_t": t.first_t} for t in self.targets.targets],
+                         "failed": getattr(t, "failed", False), "first_t": t.first_t,
+                         "size_m": round(t.size_m, 2)} for t in self.targets.targets],
             "kits_left": self.kits_left,
             "log": self.log_rows,
         }

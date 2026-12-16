@@ -192,12 +192,14 @@ class Detector(Node):
             # turn): publish the frame as "looked, nothing usable".
             self.stats["not_geotagged_tilt_or_height"] += 1
             pixels = []
-        for u, v, conf in pixels:
+        gsd = max(out.height_agl_m, 0.0) / self.cam.fx      # metres of ground per pixel, straight down
+        for u, v, conf, bw, bh in pixels:
             g = self.cam.to_ground(u, v, C, R, self.ground_z)
             if g is None:
                 continue
             lat, lon = enu_to_geo(g[0], g[1], *self.origin)
-            out.detections.append(Detection(lat=lat, lon=lon, confidence=float(conf), u=float(u), v=float(v)))
+            out.detections.append(Detection(lat=lat, lon=lon, confidence=float(conf), u=float(u), v=float(v),
+                                            box_w=float(bw), box_h=float(bh), size_m=float(max(bw, bh) * gsd)))
         self.pub.publish(out)
         self.stats["published"] += 1
 

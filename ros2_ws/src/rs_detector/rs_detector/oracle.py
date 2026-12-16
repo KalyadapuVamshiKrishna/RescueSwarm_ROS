@@ -39,6 +39,10 @@ class Oracle:
     def __init__(self, truth, cfg, drone_index):
         self.cfg = cfg
         self.points = [np.array([p["x"], p["y"], 0.0]) for p in truth["people"]]
+        # Box size: the person's footprint circle (sim.yaml people_models radius per pose)
+        # projected into the image; phantoms get the standing size.
+        radii = truth["footprint_radius_m"]
+        self.radius = [float(radii[p["pose"]]) for p in truth["people"]]
         poly = np.asarray(truth["area"]["polygon"], float)
         # Phantoms: seeded by the scenario only, so both drones see the same ones.
         rng = np.random.Generator(np.random.PCG64(int(truth["seed"]) + 7919))
@@ -48,16 +52,18 @@ class Oracle:
             x, y = rng.uniform(lo, hi)
             if inside(poly, x, y):
                 self.points.append(np.array([x, y, 0.0]))
+                self.radius.append(float(radii["standing"]))
                 n_fp -= 1
         self.n_people = len(truth["people"])
         # Per-frame misses and noise: a per-drone stream.
         self.rng = np.random.Generator(np.random.PCG64(int(truth["seed"]) * 100 + drone_index))
 
     def detect(self, cam: Camera, C, R_wo, width, height):
-        """True camera pose -> [(u, v, confidence)] for this frame."""
+        """True camera pose -> [(u, v, confidence, box_w, box_h)] for this frame."""
         m = float(self.cfg["edge_margin_px"])
         out = []
-        for P in self.points:
+        ring = [(math.cos(a), math.sin(a)) for a in np.arange(16) * 2 * math.pi / 16]
+        for P, r in zip(self.points, self.radius):
             if self.rng.random() < float(self.cfg["miss_rate"]):
                 continue
             Q = P.copy()
@@ -66,5 +72,8 @@ class Oracle:
                 Q[:2] += self.rng.normal(0.0, s, 2)
             uv = cam.project(Q, C, R_wo)
             if uv and m <= uv[0] <= width - m and m <= uv[1] <= height - m:
-                out.append((uv[0], uv[1], 1.0))
+                pts = [cam.project(Q + np.array([r * c, r * s_, 0.0]), C, R_wo) for c, s_ in ring]
+                pts = np.array([p for p in pts if p])
+                bw, bh = (pts.max(axis=0) - pts.min(axis=0)) if len(pts) else (0.0, 0.0)
+                out.append((uv[0], uv[1], 1.0, float(bw), float(bh)))
         return out

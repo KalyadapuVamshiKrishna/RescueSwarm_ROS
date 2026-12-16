@@ -7,13 +7,14 @@ One person is seen in ~50 camera frames per pass, and again from the next line
 - a target's position is the mean of its detections (more frames = better);
 - two targets whose centres drift within `radius` of each other are merged;
 - a target is *confirmed* (worth a kit) once it was seen in `min_frames` frames.
-  One frame with two detections counts once.
+  One frame with two detections counts once;
+- its ground size is the mean of the reported sizes (0 = unknown, not averaged).
 """
 import numpy as np
 
 
 class Target:
-    __slots__ = ("id", "sum", "n", "frames", "first_t", "last_t", "served")
+    __slots__ = ("id", "sum", "n", "frames", "first_t", "last_t", "served", "size_sum", "size_n", "failed")
 
     def __init__(self, tid, xy, t):
         self.id = tid
@@ -22,6 +23,17 @@ class Target:
         self.frames = {t}
         self.first_t = self.last_t = t
         self.served = False
+        self.failed = False
+        self.size_sum, self.size_n = 0.0, 0
+
+    @property
+    def size_m(self):
+        return self.size_sum / self.size_n if self.size_n else 0.0
+
+    def add_size(self, size):
+        if size and size > 0:
+            self.size_sum += float(size)
+            self.size_n += 1
 
     @property
     def xy(self):
@@ -40,6 +52,8 @@ class Target:
         self.first_t = min(self.first_t, other.first_t)
         self.last_t = max(self.last_t, other.last_t)
         self.served = self.served or other.served
+        self.size_sum += other.size_sum
+        self.size_n += other.size_n
 
 
 class TargetList:
@@ -51,8 +65,9 @@ class TargetList:
         self.targets = []
         self._next = 0
 
-    def add(self, xy, t):
-        """Add one detection (local metres) seen in the frame stamped t. Returns its target."""
+    def add(self, xy, t, size=0.0):
+        """Add one detection (local metres) seen in the frame stamped t, with its ground
+        size in metres (0 = unknown). Returns its target."""
         xy = np.asarray(xy, float)
         best, best_d = None, self.radius
         for tg in self.targets:
@@ -65,7 +80,8 @@ class TargetList:
             self.targets.append(best)
         else:
             best.add(xy, t)
-            self._merge_near(best)
+        best.add_size(size)
+        self._merge_near(best)
         return best
 
     def _merge_near(self, tg):
