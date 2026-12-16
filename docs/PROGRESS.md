@@ -23,7 +23,9 @@ project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 ## Steps in the current phase
 Phase 6 (Vamshi 2026-12-17: use my proposed values: min separation 10 m with staggered altitudes, drones at opposite grid corners, equal-area halves):
 1. [x] drone2 in the sim: both SITLs link to their own Gazebo model (ports 9002/9012), drones 2.51 m apart on the grid
-2. [ ] Messages  3. [ ] rs_drone takes area/targets from the GCS  4. [ ] rs_gcs  5. [ ] Drone loss  6. [ ] Separation  7. [ ] Acceptance + note
+2. [x] Messages (Assignment, DeliveryTarget, OperatorCmd, TargetReport, DeliveryReport)
+3. [x] rs_drone `gcs:=true` mode: area/altitude/targets from /gcs/assignments, ABORT = hold, RECALL = home + land. 8 new unit tests; NOT flown yet. The standalone Phase 5 path changed slightly (the visual lock now follows any sighting within the dedupe radius of the target, not the same target object): re-run the Phase 5 acceptance after step 4.
+4. [ ] rs_gcs  5. [ ] Drone loss  6. [ ] Separation  7. [ ] Acceptance + note
 
 Phase 5 steps (closed):
 Phase 5 (Vamshi 2026-12-06: search 30 m, drop from a low hover, kit 200 g, flying outside the

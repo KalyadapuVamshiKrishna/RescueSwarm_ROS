@@ -90,8 +90,8 @@ recipes, tool reference, config, common problems).
 - **Status:** in progress (started 2026-12-17). Proposed values (Vamshi: "use your suggestions"): separation 10 m with staggered altitudes, drones at opposite grid corners, area split into two equal-area halves.
 - **Steps:**
   1. [x] drone2 in the sim: two SITL + two models in one world, opposite corners of the grid (2.51 m apart), each linked to its own Gazebo port (`tools/sim_gazebo.py --drone drone1 --drone drone2`)
-  2. [ ] New messages (Assignment, OperatorCmd, reports)
-  3. [ ] rs_drone takes its area and targets from the GCS
+  2. [x] New messages in `rs_interfaces`: Assignment, DeliveryTarget, OperatorCmd, TargetReport, DeliveryReport
+  3. [x] `rs_drone mission -p gcs:=true` takes its area, altitude and targets from the GCS and obeys abort / recall (unit tests; not flown yet, the GCS comes in step 4)
   4. [ ] rs_gcs: area split, detection merge, delivery allocation, reload, abort/recall
   5. [ ] Drone-loss handling
   6. [ ] Separation monitor and staggered altitudes

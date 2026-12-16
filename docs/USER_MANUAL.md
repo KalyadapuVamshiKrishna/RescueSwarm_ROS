@@ -553,9 +553,14 @@ Start a node with `ros2 run <package> <name> --ros-args -p <param>:=<value> ...`
   ros2 run rs_drone mission --ros-args -p use_sim_time:=true \
       -p drone:=drone1 -p kml_file:=<area.kml> -p out_dir:=<run folder>
   ```
-  Parameters: `drone`, `kml_file` (required), `out_dir`, `stop_after` (`search` = search only).
+  Parameters: `drone`, `kml_file` (required unless `gcs:=true`), `out_dir`, `stop_after` (`search` = search only),
+  `gcs` (default false). With `-p gcs:=true` (Phase 6) the drone takes its work from the GCS instead of a KML:
+  it waits for an `Assignment` on `/gcs/assignments` (search polygon, altitude, people to serve), searches and
+  serves exactly that, and obeys ABORT (hold, release nothing, wait for a recall) and RECALL (home and land)
+  at any moment. Messages (`rs_interfaces`): `Assignment`, `DeliveryTarget`, `OperatorCmd` (start / abort /
+  recall, on `/gcs/operator_cmd`), `TargetReport` (`/droneN/targets`), `DeliveryReport` (`/droneN/deliveries`).
 - **Reads:** `mission.yaml` (`search`, `delivery`, `kit`, `reload`), `drone.yaml` (camera, payload, landing gear), `sim.yaml` (stream rate).
-- **Publishes:** `/drone1/status` and MAVROS setpoints. **Writes:** `<out_dir>/mission_drone1.json`.
+- **Publishes:** `/drone1/status` and MAVROS setpoints (with `gcs:=true` also `/drone1/targets`, `/drone1/deliveries`). **Writes:** `<out_dir>/mission_drone1.json`.
 
 #### `rs_drone takeoff_land` — Phase 1 test node (real-drone code)
 Arm, take off, hover, land, N times. Every number is a parameter (no defaults on purpose):

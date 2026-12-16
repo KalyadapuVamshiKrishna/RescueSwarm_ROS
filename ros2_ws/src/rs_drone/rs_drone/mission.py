@@ -19,6 +19,14 @@ Steps (each is a plain function below, run one after the other):
  6. out of kits with targets left: fly home, land, wait the reload time, take off.
  7. nothing left: fly home and land.
 
+Two ways to get its work:
+ - standalone (Phase 5): `kml_file` = the whole area; it searches it and serves every
+   person it confirms itself.
+ - under the GCS (Phase 6): `-p gcs:=true`. It waits for a message on /gcs/assignments
+   (search polygon, altitude, people to serve), does exactly that, reports what it
+   confirmed (<ns>/targets) and what it delivered (<ns>/deliveries), and obeys
+   ABORT (hold position, release nothing) and RECALL (go home and land) at any moment.
+
 Numbers come from config/mission.yaml (search, delivery, kit, reload),
 config/drone.yaml (camera, payload, landing gear) and config/sim.yaml (stream rate).
 """
@@ -40,10 +48,10 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import BatteryState
 
-from rs_detector.geotag import geo_to_enu
+from rs_detector.geotag import enu_to_geo, geo_to_enu
 from rs_drone import coverage
 from rs_drone.targets import TargetList
-from rs_interfaces.msg import DetectionArray, DroneStatus
+from rs_interfaces.msg import Assignment, DeliveryReport, DetectionArray, DroneStatus, TargetReport
 
 MAV_CMD_DO_SET_SERVO = 183
 MAV_CMD_REQUEST_MESSAGE = 512
@@ -53,6 +61,24 @@ MSG_ID_HOME_POSITION = 242
 
 class MissionFailed(Exception):
     pass
+
+
+class Interrupted(Exception):
+    """The GCS sent ABORT or RECALL while the drone was busy (Phase 6)."""
+
+    def __init__(self, command):
+        super().__init__(f"GCS command {command}")
+        self.command = command
+
+
+class AssignedTarget:
+    """A person the GCS asked this drone to serve. Same fields deliver() reads from a Target."""
+    __slots__ = ("id", "xy", "size_m", "served", "failed", "frames")
+
+    def __init__(self, tid, xy, size_m):
+        self.id, self.xy, self.size_m = tid, np.asarray(xy, float), float(size_m)
+        self.served = self.failed = False
+        self.frames = ()
 
 
 def read_kml_polygon(path):
@@ -78,16 +104,27 @@ def yaw_quat(yaw):
 
 
 class Mission(Node):
+    def use_altitude(self, alt):
+        """Search altitude and the camera patch usable for detection there: width across
+        the line, length along it (ground size = pixels / fx x altitude)."""
+        if alt < self.min_alt:
+            raise ValueError(f"search altitude {alt} m is below rules.min_search_alt_m {self.min_alt}")
+        self.alt = float(alt)
+        self.swath_w = (self.img_w - 2 * self.edge_px) / self.fx * self.alt
+        self.swath_l = (self.img_h - 2 * self.edge_px) / self.fx * self.alt
+        self.spacing = self.swath_w * (1 - self.overlap)
+
     def __init__(self):
         super().__init__("mission")
         root = Path(self.declare_parameter("project_root", os.environ.get("RS_PROJECT_ROOT", "")).value)
         self.drone = self.declare_parameter("drone", "drone1").value
         self.kml = self.declare_parameter("kml_file", "").value
+        self.gcs = bool(self.declare_parameter("gcs", False).value)   # True: work comes from /gcs/assignments
         out = self.declare_parameter("out_dir", "").value
         # Development switch: "search" = search, then return and land (no deliveries).
         self.stop_after = self.declare_parameter("stop_after", "").value
-        if not self.kml:
-            raise ValueError("kml_file is required (the search area)")
+        if not self.kml and not self.gcs:
+            raise ValueError("kml_file is required (the search area), or gcs:=true to get it from the GCS")
         self.out = Path(out) if out else None
 
         dcfg = yaml.safe_load(open(root / "config/drone.yaml"))
@@ -96,9 +133,8 @@ class Mission(Node):
         self.ns = sim["drones"][self.drone]["ros_namespace"].rstrip("/")
         self.stream_hz = int(sim["mavros"]["stream_rate_hz"])
         s, dl, kit, rl = m["search"], m["delivery"], m["kit"], m["reload"]
-        self.alt = float(s["altitude_m"])
-        if self.alt < float(m["rules"]["min_search_alt_m"]):
-            raise ValueError(f"search.altitude_m {self.alt} is below rules.min_search_alt_m")
+        self.search_cfg_alt = float(s["altitude_m"])
+        self.min_alt = float(m["rules"]["min_search_alt_m"])
         self.search_arrive = float(s["arrive_radius_m"])
         self.overlap = float(s["line_overlap"])
         self.targets = TargetList(float(s["dedupe_radius_m"]), int(s["min_frames_per_target"]))
@@ -109,24 +145,22 @@ class Mission(Node):
         self.align_tol = float(dl["align_tolerance_m"])
         self.align_settle = float(dl["align_settle_s"])
         self.align_timeout = float(dl["align_timeout_s"])
+        self.dedupe_radius = float(s["dedupe_radius_m"])
         self.kits_total = int(kit["count_per_drone"])
         self.reload_s = rl["time_s"]                      # may be null (TO CONFIRM)
         pl = dcfg["payload"]
         self.first_servo, self.closed_pwm, self.release_pwm = (int(pl["first_servo"]), int(pl["closed_pwm"]),
                                                                int(pl["release_pwm"]))
-        # Camera patch usable for detection at the search altitude (same numbers the
-        # oracle/YOLO use): width across the line, length along it.
+        # Camera numbers behind the search swath (same ones the oracle/YOLO use).
         cam = dcfg["camera"]
         if cam.get("hfov_deg") is not None:
             hfov = math.radians(float(cam["hfov_deg"]))
         else:
             hfov = 2 * math.atan(cam["sensor_px"][0] * cam["pixel_size_um"] * 1e-6 / (2 * cam["focal_length_mm"] * 1e-3))
-        W, H = (int(v) for v in cam["image_px"])
-        fx = W / (2 * math.tan(hfov / 2))
-        edge = float(m["detector"]["edge_margin_px"])
-        self.swath_w = (W - 2 * edge) / fx * self.alt
-        self.swath_l = (H - 2 * edge) / fx * self.alt
-        self.spacing = self.swath_w * (1 - self.overlap)
+        self.img_w, self.img_h = (int(v) for v in cam["image_px"])
+        self.fx = self.img_w / (2 * math.tan(hfov / 2))
+        self.edge_px = float(m["detector"]["edge_margin_px"])
+        self.use_altitude(self.search_cfg_alt)
         # Body height above the ground when landed (same as the detector's ground estimate).
         self.body_h = float(dcfg["airframe"]["landing_gear_height_m"]) + float(dcfg["mass"]["rest_box_height_m"]) / 2
 
@@ -140,11 +174,19 @@ class Mission(Node):
         self.next_kit = 0
         self.task, self.detail = "waiting", ""
         self.lines, self.lines_done = [], 0
+        self.yaw = 0.0               # nose direction for setpoints (the search lines set it)
         self.flown_m = 0.0
         self.log_rows = []
         self.t0 = None
         self.target_setpoint = None
         self.last_lock_t = None
+        # Under the GCS (Phase 6)
+        self.assignment = None       # latest Assignment for this drone
+        self.command = 0             # latest Assignment.command
+        self.cmd_seen = 0            # the command already acted on
+        self.assigned = {}           # GCS id -> AssignedTarget
+        self.served_ids = set()
+        self.t_search_done = None
 
         q = qos_profile_sensor_data
         self.create_subscription(State, f"{self.ns}/mavros/state", self.on_state, q)
@@ -154,6 +196,11 @@ class Mission(Node):
         self.create_subscription(BatteryState, f"{self.ns}/mavros/battery", self.on_battery, q)
         self.create_subscription(DetectionArray, f"{self.ns}/detections", self.on_detections, 50)
         self.sp_pub = self.create_publisher(PoseStamped, f"{self.ns}/mavros/setpoint_position/local", 10)
+        if self.gcs:
+            self.create_subscription(Assignment, "/gcs/assignments", self.on_assignment, 10)
+            self.target_pub = self.create_publisher(TargetReport, f"{self.ns}/targets", 10)
+            self.delivery_pub = self.create_publisher(DeliveryReport, f"{self.ns}/deliveries", 10)
+            self.create_timer(2.0, self.publish_targets)
         self.status_pub = self.create_publisher(DroneStatus, f"{self.ns}/status", 10)
         self.mode_cli = self.create_client(SetMode, f"{self.ns}/mavros/set_mode")
         self.arm_cli = self.create_client(CommandBool, f"{self.ns}/mavros/cmd/arming")
@@ -185,6 +232,21 @@ class Mission(Node):
     def on_battery(self, m):
         self.battery = float(m.percentage * 100) if m.percentage == m.percentage and m.percentage >= 0 else -1.0
 
+    def on_assignment(self, m):
+        if m.drone != self.drone or (self.assignment is not None and m.seq <= self.assignment.seq):
+            return
+        self.assignment, self.command = m, int(m.command)
+        for d in m.deliveries:
+            tg = self.assigned.get(d.id)
+            if tg is None:
+                if self.origin is None:
+                    continue          # cannot place it yet; the GCS repeats the assignment
+                self.assigned[d.id] = AssignedTarget(d.id, geo_to_enu(d.lat, d.lon, *self.origin), d.size_m)
+            elif not (tg.served or tg.failed) and self.origin is not None:
+                tg.xy = np.asarray(geo_to_enu(d.lat, d.lon, *self.origin), float)
+        self.note(f"assignment {m.seq}: command {m.command}, area {len(m.area_lat)} points, "
+                  f"{len(m.deliveries)} deliveries, altitude {m.search_alt_m:.0f} m")
+
     def on_detections(self, m):
         if self.origin is None:
             return
@@ -192,7 +254,9 @@ class Mission(Node):
         for d in m.detections:
             xy = geo_to_enu(d.lat, d.lon, *self.origin)
             tg = self.targets.add(xy, t, d.size_m)
-            if self.target_setpoint is not None and tg is self.target_setpoint:
+            # a sighting of the person being served = within the dedupe radius of its position
+            if self.target_setpoint is not None and \
+                    float(np.linalg.norm(np.asarray(xy) - self.target_setpoint.xy)) <= self.dedupe_radius:
                 self.recent.append((t, np.array(xy)))
                 self.last_lock_t = self.now()
 
@@ -220,8 +284,14 @@ class Mission(Node):
         while self.now() < end:
             if cond():
                 return
+            self.check_command()
             rclpy.spin_once(self, timeout_sec=0.05)
         raise MissionFailed(f"timed out after {timeout:.0f} s waiting for {what}")
+
+    def check_command(self):
+        """Under the GCS: a new ABORT or RECALL stops whatever the drone is doing."""
+        if self.gcs and self.command != Assignment.COMMAND_NONE and self.command != self.cmd_seen:
+            raise Interrupted(self.command)
 
     def call(self, cli, req, timeout=10.0):
         if not cli.wait_for_service(timeout_sec=timeout):
@@ -286,8 +356,26 @@ class Mission(Node):
         m.kits_left = self.kits_left
         m.lines_done, m.lines_total = self.lines_done, len(self.lines)
         m.targets_confirmed = len(self.targets.confirmed())
-        m.targets_served = sum(t.served for t in self.targets.targets)
+        m.targets_served = len(self.served_ids) if self.gcs else sum(t.served for t in self.targets.targets)
         self.status_pub.publish(m)
+
+    def publish_targets(self):
+        """Every confirmed target, every 2 s (a lost message costs nothing)."""
+        if self.origin is None:
+            return
+        for t in self.targets.confirmed():
+            m = TargetReport()
+            m.header.stamp = self.get_clock().now().to_msg()
+            m.drone, m.id, m.size_m, m.frames = self.drone, int(t.id), float(t.size_m), min(len(t.frames), 65535)
+            m.lat, m.lon = enu_to_geo(float(t.xy[0]), float(t.xy[1]), *self.origin)
+            self.target_pub.publish(m)
+
+    def report_delivery(self, tg, state, err):
+        m = DeliveryReport()
+        m.header.stamp = self.get_clock().now().to_msg()
+        m.drone, m.target_id, m.state, m.kits_left = self.drone, int(tg.id), int(state), self.kits_left
+        m.image_error_m = float(err) if err == err and err != float("inf") else -1.0
+        self.delivery_pub.publish(m)
 
     # --- mission steps --------------------------------------------------------
     def connect(self):
@@ -304,8 +392,9 @@ class Mission(Node):
             raise MissionFailed("no local position / EKF origin / home after 120 s")
         self.note(f"EKF origin {self.origin[0]:.7f}, {self.origin[1]:.7f}; home {np.round(self.home, 2).tolist()}")
 
-    def plan(self):
-        latlon = read_kml_polygon(self.kml)
+    def plan(self, latlon=None):
+        if latlon is None:
+            latlon = read_kml_polygon(self.kml)
         self.poly = np.array([geo_to_enu(lat, lon, *self.origin) for lat, lon in latlon])
         self.lines = coverage.plan_lines(self.poly, self.swath_w, self.spacing, start=self.pos[:2])
         d = self.lines[0][1] - self.lines[0][0]
@@ -387,13 +476,21 @@ class Mission(Node):
             if not ok:
                 tg.failed = True
                 self.note(f"no release over {label}: {err}", "warn")
+                if self.gcs:
+                    self.report_delivery(tg, DeliveryReport.STATE_FAILED, float("inf"))
                 return
             self.release(tg, err)
+            if self.gcs:
+                self.served_ids.add(tg.id)
+                self.report_delivery(tg, DeliveryReport.STATE_SERVED, err)
         finally:
             self.target_setpoint = None
-            self.setpoint(self.pos[:2], za)
-            self.set_task("climb", f"to {self.alt:.0f} m")
-            self.wait_until(lambda: self.pos[2] >= za - 1.0, 60, "climb back")
+            # After an ABORT or RECALL the drone must not climb back to search altitude:
+            # the handler in run() decides what happens next.
+            if not issubclass(sys.exc_info()[0] or type(None), Interrupted):
+                self.setpoint(self.pos[:2], za)
+                self.set_task("climb", f"to {self.alt:.0f} m")
+                self.wait_until(lambda: self.pos[2] >= za - 1.0, 60, "climb back")
 
     def align(self, tg, zd):
         """Line up on the person the camera sees now (visual lock), not only the
@@ -405,6 +502,7 @@ class Mission(Node):
         settled_since = None
         err = float("inf")
         while self.now() - start < self.align_timeout:
+            self.check_command()
             rclpy.spin_once(self, timeout_sec=0.05)
             t = self.now()
             fresh = self.last_lock_t is not None and t - self.last_lock_t < 0.5
@@ -437,6 +535,67 @@ class Mission(Node):
         self.note(f"released kit {k} (SERVO{servo}) over target {tg.id}, image error {err:.2f} m, "
                   f"{self.kits_left} kits left")
 
+    # --- under the GCS (Phase 6) ---------------------------------------------
+    def wait_for_assignment(self, what, cond, timeout=3600.0):
+        """Wait (in sim time) for an assignment that satisfies cond; ABORT / RECALL still interrupt."""
+        self.set_task("standby", what)
+        self.wait_until(lambda: self.assignment is not None and cond(self.assignment), timeout, what)
+
+    def pending_deliveries(self):
+        return [t for t in self.assigned.values() if not (t.served or t.failed)]
+
+    def serve_assigned(self):
+        """Deliver what the GCS assigns, nearest first, until a command stops it. Out of kits
+        with deliveries left: home, reload, relaunch (as in Phase 5). Nothing to do: stand by
+        (in the air) for a new assignment."""
+        while True:
+            todo = self.pending_deliveries()
+            if not todo:
+                self.wait_for_assignment("no deliveries; waiting for the GCS", lambda a: bool(self.pending_deliveries()))
+                continue
+            if self.kits_left == 0:
+                self.go_home_and_land("out of kits")
+                self.reload()
+                self.takeoff()
+                continue
+            here = self.pos[:2]
+            self.deliver(min(todo, key=lambda t: np.linalg.norm(t.xy - here)))
+
+    def run_gcs(self):
+        self.connect()
+        self.wait_for_assignment("waiting for the GCS to assign an area",
+                                 lambda a: len(a.area_lat) >= 3 or a.deliveries)
+        a = self.assignment
+        alt = float(a.search_alt_m) if a.search_alt_m > 0 else self.search_cfg_alt
+        try:
+            self.use_altitude(alt)
+        except ValueError as e:
+            raise MissionFailed(str(e))
+        if len(a.area_lat) >= 3:
+            self.plan(list(zip(a.area_lat, a.area_lon)))
+        else:
+            self.yaw = 0.0
+            self.path_m = 0.0
+        self.takeoff()
+        if self.lines:
+            self.search()
+        self.serve_assigned()
+
+    def handle_command(self, cmd):
+        """ABORT: hold where we are, release nothing, wait for a RECALL. RECALL: home and land."""
+        self.cmd_seen = cmd
+        if cmd == Assignment.COMMAND_ABORT:
+            if self.state.armed:
+                self.set_task("aborted", "holding position; waiting for a recall")
+                self.setpoint(self.pos[:2], self.pos[2])
+                self.wait_until(lambda: self.command == Assignment.COMMAND_RECALL, 7200, "a recall after the abort")
+                self.cmd_seen = Assignment.COMMAND_RECALL
+            else:
+                self.set_task("aborted", "on the ground")
+                return
+        if self.state.armed:
+            self.go_home_and_land("recalled")
+
     def go_home_and_land(self, why):
         self.set_task("return", why)
         za = self.ground_z() + self.alt
@@ -458,15 +617,25 @@ class Mission(Node):
     def run(self):
         result = {"drone": self.drone, "ok": False}
         try:
-            self.connect()
-            self.plan()
-            self.takeoff()
-            self.search()
-            if self.stop_after != "search":
-                self.deliver_all()
-            self.go_home_and_land("mission done" if self.stop_after != "search" else "search only (stop_after)")
-            self.set_task("done")
+            if self.gcs:
+                try:
+                    self.run_gcs()
+                except Interrupted as e:
+                    self.handle_command(e.command)
+                self.set_task("done", "stopped by the GCS")
+            else:
+                self.connect()
+                self.plan()
+                self.takeoff()
+                self.search()
+                if self.stop_after != "search":
+                    self.deliver_all()
+                self.go_home_and_land("mission done" if self.stop_after != "search" else "search only (stop_after)")
+                self.set_task("done")
             result["ok"] = True
+        except Interrupted as e:      # a second command while handling the first
+            self.set_task("failed", f"unexpected GCS command {e.command}")
+            result["error"] = str(e)
         except MissionFailed as e:
             self.set_task("failed", str(e))
             result["error"] = str(e)
