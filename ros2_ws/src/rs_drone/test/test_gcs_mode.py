@@ -122,3 +122,12 @@ def test_visual_lock_follows_a_sighting_near_the_assigned_target(node):
     assert node.last_lock_t is None
     node.on_detections(frame((20.3, 19.8), 2))             # the person being served
     assert node.last_lock_t is not None and len(node.recent) == 1
+
+
+def test_people_the_gcs_takes_away_are_dropped_unless_in_progress(node):
+    node.on_assignment(assignment(seq=1, deliveries=[(1, (0.0, 0.0), 0.7), (2, (5.0, 5.0), 0.7),
+                                                      (3, (9.0, 9.0), 0.7)]))
+    node.assigned[3].served = True
+    node.target_setpoint = node.assigned[2]                       # being served now
+    node.on_assignment(assignment(seq=2, deliveries=[]))
+    assert set(node.assigned) == {2, 3}                           # 1 went to the other drone

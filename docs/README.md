@@ -92,7 +92,7 @@ recipes, tool reference, config, common problems).
   1. [x] drone2 in the sim: two SITL + two models in one world, opposite corners of the grid (2.51 m apart), each linked to its own Gazebo port (`tools/sim_gazebo.py --drone drone1 --drone drone2`)
   2. [x] New messages in `rs_interfaces`: Assignment, DeliveryTarget, OperatorCmd, TargetReport, DeliveryReport
   3. [x] `rs_drone mission -p gcs:=true` takes its area, altitude and targets from the GCS and obeys abort / recall (unit tests; not flown yet, the GCS comes in step 4)
-  4. [ ] rs_gcs: area split, detection merge, delivery allocation, reload, abort/recall
+  4. [~] rs_gcs: (a) pure logic done and unit-tested: `split.py` (equal-area halves, 104 generated areas), `merge.py`, `allocate.py`, `coordinator.py`; (b) ROS node, two-drone launch and first run: next
   5. [ ] Drone-loss handling
   6. [ ] Separation monitor and staggered altitudes
   7. [ ] Acceptance + learning note; stop for OK

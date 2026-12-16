@@ -187,6 +187,7 @@ class Mission(Node):
         self.assigned = {}           # GCS id -> AssignedTarget
         self.served_ids = set()
         self.t_search_done = None
+        self.search_done = False
 
         q = qos_profile_sensor_data
         self.create_subscription(State, f"{self.ns}/mavros/state", self.on_state, q)
@@ -244,6 +245,12 @@ class Mission(Node):
                 self.assigned[d.id] = AssignedTarget(d.id, geo_to_enu(d.lat, d.lon, *self.origin), d.size_m)
             elif not (tg.served or tg.failed) and self.origin is not None:
                 tg.xy = np.asarray(geo_to_enu(d.lat, d.lon, *self.origin), float)
+        # The GCS moves work between drones: a pending person that is no longer in the
+        # list belongs to the other drone now (never the one being served right now).
+        listed = {d.id for d in m.deliveries}
+        for tid in [t.id for t in self.pending_deliveries()]:
+            if tid not in listed and not (self.target_setpoint is not None and self.target_setpoint.id == tid):
+                del self.assigned[tid]
         self.note(f"assignment {m.seq}: command {m.command}, area {len(m.area_lat)} points, "
                   f"{len(m.deliveries)} deliveries, altitude {m.search_alt_m:.0f} m")
 
@@ -357,6 +364,15 @@ class Mission(Node):
         m.lines_done, m.lines_total = self.lines_done, len(self.lines)
         m.targets_confirmed = len(self.targets.confirmed())
         m.targets_served = len(self.served_ids) if self.gcs else sum(t.served for t in self.targets.targets)
+        if self.pos is not None and self.origin is not None:
+            m.lat, m.lon = enu_to_geo(float(self.pos[0]), float(self.pos[1]), *self.origin)
+            m.height_agl_m = float(self.pos[2] - self.ground_z()) if self.home is not None else float("nan")
+        else:
+            m.lat = m.lon = float("nan")
+            m.height_agl_m = float("nan")
+        m.search_done = self.search_done
+        cur = self.target_setpoint
+        m.current_target = int(cur.id) if (self.gcs and cur is not None) else -1
         self.status_pub.publish(m)
 
     def publish_targets(self):
@@ -433,6 +449,7 @@ class Mission(Node):
             self.fly_to(b, z, self.search_arrive, self.leg_timeout(b, z), f"line {i + 1} end")
             self.lines_done = i + 1
         self.t_search_done = self.now()
+        self.search_done = True
         c = self.targets.confirmed()
         self.note(f"search done: {len(c)} confirmed targets ({len(self.targets.targets)} candidates)")
 
@@ -576,6 +593,7 @@ class Mission(Node):
         else:
             self.yaw = 0.0
             self.path_m = 0.0
+            self.search_done = True        # nothing to search
         self.takeoff()
         if self.lines:
             self.search()

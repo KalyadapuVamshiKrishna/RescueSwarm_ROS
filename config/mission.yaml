@@ -152,3 +152,21 @@ geofence:
   # area and the launch grid; off until the margin is known.
   enabled: true
   margin_m: null              # TO CONFIRM - how far outside the search polygon the fence sits
+
+coordination:
+  # Phase 6: the GCS and the two drones. All proposed (Vamshi 2026-12-17: "use your
+  # suggestions as proposed values").
+  # Minimum distance between the two drones at any time. To confirm for the real
+  # aircraft; checked from both drones' positions (Phase 6 step 6).
+  min_separation_m: 10
+  # While searching, drone N flies this much higher than drone N-1 (drone2 at
+  # 50 + 10 = 60 m). Equal to min_separation_m, so the vertical gap alone keeps them
+  # apart during the search whatever the lines do. Deliveries share the drop height:
+  # there the distance monitor must keep them apart instead.
+  search_altitude_stagger_m: 10
+  # The GCS repeats an unchanged assignment this often, so a drone that missed one
+  # still gets it (the radio link is not reliable).
+  resend_s: 5
+  # A delivery that failed (no visual lock) is tried again, by the other drone if it
+  # can, until this many attempts have been made. Then it is reported, not retried.
+  delivery_max_attempts: 2

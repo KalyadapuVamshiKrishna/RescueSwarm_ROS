@@ -12,3 +12,10 @@ uint16 lines_done
 uint16 lines_total
 uint16 targets_confirmed
 uint16 targets_served
+# Added in Phase 6: what a real GCS also gets over telemetry (MAVLink position) or
+# from the drone's own report.
+float64 lat               # degrees, from the drone's own position (NaN when unknown)
+float64 lon               # degrees
+float32 height_agl_m      # above the launch spot, metres
+bool search_done          # the drone finished (or has no) search area
+int32 current_target      # GCS id of the delivery in progress, -1 = none
