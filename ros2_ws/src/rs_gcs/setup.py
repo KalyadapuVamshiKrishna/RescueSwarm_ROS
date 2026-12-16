@@ -4,6 +4,7 @@ setup(
     name="rs_gcs",
     version="0.1.0",
     packages=["rs_gcs"],
+    package_data={"rs_gcs": ["static/*.html"]},      # the web page
     data_files=[
         ("share/ament_index/resource_index/packages", ["resource/rs_gcs"]),
         ("share/rs_gcs", ["package.xml"]),

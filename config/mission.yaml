@@ -170,3 +170,11 @@ coordination:
   # A delivery that failed (no visual lock) is tried again, by the other drone if it
   # can, until this many attempts have been made. Then it is reported, not retried.
   delivery_max_attempts: 2
+  # The GCS web page refuses an area outside these limits (hectares): a typo in the KML
+  # (wrong units, a stray point) should not start a mission. The rules say 10 ha.
+  # proposed.
+  area_limits_ha: [0.5, 100]
+  # A drone whose status has not arrived for this long (sim seconds) is shown as "link
+  # lost" on the GCS page; a drone lost this long is treated as down (Phase 6 step 5).
+  # proposed.
+  status_timeout_s: 5

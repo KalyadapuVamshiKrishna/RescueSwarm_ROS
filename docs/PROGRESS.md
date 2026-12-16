@@ -25,7 +25,8 @@ Phase 6 (Vamshi 2026-12-17: use my proposed values: min separation 10 m with sta
 1. [x] drone2 in the sim: both SITLs link to their own Gazebo model (ports 9002/9012), drones 2.51 m apart on the grid
 2. [x] Messages (Assignment, DeliveryTarget, OperatorCmd, TargetReport, DeliveryReport)
 3. [x] rs_drone `gcs:=true` mode: area/altitude/targets from /gcs/assignments, ABORT = hold, RECALL = home + land. 8 new unit tests; NOT flown yet. The standalone Phase 5 path changed slightly (the visual lock now follows any sighting within the dedupe radius of the target, not the same target object): re-run the Phase 5 acceptance after step 4.
-4. [~] rs_gcs. (a) DONE: pure logic + 30 unit tests (equal-area split of all 104 generated areas, merge, allocate, coordinator incl. abort/recall/retry). (b) TODO: ROS node, two-drone launch (MAVROS/bridge/detector/kits/judge per drone), first two-drone run.
+4. [x] rs_gcs: logic + ROS node + two-drone launch. First two-drone run `results/phase6/acceptance_20261217_011408/`: 10/10 served within 1 m (max 0.572 m, mean 0.373 m), 0 wasted, mission 583 s (one drone: 1352 s; target 300 s), split 5.0 + 5.0 ha at 50 / 60 m, GCS found each person once; separation FAILS (2.51 m at t=31 s: both took off together), as expected.
+   GCS web page (operator tool): load KML, START/ABORT/RECALL, map with tracks, status, live video, events; guards against other web pages; 21/21 against a live sim (`results/phase6/webcheck_20261217_013301/`).
    DroneStatus now carries lat/lon/height/search_done/current_target; mission.yaml has a `coordination:` section (separation 10 m, stagger 10 m: all proposed).
    (old line follows)  5. [ ] Drone loss  6. [ ] Separation  7. [ ] Acceptance + note
 

@@ -19,3 +19,5 @@ float64 lon               # degrees
 float32 height_agl_m      # above the launch spot, metres
 bool search_done          # the drone finished (or has no) search area
 int32 current_target      # GCS id of the delivery in progress, -1 = none
+float32 heading_deg       # compass heading of the nose: 0 = north, 90 = east (NaN when unknown)
+float32 battery_v         # pack voltage, volts (NaN when unknown)

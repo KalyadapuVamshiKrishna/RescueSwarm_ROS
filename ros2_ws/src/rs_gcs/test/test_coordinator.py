@@ -198,3 +198,34 @@ def test_one_drone_gets_the_whole_area():
     c.on_operator("start", 1.0)
     out = c.step(1.0)
     assert len(out) == 1 and split.area(out[0].area) == pytest.approx(split.area(AREA))
+
+
+def test_the_map_can_be_loaded_after_the_coordinator_exists():
+    c = Coordinator(MISSION, DRONE, ["drone1", "drone2"], None)
+    boot(c)
+    c.on_operator("start", 1.0)
+    assert c.step(1.0) == [] and c.phase == "idle"             # no map: START is refused, not stuck
+    c.set_area(AREA)
+    assert c.on_operator("start", 2.0) is True
+    assert len(c.step(2.0)) == 2
+
+
+def test_the_map_cannot_change_once_the_mission_started():
+    c = make()
+    boot(c)
+    c.on_operator("start", 1.0)
+    with pytest.raises(ValueError, match="before START"):
+        c.set_area(AREA)
+
+
+def test_a_degenerate_map_is_refused():
+    c = Coordinator(MISSION, DRONE, ["drone1", "drone2"], None)
+    with pytest.raises(ValueError):
+        c.set_area([[0, 0], [1, 1]])
+
+
+def test_operator_commands_say_whether_they_were_accepted():
+    c = make()
+    assert c.on_operator("recall", 1.0) is True
+    assert c.on_operator("start", 2.0) is False                # too late
+    assert c.on_operator("abort", 3.0) is False

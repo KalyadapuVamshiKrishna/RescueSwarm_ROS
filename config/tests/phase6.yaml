@@ -1,0 +1,13 @@
+# Phase 6 acceptance test (two drones + GCS), read by tools/phase6_acceptance.py.
+# SIM_SPEC Phase 6: "all 10 people are served in two-drone runs, minimum separation is
+# never broken, and abort and recall both work mid-mission".
+scenario: config/scenarios/base_rect.yaml   # no faults, perfect oracle
+drones: [drone1, drone2]
+# A confirmed person counts as found when it is within this distance of a true person
+# (the delivery accuracy, mission.yaml rules). Anything farther from everyone is false.
+target_match_m: 1.0
+# Separation is only judged while BOTH drones are this far above the ground: on the
+# launch grid they stand 2.5 m apart by design (mission.yaml launch.corner_inset_m).
+airborne_above_m: 2.0
+# Hard stop for the whole run, wall-clock seconds (the sim runs slower than real time).
+wall_timeout_s: 3000

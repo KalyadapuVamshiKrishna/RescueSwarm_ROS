@@ -78,7 +78,7 @@ class Coordinator:
         self.drones = list(drones)
         if len(self.drones) not in (1, 2):
             raise ValueError("the coordinator is defined for 1 or 2 drones")
-        self.area = np.asarray(area_xy, float)
+        self.area = np.asarray(area_xy, float) if area_xy is not None else None
         self.info = {n: DroneInfo() for n in self.drones}
         self.book = TargetBook(float(mission["search"]["dedupe_radius_m"]))
         self.tstate = {}            # gid -> {"status", "attempts", "failed_by", "served_by"}
@@ -94,6 +94,18 @@ class Coordinator:
         self.costs = {n: Costs.from_config(mission, drone_cfg, self.alt[n]) for n in self.drones}
 
     # --- inputs ---------------------------------------------------------------
+    def set_area(self, area_xy):
+        """The operator loads the search area (before START only)."""
+        if self.phase != "idle":
+            raise ValueError(f"the area can only be changed before START (phase: {self.phase})")
+        a = np.asarray(area_xy, float)
+        if a.ndim != 2 or a.shape[1] != 2 or len(a) < 3:
+            raise ValueError("the area needs at least 3 points")
+        self.area = a
+        self.areas = None
+        self.log(f"area loaded: {len(a)} points, {split.area(a) / 10000:.2f} ha")
+
+    # --- inputs: reports ------------------------------------------------------
     def log(self, text):
         self.events.append((round(self._now, 1), text))
 
@@ -148,14 +160,17 @@ class Coordinator:
         if cmd == "start" and self.phase == "idle":
             self.phase = "running"
             self.log("operator: START")
+            return True
         elif cmd == "abort" and self.phase in ("idle", "running"):
             self.phase = "aborted"
             self.log("operator: ABORT (drones hold, nothing is released)")
+            return True
         elif cmd == "recall" and self.phase in ("idle", "running", "aborted"):
             self.phase = "recalled"
             self.log("operator: RECALL (drones fly home and land)")
-        else:
-            self.log(f"operator: {cmd} ignored in phase {self.phase}")
+            return True
+        self.log(f"operator: {cmd} ignored in phase {self.phase}")
+        return False
 
     # --- planning -------------------------------------------------------------
     def _plan_areas(self):
@@ -215,6 +230,10 @@ class Coordinator:
         self._now = now
         if self.phase == "idle":
             return []
+        if self.phase == "running" and self.area is None:
+            self.phase = "idle"
+            self.log("START ignored: no search area loaded")
+            return []
         if self.phase == "running":
             if self.areas is None:
                 if any(self.info[n].xy is None for n in self.drones):
@@ -240,6 +259,7 @@ class Coordinator:
 
     def summary(self):
         return {"phase": self.phase,
+                "areas": {n: p.round(2).tolist() for n, p in (self.areas or {}).items()},
                 "areas_ha": {n: round(split.area(p) / 10000, 3) for n, p in (self.areas or {}).items()},
                 "alt_m": self.alt,
                 "people": {g: {"xy": self.book.get(g).xy.round(2).tolist(), "size_m": round(self.book.get(g).size_m, 2),

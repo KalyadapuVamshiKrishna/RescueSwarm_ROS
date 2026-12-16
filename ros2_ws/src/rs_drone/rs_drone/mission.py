@@ -170,6 +170,8 @@ class Mission(Node):
         self.origin = None
         self.home = None
         self.battery = -1.0
+        self.battery_v = float("nan")
+        self.heading_deg = float("nan")
         self.kits_left = self.kits_total
         self.next_kit = 0
         self.task, self.detail = "waiting", ""
@@ -220,6 +222,9 @@ class Mission(Node):
 
     def on_pose(self, m):
         p = np.array([m.pose.position.x, m.pose.position.y, m.pose.position.z])
+        q = m.pose.orientation          # ENU yaw (0 = east) -> compass heading (0 = north)
+        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        self.heading_deg = (90.0 - math.degrees(yaw)) % 360.0
         if self.pos is not None and self.state.armed:
             self.flown_m += float(np.linalg.norm(p - self.pos))
         self.pos = p
@@ -232,6 +237,7 @@ class Mission(Node):
 
     def on_battery(self, m):
         self.battery = float(m.percentage * 100) if m.percentage == m.percentage and m.percentage >= 0 else -1.0
+        self.battery_v = float(m.voltage) if m.voltage == m.voltage else float("nan")
 
     def on_assignment(self, m):
         if m.drone != self.drone or (self.assignment is not None and m.seq <= self.assignment.seq):
@@ -371,6 +377,7 @@ class Mission(Node):
             m.lat = m.lon = float("nan")
             m.height_agl_m = float("nan")
         m.search_done = self.search_done
+        m.heading_deg, m.battery_v = float(self.heading_deg), float(self.battery_v)
         cur = self.target_setpoint
         m.current_target = int(cur.id) if (self.gcs and cur is not None) else -1
         self.status_pub.publish(m)

@@ -255,6 +255,8 @@ in `results/`. Run them one at a time.
 | 3 | `python tools/phase3_acceptance.py` | ~1.5 min | 104 worlds: repeatable per seed, 10 ha, people inside, launch grid outside, KML |
 | 4 | `python tools/phase4_acceptance.py` | ~4 min | Camera + oracle detector: geotag error under 0.3 m at 30 m |
 | 5 | `python tools/phase5_acceptance.py` | ~21 min | Full mission (Section 2.1) |
+| 6 | `python tools/phase6_acceptance.py` | ~13 min | Two drones + GCS, one mission (separation check still FAILS until step 6) |
+| 6 | `python tools/phase6_web_check.py` | ~5 min | The GCS web page against a live two-drone sim, with screenshots |
 
 The last lines print `RESULT: PASS` or `FAIL` (Phases 1-5) and the run folder.
 After any change to the drone, re-run Phase 2. After changes to the camera or
@@ -498,6 +500,8 @@ All of them start and stop everything they need and print `RESULT: PASS/FAIL` (P
 | `tools/phase3_acceptance.py` | none | `config/tests/phase3.yaml`, `config/scenarios/base_*.yaml` | `results/phase3/acceptance_<time>/` | ~1.5 min |
 | `tools/phase4_acceptance.py` | none | `config/tests/phase4.yaml` | `results/phase4/acceptance_<time>/` | ~4 min |
 | `tools/phase5_acceptance.py` | `--search-only`, `--scenario <yaml>`, `--gui`, `--no-dashboard` | `config/tests/phase5.yaml`, `mission.yaml` | `results/phase5/acceptance_<time>/` or `search_<time>/` | ~21 min full, ~12 min search |
+| `tools/phase6_acceptance.py` | `--scenario <yaml>`, `--gui` | `config/tests/phase6.yaml`, `mission.yaml` | `results/phase6/acceptance_<time>/` | ~13 min |
+| `tools/phase6_web_check.py` | none | `config/tests/phase6.yaml`, `sim.yaml` `gcs_web` | `results/phase6/webcheck_<time>/` (report, page_*.png) | ~5 min |
 
 `phase5_acceptance.py` options: `--search-only` searches then lands (no
 deliveries); `--scenario` replaces the scenario in `phase5.yaml` (path from the
@@ -561,6 +565,25 @@ Start a node with `ros2 run <package> <name> --ros-args -p <param>:=<value> ...`
   recall, on `/gcs/operator_cmd`), `TargetReport` (`/droneN/targets`), `DeliveryReport` (`/droneN/deliveries`).
 - **Reads:** `mission.yaml` (`search`, `delivery`, `kit`, `reload`), `drone.yaml` (camera, payload, landing gear), `sim.yaml` (stream rate).
 - **Publishes:** `/drone1/status` and MAVROS setpoints (with `gcs:=true` also `/drone1/targets`, `/drone1/deliveries`). **Writes:** `<out_dir>/mission_drone1.json`.
+
+#### `rs_gcs gcs` — the GCS and its web page (Phase 6)
+- **Purpose:** the coordinator (area split, detection merge, delivery sharing, abort / recall) with an
+  operator web page: load the map (KML), press START, and watch both drones: map with positions and
+  tracks, status tiles (mode, height, battery volts, kits, search progress, link), the **live camera of
+  each drone**, the people found and served, and an event log.
+- **Command:** `ros2 launch rs_bringup gcs.launch.py` (port from `config/sim.yaml` `gcs_web`, 8780), then open
+  **http://127.0.0.1:8780/**. Or `ros2 run rs_gcs gcs --ros-args -p web_port:=8780 -p use_sim_time:=true`.
+  Without `web_port` there is no page; give the area with `-p area_file:=<area.kml>` and use
+  `ros2 run rs_gcs operator start|abort|recall`.
+- **Using the page:** *Load map (KML)* (or drag the file onto the map; refused if the outline crosses itself or
+  is outside `coordination.area_limits_ha`) -> *START* (needs a map and both drones reporting) -> *ABORT*
+  (drones hold, release nothing) / *RECALL* (drones fly home and land). The map is only changeable before START.
+- **Safety:** the page listens on 127.0.0.1 only and has no login; it checks the Host header and refuses POSTs that
+  do not carry `X-Requested-With: gcs-web` or come from another origin, so another web page cannot press its
+  buttons. Do not change `gcs_web.host` to `0.0.0.0` unless the network is yours alone.
+- **Video:** in flight it is the HM30 link; in the sim it is the camera topic, shrunk to `video_width_px` at
+  `video_fps` and sent as Motion JPEG. The coordinator never uses pictures: only radio-sized messages.
+  The page shows no ground truth (the sim dashboard does).
 
 #### `rs_drone takeoff_land` — Phase 1 test node (real-drone code)
 Arm, take off, hover, land, N times. Every number is a parameter (no defaults on purpose):

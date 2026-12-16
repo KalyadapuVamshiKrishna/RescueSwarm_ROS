@@ -51,6 +51,15 @@ people_models:
   lying: {owner: OpenRobotics, name: Rescue Randy, version: 3, licence: CC-BY-4.0 (credit Open Robotics),
           footprint_radius_m: 1.14, link_pose: [0, 0.91, 0.18, 1.5707963, 0, 0]}
 
+gcs_web:
+  # The GCS web page (rs_gcs gcs -p web_port:=<port>; Phase 6). All proposed.
+  port: 8780                  # any free local port
+  host: 127.0.0.1             # localhost only. 0.0.0.0 would open it to the whole network, and
+                              # the page can start / abort / recall the drones and has no login.
+  video_fps: 5                # camera frames per second sent to the browser (the sim runs ~30)
+  video_width_px: 640         # shrink the 1920 px frame to this width before JPEG
+  jpeg_quality: 70
+
 dashboard:
   # Live web dashboard (rs_sim_tools dashboard, sim only, read-only). Serves on
   # 127.0.0.1 only, so nobody else on the lab network can reach it.

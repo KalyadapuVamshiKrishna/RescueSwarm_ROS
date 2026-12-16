@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RescueSwarm GCS</title>
+<style>
+  :root { --bg:#0f1419; --panel:#182028; --line:#2a3642; --text:#e6edf3; --dim:#8b9bab;
+          --d1:#4aa3ff; --d2:#ffa94d; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, sans-serif;
+         display:grid; grid-template-rows:auto 1fr; height:100vh; }
+  header { display:flex; gap:14px; align-items:center; padding:8px 14px; background:var(--panel);
+           border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  .badge { padding:2px 10px; border-radius:10px; background:#243140; font-weight:600; }
+  .badge.running { background:#1f4d2b; } .badge.aborted { background:#6b4e00; } .badge.recalled { background:#5a1d1a; }
+  .dim { color:var(--dim); }
+  button { font:inherit; color:var(--text); background:#243140; border:1px solid var(--line);
+           padding:6px 14px; border-radius:6px; cursor:pointer; }
+  button:hover:not(:disabled) { background:#2f4054; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  button.start { background:#1f6f34; } button.abort { background:#8a5a00; } button.recall { background:#8a2a25; }
+  main { display:grid; grid-template-columns: minmax(380px, 1fr) minmax(520px, 640px); gap:10px; padding:10px; min-height:0; }
+  .col { display:flex; flex-direction:column; gap:10px; min-height:0; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; min-height:0; }
+  #mapwrap { flex:1; position:relative; padding:0; overflow:hidden; }
+  canvas { width:100%; height:100%; display:block; cursor:grab; }
+  #drop { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+          background:#0f1419cc; font-size:20px; border:2px dashed var(--dim); border-radius:8px; }
+  #msg { position:absolute; left:10px; bottom:8px; right:10px; font-size:13px; pointer-events:none; }
+  .drone { display:grid; grid-template-columns: 1.35fr 1fr; gap:6px 8px; align-items:start; }
+  .drone h2, .drone .detail { grid-column: 1 / -1; }
+  .drone h2 { margin:0; font-size:15px; display:flex; gap:8px; align-items:center; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .video { width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; position:relative; overflow:hidden; }
+  .video img { width:100%; height:100%; object-fit:contain; display:block; }
+  .video .none { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--dim); }
+  .tiles { display:grid; grid-template-columns:repeat(2, 1fr); gap:4px; }
+  .tile { background:#1d2833; border-radius:6px; padding:2px 8px; min-width:0; }
+  .tile b { display:block; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .tile span { font-size:11px; color:var(--dim); }
+  .bad { color:var(--bad); } .warn { color:var(--warn); } .ok { color:var(--ok); }
+  #log { height:150px; overflow:auto; font:12px/1.35 ui-monospace, monospace; white-space:pre-wrap; }
+  #people { font-size:13px; max-height:110px; overflow:auto; }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--dim); margin-top:4px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } body { height:auto; } #mapwrap { height:60vh; } .drone { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>RescueSwarm GCS</h1>
+  <span class="badge" id="phase">idle</span>
+  <span class="dim" id="clock"></span>
+  <span class="dim" id="areainfo">no map loaded</span>
+  <span style="flex:1"></span>
+  <input type="file" id="kmlfile" accept=".kml,.xml,text/xml,application/vnd.google-earth.kml+xml" hidden>
+  <button id="load">Load map (KML)…</button>
+  <button id="start" class="start" disabled>START</button>
+  <button id="abort" class="abort" disabled>ABORT (hold)</button>
+  <button id="recall" class="recall" disabled>RECALL (land)</button>
+</header>
+<main>
+  <div class="col">
+    <div class="panel" id="mapwrap">
+      <canvas id="map"></canvas>
+      <div id="drop">Drop the KML file here</div>
+      <div id="msg"></div>
+    </div>
+    <div class="panel">
+      <div class="legend">
+        <span>○ person waiting</span><span style="color:var(--ok)">● served</span><span style="color:var(--bad)">✕ given up</span>
+        <span>▲ drone (nose = heading)</span><span>scroll = zoom, drag = move, double-click = fit</span>
+      </div>
+      <div id="people" class="dim"></div>
+    </div>
+  </div>
+  <div class="col" style="overflow:auto">
+    <div id="drones"></div>
+    <div class="panel"><div class="dim" style="margin-bottom:4px">Events</div><div id="log"></div></div>
+  </div>
+</main>
+<script>
+"use strict";
+const COLORS = {drone1: "#4aa3ff", drone2: "#ffa94d"};
+const $ = (id) => document.getElementById(id);
+let S = null;                       // last /state.json
+let view = null;                    // {cx, cy, scale} world centre and pixels per metre
+let fitted = false;
+
+// ---------- talking to the GCS ----------
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"X-Requested-With": "gcs-web"}, body});
+  const j = await r.json().catch(() => ({error: "bad reply"}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function say(text, cls) { const m = $("msg"); m.textContent = text; m.className = cls || ""; }
+
+async function loadKml(file) {
+  try {
+    const r = await post("/api/area", await file.text());
+    say(`Map loaded: ${r.area_ha.toFixed(2)} ha`, "ok");
+    fitted = false;
+  } catch (e) { say("Map not loaded: " + e.message, "bad"); }
+}
+$("load").onclick = () => $("kmlfile").click();
+$("kmlfile").onchange = (e) => { if (e.target.files[0]) loadKml(e.target.files[0]); e.target.value = ""; };
+const wrap = $("mapwrap");
+wrap.ondragover = (e) => { e.preventDefault(); $("drop").style.display = "flex"; };
+wrap.ondragleave = () => { $("drop").style.display = "none"; };
+wrap.ondrop = (e) => { e.preventDefault(); $("drop").style.display = "none"; if (e.dataTransfer.files[0]) loadKml(e.dataTransfer.files[0]); };
+
+const ASK = {start: "START the mission? Both drones will take off.",
+             abort: "ABORT? Both drones stop where they are and hold; no more kits are released.",
+             recall: "RECALL? Both drones fly home and land."};
+for (const c of ["start", "abort", "recall"]) {
+  $(c).onclick = async () => {
+    if (!confirm(ASK[c])) return;
+    try { await post("/api/cmd", JSON.stringify({cmd: c})); say("Sent: " + c, "ok"); }
+    catch (e) { say(c + " refused: " + e.message, "bad"); }
+  };
+}
+
+// ---------- map ----------
+const cv = $("map"), ctx = cv.getContext("2d");
+function allPoints() {
+  const pts = [];
+  if (S.area) pts.push(...S.area);
+  for (const d of Object.values(S.drones)) if (d.xy) pts.push(d.xy);
+  for (const p of S.people) pts.push(p.xy);
+  return pts;
+}
+function fit() {
+  const pts = allPoints();
+  if (!pts.length) return;
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const w = Math.max(...xs) - Math.min(...xs) + 60, h = Math.max(...ys) - Math.min(...ys) + 60;
+  view = {cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2,
+          scale: Math.min(cv.width / w, cv.height / h)};
+  fitted = true;
+}
+const sx = (x) => cv.width / 2 + (x - view.cx) * view.scale;
+const sy = (y) => cv.height / 2 - (y - view.cy) * view.scale;
+function poly(pts, fill, stroke, lw) {
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1])));
+  ctx.closePath();
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
+}
+function draw() {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#0b1015"; ctx.fillRect(0, 0, cv.width, cv.height);
+  if (!S) return;
+  if (!fitted || !view) fit();
+  if (!view) { ctx.fillStyle = "#8b9bab"; ctx.font = `${16 * dpr}px system-ui`;
+    ctx.fillText("Load the search area (KML) to begin", 30 * dpr, 40 * dpr); return; }
+  ctx.save();
+  // 10 m grid, only when it is not too dense
+  const step = view.scale * 10 > 14 * dpr ? 10 : view.scale * 100 > 14 * dpr ? 100 : 0;
+  if (step) {
+    ctx.strokeStyle = "#16202a"; ctx.lineWidth = 1;
+    const x0 = view.cx - cv.width / 2 / view.scale, x1 = view.cx + cv.width / 2 / view.scale;
+    const y0 = view.cy - cv.height / 2 / view.scale, y1 = view.cy + cv.height / 2 / view.scale;
+    ctx.beginPath();
+    for (let x = Math.floor(x0 / step) * step; x < x1; x += step) { ctx.moveTo(sx(x), 0); ctx.lineTo(sx(x), cv.height); }
+    for (let y = Math.floor(y0 / step) * step; y < y1; y += step) { ctx.moveTo(0, sy(y)); ctx.lineTo(cv.width, sy(y)); }
+    ctx.stroke();
+  }
+  if (S.areas) for (const [n, p] of Object.entries(S.areas)) poly(p, (COLORS[n] || "#888") + "26", null);
+  if (S.area) poly(S.area, S.areas ? null : "#2f6f3a33", "#4a9a5a", 2 * dpr);
+  for (const [n, d] of Object.entries(S.drones)) {                       // launch spots
+    if (d.home) { ctx.strokeStyle = COLORS[n] || "#888"; ctx.lineWidth = dpr;
+      ctx.strokeRect(sx(d.home[0]) - 6 * dpr, sy(d.home[1]) - 6 * dpr, 12 * dpr, 12 * dpr); }
+  }
+  for (const [n, d] of Object.entries(S.drones)) {                       // tracks
+    if (d.trail && d.trail.length > 1) {
+      ctx.strokeStyle = (COLORS[n] || "#888") + "aa"; ctx.lineWidth = 1.4 * dpr; ctx.beginPath();
+      d.trail.forEach((p, i) => i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1])));
+      ctx.stroke();
+    }
+  }
+  for (const p of S.people) {                                            // people
+    const x = sx(p.xy[0]), y = sy(p.xy[1]), r = 7 * dpr;
+    ctx.lineWidth = 2 * dpr;
+    if (p.status === "served") { ctx.fillStyle = "#3fb950"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
+    else if (p.status === "abandoned") { ctx.strokeStyle = "#f85149"; ctx.beginPath();
+      ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); }
+    else { ctx.strokeStyle = "#e6edf3"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = "#e6edf3"; ctx.font = `${11 * dpr}px system-ui`; ctx.fillText(String(p.id), x + r + 3 * dpr, y + 4 * dpr);
+  }
+  for (const [n, d] of Object.entries(S.drones)) {                       // line to the person being served
+    if (d.xy && d.target_xy) { ctx.strokeStyle = (COLORS[n] || "#888") + "88"; ctx.setLineDash([5 * dpr, 4 * dpr]);
+      ctx.beginPath(); ctx.moveTo(sx(d.xy[0]), sy(d.xy[1])); ctx.lineTo(sx(d.target_xy[0]), sy(d.target_xy[1])); ctx.stroke(); ctx.setLineDash([]); }
+  }
+  for (const [n, d] of Object.entries(S.drones)) {                       // drones
+    if (!d.xy) continue;
+    const x = sx(d.xy[0]), y = sy(d.xy[1]), a = (d.heading_deg ?? 0) * Math.PI / 180, r = 11 * dpr;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = d.online ? (COLORS[n] || "#888") : "#666"; ctx.strokeStyle = "#0b1015"; ctx.lineWidth = dpr;
+    ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .7, r * .8); ctx.lineTo(0, r * .4); ctx.lineTo(-r * .7, r * .8); ctx.closePath();
+    ctx.fill(); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = "#e6edf3"; ctx.font = `bold ${12 * dpr}px system-ui`;
+    ctx.fillText(`${n} ${d.height_m == null ? "" : Math.round(d.height_m) + " m"}`, x + r + 3 * dpr, y - r);
+  }
+  // scale bar
+  const bar = [10, 20, 50, 100, 200, 500].find(m => m * view.scale > 80 * dpr) || 500;
+  ctx.strokeStyle = ctx.fillStyle = "#e6edf3"; ctx.lineWidth = 2 * dpr;
+  ctx.beginPath(); ctx.moveTo(14 * dpr, cv.height - 30 * dpr); ctx.lineTo(14 * dpr + bar * view.scale, cv.height - 30 * dpr); ctx.stroke();
+  ctx.font = `${11 * dpr}px system-ui`; ctx.fillText(bar + " m", 14 * dpr, cv.height - 36 * dpr);
+  ctx.fillText("N ↑", cv.width - 34 * dpr, 20 * dpr);
+  ctx.restore();
+}
+let drag = null;
+cv.onmousedown = (e) => { drag = {x: e.clientX, y: e.clientY}; cv.style.cursor = "grabbing"; };
+window.onmouseup = () => { drag = null; cv.style.cursor = "grab"; };
+window.onmousemove = (e) => { if (drag && view) { const dpr = window.devicePixelRatio || 1;
+  view.cx -= (e.clientX - drag.x) * dpr / view.scale; view.cy += (e.clientY - drag.y) * dpr / view.scale;
+  drag = {x: e.clientX, y: e.clientY}; draw(); } };
+cv.onwheel = (e) => { if (!view) return; e.preventDefault();
+  const f = e.deltaY < 0 ? 1.15 : 1 / 1.15; view.scale *= f; draw(); };
+cv.ondblclick = () => { fitted = false; draw(); };
+window.onresize = draw;
+
+// ---------- drone cards ----------
+const cards = {};
+function card(name) {
+  if (cards[name]) return cards[name];
+  const el = document.createElement("div"); el.className = "panel drone";
+  const h = document.createElement("h2");
+  const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = COLORS[name] || "#888";
+  const title = document.createElement("span"); title.textContent = name;
+  const task = document.createElement("span"); task.className = "dim";
+  h.append(dot, title, task);
+  const vid = document.createElement("div"); vid.className = "video";
+  const img = document.createElement("img"); img.alt = name + " camera";
+  const none = document.createElement("div"); none.className = "none"; none.textContent = "no video yet";
+  img.onload = () => { none.style.display = "none"; };
+  img.onerror = () => { none.style.display = "flex"; setTimeout(() => { img.src = `/video/${name}.mjpg?` + Date.now(); }, 3000); };
+  img.src = `/video/${name}.mjpg`;
+  vid.append(img, none);
+  const tiles = document.createElement("div"); tiles.className = "tiles";
+  const t = {};
+  for (const [k, label] of [["mode", "mode"], ["alt", "height"], ["batt", "battery"], ["kits", "kits left"],
+                            ["search", "search"], ["served", "served"], ["link", "link"], ["state", "state"]]) {
+    const tile = document.createElement("div"); tile.className = "tile";
+    const b = document.createElement("b"), s = document.createElement("span"); s.textContent = label;
+    tile.append(b, s); tiles.append(tile); t[k] = b;
+  }
+  const detail = document.createElement("div"); detail.className = "dim detail";
+  el.append(h, vid, tiles, detail);
+  $("drones").append(el);
+  return cards[name] = {el, task, t, detail};
+}
+function fmt(v, d, unit) { return v == null || Number.isNaN(v) ? "–" : v.toFixed(d) + (unit || ""); }
+function render() {
+  $("phase").textContent = S.phase; $("phase").className = "badge " + S.phase;
+  $("clock").textContent = "t = " + Math.round(S.time) + " s";
+  $("areainfo").textContent = S.area_ha ? `map: ${S.area_ha.toFixed(2)} ha` : "no map loaded";
+  // ready = every drone's link is up AND it has reported a position (the GCS cannot plan without it)
+  const names = Object.keys(S.drones), online = names.length > 0 && names.every(n => S.drones[n].online && S.drones[n].xy);
+  $("load").disabled = S.phase !== "idle";
+  $("start").disabled = !(S.phase === "idle" && S.area && online);
+  $("start").title = !S.area ? "Load the map first" : !online ? "Waiting for both drones to report a position" : "";
+  $("abort").disabled = !(S.phase === "running");
+  $("recall").disabled = !(S.phase === "running" || S.phase === "aborted");
+  for (const [n, d] of Object.entries(S.drones)) {
+    const c = card(n);
+    c.task.textContent = d.task ? "— " + d.task : "";
+    c.t.mode.textContent = (d.mode || "–") + (d.armed ? " (armed)" : "");
+    c.t.alt.textContent = fmt(d.height_m, 0, " m");
+    c.t.batt.textContent = fmt(d.battery_v, 1, " V") + (d.battery_pct >= 0 ? ` · ${Math.round(d.battery_pct)}%` : "");
+    c.t.batt.className = d.battery_v != null && d.battery_v <= S.low_voltage_v + 1 ? "warn" : "";
+    c.t.kits.textContent = d.kits_left == null ? "–" : d.kits_left;
+    c.t.search.textContent = d.lines_total ? `${d.lines_done}/${d.lines_total}` + (d.search_done ? " ✓" : "") : (d.search_done ? "✓" : "–");
+    c.t.served.textContent = d.served == null ? "–" : d.served;
+    c.t.link.textContent = d.online ? "ok" : (d.age_s == null ? "no data" : `lost ${Math.round(d.age_s)} s`);
+    c.t.link.className = d.online ? "ok" : "bad";
+    c.t.state.textContent = d.task || "–";
+    c.detail.textContent = d.detail || "";
+  }
+  $("people").textContent = S.people.length
+    ? S.people.map(p => `#${p.id} ${p.status}${p.served_by ? " by " + p.served_by : ""}${p.attempts ? ` (${p.attempts} failed)` : ""}`).join("  ·  ")
+    : "no people found yet";
+  const lg = $("log"), atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 10;
+  lg.textContent = S.events.map(e => `${String(Math.round(e[0])).padStart(5)} s  ${e[1]}`).join("\n");
+  if (atEnd) lg.scrollTop = lg.scrollHeight;
+}
+async function poll() {
+  try {
+    const r = await fetch("/state.json", {cache: "no-store"});
+    S = await r.json();
+    render(); draw();
+  } catch (e) { say("GCS not reachable: " + e.message, "bad"); }
+  setTimeout(poll, 1000);
+}
+poll();
+</script>
+</body>
+</html>

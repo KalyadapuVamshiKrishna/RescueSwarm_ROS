@@ -92,7 +92,8 @@ recipes, tool reference, config, common problems).
   1. [x] drone2 in the sim: two SITL + two models in one world, opposite corners of the grid (2.51 m apart), each linked to its own Gazebo port (`tools/sim_gazebo.py --drone drone1 --drone drone2`)
   2. [x] New messages in `rs_interfaces`: Assignment, DeliveryTarget, OperatorCmd, TargetReport, DeliveryReport
   3. [x] `rs_drone mission -p gcs:=true` takes its area, altitude and targets from the GCS and obeys abort / recall (unit tests; not flown yet, the GCS comes in step 4)
-  4. [~] rs_gcs: (a) pure logic done and unit-tested: `split.py` (equal-area halves, 104 generated areas), `merge.py`, `allocate.py`, `coordinator.py`; (b) ROS node, two-drone launch and first run: next
+  4. [x] rs_gcs: pure logic (`split.py`, `merge.py`, `allocate.py`, `coordinator.py`, 83 tests in the GCS package) + ROS node + two-drone launch (`sim_swarm.launch.py`). First two-drone run (`results/phase6/acceptance_20261217_011408/`): 10/10 served, max error 0.572 m, mission 583 s; only the separation check fails (2.51 m at takeoff), as expected before step 6
+  4b. [x] GCS web page (`ros2 launch rs_bringup gcs.launch.py`, http://127.0.0.1:8780/): load KML, START / ABORT / RECALL, map, status, live video, events. Checked against a live sim: 21/21 (`results/phase6/webcheck_20261217_013301/`)
   5. [ ] Drone-loss handling
   6. [ ] Separation monitor and staggered altitudes
   7. [ ] Acceptance + learning note; stop for OK
