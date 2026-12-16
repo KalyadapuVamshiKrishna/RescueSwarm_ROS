@@ -29,11 +29,15 @@ launch:
   # proposed (Vamshi 2026-12-04: "20-150 m"; spec example values).
   min_dist_m: 20
   max_dist_m: 150
-  # Drones stand on the grid's centre line, this fraction of the grid side
-  # apart (2 drones: 1.83 m between centres). With the built frame (651 mm
-  # between adjacent motors + 559 mm props = 1.21 m square) that leaves only
-  # 0.62 m clear (0.35 m if a drone is yawed 45 deg). proposed; being revisited.
-  drone_spacing_fraction: 0.5
+  # Layout of the drones on the grid (Phase 6). proposed (Vamshi 2026-12-17: "use
+  # your suggestions"): one drone stands at the centre; two drones stand at
+  # opposite corners of the grid, each pulled in so that its whole footprint
+  # (circle of radius = motor diagonal / 2 + prop radius = 0.74 m, whatever its
+  # yaw) is at least corner_inset_m inside the grid edges. Centre-to-centre
+  # distance = 2 x sqrt(2) x (side/2 - inset - 0.74) = 2.51 m, so 1.03 m clear
+  # between the two footprints (the centre-line layout left 0.35-0.62 m) and the
+  # middle of the grid stays free for loading kits.
+  corner_inset_m: 0.2
 
 survivors:
   count: 10                   # confirmed: exactly 10 people

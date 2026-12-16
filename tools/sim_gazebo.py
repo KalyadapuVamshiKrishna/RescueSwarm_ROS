@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start one generated drone in Gazebo with ArduPilot SITL (no ROS).
+"""Start one or two generated drones in Gazebo with ArduPilot SITL (no ROS).
 
 1. Regenerates the model, flat world and params from config/ (gen_model,
    gen_params), so what flies is always what the YAML says.
@@ -10,7 +10,10 @@
    drone's Gazebo JSON port and serves MAVLink on its TCP port (config/sim.yaml).
 
     python tools/sim_gazebo.py --drone drone1 [--gui] [--scenario config/scenarios/base_rect.yaml]
-                                                           # Ctrl-C stops both
+    python tools/sim_gazebo.py --drone drone1 --drone drone2 --scenario config/scenarios/base_rect.yaml
+                                                           # Ctrl-C stops everything
+    Two drones need a scenario: they stand at opposite corners of the launch grid
+    (mission.yaml launch.corner_inset_m), one SITL each (ports in config/sim.yaml).
     then e.g.  mavproxy.py --master tcp:127.0.0.1:5762   (SITL SERIAL1; 5760 is MAVROS's)
 
 Other tools import start()/stop() (the Phase 2 acceptance test does).
@@ -32,38 +35,49 @@ import gen_world
 from drone_model import ROOT, Drone
 
 
-def scenario_world(drone: str, scenario: Path, out: Path):
-    """Scenario world + this drone on its launch-grid spot -> out/world.sdf.
-    Returns (world path, truth dict with a "drones" entry added)."""
+def scenario_world(drones, scenario: Path, out: Path):
+    """Scenario world + these drones on their launch-grid spots -> out/world.sdf.
+    drones: a name or a list of 1-2 names. Returns (world path, truth dict with a
+    "drones" entry added)."""
+    drones = [drones] if isinstance(drones, str) else list(drones)
     mission = yaml.safe_load(open(ROOT / "config/mission.yaml"))
     wdir, truth, _ = gen_world.generate(scenario)
-    spot = gen_world.drone_spawns(truth, [drone], mission["launch"]["drone_spacing_fraction"])[drone]
     d = Drone()
+    spots = gen_world.drone_spawns(truth, drones, d.footprint_radius, mission["launch"]["corner_inset_m"])
     yaw = math.radians(float(d.cfg["sim_model"]["model_spawn_yaw_deg"]))
     z = gen_model.spawn_height(d)
-    model = f"rs_quad_{drone}"
-    text = gen_world.add_drones((wdir / "world.sdf").read_text(), [(model, spot[0], spot[1], z, yaw)])
-    # The drone's kits, held under it by its detachable joints (Phase 5).
-    text = text.replace("  </world>", gen_model.kit_includes(model, d.payload, spot[0], spot[1], z, yaw) + "\n  </world>")
+    text = (wdir / "world.sdf").read_text()
+    truth["drones"] = {}
+    for drone in drones:
+        spot, model = spots[drone], f"rs_quad_{drone}"
+        text = gen_world.add_drones(text, [(model, spot[0], spot[1], z, yaw)])
+        # The drone's kits, held under it by its detachable joints (Phase 5).
+        text = text.replace("  </world>", gen_model.kit_includes(model, d.payload, spot[0], spot[1], z, yaw) + "\n  </world>")
+        truth["drones"][drone] = {"x": spot[0], "y": spot[1], "z": z, "yaw_rad": yaw}
     (out / "world.sdf").write_text(text)
-    truth["drones"] = {drone: {"x": spot[0], "y": spot[1], "z": z, "yaw_rad": yaw}}
     (out / "truth.json").write_text(json.dumps(truth, indent=1))
     return out / "world.sdf", truth
 
 
-def start(drone: str, out: Path, gui: bool = False, scenario: Path = None):
-    """Generate, then launch gz sim + SITL. Returns [(name, Popen)]; logs in out/.
-    With a scenario, out/world.sdf and out/truth.json describe the run."""
+def start(drone, out: Path, gui: bool = False, scenario: Path = None):
+    """Generate, then launch gz sim + one SITL per drone. drone: a name or a list of
+    names. Returns [(name, Popen)]; logs in out/ (gz_sim.log, sitl.log; with several
+    drones sitl_<drone>.log and a SITL folder out/sitl_<drone> each, because every
+    instance writes its own eeprom and logs). With a scenario, out/world.sdf and
+    out/truth.json describe the run; several drones need one."""
+    drones = [drone] if isinstance(drone, str) else list(drone)
     sim = yaml.safe_load(open(ROOT / "config/sim.yaml"))
     origin = yaml.safe_load(open(ROOT / "config/mission.yaml"))["origin"]
-    d = sim["drones"][drone]
     ap = ROOT / sim["ardupilot"]["dir"]
-    _, world = gen_model.generate(drone)
-    air, simparm, _ = gen_params.generate(drone)
+    if len(drones) > 1 and not scenario:
+        raise ValueError("several drones need a scenario (they stand on its launch grid)")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "sitl").mkdir(exist_ok=True)
+    gen = {}
+    for dn in drones:
+        _, world = gen_model.generate(dn)
+        gen[dn] = gen_params.generate(dn)
     if scenario:
-        world, _ = scenario_world(drone, Path(scenario), out)
+        world, _ = scenario_world(drones, Path(scenario), out)
 
     env = dict(os.environ)
     env["RS_PROJECT_ROOT"] = str(ROOT)  # lets cleanup.sh recognise our processes
@@ -83,8 +97,13 @@ def start(drone: str, out: Path, gui: bool = False, scenario: Path = None):
         gz[2:2] = ["-s", "--headless-rendering"]  # cameras render without a window (EGL)
     launch("gz_sim", gz, ROOT)
     time.sleep(3)  # let Gazebo load the world before SITL starts sending
-    defaults = ",".join(str(p) for p in (ap / "Tools/autotest/default_params/copter.parm", air, simparm))
-    launch("sitl", [str(ap / "build/sitl/bin/arducopter"), "--model", "JSON", "--speedup", "1", "--slave", "0",
+    for dn in drones:
+      d = sim["drones"][dn]
+      air, simparm, _ = gen[dn]
+      tag = "" if len(drones) == 1 else f"_{dn}"
+      (out / f"sitl{tag}").mkdir(exist_ok=True)
+      defaults = ",".join(str(p) for p in (ap / "Tools/autotest/default_params/copter.parm", air, simparm))
+      launch(f"sitl{tag}", [str(ap / "build/sitl/bin/arducopter"), "--model", "JSON", "--speedup", "1", "--slave", "0",
                     "--defaults", defaults, "--sysid", str(d["sysid"]), "--sim-address=127.0.0.1",
                     # SITL's default SERIAL0 is "tcp:0:wait": it blocks at boot until a
                     # client connects to the MAVROS port. "tcp:0" = same port, no wait,
@@ -95,7 +114,7 @@ def start(drone: str, out: Path, gui: bool = False, scenario: Path = None):
                     # (mission.yaml), and a drone spawned on the grid reports the grid's
                     # lat/lon. Heading is unused with Gazebo (attitude comes from it).
                     "--home", f"{origin['lat_deg']},{origin['lon_deg']},{origin['alt_m']},0",
-                    "-I", str(d["sitl_instance"])], out / "sitl")
+                    "-I", str(d["sitl_instance"])], out / f"sitl{tag}")
     return procs
 
 
@@ -112,14 +131,16 @@ def stop(procs):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--drone", default="drone1")
+    ap.add_argument("--drone", action="append", help="name from config/sim.yaml; repeat for two drones (default drone1)")
     ap.add_argument("--gui", action="store_true", help="also open the Gazebo window")
     ap.add_argument("--scenario", type=Path, help="scenario YAML: its world, drone on the launch grid")
     args = ap.parse_args()
-    out = ROOT / "results" / "manual" / time.strftime(f"gazebo_{args.drone}_%Y%m%d_%H%M%S")
-    procs = start(args.drone, out, args.gui, args.scenario)
-    port = yaml.safe_load(open(ROOT / "config/sim.yaml"))["drones"][args.drone]["mavlink_tcp_port"]
-    print(f"Gazebo + SITL running for {args.drone}. MAVLink: tcp:127.0.0.1:{port}. Logs: {out}\nCtrl-C to stop.")
+    names = args.drone or ["drone1"]
+    out = ROOT / "results" / "manual" / time.strftime(f"gazebo_{'_'.join(names)}_%Y%m%d_%H%M%S")
+    procs = start(names, out, args.gui, args.scenario)
+    ports = yaml.safe_load(open(ROOT / "config/sim.yaml"))["drones"]
+    print(f"Gazebo + SITL running for {', '.join(names)}. MAVLink: "
+          + ", ".join(f"{n} tcp:127.0.0.1:{ports[n]['mavlink_tcp_port']}" for n in names) + f". Logs: {out}\nCtrl-C to stop.")
     try:
         while all(p.poll() is None for _, p in procs):
             time.sleep(1)

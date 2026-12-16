@@ -21,6 +21,11 @@ Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
 
 ## Steps in the current phase
+Phase 6 (Vamshi 2026-12-17: use my proposed values: min separation 10 m with staggered altitudes, drones at opposite grid corners, equal-area halves):
+1. [x] drone2 in the sim: both SITLs link to their own Gazebo model (ports 9002/9012), drones 2.51 m apart on the grid
+2. [ ] Messages  3. [ ] rs_drone takes area/targets from the GCS  4. [ ] rs_gcs  5. [ ] Drone loss  6. [ ] Separation  7. [ ] Acceptance + note
+
+Phase 5 steps (closed):
 Phase 5 (Vamshi 2026-12-06: search 30 m, drop from a low hover, kit 200 g, flying outside the
 polygon allowed inside a geofence; drop height, reload time, geofence margin, landing gear not known yet):
 1. [x] Phase 5 inputs in `config/mission.yaml` (`search`, `delivery`, `kit`, `reload`, `geofence`)

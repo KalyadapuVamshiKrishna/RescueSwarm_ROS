@@ -115,6 +115,9 @@ class Drone:
                        (-arm, -arm, 0.0, -1)]   # motor 4 rear-right CW
         self.adjacent_motor_gap = self.diagonal / math.sqrt(2)
         self.prop_overlap = self.prop_d - self.adjacent_motor_gap
+        # Smallest circle around the drone seen from above, whatever its yaw:
+        # motor diagonal / 2 + prop radius (derived; 0.74 m for the built drone).
+        self.footprint_radius = self.diagonal / 2 + self.prop_d / 2
 
         self._mass_layout()
 

@@ -87,7 +87,15 @@ recipes, tool reference, config, common problems).
 - **Evidence:** `results/phase5/acceptance_20261217_001847/` (10/10 served, mission 1352 s sim time)
 
 ## Phase 6 — Two drones and the GCS coordinator
-- **Status:** not started.
+- **Status:** in progress (started 2026-12-17). Proposed values (Vamshi: "use your suggestions"): separation 10 m with staggered altitudes, drones at opposite grid corners, area split into two equal-area halves.
+- **Steps:**
+  1. [x] drone2 in the sim: two SITL + two models in one world, opposite corners of the grid (2.51 m apart), each linked to its own Gazebo port (`tools/sim_gazebo.py --drone drone1 --drone drone2`)
+  2. [ ] New messages (Assignment, OperatorCmd, reports)
+  3. [ ] rs_drone takes its area and targets from the GCS
+  4. [ ] rs_gcs: area split, detection merge, delivery allocation, reload, abort/recall
+  5. [ ] Drone-loss handling
+  6. [ ] Separation monitor and staggered altitudes
+  7. [ ] Acceptance + learning note; stop for OK
 - **Goal:** two drones in one world; the GCS splits the area, merges detections, shares out deliveries, handles reloads and a lost drone; start / abort / recall.
 - **Learning note:** not written yet.
 

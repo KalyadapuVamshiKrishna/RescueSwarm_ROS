@@ -462,12 +462,13 @@ a small MAVLink helper). Not run directly.
 ### 3.3 Simulation starters and test helpers
 
 #### `tools/sim_gazebo.py`
-- **Purpose:** regenerate the drone, then start Gazebo + SITL for one drone (no ROS).
-- **Command:** `python tools/sim_gazebo.py [--drone drone1] [--gui] [--scenario config/scenarios/<id>.yaml]`
+- **Purpose:** regenerate the drone(s), then start Gazebo + SITL for one or two drones (no ROS).
+- **Command:** `python tools/sim_gazebo.py [--drone drone1] [--drone drone2] [--gui] [--scenario config/scenarios/<id>.yaml]`
+  - two `--drone` flags start both drones (needs `--scenario`): they stand at opposite corners of the launch grid, 2.5 m apart (`launch.corner_inset_m`), one SITL each.
   - `--gui`: open the Gazebo window (default: headless server).
   - `--scenario`: that scenario's world with the drone on its launch grid; without it, the flat test world.
 - **Output:** `results/manual/gazebo_drone1_<time>/` (logs, and with a scenario `world.sdf` + `truth.json`).
-- **Connect:** MAVProxy on `tcp:127.0.0.1:5762` (MAVROS uses 5760). Ctrl-C stops both. Sim only.
+- **Connect:** MAVProxy on `tcp:127.0.0.1:5762` (MAVROS uses 5760); drone2 uses 5772 and 5770. Ctrl-C stops everything. Sim only.
 
 #### `tools/autotune_sim.py`
 - **Purpose:** run ArduPilot AutoTune on the sim drone (Section 2.7).

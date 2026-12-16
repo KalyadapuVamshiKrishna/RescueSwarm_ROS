@@ -212,17 +212,26 @@ def world_sdf(sc_id, origin, poly, launch, people, models, ground_half, show_out
 """
 
 
-def drone_spawns(truth, names, spacing_fraction):
+def drone_spawns(truth, names, footprint_radius_m, inset_m):
     """Where each drone stands on the launch grid (local ENU metres).
-    Drones sit on the grid's centre line along its own x axis, spacing_fraction
-    x grid side apart, centred on the grid (mission.yaml launch.drone_spacing_fraction).
-    One drone stands in the middle."""
+    One drone stands in the middle. Two stand at opposite corners of the grid
+    (names[0] at the grid's -u,-v corner, names[1] at +u,+v; u, v = the grid's own
+    axes), pulled in so the drone's footprint circle (footprint_radius_m, any yaw)
+    stays inset_m inside the edges (mission.yaml launch.corner_inset_m)."""
     la = truth["launch"]
     side, yaw = la["side_m"], la["yaw_rad"]
-    u = np.array([math.cos(yaw), math.sin(yaw)])
+    c = np.asarray(la["centre"])
     n = len(names)
-    return {name: (np.asarray(la["centre"]) + (i - (n - 1) / 2) * spacing_fraction * side * u).tolist()
-            for i, name in enumerate(names)}
+    if n == 1:
+        return {names[0]: c.tolist()}
+    if n != 2:
+        raise ValueError("launch layout is defined for 1 or 2 drones")
+    off = side / 2 - inset_m - footprint_radius_m
+    if off <= 0:
+        raise ValueError("drone footprint does not fit inside the launch grid")
+    u = np.array([math.cos(yaw), math.sin(yaw)])
+    v = np.array([-math.sin(yaw), math.cos(yaw)])
+    return {names[0]: (c - off * u - off * v).tolist(), names[1]: (c + off * u + off * v).tolist()}
 
 
 def add_drones(world_sdf_text, placements):
