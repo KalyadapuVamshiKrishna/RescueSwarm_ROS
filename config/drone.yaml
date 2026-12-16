@@ -16,23 +16,26 @@
 
 airframe:
   frame: quad_x                       # confirmed (X quadcopter)
-  # Motor-to-motor diagonal. given: Vamshi 2026-12-04, "arm to arm diagonal
-  # length is 471.127 mm", confirmed as motor-to-motor.
-  # RE-CHECK: adjacent motors are then 471.127/sqrt(2) = 333 mm apart, less
-  # than the 559 mm prop diameter, so real props would overlap.
-  motor_diagonal_m: 0.471127
+  # Motor-to-motor diagonal. measured: Vamshi 2026-12-17, 920.727 mm on the
+  # built drone (adjacent motors 651.052 mm = 920.727 / sqrt(2), checked).
+  # Replaces the 471.127 mm of 2026-12-04, which put 22" props overlapping.
+  # derived: 651.052 - 558.8 (prop) = 92 mm clear between neighbouring props.
+  motor_diagonal_m: 0.920727
   centre_plate_m: [0.22, 0.22]        # confirmed: 220 x 220 mm carbon plate
   # Ground to the underside of the rest box. proposed until measured; sets
   # the 4 landing-leg contacts at the plate corners.
   landing_gear_height_m: 0.25
 
 mass:
-  # All-up weight used by the sim. provisional (Vamshi 2026-12-04): the
-  # Hobbywing recommended takeoff weight, 2.2 kg per axis x 4 = 8.8 kg, so the
-  # sim flies at the motors' recommended limit. Expected real AUW ~8 kg;
-  # weigh the built drone with and without kits and replace this.
-  auw_kg: 8.8
-  battery_kg: 1.5                     # given: Vamshi 2026-12-04
+  # All-up weight used by the sim = weight WITH all 6 kits (see `payload:`).
+  # measured (Vamshi 2026-12-17, built drone): 3.384 kg without battery and
+  # payload, 4.854 kg with battery and no payload. Kits: 6 x 0.2 kg = 1.2 kg
+  # (mission.yaml `kit.mass_kg`). Derived: 4.854 + 1.2 = 6.054 kg.
+  # STILL MISSING: the payload mechanism is not built yet, so its mass is not
+  # in 4.854 kg. Re-weigh once it is installed and update this number.
+  # (Replaces the 8.8 kg provisional: Hobbywing recommended takeoff weight.)
+  auw_kg: 6.054
+  battery_kg: 1.47                    # derived: 4.854 - 3.384 (Vamshi 2026-12-17); was 1.5 given on 2026-12-04
   # Where the battery sits relative to the centre plate, metres (x fwd, y left,
   # z up). Pack dimensions are not known yet, so it is a point mass.
   battery_position_m: [0.0, 0.0, 0.0] # proposed: centred under the plate
@@ -70,8 +73,14 @@ battery:
   cells: 6                            # confirmed (6S)
   nominal_v: 22.8                     # confirmed
   capacity_mah: 22000                 # confirmed
-  # Failsafe and voltage-compensation voltages for this pack: To confirm.
-  # Until then gen_params leaves battery failsafe off and compensation off.
+  # Low-battery failsafe: RTL at or below this voltage. given: Vamshi 2026-12-17
+  # ("RTL if the voltage is 19 V or below"). 19 V = 3.17 V per cell on 6S.
+  # ArduPilot BATT_LOW_VOLT + BATT_FS_LOW_ACT 2 (RTL); it acts when the voltage
+  # stays below for BATT_LOW_TIMER (default 10 s), so a brief sag under load
+  # does not trigger it. The critical failsafe is not set (not decided).
+  low_voltage_v: 19.0
+  # Voltage-compensation voltages (full / empty) for this pack: To confirm.
+  # Until then gen_params leaves compensation off.
 
 flight_limits:
   # default (Vamshi 2026-12-04: "ArduPilot defaults for now"). 4.7.3 names,
@@ -91,11 +100,12 @@ camera:
   sensor_px: [4056, 3040]             # datasheet (Sony IMX477 effective pixels)
   pixel_size_um: 1.55                 # datasheet
   focal_length_mm: 6.0                # confirmed (lens)
-  # Horizontal field of view. Vamshi 2026-12-04: use the datasheet value until
-  # the real lens is measured. derived (tools/drone_model.py):
+  # Horizontal field of view. given: Vamshi 2026-12-17, 65 deg (H) for the
+  # camera as used. The datasheet-derived value was 55.3 deg:
   #   sensor width = 4056 x 1.55 um = 6.287 mm, HFOV = 2 atan(6.287 / (2 x 6)) = 55.3 deg
-  # Set hfov_deg to a number to override it with a measured value.
-  hfov_deg: null                      # null = derive from the datasheet; RE-MEASURE
+  # null = derive from the datasheet. ASSUMED: the 65 deg applies to the
+  # 1920-px-wide image below (so fx = 960 / tan(32.5 deg) = 1506.8 px).
+  hfov_deg: 65.0
   # Image size and frame rate the Jetson uses. provisional (Vamshi 2026-12-04:
   # "not sure yet"). Assumes the 16:9 mode keeps the full sensor width (so HFOV
   # stays 55.3 deg and the vertical FOV shrinks to 2 atan(tan(27.65 deg) x 1080/1920)).

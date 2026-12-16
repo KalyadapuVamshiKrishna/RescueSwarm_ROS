@@ -57,6 +57,8 @@ def aircraft_params(d: Drone):
         # at 1100 us). 1 = no output while disarmed, the DroneCAN norm anyway.
         ("MOT_SAFE_DISARM", 1, "(proposed) no motor output while disarmed"),
         ("BATT_CAPACITY", c["battery"]["capacity_mah"], "Revogreen 6S 22000 mAh (confirmed)"),
+        ("BATT_LOW_VOLT", c["battery"]["low_voltage_v"], "V, RTL at or below this (Vamshi 2026-12-17: 19 V)"),
+        ("BATT_FS_LOW_ACT", 2, "2 = RTL when BATT_LOW_VOLT is reached (Vamshi 2026-12-17)"),
         ("WPNAV_SPD", fl["wp_speed_ms"], "m/s, ArduPilot default (Vamshi: defaults for now)"),
         ("WPNAV_SPD_UP", fl["climb_speed_ms"], "m/s, ArduPilot default"),
         ("WPNAV_SPD_DN", fl["descent_speed_ms"], "m/s, ArduPilot default"),

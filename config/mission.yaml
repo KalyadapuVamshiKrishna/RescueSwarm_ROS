@@ -30,8 +30,9 @@ launch:
   min_dist_m: 20
   max_dist_m: 150
   # Drones stand on the grid's centre line, this fraction of the grid side
-  # apart (2 drones: 1.83 m between centres, ~0.8 m clear with 0.47 m frames
-  # + 0.56 m props). proposed.
+  # apart (2 drones: 1.83 m between centres). With the built frame (651 mm
+  # between adjacent motors + 559 mm props = 1.21 m square) that leaves only
+  # 0.62 m clear (0.35 m if a drone is yawed 45 deg). proposed; being revisited.
   drone_spacing_fraction: 0.5
 
 survivors:
@@ -77,10 +78,11 @@ detector:
 
 search:
   # Phase 5 inputs (Vamshi 2026-12-06).
-  altitude_m: 30              # given: search altitude (rules: >= 30 m; detector trained 15-40 m)
+  altitude_m: 50              # given: Vamshi 2026-12-17 (was 30). Rules: >= 30 m. NOTE: the YOLO detector was trained at 15-40 m, so 50 m is outside that range (matters for YOLO mode, not the oracle)
   # Lawnmower lines. Spacing = usable image width on the ground x (1 - overlap), derived:
   #   usable width = (image width - 2 x detector.edge_margin_px) / fx x altitude
-  #   = (1920 - 40) / 1832.4 x 30 = 30.8 m -> spacing 24.6 m at 20 % overlap.
+  #   = (1920 - 40) / 1506.8 x 50 = 62.4 m -> spacing 49.9 m at 20 % overlap
+  #   (fx 1506.8 px from the 65 deg HFOV, Vamshi 2026-12-17; was 1832.4 px at 55.3 deg).
   # proposed: 20 % side overlap leaves room for wind drift and turns.
   line_overlap: 0.20
   # Line direction: the one that needs the fewest lines, i.e. lines stacked across
@@ -104,9 +106,9 @@ delivery:
   # Vamshi 2026-12-06: the kit is dropped from a low hover (latch opens, free fall).
   method: drop
   # Drone body height above the ground when the latch opens. provisional
-  # (Vamshi 2026-12-06: "use 5 m drop height for now"). Gazebo does not model
-  # prop downwash on the falling kit.
-  drop_height_m: 5.0
+  # (Vamshi 2026-12-17: "drop from 10 m for now", was 5 m; the real value is to be
+  # found by trial). Gazebo does not model prop downwash on the falling kit.
+  drop_height_m: 10.0
   # Visual alignment: before release the drone centres the person in the camera
   # image (oracle/YOLO pixel), not only the geotag. proposed values:
   arrive_radius_m: 1.0        # reaching the point above a target before descending (proposed)
@@ -117,6 +119,13 @@ delivery:
   # proposed: 0.5 m clears a standing person (0.35 m footprint) and keeps
   # 0.5 + align_tolerance 0.3 + slot offset ~0.05 = 0.85 m under the 1 m rule.
   aim_offset_m: 0.5
+  # Except lying people (Vamshi 2026-12-06: "lying: aim at torso"): a kit 0.5 m from
+  # a lying person lands on an arm or the head and rolls ~2 m; aimed at the centre it
+  # stays within 0.11 m (drop tests). A target counts as lying when its ground size
+  # (longer side of the detector's box) is at least this. proposed: the oracle's boxes
+  # are the footprint circles, standing 0.70 / sitting 1.30 / lying 2.28 m across;
+  # RE-CHECK with real YOLO boxes (a lying person seen from above is ~1.8 m long).
+  lying_min_size_m: 1.6
   align_tolerance_m: 0.3      # horizontal error, estimated from the image, at which the latch may open
   align_settle_s: 1.0         # must stay within tolerance this long
   align_timeout_s: 20         # give up aligning and report; never release blind

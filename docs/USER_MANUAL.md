@@ -645,8 +645,8 @@ with a clear message instead of guessing.
 
 | File | What is in it |
 |---|---|
-| `config/drone.yaml` | The drone: frame size, landing gear, all-up weight, battery, motor/prop and datasheet table, PWM range, flight speed limits, IMU position, camera (sensor, lens, image size, fps, mount), kit pod (layout, servos), sim-only physics settings, tuning starting values |
-| `config/mission.yaml` | The mission: geographic origin, search area (10 ha, shape families), launch grid, survivors, rules (time cap, 1 m accuracy, min search altitude), detector defaults, search (altitude, line overlap, dedupe), delivery (drop height, aim offset, alignment), kit, reload, geofence |
+| `config/drone.yaml` | The drone: frame size, landing gear, all-up weight, battery, motor/prop and datasheet table, PWM range, flight speed limits, IMU position, camera (sensor, lens, image size, fps, mount), kit pod (layout, servos), sim-only physics settings (incl. the soft-kit "bean bag": `kit_segments`, joint damping and limit), tuning starting values |
+| `config/mission.yaml` | The mission: geographic origin, search area (10 ha, shape families), launch grid, survivors, rules (time cap, 1 m accuracy, min search altitude), detector defaults, search (altitude, line overlap, dedupe), delivery (drop height, aim 0.5 m beside the person, aim at the torso of a lying person (`lying_min_size_m`), alignment), kit (incl. `soft`), reload, geofence |
 | `config/sim.yaml` | Simulator plumbing: MAVROS stream rate, ArduPilot folder, plugin folder, per-drone ports / SYSID / ROS namespace, person models, dashboard port |
 | `config/tuning_sim.yaml` | AutoTune gains for the sim drone. **Written by** `autotune_sim.py --save`; don't edit by hand |
 | `config/mavros_plugins.yaml` | The 16 MAVROS plugins we load (more makes MAVROS drop the link). Add one only when needed, then re-run the Phase 1 test |
@@ -684,14 +684,14 @@ change the status word, and tell Claude so the affected tests are re-run.
 
 | Value | Where | Now |
 |---|---|---|
-| All-up weight with / without kits | `drone.yaml` `mass.auw_kg` | 8.8 kg provisional (motor limit); weigh the drone |
+| All-up weight with / without kits | `drone.yaml` `mass.auw_kg` | 6.054 kg with 6 kits (measured 4.854 kg + 1.2 kg kits); re-weigh with the payload mechanism |
 | Landing gear stance and height | `drone.yaml` `landing_gear_height_m` | 0.25 m proposed; model tips over easily |
-| Motor diagonal / arm length | `drone.yaml` `motor_diagonal_m` | 0.471 m given; **re-measure**: 22" props would overlap |
+| Motor diagonal / arm length | `drone.yaml` `motor_diagonal_m` | 0.9207 m measured (adjacent motors 0.651 m) |
 | Speed limits | `drone.yaml` `flight_limits` | ArduPilot defaults for now |
-| Battery failsafe voltages | `drone.yaml` `battery` | not set; failsafe off in the sim |
+| Battery failsafe voltages | `drone.yaml` `battery` | RTL at 19 V or below (`battery.low_voltage_v`) |
 | Battery position and size | `drone.yaml` `battery_position_m` | centre, proposed |
-| Camera image size / fps, measured FOV, mount | `drone.yaml` `camera` | 1920×1080 @ 30 provisional; FOV 55.3° from the datasheet; centre mount proposed |
-| Drop height | `mission.yaml` `delivery.drop_height_m` | 5 m provisional |
+| Camera image size / fps, measured FOV, mount | `drone.yaml` `camera` | 1920×1080 @ 30 provisional; HFOV 65° given; centre mount proposed |
+| Drop height | `mission.yaml` `delivery.drop_height_m` | 10 m provisional (Vamshi 2026-12-17; find the real value by trial) |
 | Reload time; battery swap at reload | `mission.yaml` `reload` | 120 s provisional; `battery_swap: null` |
 | Geofence margin | `mission.yaml` `geofence.margin_m` | `null` (TO CONFIRM) |
 | Pod design and release mechanism | `drone.yaml` `payload` | 1×2×3 pod, one servo per kit, proposed |
@@ -750,3 +750,4 @@ we have met, grouped by Python, processes, Gazebo, ArduPilot, MAVROS and builds.
 | Date | What changed |
 |---|---|
 | 2026-12-06 | First version: getting started, recipes (full mission with Gazebo GUI and live dashboard, search only, acceptance tests, results folder, new scenario, change the drone, AutoTune, view a world), tool reference for all tools, nodes and launch files up to Phase 5, configuration reference, common problems. |
+| 2026-12-07 | Config reference: aiming rule (0.5 m beside, torso for lying people via `delivery.lying_min_size_m`), soft kit settings. Detections now carry a box size (`box_w`, `box_h`, `size_m`). |

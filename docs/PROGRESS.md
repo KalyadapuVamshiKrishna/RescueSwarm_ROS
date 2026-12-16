@@ -1,6 +1,6 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-06 (Phase 4 OK'd; Phase 5 waiting for its To-confirm values)
+Last updated: 2026-12-17 (Phase 5: delivery run 10/10; real weights, 50 m search, 65 deg FOV, 920.727 mm frame, 19 V RTL)
 
 ## Current phase
 Phase 5 — One drone, full mission. Status: **in progress** (started 2026-12-06).
@@ -34,7 +34,9 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
    - run 2, aim 0.5 m beside, rigid kit: 9/10 `acceptance_20261206_193926`
    - run 3, aim 0.5 m beside, soft kit: 9/10, mean 0.53 m `acceptance_20261206_201530`
    The one miss both times: lying person_02 (kit lands on an arm/head and rolls 2-3.6 m).
-   Waiting for Vamshi: how to aim at lying people.
+   - run 4 (2026-12-17), lying people aimed at the torso, 50 m search, AUW 6.054 kg, 5 m drop: **10/10**, max 0.815 m, mean 0.468 m, 0 wasted, mission 1352 s, 1 reload (`acceptance_20261217_001847`).
+     Reload block took ~390 s against reload.time_s 120: reason not found yet.
+   - Drop height changed to 10 m (Vamshi 2026-12-17) and NOT yet tested (he chose to skip the check).
 8. [x] Reload: out of kits -> home, land, 120 s, relaunch, no operator input (same run)
 9. [ ] Geofence upload (needs margin)
 10. [ ] Acceptance (spec P5) + learning note; stop for OK
@@ -49,10 +51,10 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - **Sim airframe is more agile than a real 22" drone** (AutoTune ACC_*_MAX 4-18x the
   docs' values): the sim motors have no spin-up lag. AutoTune gains are kept sim-only.
   Consider a motor time constant in drone.yaml once a real value is known (To confirm).
-- **Diagonal vs prop size (re-measure):** 471.127 mm motor-to-motor (Vamshi) puts
-  adjacent motors 333 mm apart, but 22" props are 559 mm wide → they would overlap
-  by ~226 mm. Props clear only from a ~790 mm diagonal (older notes: 1000 mm).
-  Sim uses 471.127 mm as given; Gazebo does not model prop interference.
+- **Diagonal vs prop size: resolved 2026-12-17.** Measured 920.727 mm motor-to-motor
+  (651.052 mm between adjacent motors) with 22" props: 92 mm clear between props.
+  The earlier 471.127 mm was wrong. The sim model now uses 920.727 mm, so its inertia
+  changed: re-run Phase 2 (and probably AutoTune) before trusting the old gains.
 - **Pixhawk firmware:** flash both Pixhawk 6Cs with ArduCopter **4.7.3** so the
   aircraft runs the same code as the sim (check in Mission Planner/QGC).
 - **Spec doc to update (Vamshi):** Section 3 still says `ros-humble-ros-gzharmonic`;
@@ -63,14 +65,14 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
   distro. Decide only if laptop work is wanted.
 
 ## To confirm (SIM_SPEC Section 7) — still missing
-- [ ] All-up weight per drone, with 6 kits and without — sim uses 8.8 kg provisional (motor limit) until weighed
+- [~] All-up weight: 3.384 kg no battery, 4.854 kg with battery, 6.054 kg with 6 kits (Vamshi 2026-12-17); payload mechanism not built, re-weigh once installed
 - [ ] Landing gear: stance (leg spacing) and height (model tips easily with the proposed 0.22 m / 0.25 m) (Phase 5)
-- [ ] Arm length; re-check the 471.127 mm diagonal against the 22" props (see blockers)
+- [x] Motor diagonal 920.727 mm, adjacent 651.052 mm, 22" props (Vamshi 2026-12-17); arm length not needed
 - [x] Hobbywing X6-SE thrust table — 280KV + MFP 22x7.0 at 23 V, `config/datasheets/` (2026-12-04)
 - [x] Battery pack mass — 1.5 kg (Vamshi 2026-12-04); pack dimensions and position still unknown
 - [ ] Speed limits for this quad — ArduPilot 4.7.3 defaults for now (Vamshi 2026-12-04)
-- [ ] Battery failsafe voltages and voltage-compensation range for the 6S Li-ion pack
-- [ ] Camera resolution + frame rate (1920x1080@30 provisional), measured FOV (55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
+- [~] Battery failsafe: RTL at 19 V or below (Vamshi 2026-12-17, in params); critical-level action and voltage-compensation range still open
+- [ ] Camera resolution + frame rate (1920x1080@30 provisional), HFOV 65 deg (Vamshi 2026-12-17; assumed to apply to the 1920 px image; was 55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
 - [x] YOLO26s-P2 weights: `/home/niat/finetuned_best.pt` (fine-tuned on public data; retraining on own data planned). YOLO mode still deferred to after Phase 9
 - [x] Search altitude 30 m (Vamshi 2026-12-06)
 - [~] Drop height 5 m provisional (Vamshi 2026-12-06); real value still to confirm
