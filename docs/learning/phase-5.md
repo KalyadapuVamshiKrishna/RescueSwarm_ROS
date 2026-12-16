@@ -1,7 +1,8 @@
 # Phase 5: One drone, full mission
 
-Status: in progress (started 2026-12-06). Search, kits, judge, mission node, reload and the
-live dashboard work. Full mission: 9/10 people served (one lying person missed); see "Results".
+Status: **closed 2026-12-17** (with two items deferred: geofence, and the 10 m drop untested).
+Search, kits, judge, mission node, reload and the live dashboard work. Final full mission:
+**10/10 people served within 1 m**, 0 kits wasted, reload without input; see "Final acceptance run".
 
 ## What we built
 
@@ -148,10 +149,43 @@ side, and 0.5 m from a lying person's centre is on their arm or head.
 
 Evidence: `results/phase5/acceptance_20261206_175258/`, `..._193926/`, `..._201530/`.
 
-## Not done yet
-- Lying people: how to aim (see "Full mission runs").
-- Geofence needs its margin.
-- Drop height (5 m) and reload time (120 s) are provisional; battery swap at reload is unknown.
+### Final acceptance run (2026-12-17): real weights, 50 m search, lying people aimed at the torso
+
+Changes since run 3: drone mass 6.054 kg (measured 4.854 kg + 6 x 0.2 kg kits), search altitude
+50 m (Vamshi), lying people aimed at the torso (Vamshi: "lying: aim at torso"; the detector reports
+the box size in `Detection.size_m`, and a target of at least `delivery.lying_min_size_m` = 1.6 m
+is "lying"). Drop height was still 5 m in this run.
+
+| Check | Target | Measured | Pass |
+|---|---|---|---|
+| All search lines flown | 8/8 | 8/8 | yes |
+| Every person found, once, no false targets | 10/10 | 10/10, max 1.4 cm | yes |
+| All 10 served within 1 m | 10/10 | 10/10, max 0.815 m, mean 0.468 m | yes |
+| No kit wasted | 0 | 0 | yes |
+| Reload without operator input | yes | yes (1 reload) | yes |
+| (info) mission time, sim clock | cap 1800 s, target 300 s | 1352 s | cap met, target not |
+| (info) search | | 379 s, all found 302 s after takeoff | |
+
+Four people were lying (person_02, 03, 07, 08) and all four were served (errors 0.11 - 0.81 m).
+The largest error of the run, 0.815 m, was a lying person: the margin to the 1 m rule is thin.
+
+Evidence: `results/phase5/acceptance_20261217_001847/` (report.txt, judge.json, mission_map.png).
+Phase 2 re-check on the new mass and frame (920.727 mm diagonal): PASS, hover 37.9 % vs 37.8 %,
+overshoot 0.154 m (`results/phase2/acceptance_20261217_005147/`).
+
+**Sim time is not wall time.** The sim ran at about 0.8 x real time over the run (1733 s of
+waiting for a 1352 s mission) and about 0.3 x while the drone sat on the grid. The 120 s reload is
+120 s of *sim* time, which took about 390 s of waiting. All mission times in this note are sim time.
+
+## Closed with these items deferred
+- **Geofence upload:** no margin decided (`geofence.margin_m` is `null`). The step is skipped, not done.
+- **Drop height:** now 10 m (Vamshi 2026-12-17, "for now"; the real value is to be found by trial). The
+  10 m drop was NOT tested in the sim: the accepted run above used 5 m. Margin is thin (0.815 m).
+- **Reload time 120 s** is provisional; the battery swap at reload is not defined.
+- **Single-drone mission time 22.5 min** against the 5 min target: Phase 6 (two drones) is the first
+  chance to improve this.
+- `lying_min_size_m` 1.6 uses the oracle's footprint circles; re-check with real YOLO boxes (YOLO mode is
+  after Phase 9, and its weights were trained at 15-40 m, not 50 m).
 
 ## Watching a run
 

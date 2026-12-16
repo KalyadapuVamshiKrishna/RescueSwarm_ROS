@@ -69,7 +69,7 @@ recipes, tool reference, config, common problems).
 - **Evidence:** `results/phase4/acceptance_20261204_184858/` (geotag error max 14.7-19.5 cm over 3 runs, < 0.3 m)
 
 ## Phase 5 — One drone, full mission
-- **Status:** in progress (started 2026-12-06).
+- **Status:** closed 2026-12-17 (geofence deferred, 10 m drop untested).
 - **Goal:** one drone searches, finds all 10 people, drops a kit within 1 m of each, reloads by itself and lands.
 - **Steps:**
   1. [x] Phase 5 inputs in `config/mission.yaml` (`search`, `delivery`, `kit`, `reload`, `geofence`)
@@ -78,13 +78,13 @@ recipes, tool reference, config, common problems).
   4. [x] Kits on the drone model, servo-triggered release, reload on the grid (`rs_sim_tools kit_manager`)
   5. [x] Delivery judge (`rs_sim_tools judge`)
   6. [x] `rs_drone` mission node, search part: PASS (10/10 found, 0 false) — `results/phase5/search_20261206_173623/`
-  7. [~] Deliveries: flow works; first full run 6/10 served (kits bounced off standing people) — `results/phase5/acceptance_20261206_175258/`. Now aiming 0.5 m beside the person with a soft kit (see PROGRESS.md for the latest run).
+  7. [x] Deliveries: 10/10 within 1 m (max 0.815 m) with lying people aimed at the torso — `results/phase5/acceptance_20261217_001847/`
   8. [x] Reload: out of kits → home, land, 120 s, relaunch, no operator input
-  9. [ ] Geofence upload (needs the margin)
-  10. [ ] Acceptance + learning note; stop for OK
+  9. [-] Geofence upload: deferred (no margin decided)
+  10. [x] Acceptance + learning note
 - **Also built:** live web dashboard and Gazebo GUI option for watching a run (USER_MANUAL Section 2.1).
-- **Learning note:** [learning/phase-5.md](learning/phase-5.md) (in progress)
-- **Evidence so far:** `results/phase5/search_20261206_173623/`, `results/phase5/acceptance_*`
+- **Learning note:** [learning/phase-5.md](learning/phase-5.md)
+- **Evidence:** `results/phase5/acceptance_20261217_001847/` (10/10 served, mission 1352 s sim time)
 
 ## Phase 6 — Two drones and the GCS coordinator
 - **Status:** not started.

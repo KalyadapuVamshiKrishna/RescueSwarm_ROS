@@ -3,8 +3,8 @@
 Last updated: 2026-12-17 (Phase 5: delivery run 10/10; real weights, 50 m search, 65 deg FOV, 920.727 mm frame, 19 V RTL)
 
 ## Current phase
-Phase 5 — One drone, full mission. Status: **in progress** (started 2026-12-06).
-Blocked for the full test on: drop height, reload time, geofence margin (all "not known yet").
+Phase 6 — Two drones and the GCS coordinator. Status: **starting** (2026-12-17).
+Phase 5 closed 2026-12-17 on Vamshi's instruction, with the geofence deferred (no margin) and the 10 m drop untested.
 Phase 4 OK'd by Vamshi 2026-12-06 ("proceed"); YOLO mode deferred to after Phase 9.
 
 ## Done
@@ -15,6 +15,7 @@ Phase 4 OK'd by Vamshi 2026-12-06 ("proceed"); YOLO mode deferred to after Phase
 | 2 | 2026-12-04 (OK'd by Vamshi, then tuned in sim) | hover throttle 47.7 % vs 47.6 %; 60 s drift < 1.1 cm; 5 m step after tuning: overshoot 0.154 m, undershoot 0.202 m (`results/phase2/acceptance_20261204_175048/`, tune `results/tuning/autotune_20261204_174228/`) | [phase-2.md](learning/phase-2.md) |
 | 3 | 2026-12-04 (OK'd by Vamshi) | 104 worlds: identical per seed, 10.000 ha, 1040/1040 people inside, grid outside 23.7-149.0 m, KML 0.7 mm; base worlds load in Gazebo (`results/phase3/acceptance_20261204_175410/`); people render (`results/phase3/people_render_20261204_175014/`) | [phase-3.md](learning/phase-3.md) |
 | 4 | 2026-12-06 (OK'd by Vamshi; YOLO mode deferred to after Phase 9) | oracle geotag error max 14.7-19.5 cm < 0.3 m over 3 runs, 4/4 people, 0 false (`results/phase4/acceptance_20261204_184858/`); Phase 2/3 regression PASS | [phase-4.md](learning/phase-4.md) |
+| 5 | 2026-12-17 (closed on Vamshi's instruction; geofence deferred, 10 m drop untested) | 10/10 served within 1 m (max 0.815 m, mean 0.468 m), 0 wasted, reload without input, mission 1352 s sim time (`results/phase5/acceptance_20261217_001847/`); Phase 2 re-check PASS on 6.054 kg and the 920.727 mm frame | [phase-5.md](learning/phase-5.md) |
 
 Setup done 2026-12-04: spec exported to `docs/SIM_SPEC.md` (doc rev 21, Humble),
 project skill `.claude/skills/rescueswarm-sim/` created, fresh repo started.
