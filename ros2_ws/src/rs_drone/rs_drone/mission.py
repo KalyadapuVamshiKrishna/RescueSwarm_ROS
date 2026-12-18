@@ -320,7 +320,16 @@ class Mission(Node):
     def note(self, msg, level="info"):
         t = self.now()
         self.log_rows.append({"t": round(t, 2), "task": self.task, "msg": msg})
-        getattr(self.get_logger(), level)(msg)
+        # One call line per severity: rclpy (Humble) remembers the severity of each calling line
+        # and raises "Logger severity cannot be changed between calls" if it changes (crash found
+        # by the batch runner 2026-12-18, the first time a warning was logged).
+        log = self.get_logger()
+        if level == "error":
+            log.error(msg)
+        elif level in ("warn", "warning"):
+            log.warning(msg)
+        else:
+            log.info(msg)
 
     def set_task(self, task, detail=""):
         self.task, self.detail = task, detail
@@ -386,12 +395,15 @@ class Mission(Node):
         """ArduPilot RTL_ALT_M = this drone's layer, so an RTL (failsafe, or our own fallback)
         flies home on its own layer. gen_params writes the same value; this covers a GCS that
         gives a different layer. A refusal is logged, not fatal: the params file has it."""
-        try:
-            ok = self.set_param_float("RTL_ALT_M", self.alt)
-        except MissionFailed as e:
-            ok, why = False, str(e)
-        else:
-            why = "refused"
+        ok, why = False, "refused"
+        for attempt in range(3):          # MAVROS' param service can be slow to come up under load
+            try:
+                ok = self.set_param_float("RTL_ALT_M", self.alt)
+            except MissionFailed as e:
+                why = str(e)
+            if ok:
+                break
+            self.spin_for(2.0)
         if ok:
             self.note(f"RTL height set to {self.alt:.0f} m (own layer)")
         else:

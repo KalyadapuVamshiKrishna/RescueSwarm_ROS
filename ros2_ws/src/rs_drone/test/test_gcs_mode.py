@@ -174,3 +174,12 @@ def test_standalone_mode_never_waits_for_a_gcs(ros):
     n.last_gcs_t = n.now() - 1000
     n.check_command()
     n.destroy_node()
+
+
+def test_note_can_mix_severities(node):
+    # rclpy raises if one call line logs with two severities; note() must not
+    node.note("info first")
+    node.note("then a warning", "warn")
+    node.note("and an error", "error")
+    node.note("info again")
+    assert [r["msg"] for r in node.log_rows[-4:]] == ["info first", "then a warning", "and an error", "info again"]
