@@ -33,6 +33,7 @@ import gen_model
 import gen_params
 import gen_world
 from drone_model import ROOT, Drone
+from fsutil import gen_lock
 
 
 def scenario_world(drones, scenario: Path, out: Path):
@@ -72,18 +73,27 @@ def start(drone, out: Path, gui: bool = False, scenario: Path = None):
     if len(drones) > 1 and not scenario:
         raise ValueError("several drones need a scenario (they stand on its launch grid)")
     out.mkdir(parents=True, exist_ok=True)
+    # Port block (env RS_PORT_BLOCK, runner/run_scenario.py): several runs at once each use
+    # their own SITL instances / ports and their own model + params folders. 0 = manual work.
+    from rs_bringup import project
+    block = project.port_block()
+    ports = {dn: project.drone(dn) for dn in drones}
+    models_dir = ROOT / "generated" / ("models" if block == 0 else f"models_b{block}")
+    params_dir = ROOT / "generated" / ("params" if block == 0 else f"params_b{block}")
     gen = {}
-    for dn in drones:
-        _, world = gen_model.generate(dn)
-        gen[dn] = gen_params.generate(dn)
-    if scenario:
-        world, _ = scenario_world(drones, Path(scenario), out)
+    with gen_lock(ROOT):          # other runs may be generating at the same time
+        for dn in drones:
+            _, world = gen_model.generate(dn, models_dir=models_dir, json_port=ports[dn]["gazebo_json_port"])
+            gen[dn] = gen_params.generate(dn, out_dir=params_dir)
+        if scenario:
+            world, _ = scenario_world(drones, Path(scenario), out)
 
     env = dict(os.environ)
     env["RS_PROJECT_ROOT"] = str(ROOT)  # lets cleanup.sh recognise our processes
     env["GZ_VERSION"] = "harmonic"
     env["GZ_SIM_SYSTEM_PLUGIN_PATH"] = os.path.expanduser(sim["ardupilot_gazebo"]["plugin_dir"])
-    env["GZ_SIM_RESOURCE_PATH"] = str(ROOT / "generated" / "models")
+    # This run's drone models first, then the shared ones (people, kit).
+    env["GZ_SIM_RESOURCE_PATH"] = ":".join(dict.fromkeys([str(models_dir), str(ROOT / "generated" / "models")]))
 
     procs = []
 
@@ -98,7 +108,7 @@ def start(drone, out: Path, gui: bool = False, scenario: Path = None):
     launch("gz_sim", gz, ROOT)
     time.sleep(3)  # let Gazebo load the world before SITL starts sending
     for dn in drones:
-      d = sim["drones"][dn]
+      d = ports[dn]
       air, simparm, _ = gen[dn]
       tag = "" if len(drones) == 1 else f"_{dn}"
       (out / f"sitl{tag}").mkdir(exist_ok=True)
@@ -139,7 +149,8 @@ def main():
     names = args.drone or ["drone1"]
     out = ROOT / "results" / "manual" / time.strftime(f"gazebo_{'_'.join(names)}_%Y%m%d_%H%M%S")
     procs = start(names, out, args.gui, args.scenario)
-    ports = yaml.safe_load(open(ROOT / "config/sim.yaml"))["drones"]
+    from rs_bringup import project
+    ports = {n: project.drone(n) for n in names}
     print(f"Gazebo + SITL running for {', '.join(names)}. MAVLink: "
           + ", ".join(f"{n} tcp:127.0.0.1:{ports[n]['mavlink_tcp_port']}" for n in names) + f". Logs: {out}\nCtrl-C to stop.")
     try:

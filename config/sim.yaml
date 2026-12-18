@@ -64,3 +64,14 @@ dashboard:
   # Live web dashboard (rs_sim_tools dashboard, sim only, read-only). Serves on
   # 127.0.0.1 only, so nobody else on the lab network can reach it.
   port: 8765                  # (proposed) any free local port
+
+batch:
+  # Several sim runs at once (runner/batch.py). Each run gets a "port block" b >= 1 (block 0 =
+  # manual work, the values above). In block b every drone's SITL instance is
+  # sitl_instance + b x instances_per_block, so its MAVLink and Gazebo JSON ports move by
+  # 10 x that (ArduPilot: port = base + 10 x instance); each run also gets its own ROS domain
+  # (ros_domain_base + b, localhost only) and Gazebo partition. All proposed.
+  instances_per_block: 10
+  ros_domain_base: 40         # ROS_DOMAIN_ID 41, 42, ...: away from the default 0 that teammates use
+  max_parallel: 3             # proposed; raise after checking the PC keeps up (sim speed, GPU)
+  wall_timeout_s: 3600        # hard stop for one run, wall-clock seconds

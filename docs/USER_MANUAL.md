@@ -697,13 +697,45 @@ With a run going, in another terminal (after `source env.sh`):
 
 Press Ctrl-C to stop watching. `echo` only listens; it changes nothing.
 
-### 3.8 Not built yet
+### 3.8 Scenario runner and batch runs (`runner/`)
+
+#### `runner/run_scenario.py` — one headless run of one scenario
+- **Purpose:** two drones (the scenario's `drones.count`) + GCS fly the scenario from START to the last
+  landing; then metrics and PASS/FAIL. The same flow as the Phase 6 acceptance test, for any scenario.
+- **Command:** `python runner/run_scenario.py config/scenarios/<id>.yaml [--block N] [--out <folder>] [--gui]`
+  - `--block N`: port block. 0 (default) uses the ports in `config/sim.yaml`; N >= 1 moves every SITL instance
+    by N x `batch.instances_per_block`, its ports with it, and gives the run its own ROS domain
+    (`batch.ros_domain_base` + N, localhost only) and Gazebo partition (`rs_blockN`), so runs don't see each
+    other. `batch.py` sets it; use it by hand only if another run is going.
+- **Output:** `results/runs/<id>_<time>/` (or `--out`): `metrics.json`, `summary.json` (checks), `report.txt`,
+  `paths.png`, `judge.json`, `gcs_summary.json`, every process log, the scenario copy.
+- **metrics.json** (SIM_SPEC Section 6): mission time; search coverage measured from flight (each 0.5 s of
+  true pose: the camera's usable image projected through the real attitude, frames the detector would drop
+  not counted); time until all people were found; delivery error per person, max, mean; kits wasted;
+  reloads; minimum distance between the drones; battery used and distance flown per drone; mode changes and
+  failsafes; detector recall and precision at the GCS; wall time.
+- **PASS** = every mission node ended without error, everyone served within 1 m, no kit wasted, the drones
+  never closer than `min_separation_m`, plus the scenario's optional `expect:` (e.g. `coverage_min_pct: 99`).
+- **Time:** ~13-20 min. **Exit codes:** 0 PASS, 1 FAIL, 3 refused (unsupported fault).
+
+#### `runner/batch.py` — many runs, several at once
+- **Purpose:** run a batch file's scenarios x seeds x detector settings, `parallel` at a time, and write one
+  summary table.
+- **Command:** `python runner/batch.py config/batches/core.yaml [--parallel N] [--dry-run]`
+  (`--dry-run` lists the runs without flying).
+- **Batch files:** `config/batches/core.yaml` (4 shapes x 2 seeds x perfect / noisy detector = 16 runs),
+  `config/batches/smoke.yaml` (2 runs at once, checks the machinery). Format in the script's header.
+- **Output:** `results/batch/<id>_<time>/`: `summary.md` (the table to read), `summary.csv`, `summary.json`,
+  `progress.log`, one folder per run, the generated scenario copies.
+- **Time:** about (runs / parallel) x 20 min; `core` at 3 at a time ≈ 2 h. Ctrl-C stops the active runs cleanly.
+- Kills anything a run leaves behind (its SITL instances, processes naming its folder) and notes it.
+
+### 3.9 Not built yet
 
 - **YOLO detector mode**: deferred to after Phase 9 (weights path is in `mission.yaml`).
 - **Geofence upload**: waits for `geofence.margin_m`.
-- **Two drones and the GCS coordinator** (`rs_gcs`): Phase 6.
-- **Fault injector** (wind, GPS loss, drone loss ...): Phase 7.
-- **Scenario runner, batch runs and the web control panel** (`runner/`): Phase 8.
+- **Fault injector** (wind, GPS loss, drone loss ...): Phase 7. `run_scenario.py` refuses a scenario with `faults:` until then.
+- **Web control panel** (`runner/panel/`): Phase 8. The scenario runner and batch runs exist (Section 3.8).
 - **Automatic results cleanup command**: not built; delete old runs by hand (Section 1.7).
 
 ---
@@ -827,5 +859,6 @@ we have met, grouped by Python, processes, Gazebo, ArduPilot, MAVROS and builds.
 | Date | What changed |
 |---|---|
 | 2026-12-06 | First version: getting started, recipes (full mission with Gazebo GUI and live dashboard, search only, acceptance tests, results folder, new scenario, change the drone, AutoTune, view a world), tool reference for all tools, nodes and launch files up to Phase 5, configuration reference, common problems. |
+| 2026-12-18 | Scenario runner and batch runs (Section 3.8): port blocks for parallel runs (`sim.yaml` `batch`), measured coverage, `config/batches/`. |
 | 2026-12-18 | Safety layer: per-drone RTL height (`rs_<drone>.parm`), rs_drone hands-off / GCS-lost hold / safe return, GCS pad hold for autopilot-controlled or silent drones, sim-only link-cut hook, `tools/safety_check.py`; [SAFETY.md](SAFETY.md). |
 | 2026-12-07 | Config reference: aiming rule (0.5 m beside, torso for lying people via `delivery.lying_min_size_m`), soft kit settings. Detections now carry a box size (`box_w`, `box_h`, `size_m`). |

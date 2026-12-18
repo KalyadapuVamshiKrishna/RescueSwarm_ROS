@@ -1,0 +1,6 @@
+# Two runs at once, to check the batch machinery itself (port blocks, summary).
+id: smoke
+scenarios: [config/scenarios/base_rect.yaml, config/scenarios/base_lshape.yaml]
+detector_variants:
+  perfect: {miss_rate: 0.0, false_pos_per_ha: 0.0, geo_noise_m: 0.0}
+parallel: 2

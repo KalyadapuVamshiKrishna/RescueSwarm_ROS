@@ -22,11 +22,30 @@ def load(name: str) -> dict:
         return yaml.safe_load(f)
 
 
+def port_block() -> int:
+    """The run's port block (env RS_PORT_BLOCK, set by runner/run_scenario.py); 0 = manual work."""
+    return int(os.environ.get("RS_PORT_BLOCK", "0") or 0)
+
+
+def in_block(d: dict, block: int, per_block: int) -> dict:
+    """A drone's sim.yaml entry moved to port block `block`: SITL instance + block x per_block,
+    and its ports + 10 x that (ArduPilot SITL: port = base + 10 x instance)."""
+    if block == 0:
+        return dict(d)
+    off = block * per_block
+    out = dict(d)
+    out["sitl_instance"] = d["sitl_instance"] + off
+    for k in ("mavlink_tcp_port", "gcs_tcp_port", "gazebo_json_port"):
+        out[k] = d[k] + 10 * off
+    return out
+
+
 def drone(name: str) -> dict:
+    """sim.yaml entry of one drone, with the ports of this run's port block."""
     sim = load("sim")
     if name not in sim["drones"]:
         raise KeyError(f"{name} not in config/sim.yaml (have: {', '.join(sim['drones'])})")
-    return sim["drones"][name]
+    return in_block(sim["drones"][name], port_block(), int(sim.get("batch", {}).get("instances_per_block", 10)))
 
 
 def ardupilot_dir() -> Path:

@@ -1,0 +1,15 @@
+# Core batch (runner/batch.py): every area shape, two seeds each, with a perfect and a
+# noisy detector. 16 runs. Replaces the single base_rect run every earlier PASS rested on
+# (review 2026-12-18, item 5).
+id: core
+scenarios:
+  - config/scenarios/base_rect.yaml        # M1-like (launch side is random, not "beside the long side")
+  - config/scenarios/base_strip.yaml       # M2-like (launch is random, not "at the far end")
+  - config/scenarios/base_lshape.yaml      # M3: concave
+  - config/scenarios/base_irregular.yaml   # M4-like
+seeds: [11, 23]
+detector_variants:
+  perfect: {miss_rate: 0.0, false_pos_per_ha: 0.0, geo_noise_m: 0.0}
+  # SIM_SPEC Section 6 example values ("examples only"): a first realistic setting, not a
+  # measured one. Replace with numbers from YOLO on real footage when we have them.
+  noisy: {miss_rate: 0.05, false_pos_per_ha: 0.1, geo_noise_m: 0.5}

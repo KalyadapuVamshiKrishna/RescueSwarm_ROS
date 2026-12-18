@@ -17,7 +17,10 @@ import sys
 
 import yaml
 
+from pathlib import Path
+
 from drone_model import ROOT, Camera, Drone, Payload
+from fsutil import write_if_changed
 
 OUT_MODELS = ROOT / "generated" / "models"
 OUT_WORLDS = ROOT / "generated" / "worlds"
@@ -387,17 +390,22 @@ def build_world(d: Drone, name: str, model_name: str) -> str:
 """
 
 
-def generate(drone_name: str):
+def generate(drone_name: str, models_dir=None, json_port=None):
+    """Write the drone model (+ the kit model and a flat test world). models_dir / json_port:
+    a parallel run's own model folder and SITL JSON port (runner/run_scenario.py port block);
+    default generated/models and the port in config/sim.yaml. Files are only rewritten when
+    their content changes (fsutil.write_if_changed), so a running Gazebo never reads half a file."""
     sim = yaml.safe_load(open(ROOT / "config/sim.yaml"))
     if drone_name not in sim["drones"]:
         sys.exit(f"{drone_name} not in config/sim.yaml")
     d = Drone()
     model_name = f"rs_quad_{drone_name}"
-    mdir = OUT_MODELS / model_name
-    mdir.mkdir(parents=True, exist_ok=True)
+    models = Path(models_dir) if models_dir else OUT_MODELS
+    mdir = models / model_name
     dd = sim["drones"][drone_name]
-    (mdir / "model.sdf").write_text(build_model(d, model_name, dd["gazebo_json_port"], dd["ros_namespace"]))
-    (mdir / "model.config").write_text(f"""<?xml version="1.0"?>
+    port = int(json_port) if json_port is not None else dd["gazebo_json_port"]
+    write_if_changed(mdir / "model.sdf", build_model(d, model_name, port, dd["ros_namespace"]))
+    write_if_changed(mdir / "model.config", f"""<?xml version="1.0"?>
 <model>
   <name>{model_name}</name>
   <version>1.0</version>
@@ -406,10 +414,9 @@ def generate(drone_name: str):
 </model>
 """)
     kdir = OUT_MODELS / "rs_kit"
-    kdir.mkdir(parents=True, exist_ok=True)
     kit_cfg = yaml.safe_load(open(ROOT / "config/mission.yaml"))["kit"]
-    (kdir / "model.sdf").write_text(kit_model(d.payload, d.cfg["sim_model"], bool(kit_cfg.get("soft", False))))
-    (kdir / "model.config").write_text("""<?xml version="1.0"?>
+    write_if_changed(kdir / "model.sdf", kit_model(d.payload, d.cfg["sim_model"], bool(kit_cfg.get("soft", False))))
+    write_if_changed(kdir / "model.config", """<?xml version="1.0"?>
 <model>
   <name>rs_kit</name>
   <version>1.0</version>
@@ -417,9 +424,8 @@ def generate(drone_name: str):
   <description>RescueSwarm rescue kit, generated from config/mission.yaml</description>
 </model>
 """)
-    OUT_WORLDS.mkdir(parents=True, exist_ok=True)
     world_name = f"flat_{drone_name}"
-    (OUT_WORLDS / f"{world_name}.sdf").write_text(build_world(d, world_name, model_name))
+    write_if_changed(OUT_WORLDS / f"{world_name}.sdf", build_world(d, world_name, model_name))
     return mdir / "model.sdf", OUT_WORLDS / f"{world_name}.sdf"
 
 

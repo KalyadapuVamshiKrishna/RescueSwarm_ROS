@@ -18,6 +18,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -113,9 +114,12 @@ def person_model(pose, spec, fuel_cache):
     if not (src / "model.sdf").exists():
         sys.exit(f"missing {src}: run `bash tools/fetch_assets.sh`")
     dst = MODELS / f"rs_person_{pose}"
-    if dst.exists():
-        shutil.rmtree(dst)
-    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("thumbnails"))
+    # Built in a temporary folder, then swapped in only if it differs from what is there:
+    # another run's Gazebo may be reading these files right now (runner/batch.py).
+    tmp = MODELS / f".rs_person_{pose}.tmp{os.getpid()}"
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    shutil.copytree(src, tmp, ignore=shutil.ignore_patterns("thumbnails"))
     sdf = (src / "model.sdf").read_text()
     sdf = re.sub(r"<plugin.*?</plugin>", "", sdf, flags=re.S)
     sdf = re.sub(r"<include>.*?</include>", "", sdf, flags=re.S)
@@ -130,12 +134,28 @@ def person_model(pose, spec, fuel_cache):
             raise ValueError(f"{spec['name']}: link already has a pose; combine by hand")
         sdf = re.sub(r"(<link[^>]*>)", r"\1\n            <pose>" + " ".join(str(v) for v in spec["link_pose"]) + "</pose>",
                      sdf, count=1)
-    (dst / "model.sdf").write_text(sdf)
-    (dst / "model.config").write_text(f"""<?xml version="1.0"?>
+    (tmp / "model.sdf").write_text(sdf)
+    (tmp / "model.config").write_text(f"""<?xml version="1.0"?>
 <model><name>rs_person_{pose}</name><version>1.0</version><sdf version="1.6">model.sdf</sdf>
 <description>{spec['owner']}/{spec['name']} v{spec['version']} ({spec['licence']}), copied by gen_world.py</description></model>
 """)
+    if dst.exists() and _same_tree(tmp, dst):
+        shutil.rmtree(tmp)                     # unchanged: leave the files a Gazebo may be reading
+    else:
+        old = MODELS / f".rs_person_{pose}.old{os.getpid()}"
+        if dst.exists():
+            os.replace(dst, old)
+        os.replace(tmp, dst)
+        if old.exists():
+            shutil.rmtree(old)
     return f"rs_person_{pose}"
+
+
+def _same_tree(a, b):
+    """True if folders a and b hold the same files with the same bytes."""
+    fa = sorted(p.relative_to(a) for p in Path(a).rglob("*") if p.is_file())
+    fb = sorted(p.relative_to(b) for p in Path(b).rglob("*") if p.is_file())
+    return fa == fb and all((Path(a) / f).read_bytes() == (Path(b) / f).read_bytes() for f in fa)
 
 
 # --- outputs -----------------------------------------------------------------
