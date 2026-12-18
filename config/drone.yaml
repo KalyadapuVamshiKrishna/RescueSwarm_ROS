@@ -107,8 +107,8 @@ camera:
   # 1920-px-wide image below (so fx = 960 / tan(32.5 deg) = 1506.8 px).
   hfov_deg: 65.0
   # Image size and frame rate the Jetson uses. provisional (Vamshi 2026-12-04:
-  # "not sure yet"). Assumes the 16:9 mode keeps the full sensor width (so HFOV
-  # stays 55.3 deg and the vertical FOV shrinks to 2 atan(tan(27.65 deg) x 1080/1920)).
+  # "not sure yet"). Assumes the 16:9 mode keeps the full sensor width, so hfov_deg
+  # applies to it and the vertical FOV = 2 atan(tan(hfov / 2) x 1080 / 1920).
   image_px: [1920, 1080]
   fps: 30
   # Lens position relative to the centre plate, metres (x fwd, y left, z up).

@@ -1,9 +1,9 @@
 # RescueSwarm sim — progress
 
-Last updated: 2026-12-17 (Phase 5: delivery run 10/10; real weights, 50 m search, 65 deg FOV, 920.727 mm frame, 19 V RTL)
+Last updated: 2026-12-18 (Phase 6 steps 6 and 6b done; critical review in docs/REVIEW_2026-12-18.md)
 
 ## Current phase
-Phase 6 — Two drones and the GCS coordinator. Status: **starting** (2026-12-17).
+Phase 6 — Two drones and the GCS coordinator. Status: **in progress** (steps 1-4, 6, 6b done; 5 and 7 open). Review of all work so far: [REVIEW_2026-12-18.md](REVIEW_2026-12-18.md).
 Phase 5 closed 2026-12-17 on Vamshi's instruction, with the geofence deferred (no margin) and the 10 m drop untested.
 Phase 4 OK'd by Vamshi 2026-12-06 ("proceed"); YOLO mode deferred to after Phase 9.
 
@@ -90,14 +90,14 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
 - [~] Battery failsafe: RTL at 19 V or below (Vamshi 2026-12-17, in params); critical-level action and voltage-compensation range still open
 - [ ] Camera resolution + frame rate (1920x1080@30 provisional), HFOV 65 deg (Vamshi 2026-12-17; assumed to apply to the 1920 px image; was 55.3 deg datasheet-derived), mount position (centre, proposed) (Phase 4)
 - [x] YOLO26s-P2 weights: `/home/niat/finetuned_best.pt` (fine-tuned on public data; retraining on own data planned). YOLO mode still deferred to after Phase 9
-- [x] Search altitude 30 m (Vamshi 2026-12-06)
-- [~] Drop height 5 m provisional (Vamshi 2026-12-06); real value still to confirm
+- [x] Search altitude 50 m (Vamshi 2026-12-17; was 30 m). Outside YOLO's 15-40 m training range
+- [~] Drop height 10 m provisional (Vamshi 2026-12-17; was 5 m), NOT flown yet; real value by trial; safety and rules check open (review item 1)
 - [x] Kit mass 200 g, release = drop from a low hover (Vamshi 2026-12-06)
 - [~] Reload time 120 s provisional (Vamshi 2026-12-06); procedure and battery swap still to confirm
 - [x] Flying outside the polygon while searching: allowed, inside a geofence (Vamshi 2026-12-06)
 - [ ] Geofence margin outside the search polygon (Phase 5)
 - [ ] Pod design: where the pod sits, release mechanism (sim: one servo per kit), and that it doesn't block the camera (Phase 5)
-- [ ] Minimum separation between drones (Phase 6)
+- [~] Minimum separation 10 m (proposed, used); altitude layers 15 m apart and launch-pad zone 20 m accepted (Vamshi 2026-12-17)
 - [ ] Venue location (sim origin; CMAC placeholder in mission.yaml) and expected wind (Phase 7)
 - [ ] Sample KML areas, if any (Phase 3)
 
@@ -114,8 +114,8 @@ polygon allowed inside a geofence; drop height, reload time, geofence margin, la
   `main` = new build. `old-setup` = old project with full history, authors set
   to Vamshi (Vamshi wrote it; the shared PC's git identity showed a teammate).
   Commits in this repo use `KalyadapuVamshiKrishna <curiuskrish@gmail.com>`.
-  Pushing needs Vamshi's key passphrase, so Vamshi runs `git push`; Claude
-  commits locally and doesn't push.
+  Pushing needed Vamshi's key passphrase at first, so Vamshi ran `git push`; since
+  2026-12-17 Claude pushes after each commit (asks Vamshi if the push hangs).
 - 2026-12-04: Vamshi ran cleanup.sh: the two orphaned MAVROS processes (from the
   bisect.py mistake) are stopped; none left running.
 - 2026-12-04: Disk cleanup (23 GB → 31 GB free). Archived to GitHub, then deleted

@@ -2,7 +2,7 @@
 
 One chapter per build phase (SIM_SPEC Section 5). Each phase ends in an
 acceptance test that Vamshi runs and OKs before the next one starts.
-Status as in [PROGRESS.md](PROGRESS.md) on 2026-12-06.
+Status as in [PROGRESS.md](PROGRESS.md) on 2026-12-18.
 
 **Start here:** [USER_MANUAL.md](USER_MANUAL.md) — how to run everything (setup,
 recipes, tool reference, config, common problems).
@@ -122,5 +122,6 @@ recipes, tool reference, config, common problems).
 - [USER_MANUAL.md](USER_MANUAL.md) — operator's manual (setup, recipes, tool and config reference)
 - [TROUBLESHOOTING.md](TROUBLESHOOTING.md) — every error met so far, with cause and fix
 - [PROGRESS.md](PROGRESS.md) — current phase, steps, blockers, values to confirm, decisions
+- [REVIEW_2026-12-18.md](REVIEW_2026-12-18.md) — critical review of Phases 0-6 against the mission rules: safety gaps, weak evidence, time budget, fix plan
 - [SIM_SPEC.md](SIM_SPEC.md) — the build spec (master plan, rules, scenarios, metrics)
 - [learning/](learning/) — one note per finished phase
