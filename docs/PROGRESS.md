@@ -37,7 +37,13 @@ Phase 6 (Vamshi 2026-12-17: use my proposed values: min separation 10 m with sta
 Review fixes (docs/REVIEW_2026-12-18.md "Fix plan"):
 - A. [x] Doc drift fixed (2026-12-18).
 - B. [~] Safety layer (2026-12-18, docs/SAFETY.md): per-drone `RTL_ALT_M` = own layer (gen_params `rs_<drone>.parm` + set by rs_drone), `RTL_CONE_SLOPE 0`; rs_drone hands off when the autopilot leaves GUIDED, holds on its layer after `gcs_lost_s` (15 s, proposed) without the GCS, flies home itself after an error (RTL only as fallback), climbs straight up before flying home; GCS holds the launch pad while a drone is under autopilot control or silent in the air. 12 new unit tests (114 total) incl. GCS node wiring tests. Live: `tools/safety_check.py --case link` PASS 9/9 (`results/safety/link_20261218_113855/`, 10/10 served despite a 40 s link cut mid-descent), `--case battery` PASS 12/12 (`results/safety/battery_20261218_122944/`: RTL on its 65 m layer, pad held until landed, RECALL received). Found and fixed: `operator_cli` could lose a command (now sent 3 times, repeats ignored by the GCS node). Open: geofence (needs margin), battery critical action, companion-loss watchdog, simultaneous failsafe landings (SAFETY.md "Remaining risks").
-- C-G. [ ] Batch runner, time budget, real-world tests, GCS field link, then steps 5/7.
+- C. [~] Batch runner (2026-12-18, USER_MANUAL 3.8): `runner/run_scenario.py`, `runner/batch.py`, port blocks (own SITL ports, ROS domain, Gazebo partition per run), measured coverage. First `core` batch (4 shapes x 2 seeds x perfect/noisy detector, `results/batch/core_20261218_141900/`, 2 h 03 min at 3 parallel, ~0.6x real time each): **3/16 PASS**. Coverage 100 % in all 15 flown runs, recall 1.0, mission 653-809 s. Failures, by cause:
+  1. Separation 5.85 m (strip s11): drone2 descended to deliver through drone1's 50 m layer while drone1 transited past. Delivery spacing compares only delivery points, not transit paths vs descent columns. Real bug.
+  2. Kit bounces off sitting people (L-shape s23 2.8 m, irregular s23 3.2 m, smoke L-shape s13 1.9 m): 0.5 m beside is inside a sitting person's outline. Standing person at 1.04 m (irregular s11): 0.5 m offset + 0.3 m align tolerance leaves no margin. Needs a decision on the aim point.
+  3. All 8 noisy runs wasted 3-7 kits at 1.0-1.7 m: the oracle adds 0.5 m geo noise to every frame incl. the 10 m final align, harsher than a real camera at 10 m. Noise model to be scaled with height.
+  4. Startup crash (rect s23 perfect): both mission nodes died at 35 s, rclpy "Logger severity cannot be changed between calls". To find.
+  - SITL battery never drains with the Gazebo JSON backend (22.8 V, 0 A all flight): endurance untested; metric reports null.
+- D-G. [ ] Time budget, real-world tests, GCS field link, then steps 5/7.
 
 Phase 5 steps (closed):
 Phase 5 (Vamshi 2026-12-06: search 30 m, drop from a low hover, kit 200 g, flying outside the
