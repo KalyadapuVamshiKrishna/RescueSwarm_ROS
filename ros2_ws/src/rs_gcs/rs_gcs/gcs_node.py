@@ -118,7 +118,8 @@ class GcsNode(Node):
         ok = math.isfinite(m.lat) and math.isfinite(m.lon)
         xy = geo_to_enu(m.lat, m.lon, *self.o) if ok else None
         with self.lock:
-            self.co.on_status(m.drone, xy, m.task, m.kits_left, m.search_done, m.current_target, m.armed, self.now())
+            self.co.on_status(m.drone, xy, m.task, m.kits_left, m.search_done, m.current_target, m.armed, self.now(),
+                              height=finite(m.height_agl_m), pad_request=m.pad_request)
             t = self.tel[m.drone]
             t.update(heading=finite(m.heading_deg), battery_v=finite(m.battery_v),
                      battery_pct=m.battery_pct if m.battery_pct >= 0 else None, height=finite(m.height_agl_m),
@@ -150,6 +151,7 @@ class GcsNode(Node):
             m = Assignment()
             m.header.stamp = self.get_clock().now().to_msg()
             m.drone, m.seq, m.command, m.search_alt_m = a.drone, a.seq, a.command, float(a.alt_m)
+            m.pad_clear = bool(a.pad_clear)
             ll = [enu_to_geo(x, y, *self.o) for x, y in a.area]
             m.area_lat, m.area_lon = [p[0] for p in ll], [p[1] for p in ll]
             for gid, (x, y), size in a.deliveries:
@@ -229,7 +231,8 @@ class GcsNode(Node):
                     "task": i.task, "detail": t["detail"], "kits_left": i.kits_left, "search_done": i.search_done,
                     "battery_v": t["battery_v"], "battery_pct": t["battery_pct"],
                     "lines_done": t.get("lines_done", 0), "lines_total": t.get("lines_total", 0),
-                    "served": t.get("served", 0),
+                    "served": t.get("served", 0), "layer_m": co.alt[n], "pad_request": i.pad_request,
+                    "current_target": i.current_target if i.current_target >= 0 else None,
                     "target_xy": None if cur is None else [round(float(v), 2) for v in cur.xy],
                     "trail": [[round(x, 1), round(y, 1)] for x, y in t["trail"]],
                 }
@@ -237,11 +240,20 @@ class GcsNode(Node):
                        "size_m": round(co.book.get(g).size_m, 2), "status": ts["status"],
                        "served_by": ts["served_by"], "attempts": ts["attempts"]}
                       for g, ts in sorted(co.tstate.items())]
-            return {"time": now, "phase": co.phase, "low_voltage_v": self.low_v,
+            pad, pair = co.pad_xy(), co.closest_pair()
+            return {"time": now, "phase": co.phase, "low_voltage_v": self.low_v, "order": list(self.drones),
+                    "link_timeout_s": self.timeout_s,
                     "area": None if co.area is None else co.area.round(2).tolist(),
                     "area_ha": None if co.area is None else split.area(co.area) / 10000,
                     "areas": None if not co.areas else {n: p.round(2).tolist() for n, p in co.areas.items()},
-                    "drones": drones, "people": people, "events": co.events[-80:]}
+                    "drones": drones, "people": people, "events": co.events[-80:],
+                    "separation": {"now_m": None if pair is None else round(pair[0], 2),
+                                   "pair": None if pair is None else [pair[1], pair[2]],
+                                   "limit_m": co.min_sep, "pad": co.pad_grant,
+                                   "pad_xy": None if pad is None else [round(float(v), 2) for v in pad],
+                                   "pad_radius_m": co.pad_r,
+                                   "min_m": None if co.sep_min is None else co.sep_min[0],
+                                   "min_at_s": None if co.sep_min is None else co.sep_min[1]}}
 
     def write_summary(self):
         if self.out:

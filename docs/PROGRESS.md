@@ -28,7 +28,12 @@ Phase 6 (Vamshi 2026-12-17: use my proposed values: min separation 10 m with sta
 4. [x] rs_gcs: logic + ROS node + two-drone launch. First two-drone run `results/phase6/acceptance_20261217_011408/`: 10/10 served within 1 m (max 0.572 m, mean 0.373 m), 0 wasted, mission 583 s (one drone: 1352 s; target 300 s), split 5.0 + 5.0 ha at 50 / 60 m, GCS found each person once; separation FAILS (2.51 m at t=31 s: both took off together), as expected.
    GCS web page (operator tool): load KML, START/ABORT/RECALL, map with tracks, status, live video, events; guards against other web pages; 21/21 against a live sim (`results/phase6/webcheck_20261217_013301/`).
    DroneStatus now carries lat/lon/height/search_done/current_target; mission.yaml has a `coordination:` section (separation 10 m, stagger 10 m: all proposed).
-   (old line follows)  5. [ ] Drone loss  6. [ ] Separation  7. [ ] Acceptance + note
+5. [ ] Drone loss (status timeout: survivors take the remaining area and people).
+6. [x] Keeping apart. Launch pad shared: the GCS clears one drone at a time (pad_request / pad_clear) when the others are on the ground or > 20 m away; take-offs, landings and reloads one at a time. Altitude layers 15 m apart (drone2 at 65 m; accepted 2026-12-17 with the 20 m pad zone). No delivery within 20 m of another drone's person or hover. 3-D distance monitor in the GCS. The drone now reports its person for the whole delivery (current_target), not only the hover.
+   Run `results/phase6/acceptance_20261218_080717/`: PASS 7/7, closest 37.48 m at t=423 s, 10/10 served (max 0.575 m, mean 0.352 m), 0 wasted, mission 720 s (583 s before: staggered take-off and landing cost ~140 s).
+   Known gap: a drone descending to a person while another passes overhead on its layer is only monitored, not prevented.
+6b. [x] GCS for N drones: split_n (recursive equal-area cuts), assignment of pieces to launch spots, one layer per drone, `coordination.max_altitude_m` (TO CONFIRM), pairwise distance monitor; new console page; `tools/gcs_demo.py` pretend fleet (checked with 2 and 6 drones).
+7. [ ] Acceptance (incl. abort / recall mid-mission) + learning note; stop for OK
 
 Phase 5 steps (closed):
 Phase 5 (Vamshi 2026-12-06: search 30 m, drop from a low hover, kit 200 g, flying outside the

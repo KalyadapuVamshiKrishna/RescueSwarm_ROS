@@ -4,296 +4,593 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RescueSwarm GCS</title>
+<!-- One self-contained page: no internet needed in the field (no CDN, no fonts, no libraries).
+     All data is drawn with textContent / canvas, never innerHTML. Any number of drones. -->
 <style>
-  :root { --bg:#0f1419; --panel:#182028; --line:#2a3642; --text:#e6edf3; --dim:#8b9bab;
-          --d1:#4aa3ff; --d2:#ffa94d; --ok:#3fb950; --warn:#d29922; --bad:#f85149; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, sans-serif;
-         display:grid; grid-template-rows:auto 1fr; height:100vh; }
-  header { display:flex; gap:14px; align-items:center; padding:8px 14px; background:var(--panel);
-           border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  header h1 { font-size:16px; margin:0 8px 0 0; }
-  .badge { padding:2px 10px; border-radius:10px; background:#243140; font-weight:600; }
-  .badge.running { background:#1f4d2b; } .badge.aborted { background:#6b4e00; } .badge.recalled { background:#5a1d1a; }
-  .dim { color:var(--dim); }
-  button { font:inherit; color:var(--text); background:#243140; border:1px solid var(--line);
-           padding:6px 14px; border-radius:6px; cursor:pointer; }
-  button:hover:not(:disabled) { background:#2f4054; }
-  button:disabled { opacity:.4; cursor:not-allowed; }
-  button.start { background:#1f6f34; } button.abort { background:#8a5a00; } button.recall { background:#8a2a25; }
-  main { display:grid; grid-template-columns: minmax(380px, 1fr) minmax(520px, 640px); gap:10px; padding:10px; min-height:0; }
+  :root {
+    --bg:#0b0f14; --panel:#121820; --panel2:#18202a; --line:#232e3a; --text:#e6edf3; --dim:#8494a5; --faint:#5b6b7c;
+    --ok:#3fb950; --warn:#e3b341; --bad:#f85149; --accent:#4aa3ff;
+    --r:10px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font:13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+         display:grid; grid-template-rows:auto auto 1fr; overflow:hidden; }
+  button { font:inherit; color:var(--text); background:var(--panel2); border:1px solid var(--line); padding:7px 14px;
+           border-radius:8px; cursor:pointer; font-weight:600; letter-spacing:.2px; }
+  button:hover:not(:disabled) { filter:brightness(1.25); }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .dim { color:var(--dim); } .faint { color:var(--faint); }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* ---- top bar ---- */
+  header { display:flex; align-items:center; gap:18px; padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; white-space:nowrap; }
+  .brand svg { width:22px; height:22px; }
+  .phase { padding:3px 12px; border-radius:999px; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.6px;
+           background:#243140; color:#c9d6e2; }
+  .phase.running { background:#163d22; color:#7ee29b; } .phase.aborted { background:#4d3a00; color:#ffd666; }
+  .phase.recalled { background:#47201d; color:#ff9b93; }
+  .kpis { display:flex; gap:6px; flex:1; min-width:0; overflow:hidden; }
+  .kpi { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:4px 12px; min-width:92px; white-space:nowrap; }
+  .kpi b { display:block; font-size:15px; font-variant-numeric:tabular-nums; }
+  .kpi span { font-size:10.5px; color:var(--dim); text-transform:uppercase; letter-spacing:.5px; }
+  .actions { display:flex; gap:8px; }
+  .btn-start { background:#1c6b33; border-color:#2a8a46; } .btn-abort { background:#7a5200; border-color:#a06c00; }
+  .btn-recall { background:#7d2621; border-color:#a5342d; }
+
+  /* ---- alerts ---- */
+  #alerts { display:flex; flex-direction:column; }
+  .alert { display:flex; gap:10px; align-items:center; padding:6px 16px; font-weight:600; border-bottom:1px solid var(--line); }
+  .alert.bad { background:#3a1311; color:#ffb3ad; } .alert.warn { background:#332600; color:#ffe08a; }
+  .alert::before { content:"!"; display:inline-grid; place-items:center; width:18px; height:18px; border-radius:50%;
+                   background:currentColor; color:#000; font-size:12px; }
+
+  /* ---- main layout ---- */
+  main { display:grid; grid-template-columns: 290px minmax(420px, 1fr) 400px; gap:10px; padding:10px; min-height:0; }
   .col { display:flex; flex-direction:column; gap:10px; min-height:0; }
-  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; min-height:0; }
-  #mapwrap { flex:1; position:relative; padding:0; overflow:hidden; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); min-height:0; }
+  .phead { display:flex; align-items:center; gap:8px; padding:9px 12px; border-bottom:1px solid var(--line);
+           font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.7px; color:var(--dim); }
+  .phead .grow { flex:1; }
+
+  /* fleet */
+  #fleet { flex:1; overflow:auto; padding:8px; display:flex; flex-direction:column; gap:8px; }
+  .dcard { border:1px solid var(--line); border-left:4px solid var(--c); border-radius:8px; background:var(--panel2);
+           padding:8px 10px; cursor:pointer; display:grid; gap:6px; }
+  .dcard:hover { border-color:#34495e; border-left-color:var(--c); }
+  .dcard.sel { outline:2px solid var(--c); outline-offset:-1px; }
+  .dcard .top { display:flex; align-items:center; gap:8px; }
+  .dcard .name { font-weight:700; font-size:14px; }
+  .pill { font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:999px; background:#26323f; color:#c3d0dc;
+          text-transform:uppercase; letter-spacing:.4px; }
+  .pill.search { background:#13324d; color:#8cc8ff; } .pill.deliver, .pill.descend, .pill.align, .pill.climb { background:#123b25; color:#86e0a5; }
+  .pill.aborted, .pill.standby { background:#3b3000; color:#ffdd7a; } .pill.failed, .pill.offline { background:#4a1714; color:#ff9e97; }
+  .pill.return, .pill.takeoff, .pill.reload { background:#2d2347; color:#c9b5ff; } .pill.done { background:#26323f; color:#9fb0c0; }
+  .link { margin-left:auto; display:flex; align-items:center; gap:5px; font-size:11px; color:var(--dim); }
+  .ldot { width:8px; height:8px; border-radius:50%; background:var(--faint); }
+  .ldot.ok { background:var(--ok); box-shadow:0 0 6px var(--ok); } .ldot.bad { background:var(--bad); }
+  .mini { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; font-size:11px; color:var(--dim); }
+  .mini b { color:var(--text); font-size:12.5px; font-variant-numeric:tabular-nums; display:block; }
+  .bar { height:5px; border-radius:3px; background:#0d131a; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--c, var(--accent)); width:0; transition:width .4s; }
+  .barrow { display:grid; grid-template-columns:52px 1fr 44px; align-items:center; gap:6px; font-size:11px; color:var(--dim); }
+  .barrow span:last-child { text-align:right; color:var(--text); font-variant-numeric:tabular-nums; }
+
+  /* progress block */
+  #progress { padding:10px 12px; display:grid; gap:8px; }
+
+  /* center */
+  .tabs { display:flex; gap:2px; }
+  .tab { background:none; border:none; padding:4px 10px; border-radius:6px; color:var(--dim); font-size:11px;
+         text-transform:uppercase; letter-spacing:.7px; font-weight:700; }
+  .tab.on { background:#223040; color:var(--text); }
+  #center { flex:1; display:flex; flex-direction:column; }
+  #mapwrap { flex:1; position:relative; overflow:hidden; border-radius:0 0 var(--r) var(--r); }
   canvas { width:100%; height:100%; display:block; cursor:grab; }
-  #drop { position:absolute; inset:0; display:none; align-items:center; justify-content:center;
-          background:#0f1419cc; font-size:20px; border:2px dashed var(--dim); border-radius:8px; }
-  #msg { position:absolute; left:10px; bottom:8px; right:10px; font-size:13px; pointer-events:none; }
-  .drone { display:grid; grid-template-columns: 1.35fr 1fr; gap:6px 8px; align-items:start; }
-  .drone h2, .drone .detail { grid-column: 1 / -1; }
-  .drone h2 { margin:0; font-size:15px; display:flex; gap:8px; align-items:center; }
-  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
-  .video { width:100%; aspect-ratio:16/9; background:#000; border-radius:6px; position:relative; overflow:hidden; }
+  .overlay { position:absolute; display:flex; gap:6px; }
+  .legend { left:10px; bottom:10px; background:#0b0f14d9; border:1px solid var(--line); border-radius:8px; padding:6px 10px;
+            font-size:11px; color:var(--dim); flex-wrap:wrap; max-width:calc(100% - 20px); gap:12px; }
+  .mapbtns { right:10px; top:10px; flex-direction:column; }
+  .mapbtns button { padding:4px 9px; font-size:14px; line-height:1; background:#0b0f14d9; }
+  #drop { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:#0b0f14d0;
+          font-size:20px; border:2px dashed var(--accent); border-radius:var(--r); }
+  #empty { position:absolute; inset:0; display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center;
+           color:var(--dim); pointer-events:none; text-align:center; }
+  #empty b { color:var(--text); font-size:16px; }
+  #wall { flex:1; overflow:auto; padding:10px; display:none; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+          gap:10px; align-content:start; }
+  .wtile { position:relative; border-radius:8px; overflow:hidden; background:#000; aspect-ratio:16/9; cursor:pointer;
+           border:2px solid transparent; }
+  .wtile.sel { border-color:var(--c); }
+  .wtile img { width:100%; height:100%; object-fit:contain; display:block; }
+  .wtile .cap { position:absolute; left:0; right:0; top:0; display:flex; gap:8px; align-items:center; padding:5px 8px;
+                background:linear-gradient(#000c, #0000); font-weight:700; }
+  .wtile .cap .sw { width:10px; height:10px; border-radius:2px; background:var(--c); }
+
+  /* lower tabs */
+  #lower { height:210px; display:flex; flex-direction:column; }
+  #lowerbody { flex:1; overflow:auto; }
+  #log { font:12px/1.5 var(--mono); padding:6px 12px; white-space:pre-wrap; }
+  #log .t { color:var(--faint); } #log .w { color:#ff9e97; } #log .op { color:#8cc8ff; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { text-align:left; font-weight:600; color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.5px;
+       padding:6px 12px; position:sticky; top:0; background:var(--panel); border-bottom:1px solid var(--line); }
+  td { padding:5px 12px; border-bottom:1px solid #1a222c; font-variant-numeric:tabular-nums; }
+
+  /* detail */
+  #detail { flex:1; overflow:auto; display:flex; flex-direction:column; }
+  .video { position:relative; aspect-ratio:16/9; background:#000; }
   .video img { width:100%; height:100%; object-fit:contain; display:block; }
-  .video .none { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--dim); }
-  .tiles { display:grid; grid-template-columns:repeat(2, 1fr); gap:4px; }
-  .tile { background:#1d2833; border-radius:6px; padding:2px 8px; min-width:0; }
-  .tile b { display:block; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .tile span { font-size:11px; color:var(--dim); }
-  .bad { color:var(--bad); } .warn { color:var(--warn); } .ok { color:var(--ok); }
-  #log { height:150px; overflow:auto; font:12px/1.35 ui-monospace, monospace; white-space:pre-wrap; }
-  #people { font-size:13px; max-height:110px; overflow:auto; }
-  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--dim); margin-top:4px; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; } body { height:auto; } #mapwrap { height:60vh; } .drone { grid-template-columns: 1fr; } }
+  .video .none { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--faint); }
+  .video .rec { position:absolute; right:8px; top:8px; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:4px;
+                background:#000a; letter-spacing:.5px; }
+  .video .rec::before { content:"● "; color:var(--bad); }
+  .tele { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border-top:1px solid var(--line); }
+  .tele div { background:var(--panel); padding:7px 12px; }
+  .tele span { display:block; font-size:10.5px; color:var(--dim); text-transform:uppercase; letter-spacing:.5px; }
+  .tele b { font-size:14px; font-variant-numeric:tabular-nums; }
+  #dnote { padding:10px 12px; color:var(--dim); border-top:1px solid var(--line); min-height:38px; }
+  #dlog { flex:1; overflow:auto; font:11.5px/1.55 var(--mono); padding:4px 12px 10px; color:#b9c6d3; }
+  #dlog .t { color:var(--faint); }
+
+  /* modal + toast */
+  #modal { position:fixed; inset:0; background:#000a; display:none; align-items:center; justify-content:center; z-index:10; }
+  #modal .box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; width:min(440px, 92vw);
+                box-shadow:0 20px 60px #000c; }
+  #modal h3 { margin:0 0 8px; font-size:17px; } #modal p { margin:0 0 18px; color:var(--dim); line-height:1.5; }
+  #modal .row { display:flex; gap:8px; justify-content:flex-end; }
+  #toast { position:fixed; right:16px; bottom:16px; display:flex; flex-direction:column; gap:8px; z-index:11; }
+  .toast { background:var(--panel2); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:8px;
+           padding:9px 14px; max-width:380px; box-shadow:0 8px 30px #0008; }
+  .toast.bad { border-left-color:var(--bad); } .toast.ok { border-left-color:var(--ok); }
+
+  @media (max-width: 1250px) { main { grid-template-columns: 250px 1fr 340px; } .kpi { min-width:78px; } }
+  @media (max-width: 1000px) {
+    body { overflow:auto; height:auto; } main { grid-template-columns:1fr; } #mapwrap { height:60vh; flex:none; }
+    header { flex-wrap:wrap; } .kpis { flex-wrap:wrap; order:3; flex-basis:100%; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>RescueSwarm GCS</h1>
-  <span class="badge" id="phase">idle</span>
-  <span class="dim" id="clock"></span>
-  <span class="dim" id="areainfo">no map loaded</span>
-  <span style="flex:1"></span>
-  <input type="file" id="kmlfile" accept=".kml,.xml,text/xml,application/vnd.google-earth.kml+xml" hidden>
-  <button id="load">Load map (KML)…</button>
-  <button id="start" class="start" disabled>START</button>
-  <button id="abort" class="abort" disabled>ABORT (hold)</button>
-  <button id="recall" class="recall" disabled>RECALL (land)</button>
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4aa3ff" stroke-width="2"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="5" r="3"/>
+      <circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+    RescueSwarm GCS
+  </div>
+  <span class="phase" id="phase">idle</span>
+  <div class="kpis">
+    <div class="kpi"><b id="k-clock">–</b><span>Mission time</span></div>
+    <div class="kpi"><b id="k-fleet">–</b><span>Fleet online</span></div>
+    <div class="kpi"><b id="k-area">–</b><span>Search area</span></div>
+    <div class="kpi"><b id="k-found">–</b><span>People found</span></div>
+    <div class="kpi"><b id="k-served">–</b><span>Served</span></div>
+    <div class="kpi"><b id="k-sep">–</b><span id="k-sepl">Separation</span></div>
+  </div>
+  <div class="actions">
+    <input type="file" id="kmlfile" accept=".kml,.xml,text/xml,application/vnd.google-earth.kml+xml" hidden>
+    <button id="load">Load map…</button>
+    <button id="start" class="btn-start" disabled>START</button>
+    <button id="abort" class="btn-abort" disabled>ABORT</button>
+    <button id="recall" class="btn-recall" disabled>RECALL</button>
+  </div>
 </header>
+<div id="alerts"></div>
 <main>
   <div class="col">
-    <div class="panel" id="mapwrap">
-      <canvas id="map"></canvas>
-      <div id="drop">Drop the KML file here</div>
-      <div id="msg"></div>
-    </div>
     <div class="panel">
-      <div class="legend">
-        <span>○ person waiting</span><span style="color:var(--ok)">● served</span><span style="color:var(--bad)">✕ given up</span>
-        <span>▲ drone (nose = heading)</span><span>scroll = zoom, drag = move, double-click = fit</span>
+      <div class="phead">Mission progress</div>
+      <div id="progress">
+        <div class="barrow"><span>Search</span><div class="bar"><i id="p-search"></i></div><span id="p-search-t">–</span></div>
+        <div class="barrow"><span>Delivery</span><div class="bar"><i id="p-deliv" style="background:var(--ok)"></i></div><span id="p-deliv-t">–</span></div>
+        <div class="barrow"><span>Kits</span><div class="bar"><i id="p-kits" style="background:#c9b5ff"></i></div><span id="p-kits-t">–</span></div>
       </div>
-      <div id="people" class="dim"></div>
+    </div>
+    <div class="panel" style="flex:1; display:flex; flex-direction:column">
+      <div class="phead">Fleet <span id="fleetn" class="faint"></span></div>
+      <div id="fleet"></div>
     </div>
   </div>
-  <div class="col" style="overflow:auto">
-    <div id="drones"></div>
-    <div class="panel"><div class="dim" style="margin-bottom:4px">Events</div><div id="log"></div></div>
+
+  <div class="col">
+    <div class="panel" id="center">
+      <div class="phead">
+        <div class="tabs"><button class="tab on" data-view="map">Map</button><button class="tab" data-view="wall">Video wall</button></div>
+        <span class="grow"></span><span id="pad" class="faint" style="text-transform:none; letter-spacing:0; font-weight:500"></span>
+      </div>
+      <div id="mapwrap">
+        <canvas id="map"></canvas>
+        <div id="empty"><b>No search area loaded</b><span>Use “Load map…” or drop a KML file here</span></div>
+        <div class="overlay mapbtns"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button>
+          <button id="zfit" title="Fit everything">⤢</button></div>
+        <div class="overlay legend" id="legend">
+          <span>○ person waiting</span><span class="ok">● served</span><span class="bad">✕ given up</span>
+          <span>▲ drone, nose = heading</span><span>◌ launch-pad zone</span><span class="faint">scroll zoom · drag pan · click a drone</span>
+        </div>
+        <div id="drop">Drop the KML file to load the search area</div>
+      </div>
+      <div id="wall"></div>
+    </div>
+    <div class="panel" id="lower">
+      <div class="phead"><div class="tabs"><button class="tab on" data-low="events">Events</button>
+        <button class="tab" data-low="people">People <span id="pplc"></span></button></div></div>
+      <div id="lowerbody"><div id="log"></div>
+        <table id="ppl" style="display:none"><thead><tr><th>#</th><th>Position (E, N) m</th><th>Size</th><th>Status</th><th>By</th><th>Tries</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="panel" id="detail">
+      <div class="phead"><span id="dname" style="color:var(--text); font-size:13px; letter-spacing:.3px">Select a drone</span>
+        <span id="dpill" class="pill" style="display:none"></span><span class="grow"></span>
+        <button id="dcenter" style="padding:3px 9px; font-size:11px">Show on map</button></div>
+      <div class="video"><img id="dvideo" alt="camera"><div class="none" id="dnone">no video</div><span class="rec" id="drec" style="display:none">LIVE</span></div>
+      <div class="tele" id="tele"></div>
+      <div id="dnote"></div>
+      <div class="phead" style="border-top:1px solid var(--line)">This drone's events</div>
+      <div id="dlog"></div>
+    </div>
   </div>
 </main>
+<div id="modal"><div class="box"><h3 id="mtitle"></h3><p id="mtext"></p>
+  <div class="row"><button id="mno">Cancel</button><button id="myes"></button></div></div></div>
+<div id="toast"></div>
+
 <script>
 "use strict";
-const COLORS = {drone1: "#4aa3ff", drone2: "#ffa94d"};
 const $ = (id) => document.getElementById(id);
-let S = null;                       // last /state.json
-let view = null;                    // {cx, cy, scale} world centre and pixels per metre
-let fitted = false;
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const PALETTE = ["#4aa3ff", "#ffa94d", "#3fd08f", "#e86bf0", "#f5d547", "#4fd6e8", "#ff6b81", "#a98bff"];
+const color = (n) => { const i = S && S.order ? S.order.indexOf(n) : -1;
+  return i < 0 ? "#888" : i < PALETTE.length ? PALETTE[i] : `hsl(${(i * 137.5) % 360} 70% 62%)`; };
+let S = null, view = null, fitted = false, selected = null, mode = "map", low = "events", reachable = true;
 
-// ---------- talking to the GCS ----------
+// ---------------- talking to the GCS ----------------
 async function post(path, body) {
   const r = await fetch(path, {method: "POST", headers: {"X-Requested-With": "gcs-web"}, body});
   const j = await r.json().catch(() => ({error: "bad reply"}));
   if (!r.ok) throw new Error(j.error || r.statusText);
   return j;
 }
-function say(text, cls) { const m = $("msg"); m.textContent = text; m.className = cls || ""; }
-
+function toast(text, cls) {
+  const t = el("div", "toast " + (cls || ""), text); $("toast").append(t);
+  setTimeout(() => t.remove(), cls === "bad" ? 9000 : 4500);
+}
+function ask(title, text, yes, cls) {
+  return new Promise((res) => {
+    $("mtitle").textContent = title; $("mtext").textContent = text;
+    $("myes").textContent = yes; $("myes").className = cls; $("modal").style.display = "flex";
+    const done = (v) => { $("modal").style.display = "none"; document.onkeydown = null; res(v); };
+    $("myes").onclick = () => done(true); $("mno").onclick = () => done(false);
+    document.onkeydown = (e) => { if (e.key === "Escape") done(false); };
+  });
+}
 async function loadKml(file) {
-  try {
-    const r = await post("/api/area", await file.text());
-    say(`Map loaded: ${r.area_ha.toFixed(2)} ha`, "ok");
-    fitted = false;
-  } catch (e) { say("Map not loaded: " + e.message, "bad"); }
+  try { const r = await post("/api/area", await file.text()); toast(`Search area loaded: ${r.area_ha.toFixed(2)} ha`, "ok"); fitted = false; }
+  catch (e) { toast("Map not loaded: " + e.message, "bad"); }
 }
 $("load").onclick = () => $("kmlfile").click();
 $("kmlfile").onchange = (e) => { if (e.target.files[0]) loadKml(e.target.files[0]); e.target.value = ""; };
 const wrap = $("mapwrap");
-wrap.ondragover = (e) => { e.preventDefault(); $("drop").style.display = "flex"; };
+wrap.ondragover = (e) => { e.preventDefault(); if (!S || S.phase === "idle") $("drop").style.display = "flex"; };
 wrap.ondragleave = () => { $("drop").style.display = "none"; };
 wrap.ondrop = (e) => { e.preventDefault(); $("drop").style.display = "none"; if (e.dataTransfer.files[0]) loadKml(e.dataTransfer.files[0]); };
 
-const ASK = {start: "START the mission? Both drones will take off.",
-             abort: "ABORT? Both drones stop where they are and hold; no more kits are released.",
-             recall: "RECALL? Both drones fly home and land."};
-for (const c of ["start", "abort", "recall"]) {
+const CMDS = {
+  start: ["Start the mission?", (n) => `The area is split between ${n} drone${n === 1 ? "" : "s"}; they take off one at a time and search.`, "START", "btn-start"],
+  abort: ["Abort the mission?", () => "Every drone stops where it is and holds. No more kits are released. Use RECALL afterwards to bring them home.", "ABORT", "btn-abort"],
+  recall: ["Recall all drones?", () => "Every drone flies home and lands, one at a time over the launch pad. The mission ends.", "RECALL", "btn-recall"],
+};
+for (const c of Object.keys(CMDS)) {
   $(c).onclick = async () => {
-    if (!confirm(ASK[c])) return;
-    try { await post("/api/cmd", JSON.stringify({cmd: c})); say("Sent: " + c, "ok"); }
-    catch (e) { say(c + " refused: " + e.message, "bad"); }
+    const [t, txt, yes, cls] = CMDS[c];
+    if (!await ask(t, txt(S ? S.order.length : 0), yes, cls)) return;
+    try { await post("/api/cmd", JSON.stringify({cmd: c})); toast(`${yes} sent`, "ok"); }
+    catch (e) { toast(`${yes} refused: ${e.message}`, "bad"); }
   };
 }
+document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => {
+  mode = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.classList.toggle("on", x === b));
+  wrap.style.display = mode === "map" ? "block" : "none"; $("wall").style.display = mode === "wall" ? "grid" : "none";
+  if (mode === "map") draw(); else refreshWall();
+});
+document.querySelectorAll("[data-low]").forEach(b => b.onclick = () => {
+  low = b.dataset.low; document.querySelectorAll("[data-low]").forEach(x => x.classList.toggle("on", x === b));
+  $("log").style.display = low === "events" ? "block" : "none"; $("ppl").style.display = low === "people" ? "table" : "none";
+});
 
-// ---------- map ----------
+// ---------------- formatting ----------------
+const fmt = (v, d, u) => v == null || Number.isNaN(v) ? "–" : v.toFixed(d) + (u || "");
+const clock = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const taskName = (d) => !d.online ? "offline" : (d.task || "waiting");
+
+// ---------------- map ----------------
 const cv = $("map"), ctx = cv.getContext("2d");
-function allPoints() {
+const dpr = () => window.devicePixelRatio || 1;
+function fit() {
   const pts = [];
   if (S.area) pts.push(...S.area);
-  for (const d of Object.values(S.drones)) if (d.xy) pts.push(d.xy);
+  for (const d of Object.values(S.drones)) { if (d.xy) pts.push(d.xy); if (d.home) pts.push(d.home); }
   for (const p of S.people) pts.push(p.xy);
-  return pts;
-}
-function fit() {
-  const pts = allPoints();
   if (!pts.length) return;
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const w = Math.max(...xs) - Math.min(...xs) + 60, h = Math.max(...ys) - Math.min(...ys) + 60;
   view = {cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2,
-          scale: Math.min(cv.width / w, cv.height / h)};
+          scale: Math.min(cv.width / w, (cv.height - 50 * dpr()) / h)};
   fitted = true;
 }
 const sx = (x) => cv.width / 2 + (x - view.cx) * view.scale;
 const sy = (y) => cv.height / 2 - (y - view.cy) * view.scale;
-function poly(pts, fill, stroke, lw) {
-  ctx.beginPath();
-  pts.forEach((p, i) => i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1])));
-  ctx.closePath();
-  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw || 1.5; ctx.stroke(); }
-}
+function path(pts, close) { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1]))); if (close) ctx.closePath(); }
 function draw() {
-  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
-  if (cv.width !== Math.round(r.width * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  if (mode !== "map") return;
+  const r = cv.getBoundingClientRect(), k = dpr();
+  if (cv.width !== Math.round(r.width * k) || cv.height !== Math.round(r.height * k)) { cv.width = Math.round(r.width * k); cv.height = Math.round(r.height * k); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = "#0b1015"; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#0a0e13"; ctx.fillRect(0, 0, cv.width, cv.height);
+  $("empty").style.display = S && S.area ? "none" : "flex";
   if (!S) return;
   if (!fitted || !view) fit();
-  if (!view) { ctx.fillStyle = "#8b9bab"; ctx.font = `${16 * dpr}px system-ui`;
-    ctx.fillText("Load the search area (KML) to begin", 30 * dpr, 40 * dpr); return; }
-  ctx.save();
-  // 10 m grid, only when it is not too dense
-  const step = view.scale * 10 > 14 * dpr ? 10 : view.scale * 100 > 14 * dpr ? 100 : 0;
-  if (step) {
-    ctx.strokeStyle = "#16202a"; ctx.lineWidth = 1;
-    const x0 = view.cx - cv.width / 2 / view.scale, x1 = view.cx + cv.width / 2 / view.scale;
-    const y0 = view.cy - cv.height / 2 / view.scale, y1 = view.cy + cv.height / 2 / view.scale;
-    ctx.beginPath();
-    for (let x = Math.floor(x0 / step) * step; x < x1; x += step) { ctx.moveTo(sx(x), 0); ctx.lineTo(sx(x), cv.height); }
-    for (let y = Math.floor(y0 / step) * step; y < y1; y += step) { ctx.moveTo(0, sy(y)); ctx.lineTo(cv.width, sy(y)); }
-    ctx.stroke();
+  if (!view) return;
+  // grid
+  const step = view.scale * 10 > 16 * k ? 10 : view.scale * 50 > 16 * k ? 50 : 100;
+  ctx.strokeStyle = "#131b24"; ctx.lineWidth = 1; ctx.beginPath();
+  const x0 = view.cx - cv.width / 2 / view.scale, x1 = view.cx + cv.width / 2 / view.scale;
+  const y0 = view.cy - cv.height / 2 / view.scale, y1 = view.cy + cv.height / 2 / view.scale;
+  for (let x = Math.floor(x0 / step) * step; x < x1; x += step) { ctx.moveTo(sx(x), 0); ctx.lineTo(sx(x), cv.height); }
+  for (let y = Math.floor(y0 / step) * step; y < y1; y += step) { ctx.moveTo(0, sy(y)); ctx.lineTo(cv.width, sy(y)); }
+  ctx.stroke();
+  // areas
+  if (S.areas) for (const [n, p] of Object.entries(S.areas)) {
+    path(p, true); ctx.fillStyle = color(n) + "1f"; ctx.fill(); ctx.strokeStyle = color(n) + "66"; ctx.lineWidth = k; ctx.stroke();
   }
-  if (S.areas) for (const [n, p] of Object.entries(S.areas)) poly(p, (COLORS[n] || "#888") + "26", null);
-  if (S.area) poly(S.area, S.areas ? null : "#2f6f3a33", "#4a9a5a", 2 * dpr);
-  for (const [n, d] of Object.entries(S.drones)) {                       // launch spots
-    if (d.home) { ctx.strokeStyle = COLORS[n] || "#888"; ctx.lineWidth = dpr;
-      ctx.strokeRect(sx(d.home[0]) - 6 * dpr, sy(d.home[1]) - 6 * dpr, 12 * dpr, 12 * dpr); }
+  if (S.area) { path(S.area, true); if (!S.areas) { ctx.fillStyle = "#3fb95014"; ctx.fill(); }
+    ctx.strokeStyle = "#4fae63"; ctx.lineWidth = 2 * k; ctx.stroke(); }
+  // launch-pad zone
+  const sp = S.separation || {};
+  if (sp.pad_xy) {
+    ctx.setLineDash([4 * k, 4 * k]); ctx.strokeStyle = sp.pad ? color(sp.pad) : "#5b6b7c"; ctx.lineWidth = 1.2 * k;
+    ctx.beginPath(); ctx.arc(sx(sp.pad_xy[0]), sy(sp.pad_xy[1]), sp.pad_radius_m * view.scale, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   }
-  for (const [n, d] of Object.entries(S.drones)) {                       // tracks
-    if (d.trail && d.trail.length > 1) {
-      ctx.strokeStyle = (COLORS[n] || "#888") + "aa"; ctx.lineWidth = 1.4 * dpr; ctx.beginPath();
-      d.trail.forEach((p, i) => i ? ctx.lineTo(sx(p[0]), sy(p[1])) : ctx.moveTo(sx(p[0]), sy(p[1])));
-      ctx.stroke();
-    }
+  for (const [n, d] of Object.entries(S.drones)) if (d.home) {
+    ctx.strokeStyle = color(n); ctx.lineWidth = k; const s = 5 * k;
+    ctx.strokeRect(sx(d.home[0]) - s, sy(d.home[1]) - s, 2 * s, 2 * s);
   }
-  for (const p of S.people) {                                            // people
-    const x = sx(p.xy[0]), y = sy(p.xy[1]), r = 7 * dpr;
-    ctx.lineWidth = 2 * dpr;
+  // tracks
+  for (const [n, d] of Object.entries(S.drones)) if (d.trail && d.trail.length > 1) {
+    path(d.trail); ctx.strokeStyle = color(n) + (n === selected ? "dd" : "88"); ctx.lineWidth = (n === selected ? 2 : 1.3) * k; ctx.stroke();
+  }
+  // people
+  for (const p of S.people) {
+    const x = sx(p.xy[0]), y = sy(p.xy[1]), r = 6.5 * k; ctx.lineWidth = 2 * k;
     if (p.status === "served") { ctx.fillStyle = "#3fb950"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
     else if (p.status === "abandoned") { ctx.strokeStyle = "#f85149"; ctx.beginPath();
       ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r); ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r); ctx.stroke(); }
     else { ctx.strokeStyle = "#e6edf3"; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
-    ctx.fillStyle = "#e6edf3"; ctx.font = `${11 * dpr}px system-ui`; ctx.fillText(String(p.id), x + r + 3 * dpr, y + 4 * dpr);
+    ctx.fillStyle = "#c9d6e2"; ctx.font = `600 ${10.5 * k}px system-ui`; ctx.fillText(String(p.id), x + r + 3 * k, y + 4 * k);
   }
-  for (const [n, d] of Object.entries(S.drones)) {                       // line to the person being served
-    if (d.xy && d.target_xy) { ctx.strokeStyle = (COLORS[n] || "#888") + "88"; ctx.setLineDash([5 * dpr, 4 * dpr]);
-      ctx.beginPath(); ctx.moveTo(sx(d.xy[0]), sy(d.xy[1])); ctx.lineTo(sx(d.target_xy[0]), sy(d.target_xy[1])); ctx.stroke(); ctx.setLineDash([]); }
+  // line to the person being served
+  for (const [n, d] of Object.entries(S.drones)) if (d.xy && d.target_xy) {
+    ctx.strokeStyle = color(n) + "aa"; ctx.lineWidth = 1.3 * k; ctx.setLineDash([5 * k, 4 * k]);
+    path([d.xy, d.target_xy]); ctx.stroke(); ctx.setLineDash([]);
   }
-  for (const [n, d] of Object.entries(S.drones)) {                       // drones
+  // separation warning line
+  if (sp.pair && sp.now_m != null && sp.now_m < sp.limit_m) {
+    const a = S.drones[sp.pair[0]].xy, b = S.drones[sp.pair[1]].xy;
+    ctx.strokeStyle = "#f85149"; ctx.lineWidth = 3 * k; path([a, b]); ctx.stroke();
+  }
+  // drones
+  for (const [n, d] of Object.entries(S.drones)) {
     if (!d.xy) continue;
-    const x = sx(d.xy[0]), y = sy(d.xy[1]), a = (d.heading_deg ?? 0) * Math.PI / 180, r = 11 * dpr;
+    const x = sx(d.xy[0]), y = sy(d.xy[1]), a = (d.heading_deg ?? 0) * Math.PI / 180, r = 11 * k;
+    if (n === selected) { ctx.strokeStyle = color(n); ctx.lineWidth = 2 * k; ctx.beginPath(); ctx.arc(x, y, r * 1.7, 0, 7); ctx.stroke(); }
     ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-    ctx.fillStyle = d.online ? (COLORS[n] || "#888") : "#666"; ctx.strokeStyle = "#0b1015"; ctx.lineWidth = dpr;
-    ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .7, r * .8); ctx.lineTo(0, r * .4); ctx.lineTo(-r * .7, r * .8); ctx.closePath();
+    ctx.fillStyle = d.online ? color(n) : "#59636e"; ctx.strokeStyle = "#0a0e13"; ctx.lineWidth = 1.5 * k;
+    ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(r * .72, r * .8); ctx.lineTo(0, r * .38); ctx.lineTo(-r * .72, r * .8); ctx.closePath();
     ctx.fill(); ctx.stroke(); ctx.restore();
-    ctx.fillStyle = "#e6edf3"; ctx.font = `bold ${12 * dpr}px system-ui`;
-    ctx.fillText(`${n} ${d.height_m == null ? "" : Math.round(d.height_m) + " m"}`, x + r + 3 * dpr, y - r);
+    const label = `${n}  ${d.height_m == null ? "" : Math.round(d.height_m) + " m"}`;
+    ctx.font = `700 ${11.5 * k}px system-ui`; const w = ctx.measureText(label).width;
+    ctx.fillStyle = "#0a0e13cc"; ctx.fillRect(x + r + 2 * k, y - r - 12 * k, w + 8 * k, 16 * k);
+    ctx.fillStyle = "#e6edf3"; ctx.fillText(label, x + r + 6 * k, y - r);
   }
-  // scale bar
-  const bar = [10, 20, 50, 100, 200, 500].find(m => m * view.scale > 80 * dpr) || 500;
-  ctx.strokeStyle = ctx.fillStyle = "#e6edf3"; ctx.lineWidth = 2 * dpr;
-  ctx.beginPath(); ctx.moveTo(14 * dpr, cv.height - 30 * dpr); ctx.lineTo(14 * dpr + bar * view.scale, cv.height - 30 * dpr); ctx.stroke();
-  ctx.font = `${11 * dpr}px system-ui`; ctx.fillText(bar + " m", 14 * dpr, cv.height - 36 * dpr);
-  ctx.fillText("N ↑", cv.width - 34 * dpr, 20 * dpr);
-  ctx.restore();
+  // scale bar + north
+  const bar = [10, 20, 50, 100, 200, 500, 1000].find(m => m * view.scale > 90 * k) || 1000;
+  const bx = cv.width - 20 * k - bar * view.scale, by = cv.height - 56 * k;   // above the legend
+  ctx.strokeStyle = ctx.fillStyle = "#c9d6e2"; ctx.lineWidth = 2 * k;
+  ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + bar * view.scale, by); ctx.stroke();
+  ctx.font = `${10.5 * k}px system-ui`; ctx.fillText(bar + " m", bx, by - 6 * k);
+  ctx.font = `700 ${12 * k}px system-ui`; ctx.fillText("N", 18 * k, 26 * k);
+  ctx.beginPath(); ctx.moveTo(22 * k, 32 * k); ctx.lineTo(18 * k, 44 * k); ctx.lineTo(26 * k, 44 * k); ctx.closePath(); ctx.fill();
 }
 let drag = null;
-cv.onmousedown = (e) => { drag = {x: e.clientX, y: e.clientY}; cv.style.cursor = "grabbing"; };
-window.onmouseup = () => { drag = null; cv.style.cursor = "grab"; };
-window.onmousemove = (e) => { if (drag && view) { const dpr = window.devicePixelRatio || 1;
-  view.cx -= (e.clientX - drag.x) * dpr / view.scale; view.cy += (e.clientY - drag.y) * dpr / view.scale;
-  drag = {x: e.clientX, y: e.clientY}; draw(); } };
-cv.onwheel = (e) => { if (!view) return; e.preventDefault();
-  const f = e.deltaY < 0 ? 1.15 : 1 / 1.15; view.scale *= f; draw(); };
+cv.onmousedown = (e) => { drag = {x: e.clientX, y: e.clientY, moved: false}; cv.style.cursor = "grabbing"; };
+window.onmouseup = (e) => {
+  if (drag && !drag.moved && view && S) {                      // a click: select the nearest drone
+    const r = cv.getBoundingClientRect(), k = dpr(), px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+    let best = null;
+    for (const [n, d] of Object.entries(S.drones)) if (d.xy) {
+      const dd = Math.hypot(sx(d.xy[0]) - px, sy(d.xy[1]) - py); if (dd < 24 * k && (!best || dd < best[0])) best = [dd, n];
+    }
+    if (best) select(best[1]);
+  }
+  drag = null; cv.style.cursor = "grab";
+};
+window.onmousemove = (e) => { if (drag && view) { const k = dpr();
+  if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 2) drag.moved = true;
+  view.cx -= (e.clientX - drag.x) * k / view.scale; view.cy += (e.clientY - drag.y) * k / view.scale;
+  drag.x = e.clientX; drag.y = e.clientY; draw(); } };
+cv.onwheel = (e) => { if (!view) return; e.preventDefault(); view.scale *= e.deltaY < 0 ? 1.15 : 1 / 1.15; draw(); };
 cv.ondblclick = () => { fitted = false; draw(); };
+$("zin").onclick = () => { if (view) { view.scale *= 1.3; draw(); } };
+$("zout").onclick = () => { if (view) { view.scale /= 1.3; draw(); } };
+$("zfit").onclick = () => { fitted = false; draw(); };
+$("dcenter").onclick = () => { const d = S && selected && S.drones[selected]; if (d && d.xy && view) { view.cx = d.xy[0]; view.cy = d.xy[1]; draw(); } };
 window.onresize = draw;
 
-// ---------- drone cards ----------
+// ---------------- fleet ----------------
 const cards = {};
-function card(name) {
-  if (cards[name]) return cards[name];
-  const el = document.createElement("div"); el.className = "panel drone";
-  const h = document.createElement("h2");
-  const dot = document.createElement("span"); dot.className = "dot"; dot.style.background = COLORS[name] || "#888";
-  const title = document.createElement("span"); title.textContent = name;
-  const task = document.createElement("span"); task.className = "dim";
-  h.append(dot, title, task);
-  const vid = document.createElement("div"); vid.className = "video";
-  const img = document.createElement("img"); img.alt = name + " camera";
-  const none = document.createElement("div"); none.className = "none"; none.textContent = "no video yet";
-  img.onload = () => { none.style.display = "none"; };
-  img.onerror = () => { none.style.display = "flex"; setTimeout(() => { img.src = `/video/${name}.mjpg?` + Date.now(); }, 3000); };
-  img.src = `/video/${name}.mjpg`;
-  vid.append(img, none);
-  const tiles = document.createElement("div"); tiles.className = "tiles";
-  const t = {};
-  for (const [k, label] of [["mode", "mode"], ["alt", "height"], ["batt", "battery"], ["kits", "kits left"],
-                            ["search", "search"], ["served", "served"], ["link", "link"], ["state", "state"]]) {
-    const tile = document.createElement("div"); tile.className = "tile";
-    const b = document.createElement("b"), s = document.createElement("span"); s.textContent = label;
-    tile.append(b, s); tiles.append(tile); t[k] = b;
+function fleetCard(n) {
+  if (cards[n]) return cards[n];
+  const c = el("div", "dcard"); c.style.setProperty("--c", color(n)); c.onclick = () => select(n);
+  const top = el("div", "top"), name = el("span", "name", n), pill = el("span", "pill"), link = el("span", "link");
+  const ld = el("span", "ldot"), lt = el("span"); link.append(ld, lt); top.append(name, pill, link);
+  const mini = el("div", "mini"), m = {};
+  for (const [kk, lab] of [["alt", "height"], ["batt", "battery"], ["kits", "kits"]]) {
+    const d = el("div"); const b = el("b", null, "–"); d.append(b, document.createTextNode(lab)); mini.append(d); m[kk] = b;
   }
-  const detail = document.createElement("div"); detail.className = "dim detail";
-  el.append(h, vid, tiles, detail);
-  $("drones").append(el);
-  return cards[name] = {el, task, t, detail};
+  const row = el("div", "barrow"), bar = el("div", "bar"), fill = el("i"), pt = el("span", null, "–");
+  bar.append(fill); row.append(el("span", null, "search"), bar, pt);
+  c.append(top, mini, row); $("fleet").append(c);
+  return cards[n] = {c, pill, ld, lt, m, fill, pt};
 }
-function fmt(v, d, unit) { return v == null || Number.isNaN(v) ? "–" : v.toFixed(d) + (unit || ""); }
-function render() {
-  $("phase").textContent = S.phase; $("phase").className = "badge " + S.phase;
-  $("clock").textContent = "t = " + Math.round(S.time) + " s";
-  $("areainfo").textContent = S.area_ha ? `map: ${S.area_ha.toFixed(2)} ha` : "no map loaded";
-  // ready = every drone's link is up AND it has reported a position (the GCS cannot plan without it)
-  const names = Object.keys(S.drones), online = names.length > 0 && names.every(n => S.drones[n].online && S.drones[n].xy);
-  $("load").disabled = S.phase !== "idle";
-  $("start").disabled = !(S.phase === "idle" && S.area && online);
-  $("start").title = !S.area ? "Load the map first" : !online ? "Waiting for both drones to report a position" : "";
-  $("abort").disabled = !(S.phase === "running");
-  $("recall").disabled = !(S.phase === "running" || S.phase === "aborted");
-  for (const [n, d] of Object.entries(S.drones)) {
-    const c = card(n);
-    c.task.textContent = d.task ? "— " + d.task : "";
-    c.t.mode.textContent = (d.mode || "–") + (d.armed ? " (armed)" : "");
-    c.t.alt.textContent = fmt(d.height_m, 0, " m");
-    c.t.batt.textContent = fmt(d.battery_v, 1, " V") + (d.battery_pct >= 0 ? ` · ${Math.round(d.battery_pct)}%` : "");
-    c.t.batt.className = d.battery_v != null && d.battery_v <= S.low_voltage_v + 1 ? "warn" : "";
-    c.t.kits.textContent = d.kits_left == null ? "–" : d.kits_left;
-    c.t.search.textContent = d.lines_total ? `${d.lines_done}/${d.lines_total}` + (d.search_done ? " ✓" : "") : (d.search_done ? "✓" : "–");
-    c.t.served.textContent = d.served == null ? "–" : d.served;
-    c.t.link.textContent = d.online ? "ok" : (d.age_s == null ? "no data" : `lost ${Math.round(d.age_s)} s`);
-    c.t.link.className = d.online ? "ok" : "bad";
-    c.t.state.textContent = d.task || "–";
-    c.detail.textContent = d.detail || "";
+function renderFleet() {
+  $("fleetn").textContent = `(${S.order.length})`;
+  for (const n of S.order) {
+    const d = S.drones[n], c = fleetCard(n), t = taskName(d);
+    c.c.classList.toggle("sel", n === selected);
+    c.pill.textContent = t; c.pill.className = "pill " + t;
+    c.ld.className = "ldot " + (d.online ? "ok" : d.age_s == null ? "" : "bad");
+    c.lt.textContent = d.online ? "link" : d.age_s == null ? "no data" : `lost ${Math.round(d.age_s)} s`;
+    c.m.alt.textContent = fmt(d.height_m, 0, " m");
+    c.m.batt.textContent = fmt(d.battery_v, 1, " V");
+    c.m.batt.className = d.battery_v != null && d.battery_v <= S.low_voltage_v + 1 ? "warn" : "";
+    c.m.kits.textContent = d.kits_left ?? "–";
+    const frac = d.lines_total ? d.lines_done / d.lines_total : d.search_done ? 1 : 0;
+    c.fill.style.width = (100 * frac) + "%";
+    c.pt.textContent = d.lines_total ? `${d.lines_done}/${d.lines_total}` : d.search_done ? "✓" : "–";
   }
-  $("people").textContent = S.people.length
-    ? S.people.map(p => `#${p.id} ${p.status}${p.served_by ? " by " + p.served_by : ""}${p.attempts ? ` (${p.attempts} failed)` : ""}`).join("  ·  ")
-    : "no people found yet";
-  const lg = $("log"), atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 10;
-  lg.textContent = S.events.map(e => `${String(Math.round(e[0])).padStart(5)} s  ${e[1]}`).join("\n");
-  if (atEnd) lg.scrollTop = lg.scrollHeight;
+}
+
+// ---------------- selected drone ----------------
+const TELE = [["mode", "Flight mode"], ["armed", "Motors"], ["alt", "Height / layer"], ["hdg", "Heading"],
+              ["batt", "Battery"], ["kits", "Kits left"], ["served", "Served"], ["target", "Serving person"],
+              ["search", "Search lines"], ["link", "Link"]];
+const tele = {};
+for (const [kk, lab] of TELE) { const d = el("div"); const s = el("span", null, lab), b = el("b", null, "–"); d.append(s, b); $("tele").append(d); tele[kk] = b; }
+const dvid = $("dvideo");
+dvid.onload = () => { $("dnone").style.display = "none"; $("drec").style.display = "block"; };
+dvid.onerror = () => { $("dnone").style.display = "flex"; $("drec").style.display = "none";
+  setTimeout(() => { if (selected) dvid.src = `/video/${encodeURIComponent(selected)}.mjpg?` + Date.now(); }, 3000); };
+function select(n) {
+  if (n === selected) return;
+  selected = n; $("dnone").style.display = "flex"; $("drec").style.display = "none";
+  dvid.src = `/video/${encodeURIComponent(n)}.mjpg?` + Date.now();     // one live stream: the selected drone
+  if (S) { render(); draw(); }
+}
+function renderDetail() {
+  if (!selected) return;
+  const d = S.drones[selected], t = taskName(d);
+  $("dname").textContent = selected; $("dname").style.color = color(selected);
+  $("dpill").style.display = "inline-block"; $("dpill").textContent = t; $("dpill").className = "pill " + t;
+  tele.mode.textContent = d.mode || "–";
+  tele.armed.textContent = d.armed ? "armed" : "disarmed"; tele.armed.className = d.armed ? "warn" : "";
+  tele.alt.textContent = `${fmt(d.height_m, 1, " m")} / ${fmt(d.layer_m, 0, " m")}`;
+  tele.hdg.textContent = fmt(d.heading_deg, 0, "°");
+  tele.batt.textContent = fmt(d.battery_v, 2, " V") + (d.battery_pct != null && d.battery_pct >= 0 ? `  ${Math.round(d.battery_pct)}%` : "");
+  tele.batt.className = d.battery_v != null && d.battery_v <= S.low_voltage_v + 1 ? "warn" : "";
+  tele.kits.textContent = d.kits_left ?? "–"; tele.served.textContent = d.served ?? "–";
+  tele.target.textContent = d.current_target == null ? "–" : "#" + d.current_target;
+  tele.search.textContent = d.lines_total ? `${d.lines_done} of ${d.lines_total}${d.search_done ? "  ✓" : ""}` : d.search_done ? "done" : "–";
+  tele.link.textContent = d.online ? "ok" : d.age_s == null ? "no data" : `lost ${Math.round(d.age_s)} s`;
+  tele.link.className = d.online ? "ok" : "bad";
+  $("dnote").textContent = d.detail || "";
+  const re = new RegExp("\\b" + selected + "\\b");
+  const mine = S.events.filter(([, txt]) => re.test(txt)).slice(-40).reverse();
+  $("dlog").replaceChildren(...mine.map(([t, txt]) => { const l = el("div"); l.append(el("span", "t", clock(t).padStart(6) + "  "), document.createTextNode(txt)); return l; }));
+}
+
+// ---------------- video wall (snapshots: no browser connection limit with many drones) ----------------
+const wall = {};
+function refreshWall() {
+  if (!S || mode !== "wall") return;
+  for (const n of S.order) {
+    if (!wall[n]) {
+      const t = el("div", "wtile"); t.style.setProperty("--c", color(n)); t.onclick = () => select(n);
+      const img = el("img"); img.alt = n + " camera"; const cap = el("div", "cap"); const name = el("span", null, n), info = el("span", "dim");
+      cap.append(el("span", "sw"), name, info); t.append(img, cap); $("wall").append(t); wall[n] = {t, img, info};
+    }
+    const w = wall[n], d = S.drones[n];
+    w.t.classList.toggle("sel", n === selected);
+    w.info.textContent = `${taskName(d)} · ${fmt(d.height_m, 0, " m")}`;
+    w.img.src = `/video/${encodeURIComponent(n)}.jpg?` + Date.now();
+  }
+}
+setInterval(refreshWall, 700);
+
+// ---------------- alerts, progress, header ----------------
+function alerts() {
+  const out = [];
+  const sp = S.separation || {};
+  if (sp.now_m != null && sp.now_m < sp.limit_m) out.push(["bad", `Separation ${sp.now_m.toFixed(1)} m between ${sp.pair.join(" and ")} (minimum ${sp.limit_m} m)`]);
+  for (const n of S.order) {
+    const d = S.drones[n];
+    if (!d.online && d.age_s != null) out.push(["bad", `${n}: link lost for ${Math.round(d.age_s)} s`]);
+    if (d.battery_v != null && d.battery_v <= S.low_voltage_v) out.push(["bad", `${n}: battery ${d.battery_v.toFixed(1)} V, at or below ${S.low_voltage_v} V (RTL)`]);
+    else if (d.battery_v != null && d.battery_v <= S.low_voltage_v + 1) out.push(["warn", `${n}: battery low (${d.battery_v.toFixed(1)} V)`]);
+    if (d.task === "failed") out.push(["bad", `${n}: mission failed: ${d.detail || ""}`]);
+  }
+  if (!reachable) out.unshift(["bad", "GCS server not reachable: the data on this page is stale"]);
+  const box = $("alerts"); box.replaceChildren(...out.map(([c, t]) => el("div", "alert " + c, t)));
+}
+function render() {
+  $("phase").textContent = S.phase; $("phase").className = "phase " + S.phase;
+  const names = S.order, online = names.filter(n => S.drones[n].online).length;
+  const ready = names.length > 0 && names.every(n => S.drones[n].online && S.drones[n].xy);
+  $("k-clock").textContent = clock(S.time);
+  $("k-fleet").textContent = `${online} / ${names.length}`; $("k-fleet").className = online === names.length ? "" : "bad";
+  $("k-area").textContent = S.area_ha ? S.area_ha.toFixed(2) + " ha" : "–";
+  const found = S.people.length, served = S.people.filter(p => p.status === "served").length;
+  const lost = S.people.filter(p => p.status === "abandoned").length;
+  $("k-found").textContent = found; $("k-served").textContent = found ? `${served} / ${found}` : "–";
+  const sp = S.separation || {};
+  $("k-sep").textContent = sp.now_m != null ? fmt(sp.now_m, 1, " m") : sp.min_m != null ? fmt(sp.min_m, 1, " m") : "–";
+  $("k-sepl").textContent = sp.now_m != null ? "Separation now" : sp.min_m != null ? "Closest so far" : "Separation";
+  $("k-sep").className = sp.now_m != null && sp.now_m < sp.limit_m ? "bad" : "";
+  $("pad").textContent = (sp.pad ? `launch pad: ${sp.pad}` : "launch pad free") + (sp.min_m != null ? `  ·  closest ${sp.min_m.toFixed(1)} m at ${clock(sp.min_at_s)}` : "");
+  // buttons
+  $("load").disabled = S.phase !== "idle";
+  $("start").disabled = !(S.phase === "idle" && S.area && ready);
+  $("start").title = !S.area ? "Load the search area first" : !ready ? "Waiting for every drone to report a position" : "";
+  $("abort").disabled = S.phase !== "running";
+  $("recall").disabled = !(S.phase === "running" || S.phase === "aborted");
+  // progress
+  const lt = names.reduce((a, n) => a + (S.drones[n].lines_total || 0), 0), ld = names.reduce((a, n) => a + (S.drones[n].lines_done || 0), 0);
+  $("p-search").style.width = (lt ? 100 * ld / lt : 0) + "%"; $("p-search-t").textContent = lt ? `${ld}/${lt}` : "–";
+  $("p-deliv").style.width = (found ? 100 * served / found : 0) + "%"; $("p-deliv-t").textContent = found ? `${served}/${found}` : "–";
+  const kits = names.reduce((a, n) => a + (S.drones[n].kits_left || 0), 0);
+  $("p-kits-t").textContent = kits; $("p-kits").style.width = Math.min(100, 100 * kits / Math.max(1, kits + served)) + "%";
+  if (!selected && names.length) select(names[0]);
+  renderFleet(); renderDetail(); alerts();
+  // people
+  $("pplc").textContent = found ? `(${found})` : "";
+  const body = $("ppl").tBodies[0];
+  body.replaceChildren(...S.people.map(p => {
+    const tr = el("tr");
+    const st = el("td", p.status === "served" ? "ok" : p.status === "abandoned" ? "bad" : "", p.status === "abandoned" ? "given up" : p.status);
+    tr.append(el("td", null, p.id), el("td", null, `${p.xy[0].toFixed(1)}, ${p.xy[1].toFixed(1)}`), el("td", null, p.size_m.toFixed(2) + " m"),
+              st, el("td", null, p.served_by || "–"), el("td", null, p.attempts || "–"));
+    if (p.served_by) tr.children[4].style.color = color(p.served_by);
+    return tr;
+  }));
+  if (lost) $("k-served").textContent += `  (${lost} ✕)`;
+  // events
+  const lg = $("lowerbody"), atEnd = lg.scrollTop + lg.clientHeight >= lg.scrollHeight - 12;
+  $("log").replaceChildren(...S.events.map(([t, txt]) => {
+    const line = el("div", /SEPARATION|failed|given up|lost/.test(txt) ? "w" : /^operator/.test(txt) ? "op" : "");
+    line.append(el("span", "t", clock(t).padStart(6) + "  "), document.createTextNode(txt)); return line;
+  }));
+  if (atEnd && low === "events") lg.scrollTop = lg.scrollHeight;
 }
 async function poll() {
   try {
     const r = await fetch("/state.json", {cache: "no-store"});
-    S = await r.json();
+    if (!r.ok) throw new Error(r.statusText);
+    S = await r.json(); reachable = true;
     render(); draw();
-  } catch (e) { say("GCS not reachable: " + e.message, "bad"); }
+  } catch (e) { reachable = false; if (S) alerts(); }
   setTimeout(poll, 1000);
 }
 poll();

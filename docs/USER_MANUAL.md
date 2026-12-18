@@ -255,8 +255,9 @@ in `results/`. Run them one at a time.
 | 3 | `python tools/phase3_acceptance.py` | ~1.5 min | 104 worlds: repeatable per seed, 10 ha, people inside, launch grid outside, KML |
 | 4 | `python tools/phase4_acceptance.py` | ~4 min | Camera + oracle detector: geotag error under 0.3 m at 30 m |
 | 5 | `python tools/phase5_acceptance.py` | ~21 min | Full mission (Section 2.1) |
-| 6 | `python tools/phase6_acceptance.py` | ~13 min | Two drones + GCS, one mission (separation check still FAILS until step 6) |
-| 6 | `python tools/phase6_web_check.py` | ~5 min | The GCS web page against a live two-drone sim, with screenshots |
+| 6 | `python tools/phase6_acceptance.py` | ~16 min | Two drones + GCS, one mission, separation checked |
+| 6 | `python tools/phase6_web_check.py` | ~7 min | The GCS web page against a live two-drone sim, with screenshots |
+| 6 | `python tools/gcs_demo.py --drones N` | until Ctrl-C | The GCS console with a pretend fleet of N drones (no sim) |
 
 The last lines print `RESULT: PASS` or `FAIL` (Phases 1-5) and the run folder.
 After any change to the drone, re-run Phase 2. After changes to the camera or
@@ -567,23 +568,46 @@ Start a node with `ros2 run <package> <name> --ros-args -p <param>:=<value> ...`
 - **Publishes:** `/drone1/status` and MAVROS setpoints (with `gcs:=true` also `/drone1/targets`, `/drone1/deliveries`). **Writes:** `<out_dir>/mission_drone1.json`.
 
 #### `rs_gcs gcs` — the GCS and its web page (Phase 6)
-- **Purpose:** the coordinator (area split, detection merge, delivery sharing, abort / recall) with an
-  operator web page: load the map (KML), press START, and watch both drones: map with positions and
-  tracks, status tiles (mode, height, battery volts, kits, search progress, link), the **live camera of
-  each drone**, the people found and served, and an event log.
+- **Purpose:** the coordinator for **any number of drones** (area split into N equal pieces, one altitude
+  layer each, detection merge, delivery sharing, abort / recall, keeping the drones apart) with an operator
+  console in the browser. The fleet is the `drones:` list in `config/sim.yaml` (or `-p drones:=[...]`).
+- **The console:** top bar: mission phase, mission time, fleet online, search area, people found, served,
+  separation now (or the closest so far), and the START / ABORT / RECALL buttons (each asks to confirm).
+  Red/yellow alert strip under it: separation below `min_separation_m`, link lost, low battery, a drone's
+  mission failed, GCS not reachable. Left: mission progress (search lines, deliveries, kits) and the fleet,
+  one card per drone (state, link, height, battery, kits, search progress); click a card to select it.
+  Centre: **Map** (areas in each drone's colour, tracks, launch-pad zone, people, the person each drone is
+  serving, a red line between two drones that are too close; scroll = zoom, drag = pan, click a drone =
+  select, double-click / ⤢ = fit) or **Video wall** (every drone's camera, refreshed as snapshots so many
+  drones do not exhaust the browser's connections). Below: Events and a People table. Right: the selected
+  drone's **live camera**, telemetry (mode, motors, height / layer, heading, battery, kits, served, person
+  being served, search lines, link) and that drone's own events.
 - **Command:** `ros2 launch rs_bringup gcs.launch.py` (port from `config/sim.yaml` `gcs_web`, 8780), then open
   **http://127.0.0.1:8780/**. Or `ros2 run rs_gcs gcs --ros-args -p web_port:=8780 -p use_sim_time:=true`.
   Without `web_port` there is no page; give the area with `-p area_file:=<area.kml>` and use
   `ros2 run rs_gcs operator start|abort|recall`.
-- **Using the page:** *Load map (KML)* (or drag the file onto the map; refused if the outline crosses itself or
-  is outside `coordination.area_limits_ha`) -> *START* (needs a map and both drones reporting) -> *ABORT*
-  (drones hold, release nothing) / *RECALL* (drones fly home and land). The map is only changeable before START.
+- **Using the page:** *Load map…* (or drag the file onto the map; refused if the outline crosses itself or
+  is outside `coordination.area_limits_ha`) -> *START* (needs a map and every drone reporting a position) ->
+  *ABORT* (drones hold, release nothing) / *RECALL* (drones fly home and land, one at a time). The map is only
+  changeable before START.
+- **Keeping apart (step 6):** layers `search_altitude_stagger_m` (15 m) apart; one drone at a time on the
+  launch pad (take-off, landing, reload), the others outside `pad_zone_radius_m` (20 m) or on the ground; no
+  two drones serving people within 20 m of each other; the 3-D distance is monitored and a breach logged.
+  `coordination.max_altitude_m` (TO CONFIRM; null = off) refuses a fleet whose top layer is too high.
 - **Safety:** the page listens on 127.0.0.1 only and has no login; it checks the Host header and refuses POSTs that
   do not carry `X-Requested-With: gcs-web` or come from another origin, so another web page cannot press its
   buttons. Do not change `gcs_web.host` to `0.0.0.0` unless the network is yours alone.
 - **Video:** in flight it is the HM30 link; in the sim it is the camera topic, shrunk to `video_width_px` at
   `video_fps` and sent as Motion JPEG. The coordinator never uses pictures: only radio-sized messages.
   The page shows no ground truth (the sim dashboard does).
+
+#### `tools/gcs_demo.py` — the GCS console with a pretend fleet (no simulator)
+- **Purpose:** try the real console and the real coordinator with any number of drones, for operator
+  practice and screenshots. The pretend drones are straight-line toys (take off one at a time, search two
+  laps of their piece, find people within 30 m, deliver, land): **not** a flight test.
+- **Command:** `python tools/gcs_demo.py --drones 4` then open **http://127.0.0.1:8781/**.
+  `--auto` loads a demo area and presses START; `--speed 4` pretend seconds per second;
+  `--screenshot out.png --at 120` saves the page at pretend time 120 s and exits.
 
 #### `rs_drone takeoff_land` — Phase 1 test node (real-drone code)
 Arm, take off, hover, land, N times. Every number is a parameter (no defaults on purpose):

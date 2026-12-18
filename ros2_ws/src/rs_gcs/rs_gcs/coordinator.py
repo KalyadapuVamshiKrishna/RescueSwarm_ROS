@@ -15,8 +15,20 @@ Life of a mission:
              (allocate.py), including people the other drone found; the lists are recomputed
              every step, so work moves to whichever drone can do it soonest.
     recalled the mission is over (everyone served or given up, or the operator said RECALL):
-             both drones fly home and land.
-    aborted  ABORT: both drones hold position and release nothing until a RECALL.
+             every drone flies home and lands (one at a time over the pad).
+    aborted  ABORT: every drone holds position and release nothing until a RECALL.
+
+Keeping the drones apart (step 6), on top of the staggered altitudes:
+    launch pad  all drones share one take-off/landing spot. A drone asks for it
+                (pad_request) and the GCS clears one drone at a time (pad_clear), only
+                when the other is on the ground or outside coordination.pad_zone_radius_m.
+                The clearance ends when the drone has left the zone (after take-off) or
+                is on the ground again (after landing). So take-offs, landings and
+                reloads are one at a time.
+    deliveries  a person is not handed to a drone while the other drone is serving
+                someone (or hovering) within pad_zone_radius_m of that person.
+    monitor     the 3-D distance between the drones while both are airborne is checked
+                every step; a breach is logged and the smallest distance is kept.
 
 A failed delivery (no visual lock) is tried again, preferably by the other drone, up to
 coordination.delivery_max_attempts times.
@@ -50,6 +62,8 @@ class DroneInfo:
     current_target: int = -1
     armed: bool = False
     last_seen: float = None
+    height: float = None        # above the launch spot, metres
+    pad_request: bool = False
 
 
 @dataclass
@@ -61,9 +75,10 @@ class Assignment:
     area: list                  # [(x, y)], empty = no search
     alt_m: float
     deliveries: list            # [(gid, (x, y), size_m)]
+    pad_clear: bool = False
 
     def signature(self):
-        return (self.command, tuple((round(x, 1), round(y, 1)) for x, y in self.area), round(self.alt_m, 1),
+        return (self.command, self.pad_clear, tuple((round(x, 1), round(y, 1)) for x, y in self.area), round(self.alt_m, 1),
                 tuple((g, round(p[0], 1), round(p[1], 1), round(s, 2)) for g, p, s in self.deliveries))
 
 
@@ -76,13 +91,17 @@ class Coordinator:
         self.max_attempts = int(co["delivery_max_attempts"])
         self.base_alt = float(mission["search"]["altitude_m"])
         self.drones = list(drones)
-        if len(self.drones) not in (1, 2):
-            raise ValueError("the coordinator is defined for 1 or 2 drones")
+        if not self.drones or len(set(self.drones)) != len(self.drones):
+            raise ValueError("the coordinator needs one or more drones, each named once")
         self.area = np.asarray(area_xy, float) if area_xy is not None else None
         self.info = {n: DroneInfo() for n in self.drones}
         self.book = TargetBook(float(mission["search"]["dedupe_radius_m"]))
         self.tstate = {}            # gid -> {"status", "attempts", "failed_by", "served_by"}
         self.alt = {n: self.base_alt + i * self.stagger for i, n in enumerate(self.drones)}
+        top = co.get("max_altitude_m")
+        if top is not None and max(self.alt.values()) > float(top):
+            raise ValueError(f"{len(self.drones)} drones need search layers up to {max(self.alt.values()):.0f} m, "
+                             f"above coordination.max_altitude_m {top} m")
         self.areas = None           # {drone: polygon} once planned
         self.phase = "idle"
         self.alloc = {n: [] for n in self.drones}
@@ -92,6 +111,13 @@ class Coordinator:
         self.events = []            # (time, text)
         self._now = 0.0
         self.costs = {n: Costs.from_config(mission, drone_cfg, self.alt[n]) for n in self.drones}
+        self.min_sep = float(co["min_separation_m"])
+        self.pad_r = float(co["pad_zone_radius_m"])
+        self.airborne = float(co["airborne_above_m"])
+        self.pad_grant = None       # drone cleared to use the launch pad
+        self._pad_used = False      # the cleared drone has been seen flying inside the zone
+        self.sep_min = None         # (distance, time) smallest while both airborne
+        self._breach = False
 
     # --- inputs ---------------------------------------------------------------
     def set_area(self, area_xy):
@@ -109,9 +135,11 @@ class Coordinator:
     def log(self, text):
         self.events.append((round(self._now, 1), text))
 
-    def on_status(self, name, xy, task, kits_left, search_done, current_target, armed, now):
+    def on_status(self, name, xy, task, kits_left, search_done, current_target, armed, now,
+                  height=None, pad_request=False):
         self._now = now
         d = self.info[name]
+        d.height, d.pad_request = height, bool(pad_request)
         if xy is not None:
             d.xy = np.asarray(xy, float)
             if d.home_xy is None and not armed:
@@ -130,7 +158,7 @@ class Coordinator:
 
     def _merge_state(self, dropped, survivor):
         a, b = self.tstate.pop(dropped, None), self.tstate.get(survivor)
-        self.log(f"person {dropped} is person {survivor} (seen by both drones)")
+        self.log(f"person {dropped} is person {survivor} (seen by two drones)")
         if a is None or b is None:
             if a is not None:
                 self.tstate[survivor] = a
@@ -177,11 +205,11 @@ class Coordinator:
         if len(self.drones) == 1:
             self.areas = {self.drones[0]: self.area}
             return
-        pa, pb, info = split.split_two(self.area)
+        pieces, cuts = split.split_n(self.area, len(self.drones))
         spots = [self.info[n].home_xy if self.info[n].home_xy is not None else self.info[n].xy for n in self.drones]
-        mine = split.assign_pieces([pa, pb], spots)
+        mine = split.assign_pieces(pieces, spots)
         self.areas = dict(zip(self.drones, mine))
-        self.log(f"area split at {info['cut_angle_deg']} deg: "
+        self.log(f"area split into {len(pieces)} (cuts at {', '.join(str(c) for c in cuts)} deg): "
                  + ", ".join(f"{n} {split.area(p) / 10000:.3f} ha at {self.alt[n]:.0f} m" for n, p in self.areas.items()))
 
     def _ready(self, name):
@@ -199,7 +227,85 @@ class Coordinator:
         forbidden = {g: self.tstate[g]["failed_by"] for g in open_ids if self.tstate[g]["failed_by"]}
         costs = self.costs[self.drones[0]]
         alloc = allocate(ready, targets, costs, forbidden)
-        self.alloc = {n: alloc.get(n, []) for n in self.drones}
+        self.alloc = {n: [g for g in alloc.get(n, []) if g == self.info[n].current_target or not self._too_close(n, g)]
+                      for n in self.drones}
+
+    def _too_close(self, name, gid):
+        """Serving gid now would bring `name` near the other drone: it is serving someone,
+        or hovering, within pad_zone_radius_m of that person."""
+        t = self.book.get(gid).xy
+        for o in self.drones:
+            if o == name:
+                continue
+            d = self.info[o]
+            ct = d.current_target
+            if ct >= 0 and ct != gid and self.book.get(ct) is not None and np.linalg.norm(self.book.get(ct).xy - t) < self.pad_r:
+                return True
+            if d.armed and d.xy is not None and d.task in ("standby", "aborted") and np.linalg.norm(d.xy - t) < self.pad_r:
+                return True
+        return False
+
+    # --- keeping apart ----------------------------------------------------------
+    def pad_xy(self):
+        homes = [self.info[n].home_xy for n in self.drones if self.info[n].home_xy is not None]
+        return np.mean(homes, axis=0) if homes else None
+
+    def _in_zone(self, name, pad):
+        d = self.info[name]
+        return d.armed and d.xy is not None and np.linalg.norm(d.xy - pad) < self.pad_r
+
+    def _update_pad(self):
+        pad = self.pad_xy()
+        if pad is None:
+            return
+        g = self.pad_grant
+        if g is not None:
+            d = self.info[g]
+            if self._in_zone(g, pad):
+                self._pad_used = True
+            elif self._pad_used:                 # left after take-off, or landed (disarmed)
+                self.log(f"launch pad free ({g} {'landed' if not d.armed else 'is clear'})")
+                self.pad_grant, self._pad_used = None, False
+        if self.pad_grant is None:
+            want = sorted((n for n in self.drones if self.info[n].pad_request),
+                          key=lambda n: (not self.info[n].armed, self.drones.index(n)))   # landing first
+            for n in want:
+                others = [o for o in self.drones if o != n and self._in_zone(o, pad)]
+                if not others or self._in_zone(n, pad):
+                    self.pad_grant, self._pad_used = n, False
+                    self.log(f"launch pad cleared for {n} ({'landing' if self.info[n].armed else 'take-off'})")
+                    break
+
+    def closest_pair(self):
+        """(distance, drone, drone) for the closest two airborne drones now (3-D; flat
+        ground: heights are above one launch pad), or None if fewer than two are airborne."""
+        up = [(n, self.info[n]) for n in self.drones
+              if self.info[n].xy is not None and self.info[n].height is not None and self.info[n].height > self.airborne]
+        best = None
+        for i in range(len(up)):
+            for j in range(i + 1, len(up)):
+                (na, a), (nb, b) = up[i], up[j]
+                dist = float(np.linalg.norm(np.r_[a.xy - b.xy, a.height - b.height]))
+                if best is None or dist < best[0]:
+                    best = (dist, na, nb)
+        return best
+
+    def separation_now(self):
+        """Distance between the closest two airborne drones now, else None."""
+        p = self.closest_pair()
+        return None if p is None else p[0]
+
+    def _monitor(self, now):
+        p = self.closest_pair()
+        if p is None:
+            self._breach = False
+            return
+        dist, na, nb = p
+        if self.sep_min is None or dist < self.sep_min[0]:
+            self.sep_min = (round(dist, 2), round(now, 1))
+        if dist < self.min_sep and not self._breach:
+            self.log(f"SEPARATION: {na} and {nb} {dist:.1f} m apart (minimum {self.min_sep:.0f} m)")
+        self._breach = dist < self.min_sep
 
     def _check_complete(self, now):
         quiet = (all(self.info[n].search_done for n in self.drones)
@@ -212,22 +318,25 @@ class Coordinator:
         if now - self.quiet_since >= QUIET_S:
             served = sum(t["status"] == "served" for t in self.tstate.values())
             self.phase = "recalled"
-            self.log(f"mission complete: {served} of {len(self.tstate)} people served; recalling both drones")
+            self.log(f"mission complete: {served} of {len(self.tstate)} people served; recalling all drones")
 
     # --- outputs --------------------------------------------------------------
     def _assignment(self, name):
+        pad = self.pad_grant == name
         if self.phase == "aborted":
-            return Assignment(name, 0, COMMAND_ABORT, [], self.alt[name], [])
+            return Assignment(name, 0, COMMAND_ABORT, [], self.alt[name], [], pad)
         if self.phase == "recalled":
-            return Assignment(name, 0, COMMAND_RECALL, [], self.alt[name], [])
+            return Assignment(name, 0, COMMAND_RECALL, [], self.alt[name], [], pad)
         area = [tuple(p) for p in self.areas[name]] if self.areas else []
         deliv = [(g, tuple(self.book.get(g).xy), self.book.get(g).size_m) for g in self.alloc[name]]
-        return Assignment(name, 0, COMMAND_NONE, area, self.alt[name], deliv)
+        return Assignment(name, 0, COMMAND_NONE, area, self.alt[name], deliv, pad)
 
     def step(self, now):
         """Recompute and return the Assignments to publish now (new or changed ones at once,
         unchanged ones every resend_s)."""
         self._now = now
+        self._monitor(now)
+        self._update_pad()
         if self.phase == "idle":
             return []
         if self.phase == "running" and self.area is None:
@@ -265,4 +374,6 @@ class Coordinator:
                 "people": {g: {"xy": self.book.get(g).xy.round(2).tolist(), "size_m": round(self.book.get(g).size_m, 2),
                                **{k: (sorted(v) if isinstance(v, set) else v) for k, v in t.items()}}
                            for g, t in self.tstate.items()},
-                "alloc": self.alloc, "events": self.events}
+                "alloc": self.alloc, "events": self.events,
+                "min_separation_m": None if self.sep_min is None else self.sep_min[0],
+                "min_separation_at_s": None if self.sep_min is None else self.sep_min[1]}

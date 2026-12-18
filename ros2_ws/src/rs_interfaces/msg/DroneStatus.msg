@@ -21,3 +21,4 @@ bool search_done          # the drone finished (or has no) search area
 int32 current_target      # GCS id of the delivery in progress, -1 = none
 float32 heading_deg       # compass heading of the nose: 0 = north, 90 = east (NaN when unknown)
 float32 battery_v         # pack voltage, volts (NaN when unknown)
+bool pad_request          # wants to take off from / land at the launch pad (waits for Assignment.pad_clear)

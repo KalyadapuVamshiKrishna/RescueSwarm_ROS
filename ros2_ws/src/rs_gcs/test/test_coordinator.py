@@ -229,3 +229,25 @@ def test_operator_commands_say_whether_they_were_accepted():
     assert c.on_operator("recall", 1.0) is True
     assert c.on_operator("start", 2.0) is False                # too late
     assert c.on_operator("abort", 3.0) is False
+
+
+def test_four_drones_get_four_equal_areas_on_four_layers():
+    homes = {"drone1": (-30, 0), "drone2": (-30, 4), "drone3": (-26, 0), "drone4": (-26, 4)}
+    c = Coordinator(MISSION, DRONE, list(homes), AREA)
+    for n, h in homes.items():
+        c.on_status(n, h, "standby", 6, False, -1, False, 0.0)
+    c.on_operator("start", 0.0)
+    out = by_drone(c.step(0.0))
+    assert set(out) == set(homes)
+    for a in out.values():
+        assert split.area(a.area) == pytest.approx(split.area(AREA) / 4, rel=1e-3)
+    alts = sorted(a.alt_m for a in out.values())
+    stag = MISSION["coordination"]["search_altitude_stagger_m"]
+    assert alts == [MISSION["search"]["altitude_m"] + i * stag for i in range(4)]
+
+
+def test_a_fleet_above_the_altitude_ceiling_is_refused():
+    m = {**MISSION, "coordination": {**MISSION["coordination"], "max_altitude_m": 70}}
+    Coordinator(m, DRONE, ["drone1", "drone2"], AREA)                 # 50 / 65 m: fine
+    with pytest.raises(ValueError):
+        Coordinator(m, DRONE, ["drone1", "drone2", "drone3"], AREA)    # 80 m: too high

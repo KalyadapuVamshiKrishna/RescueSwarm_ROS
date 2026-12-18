@@ -21,3 +21,8 @@ float32 search_alt_m
 # Deliveries: people to serve, in this drone's service order of preference
 # (the drone picks the nearest one first). Empty = none (yet).
 DeliveryTarget[] deliveries
+
+# Launch pad (Phase 6 step 6): both drones share one take-off/landing spot, so only one
+# may climb out of it or come down into it at a time. True = this drone may take off or
+# land now; a drone asks with DroneStatus.pad_request and waits for this.
+bool pad_clear

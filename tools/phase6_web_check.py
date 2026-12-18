@@ -180,7 +180,7 @@ def main():
         # recall
         code, _ = http(base, "/api/cmd", json.dumps({"cmd": "recall"}).encode(), HDR)
         check("RECALL is accepted", code == 200)
-        end = time.time() + 300
+        end = time.time() + 600                     # they land one at a time over the shared pad
         while time.time() < end and not all(state()["drones"][d]["task"] == "done" for d in drones):
             time.sleep(3)
         s = state()

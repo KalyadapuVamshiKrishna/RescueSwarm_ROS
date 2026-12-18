@@ -159,11 +159,24 @@ coordination:
   # Minimum distance between the two drones at any time. To confirm for the real
   # aircraft; checked from both drones' positions (Phase 6 step 6).
   min_separation_m: 10
-  # While searching, drone N flies this much higher than drone N-1 (drone2 at
-  # 50 + 10 = 60 m). Equal to min_separation_m, so the vertical gap alone keeps them
-  # apart during the search whatever the lines do. Deliveries share the drop height:
-  # there the distance monitor must keep them apart instead.
-  search_altitude_stagger_m: 10
+  # While searching and flying between people, drone N flies this much higher than
+  # drone N-1 (drone2 at 50 + 15 = 65 m), so when their paths cross the vertical gap
+  # alone keeps them apart. Was 10 (= min_separation_m): then a crossing is exactly at
+  # the limit and any altitude error breaks it. 15 = 10 + 5 m for altitude-hold error
+  # and climb overshoot. Accepted: Vamshi 2026-12-17.
+  search_altitude_stagger_m: 15
+  # Launch-pad zone: a drone may take off or land only when the other drone is on the
+  # ground or at least this far (horizontally) from the pad. Proposed: 2 x
+  # min_separation_m (accepted: Vamshi 2026-12-17), so the waiting drone is clear of the one climbing or descending.
+  # The same distance keeps two drones from serving people this close at the same time.
+  pad_zone_radius_m: 20
+  # A drone counts as airborne (for the separation monitor) above this height. Same as
+  # config/tests/phase6.yaml airborne_above_m (proposed).
+  airborne_above_m: 2.0
+  # Highest search layer allowed (metres above the launch spot). Each extra drone flies
+  # search_altitude_stagger_m higher (4 drones: 50 / 65 / 80 / 95 m), so the GCS refuses a
+  # fleet whose top layer is above this. TO CONFIRM: the legal / rules ceiling. null = no check.
+  max_altitude_m: null
   # The GCS repeats an unchanged assignment this often, so a drone that missed one
   # still gets it (the radio link is not reliable).
   resend_s: 5

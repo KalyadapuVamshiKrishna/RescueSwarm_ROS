@@ -95,7 +95,8 @@ recipes, tool reference, config, common problems).
   4. [x] rs_gcs: pure logic (`split.py`, `merge.py`, `allocate.py`, `coordinator.py`, 83 tests in the GCS package) + ROS node + two-drone launch (`sim_swarm.launch.py`). First two-drone run (`results/phase6/acceptance_20261217_011408/`): 10/10 served, max error 0.572 m, mission 583 s; only the separation check fails (2.51 m at takeoff), as expected before step 6
   4b. [x] GCS web page (`ros2 launch rs_bringup gcs.launch.py`, http://127.0.0.1:8780/): load KML, START / ABORT / RECALL, map, status, live video, events. Checked against a live sim: 21/21 (`results/phase6/webcheck_20261217_013301/`)
   5. [ ] Drone-loss handling
-  6. [ ] Separation monitor and staggered altitudes
+  6. [x] Keeping apart: one drone at a time on the launch pad, 15 m altitude layers, no two deliveries within 20 m, distance monitor. Two-drone run PASS 7/7, closest 37.5 m (was 2.51 m), 10/10 served, mission 720 s (`results/phase6/acceptance_20261218_080717/`)
+  6b. [x] GCS as a product: coordinator and console for N drones (N-way equal split, one layer per drone, altitude ceiling), new operator console (fleet list, map / video wall, selected-drone panel, alerts, people table); demo mode `tools/gcs_demo.py`
   7. [ ] Acceptance + learning note; stop for OK
 - **Goal:** two drones in one world; the GCS splits the area, merges detections, shares out deliveries, handles reloads and a lost drone; start / abort / recall.
 - **Learning note:** not written yet.

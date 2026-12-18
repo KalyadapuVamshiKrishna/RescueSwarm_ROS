@@ -188,6 +188,8 @@ class Mission(Node):
         self.cmd_seen = 0            # the command already acted on
         self.assigned = {}           # GCS id -> AssignedTarget
         self.served_ids = set()
+        self.pad_request = False     # asking the GCS for the launch pad (two-drone mode)
+        self.current_gid = None      # GCS id of the delivery in progress (whole delivery, not only the hover)
         self.t_search_done = None
         self.search_done = False
 
@@ -378,8 +380,8 @@ class Mission(Node):
             m.height_agl_m = float("nan")
         m.search_done = self.search_done
         m.heading_deg, m.battery_v = float(self.heading_deg), float(self.battery_v)
-        cur = self.target_setpoint
-        m.current_target = int(cur.id) if (self.gcs and cur is not None) else -1
+        m.pad_request = bool(self.gcs and self.pad_request)
+        m.current_target = int(self.current_gid) if (self.gcs and self.current_gid is not None) else -1
         self.status_pub.publish(m)
 
     def publish_targets(self):
@@ -426,7 +428,20 @@ class Mission(Node):
         self.note(f"plan: {len(self.lines)} lines, spacing {self.spacing:.1f} m, swath {self.swath_w:.1f} x "
                   f"{self.swath_l:.1f} m, search path {self.path_m:.0f} m incl. transit")
 
+    def wait_pad(self, why):
+        """Two-drone mode: ask the GCS for the shared launch pad and wait (holding position
+        if airborne) until it clears this drone. ABORT / RECALL still interrupt."""
+        if not self.gcs:
+            return
+        self.pad_request = True
+        if self.state.armed:
+            self.setpoint(self.pos[:2], self.pos[2])
+        if not (self.assignment is not None and self.assignment.pad_clear):
+            self.set_task("standby", why)
+            self.wait_until(lambda: self.assignment is not None and self.assignment.pad_clear, 3600, why)
+
     def takeoff(self):
+        self.wait_pad("waiting for the GCS to clear the launch pad")
         self.set_task("takeoff", f"to {self.alt:.0f} m")
         end = self.now() + 120
         while not self.state.armed:
@@ -446,6 +461,7 @@ class Mission(Node):
             raise MissionFailed("takeoff refused")
         z = self.ground_z() + self.alt
         self.wait_until(lambda: self.pos[2] >= z - 1.0, 120, f"search altitude {self.alt:.0f} m")
+        self.pad_request = False
         self.sp = None
 
     def search(self):
@@ -481,6 +497,7 @@ class Mission(Node):
         gz = self.ground_z()
         za, zd = gz + self.alt, gz + float(self.drop_h)
         label = f"target {tg.id} at ({tg.xy[0]:.1f}, {tg.xy[1]:.1f}), {len(tg.frames)} frames"
+        self.current_gid = tg.id       # the GCS must not hand this person to anyone else from now on
         self.set_task("deliver", label)
         # Lying person (long on the ground): aim at the torso. Anyone else: drop
         # beside them, on the side we come from (no extra flying). Vamshi 2026-12-06.
@@ -509,6 +526,7 @@ class Mission(Node):
                 self.report_delivery(tg, DeliveryReport.STATE_SERVED, err)
         finally:
             self.target_setpoint = None
+            self.current_gid = None
             # After an ABORT or RECALL the drone must not climb back to search altitude:
             # the handler in run() decides what happens next.
             if not issubclass(sys.exc_info()[0] or type(None), Interrupted):
@@ -622,11 +640,13 @@ class Mission(Node):
             self.go_home_and_land("recalled")
 
     def go_home_and_land(self, why):
+        self.wait_pad("waiting for the launch pad to be clear")
         self.set_task("return", why)
         za = self.ground_z() + self.alt
         self.fly_to(self.home[:2], za, self.search_arrive, self.leg_timeout(self.home[:2], za), "above home")
         self.set_mode("LAND")
         self.wait_until(lambda: not self.state.armed, 180, "landing and disarm")
+        self.pad_request = False
         self.sp = None
         self.note("landed")
 

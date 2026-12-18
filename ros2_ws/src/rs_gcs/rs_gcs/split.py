@@ -1,4 +1,4 @@
-"""Split the search area between two drones (pure maths, no ROS).
+"""Split the search area between the drones (pure maths, no ROS).
 
 Local metres (x east, y north). The area is cut by one straight line into two
 pieces of EQUAL AREA (proposed: Vamshi 2026-12-17 "use your suggestions"; both
@@ -11,9 +11,14 @@ L-shape cut the wrong way would give a piece in two parts; a drone flies one
 polygon). Among usable directions the one with the smallest total perimeter
 wins: that gives compact pieces (short lines, little transit).
 
+More than two drones (split_n): cut off floor(k/2)/k of the area by the same rule
+(any direction, 5-degree steps), then split each side again until there are k
+equal pieces.
+
 Which drone gets which piece: the assignment with the shortest total distance
 from each drone's launch spot to its piece's centre.
 """
+import itertools
 import math
 
 import numpy as np
@@ -64,12 +69,12 @@ def crossings(poly, n, c):
     return int(np.sum((d > 0) != (np.roll(d, -1) > 0)))
 
 
-def equal_area_cut(poly, n, tol=1e-6):
-    """Offset c with area(n.p >= c) = area / 2 (bisection; the area is monotone in c)."""
+def equal_area_cut(poly, n, tol=1e-6, frac=0.5):
+    """Offset c with area(n.p >= c) = frac x area (bisection; the area is monotone in c)."""
     p = np.asarray(poly, float)
     proj = p @ n
     lo, hi = float(proj.min()), float(proj.max())
-    half = area(p) / 2
+    half = area(p) * frac
     mid = (lo + hi) / 2
     for _ in range(100):
         mid = (lo + hi) / 2
@@ -83,15 +88,15 @@ def equal_area_cut(poly, n, tol=1e-6):
     return mid
 
 
-def split_two(poly, step_deg=5):
-    """-> (piece_a, piece_b, info). piece_a has n.p >= c, piece_b the rest.
-    Raises ValueError if no direction gives two connected pieces."""
+def split_two(poly, step_deg=5, frac=0.5):
+    """-> (piece_a, piece_b, info). piece_a has n.p >= c and frac of the area, piece_b the
+    rest. Raises ValueError if no direction gives two connected pieces."""
     poly = np.asarray(poly, float)
     best = None
-    for a_deg in range(0, 180, step_deg):
+    for a_deg in range(0, 360 if frac != 0.5 else 180, step_deg):
         a = math.radians(a_deg)
         n = np.array([math.cos(a), math.sin(a)])
-        c = equal_area_cut(poly, n)
+        c = equal_area_cut(poly, n, frac=frac)
         if crossings(poly, n, c) != 2:
             continue
         pa, pb = clip_halfplane(poly, n, c, True), clip_halfplane(poly, n, c, False)
@@ -105,12 +110,33 @@ def split_two(poly, step_deg=5):
     return best[1], best[2], best[3]
 
 
+def split_n(poly, k, step_deg=5):
+    """Cut the area into k connected pieces of equal area: cut off floor(k/2)/k of it with
+    one straight line (shortest total boundary, as split_two), then split each side again.
+    -> (pieces, cut angles in degrees). Raises ValueError if some step has no connected cut."""
+    poly = np.asarray(poly, float)
+    if k <= 1:
+        return [poly], []
+    k1 = k // 2
+    pa, pb, info = split_two(poly, step_deg, frac=k1 / k)
+    a, ca = split_n(pa, k1, step_deg)
+    b, cb = split_n(pb, k - k1, step_deg)
+    return a + b, [info["cut_angle_deg"]] + ca + cb
+
+
 def assign_pieces(pieces, drone_xy):
-    """pieces: two polygons; drone_xy: two launch spots [(x, y), (x, y)] for drone 1, drone 2.
-    Returns [piece for drone 1, piece for drone 2], minimising the total distance
-    from each drone to the centre of its piece."""
+    """pieces: k polygons; drone_xy: the k drones' launch spots, in drone order.
+    Returns the piece for each drone, minimising the total distance from each drone to the
+    centre of its piece (every order tried up to 7 drones, nearest-free-piece beyond)."""
     cs = [centroid(p) for p in pieces]
-    d = lambda i, j: float(np.linalg.norm(np.asarray(drone_xy[i], float) - cs[j]))   # noqa: E731
-    straight = d(0, 0) + d(1, 1)
-    crossed = d(0, 1) + d(1, 0)
-    return [pieces[0], pieces[1]] if straight <= crossed else [pieces[1], pieces[0]]
+    k = len(pieces)
+    d = np.array([[float(np.linalg.norm(np.asarray(drone_xy[i], float) - cs[j])) for j in range(k)] for i in range(k)])
+    if k <= 7:
+        best = min(itertools.permutations(range(k)), key=lambda perm: (sum(d[i, perm[i]] for i in range(k)), perm))
+    else:
+        free, best = set(range(k)), []
+        for i in range(k):
+            j = min(free, key=lambda j: d[i, j])
+            free.discard(j)
+            best.append(j)
+    return [pieces[j] for j in best]
