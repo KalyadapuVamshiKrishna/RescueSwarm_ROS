@@ -29,6 +29,11 @@ Keeping the drones apart (step 6), on top of the staggered altitudes:
                 someone (or hovering) within pad_zone_radius_m of that person.
     monitor     the 3-D distance between the drones while both are airborne is checked
                 every step; a breach is logged and the smallest distance is kept.
+    autopilot   a drone flying under the autopilot's own control (failsafe RTL or LAND, or
+                the pilot: task "override") lands without asking for the pad, and a drone
+                out of contact (no status for coordination.status_timeout_s) may be doing
+                the same. While either is airborne the pad is cleared for nobody else
+                (docs/SAFETY.md).
 
 A failed delivery (no visual lock) is tried again, preferably by the other drone, up to
 coordination.delivery_max_attempts times.
@@ -49,7 +54,9 @@ COMMAND_NONE, COMMAND_ABORT, COMMAND_RECALL = 0, 1, 2
 # the mission is declared complete: longer than the drones' 2 s target-report period, so a
 # person confirmed in a drone's last seconds is not missed.
 QUIET_S = 3.0
-ACTIVE_TASKS_OFF = ("failed", "done", "aborted")
+ACTIVE_TASKS_OFF = ("failed", "done", "aborted", "override", "gcs lost")
+# Flight modes in which the autopilot, not rs_drone, flies the drone home or down.
+AUTOPILOT_MODES = ("RTL", "SMART_RTL", "LAND", "BRAKE")
 
 
 @dataclass
@@ -64,6 +71,8 @@ class DroneInfo:
     last_seen: float = None
     height: float = None        # above the launch spot, metres
     pad_request: bool = False
+    mode: str = ""
+    online: bool = False        # status heard within status_timeout_s
 
 
 @dataclass
@@ -118,6 +127,8 @@ class Coordinator:
         self._pad_used = False      # the cleared drone has been seen flying inside the zone
         self.sep_min = None         # (distance, time) smallest while both airborne
         self._breach = False
+        self.status_timeout = float(co["status_timeout_s"])
+        self._pad_held_by = None    # drones currently blocking every pad clearance (logged on change)
 
     # --- inputs ---------------------------------------------------------------
     def set_area(self, area_xy):
@@ -136,10 +147,15 @@ class Coordinator:
         self.events.append((round(self._now, 1), text))
 
     def on_status(self, name, xy, task, kits_left, search_done, current_target, armed, now,
-                  height=None, pad_request=False):
+                  height=None, pad_request=False, mode=""):
         self._now = now
         d = self.info[name]
-        d.height, d.pad_request = height, bool(pad_request)
+        if task == "override" and d.task != "override":
+            self.log(f"{name}: the autopilot has control ({mode or '?'}, failsafe or pilot); "
+                     "the GCS keeps the launch pad clear for it")
+        if task == "gcs lost" and d.task != "gcs lost":
+            self.log(f"{name}: lost the GCS link for a while and held at its layer")
+        d.height, d.pad_request, d.mode = height, bool(pad_request), mode or ""
         if xy is not None:
             d.xy = np.asarray(xy, float)
             if d.home_xy is None and not armed:
@@ -184,7 +200,6 @@ class Coordinator:
                      f"{'given up' if ts['status'] == 'abandoned' else 'will be retried'}")
 
     def on_operator(self, cmd, now):
-        self._now = now
         if cmd == "start" and self.phase == "idle":
             self.phase = "running"
             self.log("operator: START")
@@ -254,10 +269,39 @@ class Coordinator:
         d = self.info[name]
         return d.armed and d.xy is not None and np.linalg.norm(d.xy - pad) < self.pad_r
 
+    def _autopilot_has(self, name):
+        """Flying under the autopilot's own control (it lands without asking for the pad)."""
+        d = self.info[name]
+        return d.armed and (d.task == "override" or (d.mode in AUTOPILOT_MODES and self.pad_grant != name))
+
+    def _pad_blockers(self):
+        """Drones that may come down on the pad without asking: under autopilot control, or
+        out of contact while last seen in the air."""
+        return [n for n in self.drones if self._autopilot_has(n) or (self.info[n].armed and not self.info[n].online)]
+
+    def _update_links(self, now):
+        for n in self.drones:
+            d = self.info[n]
+            online = d.last_seen is not None and now - d.last_seen < self.status_timeout
+            if d.last_seen is not None and online != d.online:
+                self.log(f"{n}: {'link back' if online else f'link lost (no status for {self.status_timeout:.0f} s)'}")
+            d.online = online
+
     def _update_pad(self):
         pad = self.pad_xy()
         if pad is None:
             return
+        held = self._pad_blockers()
+        if held != self._pad_held_by:
+            if held:
+                self.log(f"launch pad held for {', '.join(held)} (autopilot control or out of contact): "
+                         "no take-off or landing clearance for anyone else")
+            elif self._pad_held_by:
+                self.log("launch pad no longer held")
+            self._pad_held_by = held
+        if held and self.pad_grant is not None and self.pad_grant not in held and not self._pad_used:
+            self.log(f"launch pad clearance for {self.pad_grant} withdrawn (not used yet; pad held)")
+            self.pad_grant = None
         g = self.pad_grant
         if g is not None:
             d = self.info[g]
@@ -267,9 +311,9 @@ class Coordinator:
                 self.log(f"launch pad free ({g} {'landed' if not d.armed else 'is clear'})")
                 self.pad_grant, self._pad_used = None, False
         if self.pad_grant is None:
-            want = sorted((n for n in self.drones if self.info[n].pad_request),
+            want = sorted((n for n in self.drones if self.info[n].pad_request and n not in held),
                           key=lambda n: (not self.info[n].armed, self.drones.index(n)))   # landing first
-            for n in want:
+            for n in want if not held else []:
                 others = [o for o in self.drones if o != n and self._in_zone(o, pad)]
                 if not others or self._in_zone(n, pad):
                     self.pad_grant, self._pad_used = n, False
@@ -335,6 +379,7 @@ class Coordinator:
         """Recompute and return the Assignments to publish now (new or changed ones at once,
         unchanged ones every resend_s)."""
         self._now = now
+        self._update_links(now)
         self._monitor(now)
         self._update_pad()
         if self.phase == "idle":

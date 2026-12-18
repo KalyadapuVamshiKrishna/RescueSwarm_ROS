@@ -251,3 +251,4 @@ def test_a_fleet_above_the_altitude_ceiling_is_refused():
     Coordinator(m, DRONE, ["drone1", "drone2"], AREA)                 # 50 / 65 m: fine
     with pytest.raises(ValueError):
         Coordinator(m, DRONE, ["drone1", "drone2", "drone3"], AREA)    # 80 m: too high
+

@@ -102,7 +102,8 @@ def start(drone, out: Path, gui: bool = False, scenario: Path = None):
       air, simparm, _ = gen[dn]
       tag = "" if len(drones) == 1 else f"_{dn}"
       (out / f"sitl{tag}").mkdir(exist_ok=True)
-      defaults = ",".join(str(p) for p in (ap / "Tools/autotest/default_params/copter.parm", air, simparm))
+      own = air.parent / f"rs_{dn}.parm"           # per-aircraft safety params (RTL height = its layer)
+      defaults = ",".join(str(p) for p in (ap / "Tools/autotest/default_params/copter.parm", air, own, simparm))
       launch(f"sitl{tag}", [str(ap / "build/sitl/bin/arducopter"), "--model", "JSON", "--speedup", "1", "--slave", "0",
                     "--defaults", defaults, "--sysid", str(d["sysid"]), "--sim-address=127.0.0.1",
                     # SITL's default SERIAL0 is "tcp:0:wait": it blocks at boot until a

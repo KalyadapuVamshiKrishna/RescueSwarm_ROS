@@ -62,8 +62,10 @@ def test_the_pad_is_freed_after_landing_and_goes_to_the_next():
     st(c, "drone2", 1, xy=(-100, 0), h=65, armed=True, pad=True, task="return")
     assert clear(c, 1)["drone1"]                                 # list order breaks the tie
     st(c, "drone1", 20, h=10, armed=True, pad=True, task="return")
+    st(c, "drone2", 20, xy=(-100, 0), h=65, armed=True, pad=True, task="return")
     assert not clear(c, 20)["drone2"]
     st(c, "drone1", 30, h=0, armed=False)                        # landed and disarmed
+    st(c, "drone2", 30, xy=(-100, 0), h=65, armed=True, pad=True, task="return")
     assert clear(c, 31)["drone2"]
 
 
@@ -103,3 +105,69 @@ def test_the_monitor_keeps_the_smallest_distance_and_logs_a_breach():
     assert sum("SEPARATION" in t for _, t in c.events) == 1      # once per breach
     st(c, "drone2", 4, h=1.0, armed=True)                        # on the ground: not airborne
     assert c.separation_now() is None
+
+
+def test_a_drone_under_autopilot_control_holds_the_pad():
+    """Battery failsafe RTL (task "override"): it lands without asking, so nobody else is
+    cleared for the pad until it is down."""
+    c = started()
+    st(c, "drone1", 1, xy=(150, 0), h=50, armed=True, task="override")
+    c.info["drone1"].mode = "RTL"
+    st(c, "drone2", 1, pad=True)                                  # on the ground, wants to take off
+    assert not clear(c, 1)["drone2"]
+    assert any("launch pad held for drone1" in t for _, t in c.events)
+    st(c, "drone1", 60, h=0, armed=False, task="override")        # landed
+    st(c, "drone2", 60, pad=True)
+    assert clear(c, 60)["drone2"]
+
+
+def test_rtl_mode_alone_holds_the_pad_unless_it_is_the_cleared_drone():
+    c = started()
+    c.on_status("drone1", (150, 0), "return", 6, True, -1, True, 1, height=50, mode="RTL")
+    st(c, "drone2", 1, pad=True)
+    assert not clear(c, 1)["drone2"]
+    c = started()                                                  # our own LAND after a clearance is fine
+    c.on_status("drone1", (150, 0), "return", 6, True, -1, True, 1, height=50, pad_request=True, mode="GUIDED")
+    assert clear(c, 1)["drone1"]
+    c.on_status("drone1", (0, 0), "return", 6, True, -1, True, 20, height=8, pad_request=True, mode="LAND")
+    st(c, "drone2", 20, pad=True)
+    assert c._pad_blockers() == [] and clear(c, 20)["drone1"]
+
+
+def test_a_drone_out_of_contact_in_the_air_holds_the_pad_until_it_is_back():
+    c = started()
+    st(c, "drone1", 1, xy=(150, 0), h=50, armed=True, task="search")
+    st(c, "drone2", 1, pad=True)
+    clear(c, 1)                                                    # drone2 cleared at once
+    c = started()
+    st(c, "drone1", 1, xy=(150, 0), h=50, armed=True, task="search")
+    st(c, "drone2", 1)
+    c.step(1)
+    st(c, "drone2", 1 + CO["status_timeout_s"] + 1, pad=True)      # drone1 silent since t=1
+    assert not clear(c, 1 + CO["status_timeout_s"] + 1)["drone2"]
+    assert any("drone1: link lost" in t for _, t in c.events)
+    t = 2 * CO["status_timeout_s"] + 5
+    st(c, "drone1", t, xy=(150, 0), h=50, armed=True, task="search")
+    st(c, "drone2", t, pad=True)
+    assert clear(c, t)["drone2"]
+    assert any("drone1: link back" in t for _, t in c.events)
+
+
+def test_an_unused_clearance_is_withdrawn_when_the_pad_becomes_held():
+    c = started()
+    st(c, "drone1", 1, xy=(150, 0), h=50, armed=True, task="search")
+    st(c, "drone2", 1, pad=True)
+    assert clear(c, 1)["drone2"]                                   # cleared, still on the ground
+    st(c, "drone1", 2, xy=(150, 0), h=50, armed=True, task="override")
+    st(c, "drone2", 2, pad=True)
+    assert not clear(c, 2)["drone2"]
+    assert any("withdrawn" in t for _, t in c.events)
+
+
+def test_a_drone_under_autopilot_control_gets_no_deliveries():
+    c = started()
+    st(c, "drone1", 1, xy=(100, 100), h=50, armed=True, task="override", done=True)
+    st(c, "drone2", 1, xy=(200, 200), h=65, armed=True, task="standby", done=True)
+    c.on_target("drone2", 0, (110, 110), 0.7, 10, 1)
+    c.step(2)
+    assert c.alloc["drone1"] == [] and len(c.alloc["drone2"]) == 1

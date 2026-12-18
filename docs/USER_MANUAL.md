@@ -447,8 +447,11 @@ All tools need `source env.sh` first and are run from `~/rescueswarm_sim`.
 #### `tools/gen_params.py`
 - **Purpose:** `drone.yaml` → ArduPilot parameter files.
 - **Command:** `python tools/gen_params.py --drone drone1`
-- **Reads:** `drone.yaml`, `config/tuning_sim.yaml`.
-- **Output:** `generated/params/rs_quad.parm` (aircraft: also for the real Pixhawks) and `generated/params/sim_drone1.parm` (SITL only). **Time:** 1 s.
+- **Reads:** `drone.yaml`, `mission.yaml` (layers, `safety`), `sim.yaml` (drone order), `config/tuning_sim.yaml`.
+- **Output:** `generated/params/rs_quad.parm` (aircraft: also for the real Pixhawks),
+  `generated/params/rs_drone1.parm` (that drone's safety params: `RTL_ALT_M` = its own layer, `RTL_CONE_SLOPE 0`;
+  load it on that drone's real Pixhawk too, see [SAFETY.md](SAFETY.md)) and `generated/params/sim_drone1.parm`
+  (SITL only). **Time:** 1 s.
 
 #### `tools/gen_world.py`
 - **Purpose:** scenario YAML → world.
@@ -502,7 +505,16 @@ All of them start and stop everything they need and print `RESULT: PASS/FAIL` (P
 | `tools/phase4_acceptance.py` | none | `config/tests/phase4.yaml` | `results/phase4/acceptance_<time>/` | ~4 min |
 | `tools/phase5_acceptance.py` | `--search-only`, `--scenario <yaml>`, `--gui`, `--no-dashboard` | `config/tests/phase5.yaml`, `mission.yaml` | `results/phase5/acceptance_<time>/` or `search_<time>/` | ~21 min full, ~12 min search |
 | `tools/phase6_acceptance.py` | `--scenario <yaml>`, `--gui` | `config/tests/phase6.yaml`, `mission.yaml` | `results/phase6/acceptance_<time>/` | ~13 min |
-| `tools/phase6_web_check.py` | none | `config/tests/phase6.yaml`, `sim.yaml` `gcs_web` | `results/phase6/webcheck_<time>/` (report, page_*.png) | ~5 min |
+| `tools/phase6_web_check.py` | none | `config/tests/phase6.yaml`, `sim.yaml` `gcs_web` | `results/phase6/webcheck_<time>/` (report, page_*.png) | ~7 min |
+| `tools/safety_check.py` | `--case link` or `--case battery`, `--gui` | `config/tests/safety.yaml`, `mission.yaml` | `results/safety/<case>_<time>/` | ~16 min link, ~10 min battery |
+
+`safety_check.py` injects one fault into a two-drone mission and checks the reaction
+([SAFETY.md](SAFETY.md)). `--case link`: the GCS radio link to drone1 is cut for 40 s as it starts
+descending to a person; it must climb to its layer, release nothing, hold, then carry on, and the mission
+must still serve everyone. `--case battery`: drone2's simulated battery drops below 19 V as it starts
+descending; ArduPilot's failsafe RTL must take it home on its own 65 m layer, rs_drone must keep its hands
+off, and the GCS must clear nobody else for the launch pad until it has landed; then the operator recalls
+drone1.
 
 `phase5_acceptance.py` options: `--search-only` searches then lands (no
 deliveries); `--scenario` replaces the scenario in `phase5.yaml` (path from the
@@ -564,7 +576,13 @@ Start a node with `ros2 run <package> <name> --ros-args -p <param>:=<value> ...`
   serves exactly that, and obeys ABORT (hold, release nothing, wait for a recall) and RECALL (home and land)
   at any moment. Messages (`rs_interfaces`): `Assignment`, `DeliveryTarget`, `OperatorCmd` (start / abort /
   recall, on `/gcs/operator_cmd`), `TargetReport` (`/droneN/targets`), `DeliveryReport` (`/droneN/deliveries`).
-- **Reads:** `mission.yaml` (`search`, `delivery`, `kit`, `reload`), `drone.yaml` (camera, payload, landing gear), `sim.yaml` (stream rate).
+- **Safety ([SAFETY.md](SAFETY.md)):** before take-off it sets ArduPilot `RTL_ALT_M` to its own layer. If the
+  autopilot leaves GUIDED on its own (battery failsafe RTL, the pilot's RC switch, EKF failsafe) it stops
+  flying the drone and reports task `override` until landed: it never switches back. With `gcs:=true`, after
+  `coordination.gcs_lost_s` (15 s) without a GCS message while flying it stops, climbs straight up to its
+  layer and holds (task `gcs lost`), and carries on when the link is back. After an error it flies home on its
+  layer and lands through the launch pad; only if that fails does it hand over to ArduPilot RTL.
+- **Reads:** `mission.yaml` (`search`, `delivery`, `kit`, `reload`, `coordination.gcs_lost_s`), `drone.yaml` (camera, payload, landing gear), `sim.yaml` (stream rate).
 - **Publishes:** `/drone1/status` and MAVROS setpoints (with `gcs:=true` also `/drone1/targets`, `/drone1/deliveries`). **Writes:** `<out_dir>/mission_drone1.json`.
 
 #### `rs_gcs gcs` — the GCS and its web page (Phase 6)
@@ -594,6 +612,12 @@ Start a node with `ros2 run <package> <name> --ros-args -p <param>:=<value> ...`
   launch pad (take-off, landing, reload), the others outside `pad_zone_radius_m` (20 m) or on the ground; no
   two drones serving people within 20 m of each other; the 3-D distance is monitored and a breach logged.
   `coordination.max_altitude_m` (TO CONFIRM; null = off) refuses a fleet whose top layer is too high.
+  While a drone is under the autopilot's own control (failsafe RTL or LAND, the pilot: task `override`) or out
+  of contact while last seen in the air, the launch pad is cleared for nobody else, and an unused clearance is
+  withdrawn ([SAFETY.md](SAFETY.md)). Link lost / back and these pad holds appear in the events.
+- **Sim-only fault hook:** `-p sim_faults:=true` (off by default; never on the real GCS) lets a
+  `std_msgs/String` "drone1 30" on `/sim/faults/gcs_link` cut the radio link to drone1 for 30 s both ways.
+  Used by `tools/safety_check.py`.
 - **Safety:** the page listens on 127.0.0.1 only and has no login; it checks the Host header and refuses POSTs that
   do not carry `X-Requested-With: gcs-web` or come from another origin, so another web page cannot press its
   buttons. Do not change `gcs_web.host` to `0.0.0.0` unless the network is yours alone.
@@ -803,4 +827,5 @@ we have met, grouped by Python, processes, Gazebo, ArduPilot, MAVROS and builds.
 | Date | What changed |
 |---|---|
 | 2026-12-06 | First version: getting started, recipes (full mission with Gazebo GUI and live dashboard, search only, acceptance tests, results folder, new scenario, change the drone, AutoTune, view a world), tool reference for all tools, nodes and launch files up to Phase 5, configuration reference, common problems. |
+| 2026-12-18 | Safety layer: per-drone RTL height (`rs_<drone>.parm`), rs_drone hands-off / GCS-lost hold / safe return, GCS pad hold for autopilot-controlled or silent drones, sim-only link-cut hook, `tools/safety_check.py`; [SAFETY.md](SAFETY.md). |
 | 2026-12-07 | Config reference: aiming rule (0.5 m beside, torso for lying people via `delivery.lying_min_size_m`), soft kit settings. Detections now carry a box size (`box_w`, `box_h`, `size_m`). |

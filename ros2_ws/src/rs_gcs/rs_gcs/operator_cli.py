@@ -11,6 +11,7 @@ import rclpy
 
 from rs_interfaces.msg import OperatorCmd
 
+REPEATS = 3
 CMDS = {"start": OperatorCmd.CMD_START, "abort": OperatorCmd.CMD_ABORT, "recall": OperatorCmd.CMD_RECALL}
 
 
@@ -30,11 +31,18 @@ def main():
         node.destroy_node()
         rclpy.try_shutdown()
         sys.exit(1)
+    # Sent REPEATS times: discovery can report the GCS as listening a moment before its
+    # side of the connection is ready, and a single message is then lost (a RECALL was lost
+    # this way, safety check 2026-12-18). The GCS treats a repeat within a few seconds as
+    # the same command.
     m = OperatorCmd()
-    m.header.stamp = node.get_clock().now().to_msg()
     m.cmd = CMDS[sys.argv[1]]
-    pub.publish(m)
-    rclpy.spin_once(node, timeout_sec=0.5)
-    print(f"sent: {sys.argv[1]}")
+    for _ in range(REPEATS):
+        m.header.stamp = node.get_clock().now().to_msg()
+        pub.publish(m)
+        end = time.time() + 0.5
+        while time.time() < end:
+            rclpy.spin_once(node, timeout_sec=0.1)
+    print(f"sent: {sys.argv[1]} ({REPEATS} times)")
     node.destroy_node()
     rclpy.try_shutdown()

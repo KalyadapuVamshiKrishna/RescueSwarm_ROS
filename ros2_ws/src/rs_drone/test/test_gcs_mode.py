@@ -10,7 +10,7 @@ import rclpy
 import yaml
 
 from rs_detector.geotag import enu_to_geo, geo_to_enu
-from rs_drone.mission import AssignedTarget, Interrupted, Mission
+from rs_drone.mission import AssignedTarget, GcsLost, Interrupted, Mission, TakenOver
 from rs_interfaces.msg import Assignment, DeliveryTarget, Detection, DetectionArray
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -131,3 +131,46 @@ def test_people_the_gcs_takes_away_are_dropped_unless_in_progress(node):
     node.target_setpoint = node.assigned[2]                       # being served now
     node.on_assignment(assignment(seq=2, deliveries=[]))
     assert set(node.assigned) == {2, 3}                           # 1 went to the other drone
+
+
+def flying(node, mode="GUIDED"):
+    node.flying_guided = True
+    node.state.connected, node.state.armed, node.state.mode = True, True, mode
+
+
+def test_gcs_lost_only_while_flying_and_repeats_keep_the_link_alive(node):
+    node.on_assignment(assignment(seq=3))
+    node.check_command()                                   # on the ground: never "lost"
+    node.last_gcs_t = node.now() - node.gcs_lost_s - 1
+    node.check_command()                                   # still on the ground
+    flying(node)
+    with pytest.raises(GcsLost):
+        node.check_command()
+    node.on_assignment(assignment(seq=3))                  # an unchanged repeat (same seq) is a sign of life
+    node.check_command()
+    assert node.assignment.seq == 3
+    node.last_gcs_t = node.now() - node.gcs_lost_s - 1
+    node.holding_for_gcs = True                            # already holding: no second alarm
+    node.check_command()
+
+
+def test_the_autopilot_taking_over_stops_the_mission(node):
+    flying(node)
+    node.check_command()
+    node.state.mode = "RTL"                                # battery failsafe or the pilot
+    with pytest.raises(TakenOver) as e:
+        node.check_command()
+    assert e.value.mode == "RTL"
+    node.flying_guided = False                             # our own LAND (go_home_and_land) is not a takeover
+    node.state.mode = "LAND"
+    node.check_command()
+
+
+def test_standalone_mode_never_waits_for_a_gcs(ros):
+    n = Mission()
+    n.gcs = False
+    n.flying_guided = True
+    n.state.connected, n.state.armed, n.state.mode = True, True, "GUIDED"
+    n.last_gcs_t = n.now() - 1000
+    n.check_command()
+    n.destroy_node()

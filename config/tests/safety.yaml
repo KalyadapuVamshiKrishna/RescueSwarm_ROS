@@ -1,0 +1,31 @@
+# Safety layer checks (docs/SAFETY.md), read by tools/safety_check.py. Two drones + GCS,
+# one injected fault per run. Test settings only: no mission or drone number lives here.
+scenario: config/scenarios/base_rect.yaml   # no faults besides the injected one, perfect oracle
+drones: [drone1, drone2]
+
+link:
+  # Cut the GCS radio link to this drone (both ways) when it starts its first descent to a
+  # person, for this long (sim seconds): longer than coordination.gcs_lost_s, so the drone
+  # must notice, stop the descent, climb to its layer and hold, then carry on.
+  drone: drone1
+  cut_s: 40
+  at_task: descend
+
+battery:
+  # Make this drone's simulated battery read below battery.low_voltage_v (19 V, drone.yaml)
+  # when it starts its first descent to a person, so ArduPilot's own low-battery failsafe
+  # sends it home (RTL) from low down: the case where the default 15 m RTL height took it
+  # home below the other drone's layer. 18.5 V: an injected reading, not a drone number.
+  drone: drone2
+  at_task: descend
+  sim_batt_voltage: 18.5
+  # While returning, the drone counts as "on its layer" within this many metres of it
+  # (altitude-hold error; same allowance as the 5 m in coordination.search_altitude_stagger_m).
+  layer_tolerance_m: 5
+  # After the failed drone has landed, the operator recalls the other one (drone loss
+  # handling, Phase 6 step 5, does not exist yet, so the mission would not finish).
+
+# Same meaning as in config/tests/phase6.yaml.
+target_match_m: 1.0
+airborne_above_m: 2.0
+wall_timeout_s: 3000

@@ -17,6 +17,11 @@ Radio versus video. Everything the coordinator uses is radio-sized (positions, s
 lists). The camera pictures only go to the web page, as the HM30 video link would in
 flight; no decision depends on them. The detections drawn over the picture are the
 drone's own small detection messages. Nothing here reads Gazebo.
+
+Sim-only fault hook (off unless -p sim_faults:=true): a std_msgs/String "drone1 30" on
+/sim/faults/gcs_link cuts the radio link to drone1 for 30 s (sim time) both ways: its
+status, targets and deliveries are dropped and nothing is sent to it. tools/safety_check.py
+uses it to test the GCS-lost behaviour (docs/SAFETY.md). Never enable it on the real GCS.
 """
 import json
 import math
@@ -35,6 +40,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from rclpy.serialization import deserialize_message
 from sensor_msgs.msg import Image
+from std_msgs.msg import String
 
 from rs_detector.geotag import enu_to_geo, geo_to_enu
 from rs_gcs import split
@@ -45,6 +51,7 @@ from rs_interfaces.msg import (Assignment, DeliveryReport, DeliveryTarget, Detec
                                OperatorCmd, TargetReport)
 
 CMD_NAMES = {OperatorCmd.CMD_START: "start", OperatorCmd.CMD_ABORT: "abort", OperatorCmd.CMD_RECALL: "recall"}
+OPERATOR_REPEAT_S = 5.0
 TRAIL_POINTS = 800
 TRAIL_STEP_M = 3.0
 
@@ -96,6 +103,11 @@ class GcsNode(Node):
                 self.create_subscription(DetectionArray, f"{ns}/detections", partial(self.on_detections, n), 10)
                 self.create_subscription(Image, f"{ns}/camera/image_raw", partial(self.on_image, n),
                                          qos_profile_sensor_data, raw=True)
+        self.last_cmd = None                   # (command, time) of the last /gcs/operator_cmd message
+        self.muted = {}                        # sim-only fault hook: drone -> link down until (sim time)
+        if bool(self.declare_parameter("sim_faults", False).value):
+            self.create_subscription(String, "/sim/faults/gcs_link", self.on_link_fault, 10)
+            self.get_logger().warn("SIM-ONLY fault hook enabled: /sim/faults/gcs_link can cut a drone's link")
         self.create_timer(1.0, self.tick)
         self.shown = 0
         self.server = None
@@ -113,13 +125,32 @@ class GcsNode(Node):
     def now(self):
         return self.get_clock().now().nanoseconds * 1e-9
 
+    # --- sim-only fault hook ------------------------------------------------------
+    def on_link_fault(self, m):
+        try:
+            name, secs = m.data.split()
+            secs = float(secs)
+        except ValueError:
+            self.get_logger().warn(f"fault hook: expected '<drone> <seconds>', got {m.data!r}")
+            return
+        if name in self.drones:
+            self.muted[name] = self.now() + secs
+            with self.lock:
+                self.co.log(f"SIM FAULT: radio link to {name} cut for {secs:.0f} s")
+
+    def link_up(self, drone):
+        until = self.muted.get(drone)
+        return until is None or self.now() >= until
+
     # --- radio: what the drones send -------------------------------------------
     def on_status(self, m):
+        if not self.link_up(m.drone):
+            return
         ok = math.isfinite(m.lat) and math.isfinite(m.lon)
         xy = geo_to_enu(m.lat, m.lon, *self.o) if ok else None
         with self.lock:
             self.co.on_status(m.drone, xy, m.task, m.kits_left, m.search_done, m.current_target, m.armed, self.now(),
-                              height=finite(m.height_agl_m), pad_request=m.pad_request)
+                              height=finite(m.height_agl_m), pad_request=m.pad_request, mode=m.mode)
             t = self.tel[m.drone]
             t.update(heading=finite(m.heading_deg), battery_v=finite(m.battery_v),
                      battery_pct=m.battery_pct if m.battery_pct >= 0 else None, height=finite(m.height_agl_m),
@@ -129,16 +160,26 @@ class GcsNode(Node):
                 t["trail"].append(tuple(xy))
 
     def on_target(self, m):
+        if not self.link_up(m.drone):
+            return
         with self.lock:
             self.co.on_target(m.drone, m.id, geo_to_enu(m.lat, m.lon, *self.o), m.size_m, m.frames, self.now())
 
     def on_delivery(self, m):
+        if not self.link_up(m.drone):
+            return
         with self.lock:
             self.co.on_delivery(m.drone, m.target_id, m.state == DeliveryReport.STATE_SERVED, self.now())
 
     def on_operator(self, m):
         name = CMD_NAMES.get(m.cmd)
+        # operator_cli sends each command 3 times, 0.5 s apart (one message can be lost while
+        # the connection is being set up): a repeat this soon is the same command.
+        now = self.now()
+        if name and self.last_cmd is not None and self.last_cmd[0] == name and now - self.last_cmd[1] <= OPERATOR_REPEAT_S:
+            return
         if name:
+            self.last_cmd = (name, now)
             with self.lock:
                 self.co.on_operator(name, self.now())
 
@@ -148,6 +189,8 @@ class GcsNode(Node):
             events = self.co.events[self.shown:]
             self.shown = len(self.co.events)
         for a in outs:
+            if not self.link_up(a.drone):
+                continue
             m = Assignment()
             m.header.stamp = self.get_clock().now().to_msg()
             m.drone, m.seq, m.command, m.search_alt_m = a.drone, a.seq, a.command, float(a.alt_m)

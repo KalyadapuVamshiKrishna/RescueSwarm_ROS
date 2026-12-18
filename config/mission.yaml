@@ -191,3 +191,16 @@ coordination:
   # lost" on the GCS page; a drone lost this long is treated as down (Phase 6 step 5).
   # proposed.
   status_timeout_s: 5
+  # A drone that has heard nothing from the GCS for this long (sim seconds) stops what it
+  # is doing, climbs straight up to its own layer and holds there until the link is back
+  # (docs/SAFETY.md). derived, proposed: 3 x resend_s, because an unchanged assignment
+  # only arrives every resend_s, so two missed repeats are normal on a lossy radio.
+  gcs_lost_s: 15
+
+safety:
+  # Failsafe settings (docs/SAFETY.md has the whole table). Each drone's RTL height
+  # (ArduPilot RTL_ALT_M) is its own search layer, derived by tools/gen_params.py and set
+  # again by rs_drone when the GCS gives the layer; no separate number here.
+  # ArduPilot RTL_CONE_SLOPE: default 3 lowers the RTL climb near home, i.e. near the
+  # other drones on the pad. 0 = no cone (proposed).
+  rtl_cone_slope: 0

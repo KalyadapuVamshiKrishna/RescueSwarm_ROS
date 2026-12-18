@@ -27,6 +27,18 @@ Two ways to get its work:
    confirmed (<ns>/targets) and what it delivered (<ns>/deliveries), and obeys
    ABORT (hold position, release nothing) and RECALL (go home and land) at any moment.
 
+Safety (docs/SAFETY.md):
+ - hands off: once flying, if the autopilot leaves GUIDED without rs_drone asking (battery
+   failsafe RTL, the pilot's RC switch, EKF failsafe LAND), rs_drone stops sending setpoints
+   and only reports ("override") until the drone has landed. It never fights the autopilot.
+ - RTL height: before take-off it sets ArduPilot RTL_ALT_M to its own layer, so any RTL
+   flies home on that layer (gen_params already writes the same value into the params).
+ - GCS lost (gcs mode): after coordination.gcs_lost_s without any message from the GCS it
+   stops what it is doing, climbs straight up to its layer and holds there; when the link
+   is back it carries on where it was. It never takes off or lands without the GCS.
+ - mission failure: it first tries to fly home on its layer and land through the GCS's
+   launch pad; only if that fails too does it hand over to ArduPilot RTL.
+
 Numbers come from config/mission.yaml (search, delivery, kit, reload),
 config/drone.yaml (camera, payload, landing gear) and config/sim.yaml (stream rate).
 """
@@ -43,7 +55,8 @@ import yaml
 from geographic_msgs.msg import GeoPointStamped
 from geometry_msgs.msg import PoseStamped
 from mavros_msgs.msg import HomePosition, State
-from mavros_msgs.srv import CommandBool, CommandLong, CommandTOL, SetMode, StreamRate
+from mavros_msgs.srv import CommandBool, CommandLong, CommandTOL, ParamSetV2, SetMode, StreamRate
+from rcl_interfaces.msg import ParameterType, ParameterValue
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import BatteryState
@@ -69,6 +82,22 @@ class Interrupted(Exception):
     def __init__(self, command):
         super().__init__(f"GCS command {command}")
         self.command = command
+
+
+class GcsLost(Exception):
+    """Nothing heard from the GCS for coordination.gcs_lost_s while flying (gcs mode)."""
+
+
+class TakenOver(Exception):
+    """The autopilot left GUIDED without rs_drone asking: failsafe or pilot. Hands off."""
+
+    def __init__(self, mode):
+        super().__init__(f"autopilot switched to {mode}")
+        self.mode = mode
+
+
+# Exceptions after which the drone must not carry on with the step it was in (no climb back).
+STOPS = (Interrupted, GcsLost, TakenOver)
 
 
 class AssignedTarget:
@@ -146,6 +175,7 @@ class Mission(Node):
         self.align_settle = float(dl["align_settle_s"])
         self.align_timeout = float(dl["align_timeout_s"])
         self.dedupe_radius = float(s["dedupe_radius_m"])
+        self.gcs_lost_s = float(m["coordination"]["gcs_lost_s"])
         self.kits_total = int(kit["count_per_drone"])
         self.reload_s = rl["time_s"]                      # may be null (TO CONFIRM)
         pl = dcfg["payload"]
@@ -192,6 +222,10 @@ class Mission(Node):
         self.current_gid = None      # GCS id of the delivery in progress (whole delivery, not only the hover)
         self.t_search_done = None
         self.search_done = False
+        # Safety (docs/SAFETY.md)
+        self.flying_guided = False   # rs_drone is flying the drone in GUIDED (after take-off, until it lands it)
+        self.last_gcs_t = None       # sim time of the last message from the GCS (any assignment for us)
+        self.holding_for_gcs = False
 
         q = qos_profile_sensor_data
         self.create_subscription(State, f"{self.ns}/mavros/state", self.on_state, q)
@@ -212,6 +246,7 @@ class Mission(Node):
         self.tol_cli = self.create_client(CommandTOL, f"{self.ns}/mavros/cmd/takeoff")
         self.cmd_cli = self.create_client(CommandLong, f"{self.ns}/mavros/cmd/command")
         self.stream_cli = self.create_client(StreamRate, f"{self.ns}/mavros/set_stream_rate")
+        self.param_cli = self.create_client(ParamSetV2, f"{self.ns}/mavros/param/set")
         self.create_timer(1.0, self.publish_status)
         self.create_timer(0.5, self.resend_setpoint)
         self.recent = []          # (t, xy) detections near the current delivery target
@@ -242,7 +277,10 @@ class Mission(Node):
         self.battery_v = float(m.voltage) if m.voltage == m.voltage else float("nan")
 
     def on_assignment(self, m):
-        if m.drone != self.drone or (self.assignment is not None and m.seq <= self.assignment.seq):
+        if m.drone != self.drone:
+            return
+        self.last_gcs_t = self.now()      # repeats count too: they show the link is alive
+        if self.assignment is not None and m.seq <= self.assignment.seq:
             return
         self.assignment, self.command = m, int(m.command)
         for d in m.deliveries:
@@ -304,9 +342,20 @@ class Mission(Node):
         raise MissionFailed(f"timed out after {timeout:.0f} s waiting for {what}")
 
     def check_command(self):
-        """Under the GCS: a new ABORT or RECALL stops whatever the drone is doing."""
+        """Checked in every wait: the autopilot taking over, a lost GCS link, and (under the
+        GCS) a new ABORT or RECALL each stop whatever the drone is doing."""
+        if self.flying_guided and self.state.connected and self.state.armed and self.state.mode \
+                and self.state.mode != "GUIDED":
+            raise TakenOver(self.state.mode)
+        if self.gcs_lost():
+            raise GcsLost(f"no message from the GCS for {self.now() - self.last_gcs_t:.0f} s")
         if self.gcs and self.command != Assignment.COMMAND_NONE and self.command != self.cmd_seen:
             raise Interrupted(self.command)
+
+    def gcs_lost(self):
+        """Flying under the GCS and nothing heard from it for gcs_lost_s (not while already holding for it)."""
+        return (self.gcs and self.flying_guided and not self.holding_for_gcs and self.last_gcs_t is not None
+                and self.now() - self.last_gcs_t > self.gcs_lost_s)
 
     def call(self, cli, req, timeout=10.0):
         if not cli.wait_for_service(timeout_sec=timeout):
@@ -326,6 +375,27 @@ class Mission(Node):
                     pass
             self.spin_for(1.0)
         raise MissionFailed(f"autopilot refused mode {mode}")
+
+    def set_param_float(self, name, value):
+        """Set one ArduPilot parameter through MAVROS; True if the autopilot acknowledged it."""
+        v = ParameterValue(type=ParameterType.PARAMETER_DOUBLE, double_value=float(value))
+        r = self.call(self.param_cli, ParamSetV2.Request(force_set=True, param_id=name, value=v))
+        return bool(r and r.success)
+
+    def set_rtl_height(self):
+        """ArduPilot RTL_ALT_M = this drone's layer, so an RTL (failsafe, or our own fallback)
+        flies home on its own layer. gen_params writes the same value; this covers a GCS that
+        gives a different layer. A refusal is logged, not fatal: the params file has it."""
+        try:
+            ok = self.set_param_float("RTL_ALT_M", self.alt)
+        except MissionFailed as e:
+            ok, why = False, str(e)
+        else:
+            why = "refused"
+        if ok:
+            self.note(f"RTL height set to {self.alt:.0f} m (own layer)")
+        else:
+            self.note(f"could not set RTL_ALT_M to {self.alt:.0f} m ({why}); keeping the params file value", "warn")
 
     def command_long(self, cmd, *params):
         p = list(params) + [0.0] * (7 - len(params))
@@ -454,6 +524,7 @@ class Mission(Node):
                 self.wait_until(lambda: self.state.armed, 5.0, "armed")
             else:
                 self.spin_for(2.0)
+        self.flying_guided = True
         if self.t0 is None:
             self.t0 = self.now()
         r = self.call(self.tol_cli, CommandTOL.Request(altitude=float(self.alt)))
@@ -466,7 +537,8 @@ class Mission(Node):
 
     def search(self):
         z = self.ground_z() + self.alt
-        for i, (a, b) in enumerate(self.lines):
+        for i in range(self.lines_done, len(self.lines)):    # resumes after a GCS-link hold
+            a, b = self.lines[i]
             self.set_task("search", f"line {i + 1}/{len(self.lines)}")
             self.fly_to(a, z, self.search_arrive, self.leg_timeout(a, z), f"line {i + 1} start")
             self.fly_to(b, z, self.search_arrive, self.leg_timeout(b, z), f"line {i + 1} end")
@@ -529,7 +601,7 @@ class Mission(Node):
             self.current_gid = None
             # After an ABORT or RECALL the drone must not climb back to search altitude:
             # the handler in run() decides what happens next.
-            if not issubclass(sys.exc_info()[0] or type(None), Interrupted):
+            if not issubclass(sys.exc_info()[0] or type(None), STOPS):
                 self.setpoint(self.pos[:2], za)
                 self.set_task("climb", f"to {self.alt:.0f} m")
                 self.wait_until(lambda: self.pos[2] >= za - 1.0, 60, "climb back")
@@ -619,10 +691,33 @@ class Mission(Node):
             self.yaw = 0.0
             self.path_m = 0.0
             self.search_done = True        # nothing to search
-        self.takeoff()
-        if self.lines:
-            self.search()
-        self.serve_assigned()
+        self.set_rtl_height()
+        while True:
+            try:
+                if not self.state.armed:
+                    self.takeoff()
+                if self.lines and not self.search_done:
+                    self.search()
+                self.serve_assigned()          # returns only through an exception
+            except GcsLost:
+                self.hold_for_gcs()
+
+    def hold_for_gcs(self):
+        """GCS link lost while flying: stop, climb straight up to our layer (never down) and
+        hold there until a message from the GCS arrives. No take-off or landing without it:
+        the launch pad needs the GCS. The autopilot's failsafes (battery RTL) still act."""
+        lost_at = self.last_gcs_t
+        self.holding_for_gcs = True
+        self.pad_request = False
+        try:
+            za = max(self.ground_z() + self.alt, float(self.pos[2]))
+            self.setpoint(self.pos[:2], za)
+            self.set_task("gcs lost", f"nothing from the GCS for {self.now() - lost_at:.0f} s: holding at "
+                          f"{za - self.ground_z():.0f} m until the link is back")
+            self.wait_until(lambda: self.last_gcs_t is not None and self.last_gcs_t > lost_at, 7200, "the GCS link")
+        finally:
+            self.holding_for_gcs = False
+        self.note(f"GCS link back after {self.now() - lost_at:.0f} s; carrying on")
 
     def handle_command(self, cmd):
         """ABORT: hold where we are, release nothing, wait for a RECALL. RECALL: home and land."""
@@ -643,7 +738,10 @@ class Mission(Node):
         self.wait_pad("waiting for the launch pad to be clear")
         self.set_task("return", why)
         za = self.ground_z() + self.alt
+        if self.pos[2] < za - 1.0:         # low (delivering): straight up to our layer first, so we
+            self.fly_to(self.pos[:2].copy(), za, self.search_arrive, 90, "own layer")   # never cross another one sideways
         self.fly_to(self.home[:2], za, self.search_arrive, self.leg_timeout(self.home[:2], za), "above home")
+        self.flying_guided = False         # from here the autopilot lands it (LAND), by our request
         self.set_mode("LAND")
         self.wait_until(lambda: not self.state.armed, 180, "landing and disarm")
         self.pad_request = False
@@ -671,6 +769,7 @@ class Mission(Node):
             else:
                 self.connect()
                 self.plan()
+                self.set_rtl_height()
                 self.takeoff()
                 self.search()
                 if self.stop_after != "search":
@@ -678,22 +777,58 @@ class Mission(Node):
                 self.go_home_and_land("mission done" if self.stop_after != "search" else "search only (stop_after)")
                 self.set_task("done")
             result["ok"] = True
-        except Interrupted as e:      # a second command while handling the first
-            self.set_task("failed", f"unexpected GCS command {e.command}")
+        except TakenOver as e:
             result["error"] = str(e)
+            self.hands_off(e.mode)
+        except (Interrupted, GcsLost) as e:      # a second command or a link loss while handling a command
+            self.set_task("failed", f"{type(e).__name__}: {e}")
+            result["error"] = str(e)
+            self.safe_return(str(e))
         except MissionFailed as e:
             self.set_task("failed", str(e))
             result["error"] = str(e)
-            try:  # bring it home safely
-                if self.state.armed:
-                    self.set_mode("RTL")
-            except MissionFailed:
-                pass
+            self.safe_return(str(e))
         result.update(self.summary())
         if self.out:
             (self.out / f"mission_{self.drone}.json").write_text(json.dumps(result, indent=1))
         self.publish_status()
         return result
+
+    def hands_off(self, mode):
+        """The autopilot (failsafe) or the pilot has the drone: send nothing, report, wait for
+        it to land. Never switch back to GUIDED."""
+        self.flying_guided = False
+        self.sp = None
+        self.pad_request = False
+        self.set_task("override", f"autopilot in {mode} (failsafe or pilot): hands off until landed")
+        while self.state.armed:
+            rclpy.spin_once(self, timeout_sec=0.1)
+        self.note("landed under autopilot control")
+
+    def safe_return(self, why):
+        """After a failure: fly home on our own layer and land through the launch pad (the
+        GCS keeps the drones apart there); if that fails as well, ArduPilot RTL, which also
+        returns on our layer (RTL_ALT_M) but lands without asking for the pad."""
+        if not self.state.armed:
+            return
+        link_ok = not self.gcs or (self.last_gcs_t is not None and self.now() - self.last_gcs_t <= self.gcs_lost_s)
+        try:
+            # Under the GCS the pad needs a live link; without one, straight to RTL.
+            if self.flying_guided and self.state.mode == "GUIDED" and self.home is not None and link_ok:
+                self.cmd_seen = self.command          # a pending command must not stop the return
+                self.go_home_and_land(f"after failure: {why}"[:100])
+                return
+        except TakenOver as e:
+            self.hands_off(e.mode)
+            return
+        except Exception as e:                        # MissionFailed, the link lost on the way, a new command
+            self.note(f"own return failed ({type(e).__name__}: {e}); handing over to ArduPilot RTL", "warn")
+        try:
+            self.flying_guided = False
+            self.set_mode("RTL")
+            self.hands_off("RTL")
+        except MissionFailed:
+            pass
 
     def summary(self):
         return {

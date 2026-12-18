@@ -34,6 +34,10 @@ Phase 6 (Vamshi 2026-12-17: use my proposed values: min separation 10 m with sta
    Known gap: a drone descending to a person while another passes overhead on its layer is only monitored, not prevented.
 6b. [x] GCS for N drones: split_n (recursive equal-area cuts), assignment of pieces to launch spots, one layer per drone, `coordination.max_altitude_m` (TO CONFIRM), pairwise distance monitor; new console page; `tools/gcs_demo.py` pretend fleet (checked with 2 and 6 drones).
 7. [ ] Acceptance (incl. abort / recall mid-mission) + learning note; stop for OK
+Review fixes (docs/REVIEW_2026-12-18.md "Fix plan"):
+- A. [x] Doc drift fixed (2026-12-18).
+- B. [~] Safety layer (2026-12-18, docs/SAFETY.md): per-drone `RTL_ALT_M` = own layer (gen_params `rs_<drone>.parm` + set by rs_drone), `RTL_CONE_SLOPE 0`; rs_drone hands off when the autopilot leaves GUIDED, holds on its layer after `gcs_lost_s` (15 s, proposed) without the GCS, flies home itself after an error (RTL only as fallback), climbs straight up before flying home; GCS holds the launch pad while a drone is under autopilot control or silent in the air. 12 new unit tests (114 total) incl. GCS node wiring tests. Live: `tools/safety_check.py --case link` PASS 9/9 (`results/safety/link_20261218_113855/`, 10/10 served despite a 40 s link cut mid-descent), `--case battery` PASS 12/12 (`results/safety/battery_20261218_122944/`: RTL on its 65 m layer, pad held until landed, RECALL received). Found and fixed: `operator_cli` could lose a command (now sent 3 times, repeats ignored by the GCS node). Open: geofence (needs margin), battery critical action, companion-loss watchdog, simultaneous failsafe landings (SAFETY.md "Remaining risks").
+- C-G. [ ] Batch runner, time budget, real-world tests, GCS field link, then steps 5/7.
 
 Phase 5 steps (closed):
 Phase 5 (Vamshi 2026-12-06: search 30 m, drop from a low hover, kit 200 g, flying outside the
